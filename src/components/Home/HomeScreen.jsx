@@ -16,6 +16,7 @@ import { useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { loadGame } from '../../store/persistence';
 import { onlineJoinUrl, readLobbyResume, clearLobbyResume } from '../../logic/sessionConfig';
+import { OFFLINE } from '../../logic/offline';
 import '../../styles/home.css';
 
 const FONT_DISPLAY = "'Archivo Black', system-ui, sans-serif";
@@ -147,12 +148,13 @@ export default function HomeScreen() {
               {hasSave && (
                 <MenuBtn primary emblem="▶" label="REPRENDRE LA PARTIE" sub="Une partie sauvegardée t'attend." onClick={resumeGame} />
               )}
-              {!hasSave && lobbyResume?.code && (
+              {!OFFLINE && !hasSave && lobbyResume?.code && (
                 <MenuBtn primary emblem="📡" label={`REPRENDRE LE LOBBY (${lobbyResume.code})`} sub="Ton lobby en ligne est toujours ouvert — les joueurs connectés t'y attendent." onClick={resumeLobby} />
               )}
               <MenuBtn emblem="🧑‍🚀" label="SOLO" sub="Affronte des adversaires pilotés par l'ordinateur." onClick={() => setSub('solo')} />
-              <MenuBtn emblem="🎮" label="MULTI LOCAL" sub="Tout le monde dans la même pièce, autour d'un écran." onClick={() => setSub('local')} />
-              <MenuBtn emblem="🌐" label="MULTI EN LIGNE" sub="Chacun chez soi : héberge une partie ou rejoins-en une." onClick={() => setSub('online')} />
+              {/* Hors ligne, ni téléphones ni partie à distance : MULTI LOCAL ouvre directement l'écran tactile. */}
+              <MenuBtn emblem="🎮" label="MULTI LOCAL" sub="Tout le monde dans la même pièce, autour d'un écran." onClick={() => (OFFLINE ? play('board', false) : setSub('local'))} />
+              {!OFFLINE && <MenuBtn emblem="🌐" label="MULTI EN LIGNE" sub="Chacun chez soi : héberge une partie ou rejoins-en une." onClick={() => setSub('online')} />}
               <MenuBtn emblem="📼" label="VOIR LES THÈMES" sub="Feuillette le bac à cassettes, sans lancer de partie." onClick={() => openConsole('browse')} />
               <MenuBtn emblem="🎛" label="RÉGLAGES" sub="Extensions, plateau, règles, butin, événements." onClick={() => openConsole('settings')} />
               <MenuBtn emblem="✨" label="CRÉDITS" onClick={() => setSub('credits')} />
