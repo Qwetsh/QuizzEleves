@@ -1228,7 +1228,15 @@ export const useGameStore = create((set, get) => ({
             set({ pendingMove: { remaining: postRoll.remaining } });
           }
           addLog(tg('log.store.randomPath'));
-          setTimeout(() => get().chooseJunction(opts[Math.floor(Math.random() * opts.length)]), 450);
+          setTimeout(() => {
+            // Partie quittée ou relancée pendant le délai : l'équipe n'est plus à
+            // ce carrefour, le choix en attente n'a plus d'objet.
+            const st = get();
+            const voie = opts[Math.floor(Math.random() * opts.length)];
+            const toujoursLa = st.currentTeam === currentTeam && st.teams[currentTeam]?.pos === team.pos
+              && st.board?.[team.pos]?.next?.includes(voie);
+            if (toujoursLa) st.chooseJunction(voie);
+          }, 450);
           return;
         }
       }
@@ -1486,6 +1494,10 @@ export const useGameStore = create((set, get) => ({
       set({ teams: nt, showSubjectPicker: { source: 'opportune' } });
       return;
     }
+    // 'multi' (case Multi-matière) n'est pas une matière : aucune question ne porte
+    // cette clé. On tire une matière du plateau. Couvre aussi les cases multi
+    // devenues événements (distributeEvents garde leur subject) et les sauvegardes.
+    if (!subject || subject === 'multi') subject = get().randomBoardSubject();
     // Résout la catégorie de voie → sous-thème concret : thème multi → un de ses
     // sous-thèmes ; 'lv2' → langue de l'équipe ; sinon identité (mono = historique).
     subject = get().resolveSubjectFor(subject, cur);

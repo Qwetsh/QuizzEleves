@@ -5737,7 +5737,7 @@
       "theme": "Histoire",
       "chapitre": "Seconde Guerre mondiale",
       "type": "qcm",
-      "question": "Le génocide des Juifs et des Tziganes pendant la Seconde Guerre mondiale est appelé :",
+      "question": "Le génocide des Juifs d'Europe par les nazis est appelé :",
       "choix": [
         "La Shoah",
         "La Terreur",
@@ -6589,7 +6589,7 @@
       "correctes": [
         1
       ],
-      "explication": "La Marseillaise est l'hymne national français depuis la Révolution.",
+      "explication": "Composée en 1792 et déclarée chant national en 1795, La Marseillaise est redevenue l'hymne de la France en 1879.",
       "difficulte": "facile",
       "necessite_doc": false
     },
@@ -6879,7 +6879,7 @@
       "theme": "EMC",
       "chapitre": "Défense",
       "type": "qcm",
-      "question": "La Journée Défense et Citoyenneté (JDC) concerne :",
+      "question": "La journée de mobilisation (ancienne Journée Défense et Citoyenneté, ou JDC) concerne :",
       "choix": [
         "Uniquement les militaires de carrière",
         "Tous les jeunes Français vers 17 ans",
@@ -6889,7 +6889,7 @@
       "correctes": [
         1
       ],
-      "explication": "La JDC est obligatoire pour tous les jeunes Français (filles et garçons) recensés, généralement vers 17 ans.",
+      "explication": "La loi du 16 août 2026 a donné à la JDC le nom de journée de mobilisation. Elle reste obligatoire pour tous les jeunes Français recensés, filles et garçons, en général vers 17 ans.",
       "difficulte": "difficile",
       "necessite_doc": false
     },
@@ -7070,7 +7070,7 @@
       "correctes": [
         1
       ],
-      "explication": "La grande majorité des Français vit dans les aires urbaines (plus de 8 habitants sur 10).",
+      "explication": "Plus de neuf habitants sur dix vivent dans une ville ou dans sa zone d'influence. Depuis 2020, l'Insee appelle ces zones des « aires d'attraction des villes ».",
       "difficulte": "moyen",
       "necessite_doc": false
     },
@@ -7242,7 +7242,7 @@
       "type": "qcm",
       "question": "Le recensement citoyen à 16 ans permet ensuite :",
       "choix": [
-        "D'être convoqué à la Journée Défense et Citoyenneté",
+        "D'être convoqué à la journée de mobilisation (ancienne JDC)",
         "De voter immédiatement",
         "D'être dispensé d'école",
         "De devenir militaire automatiquement"
@@ -7250,7 +7250,7 @@
       "correctes": [
         0
       ],
-      "explication": "Le recensement à 16 ans est obligatoire ; il permet d'être convoqué à la JDC et facilite l'inscription aux examens et au vote.",
+      "explication": "Le recensement à 16 ans est obligatoire ; il permet d'être convoqué à la journée de mobilisation, nom donné à la JDC par la loi du 16 août 2026, et facilite l'inscription aux examens et au vote.",
       "difficulte": "difficile",
       "necessite_doc": false
     },
@@ -8160,7 +8160,7 @@
       "theme": "Syntaxe",
       "chapitre": "Types de phrases",
       "type": "qcm",
-      "question": "« Ferme la porte ! » est une phrase :",
+      "question": "« Ferme la porte. » est une phrase :",
       "choix": [
         "Déclarative",
         "Interrogative",

@@ -147,7 +147,9 @@ describe('duel d\'échecs multi-surface (showFight.chess)', () => {
     // Le DÉFENSEUR (idx = defenderIndex) tente le coup gagnant de l'ATTAQUANT :
     // le routeur d'intents le mappe sur SON propre camp → n'affecte pas l'attaquant.
     S().applyFightIntent(f.defenderIndex, 'turnChessMove', uciMove(solAtt[0]));
-    expect(S().showFight.chess.reveal).toBeNull(); // l'attaquant n'a PAS gagné
+    // Les deux positions sont tirées au hasard : le même coup peut, par coïncidence,
+    // gagner aussi chez le défenseur. Seule compte l'absence d'effet sur l'attaquant.
+    expect(S().showFight.chess.reveal?.winner).not.toBe('attacker');
     expect(S().showFight.chess.sides.attacker.solved).toBe(false);
   });
 });

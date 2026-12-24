@@ -37,7 +37,7 @@ export default {
   'log.store.finish':            { fr: '🏆 {emoji} {name} atteint l\'arrivée !', en: '🏆 {emoji} {name} reaches the finish line!' },
 
   // --- Piège ---
-  'log.store.trap':              { fr: '🪤 {emoji} {name} declenche un piege{label} !', en: '🪤 {emoji} {name} triggers a trap{label}!' },
+  'log.store.trap':              { fr: '🪤 {emoji} {name} déclenche un piège{label} !', en: '🪤 {emoji} {name} triggers a trap{label}!' },
   'log.store.trap.label':        { fr: ' : {label}', en: ': {label}' },
   'log.store.trapAvoided':       { fr: '😅 {emoji} {name} frôle un piège{label} sans le déclencher.',
                                    en: '😅 {emoji} {name} narrowly avoids a trap{label}.' },

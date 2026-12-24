@@ -406,14 +406,40 @@ describe('action : voie aléatoire (randomPathNext)', () => {
     expect(team(0).randomPathNext).toBeFalsy();
   });
 
-  it('le carrefour auto-choisit la voie et consomme le flag', () => {
-    vi.spyOn(Math, 'random').mockReturnValue(0);
-    freshGame([{}, {}], JUNCTION);
-    useGameStore.setState({ teams: S().teams.map((t, i) => (i === 0 ? { ...t, pos: 'n2', randomPathNext: true } : t)) });
-    S().resolvePostRoll(4, { stoppedAtJunction: true, junctionPos: 'n2', remaining: 1 });
-    expect(S().awaitingChoice).toBe(false);     // pas de demande de voie au joueur
-    expect(team(0).randomPathNext).toBe(false); // flag consommé
-    vi.restoreAllMocks();
+  describe('au carrefour', () => {
+    // Le choix part après un court délai : horloge simulée, pour qu'aucune
+    // minuterie ne survive au test et ne se déclenche sur le plateau d'un autre.
+    beforeEach(() => {
+      vi.useFakeTimers();
+      vi.spyOn(Math, 'random').mockReturnValue(0);
+      freshGame([{}, {}], JUNCTION);
+      useGameStore.setState({ teams: S().teams.map((t, i) => (i === 0 ? { ...t, pos: 'n2', randomPathNext: true } : t)) });
+      S().resolvePostRoll(4, { stoppedAtJunction: true, junctionPos: 'n2', remaining: 1 });
+    });
+    afterEach(() => {
+      vi.clearAllTimers();
+      vi.useRealTimers();
+      vi.restoreAllMocks();
+    });
+
+    it('le carrefour auto-choisit la voie et consomme le flag', () => {
+      expect(S().awaitingChoice).toBe(false);     // pas de demande de voie au joueur
+      expect(team(0).randomPathNext).toBe(false); // flag consommé
+      expect(team(0).pos).toBe('n2');             // pas encore parti
+      vi.advanceTimersByTime(450);
+      expect(team(0).pos).toBe('a1');             // la voie est bien prise
+    });
+
+    it('une nouvelle partie lancée pendant le délai annule le choix en attente', () => {
+      freshGame([{}, {}], LINEAR);
+      expect(() => vi.advanceTimersByTime(450)).not.toThrow();
+      expect(team(0).pos).toBe('n4');
+    });
+
+    it('retour à l’accueil sans équipes pendant le délai : aucun plantage', () => {
+      useGameStore.setState({ phase: 'setup', teams: [], board: {} });
+      expect(() => vi.advanceTimersByTime(450)).not.toThrow();
+    });
   });
 });
 

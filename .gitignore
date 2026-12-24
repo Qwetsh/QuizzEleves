@@ -28,5 +28,8 @@ map-design/
 # non utilisés à l'exécution. Restent en local.
 tmp_sprites/
 
+# Images et sons du build hors ligne (~300 Mo, régénérés par snapshot-offline.mjs)
+offline-media/
+
 # Captures de travail des sessions Claude
 .claude-screens/

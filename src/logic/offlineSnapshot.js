@@ -16,11 +16,25 @@ import { setItemsData } from '../data/items.js';
 import { setCustomEvents } from '../data/events.js';
 import { setCustomRecipes } from '../data/recipes.js';
 import { applyBalance } from './balanceConfig.js';
+import { setSubjectsData } from '../data/subjects.js';
+import { setThemesData } from '../data/themes.js';
+import { setCustomSpells } from '../data/spells.js';
+import { setCurioSpots } from '../data/universes.js';
+import { buildCatalogFromRows } from './categoriesConfig.js';
+import { buildThemesFromRows } from './themesConfig.js';
+import { rowsToCustom } from './spellsConfig.js';
+import { rowsToSpots } from './spotsConfig.js';
 
 // Applique tout ce que l'instantané contient (chaque section est optionnelle :
 // une section absente/vide laisse en place le fallback des fichiers JS du code).
 export function applyOfflineSnapshot() {
   const s = snapshot || {};
+  // Catalogue puis thèmes d'abord, comme en ligne : le plateau et le bac à
+  // cassettes en dépendent, et getQuestions n'itère que les matières connues.
+  if (s.categories?.length) setSubjectsData(buildCatalogFromRows(s.categories, s.modules || []));
+  if (s.themes?.length) setThemesData(buildThemesFromRows(s.themes));
+  if (s.spells?.length) setCustomSpells(rowsToCustom(s.spells));
+  if (s.spots?.length) setCurioSpots(rowsToSpots(s.spots));
   if (s.balance) applyBalance(s.balance);
   if (s.items && Object.keys(s.items).length) setItemsData(s.items);
   if (s.events && Object.keys(s.events).length) setCustomEvents(s.events);

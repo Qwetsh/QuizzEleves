@@ -5,6 +5,7 @@
 // retombe sur les fichiers JS embarqués (cf. data/questions/index.js).
 import { supabase } from './supabaseClient.js';
 import { setQuestionData } from '../data/questions/index.js';
+import { modeleDeLigne } from './questionsVariables.js';
 
 const LS_KEY = 'quete_questions_v1';
 const PAGE = 1000;
@@ -46,6 +47,8 @@ function rowToQuestion(r) {
     // Média AUDIO de l'énoncé (URL du bucket, nom opaque) : hymnes, cris d'animaux.
     // Fait partie de l'énoncé → publié avant révélation (anti-triche = nom opaque).
     audio: r.audio ?? null,
+    // Modèle à valeurs variables qui remplace cette question au tirage (ou null).
+    gen: modeleDeLigne(r),
   };
 }
 
@@ -89,7 +92,7 @@ export async function refreshQuestions() {
       .from('quete_questions')
       // `level` est INDISPENSABLE : sans lui, rowToQuestion met level=null et le
       // filtrage par niveau retombe sur le préfixe de `t` (qui ne couvre pas le 6e).
-      .select('pool,subject,level,q,rep_a,rep_b,rep_c,rep_d,correcte,e,t,enabled,ord,q_en,rep_a_en,rep_b_en,rep_c_en,rep_d_en,e_en,img,rep_a_img,rep_b_img,rep_c_img,rep_d_img,render,audio')
+      .select('id,pool,subject,level,q,rep_a,rep_b,rep_c,rep_d,correcte,e,t,enabled,ord,q_en,rep_a_en,rep_b_en,rep_c_en,rep_d_en,e_en,img,rep_a_img,rep_b_img,rep_c_img,rep_d_img,render,audio')
       .order('id', { ascending: true })
       .range(from, from + PAGE - 1);
     if (error) throw error;

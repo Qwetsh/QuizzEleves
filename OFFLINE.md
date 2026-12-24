@@ -13,12 +13,18 @@ Fige les données de la base Supabase dans le bundle et coupe tout le réseau
 npm run build:offline   # 1 fois EN LIGNE : snapshot de la base + build → dist/
 ```
 
-- `scripts/snapshot-offline.mjs` capture les 5 tables (questions, objets,
-  équilibrage, événements, recettes) dans `src/data/offlineSnapshot.json`, au
-  format interne du jeu. Les images d'objets uploadées (URL Storage) sont
-  rapatriées en **data URL** base64 → 100 % autonomes.
+- `scripts/snapshot-offline.mjs` capture les tables du jeu (questions, objets,
+  équilibrage, événements, recettes, matières, modules, thèmes, sorts, spots
+  Curioscope) dans `src/data/offlineSnapshot.json`. Les images d'objets
+  uploadées (URL Storage) sont rapatriées en **data URL** base64.
+- Les **images et sons des questions et des spots** (~300 Mo) vont dans
+  `offline-media/` (ignoré par git), que `vite.config.js` recopie dans `dist/`.
+  Le premier passage les télécharge ; les suivants ne prennent que les nouveaux.
+  Une question dont le média manque est écartée.
+- Version plus légère, **sans les questions audio** (~166 Mo de moins) : définir
+  la variable d'environnement `OFFLINE_SANS_SONS=1` avant `npm run build:offline`.
 - `src/data/offlineSnapshot.json` est versionné comme **placeholder `{}`** ;
-  `build:offline` le régénère localement (~0,5 Mo). **Ne pas committer la version
+  `build:offline` le régénère localement (~6 Mo). **Ne pas committer la version
   remplie** (elle vieillit et alourdit le repo).
 - Base relative (`./`) → `dist/` est servable depuis n'importe quel dossier.
 
@@ -35,7 +41,8 @@ donc identique hors ligne, sans réseau.
 
 Empaquette le build hors ligne dans un `.exe` installable : double-clic, plein
 écran, vrai offline, pas de navigateur. Utilise **WebView2** (présent par défaut
-sur Windows 10/11), donc l'installeur reste léger (~5-15 Mo).
+sur Windows 10/11), donc l'installeur ne contient que le jeu — mais `dist/` pèse
+~540 Mo avec les images et les sons (taille de l'installeur à vérifier).
 
 ### Prérequis (à installer UNE fois sur la machine de build)
 

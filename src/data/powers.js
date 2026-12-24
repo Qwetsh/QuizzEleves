@@ -13,7 +13,7 @@ export const POWERS = {
     name: 'Bouclier',
     name_en: 'Shield',
     icon: '\u{1F6E1}️',
-    desc: 'Amortit le recul apres une mauvaise reponse.',
+    desc: 'Amortit le recul après une mauvaise réponse.',
     desc_en: 'Cushions the setback after a wrong answer.',
     type: 'passive',
     category: 'def',
@@ -24,9 +24,9 @@ export const POWERS = {
     // Recul d'une mauvaise reponse = valeur du de qui a fait avancer. Le Bouclier
     // en RETIRE un nombre de cases croissant avec le niveau (>= recul => absorbe).
     levels: [
-      { desc: 'Recul reduit de 2 cases', desc_en: 'Setback reduced by 2 squares', effect: { type: 'reduceRecul', amount: 2 } },
-      { desc: 'Recul reduit de 4 cases', desc_en: 'Setback reduced by 4 squares', effect: { type: 'reduceRecul', amount: 4 } },
-      { desc: 'Recul reduit de 6 cases + 5 pieces', desc_en: 'Setback reduced by 6 squares + 5 coins', effect: { type: 'reduceRecul', amount: 6, bonusMoney: 5 } },
+      { desc: 'Recul réduit de 2 cases', desc_en: 'Setback reduced by 2 squares', effect: { type: 'reduceRecul', amount: 2 } },
+      { desc: 'Recul réduit de 4 cases', desc_en: 'Setback reduced by 4 squares', effect: { type: 'reduceRecul', amount: 4 } },
+      { desc: 'Recul réduit de 6 cases + 5 pièces', desc_en: 'Setback reduced by 6 squares + 5 coins', effect: { type: 'reduceRecul', amount: 6, bonusMoney: 5 } },
     ],
     // Extension « Maîtrise » (niveaux 1→10 + embranchements).
     tree: {
@@ -111,7 +111,7 @@ export const POWERS = {
     name: 'Indice',
     name_en: 'Hint',
     icon: '\u{1F4A1}',
-    desc: 'Elimine 1 mauvaise reponse.',
+    desc: 'Élimine 1 mauvaise réponse.',
     desc_en: 'Removes 1 wrong answer.',
     type: 'passive',
     category: 'def',
@@ -120,9 +120,9 @@ export const POWERS = {
     activationCost: 5,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: 'Elimine 1 mauvaise reponse', desc_en: 'Removes 1 wrong answer', effect: { type: 'hideAnswers', count: 1, bonusTime: 0 } },
-      { desc: 'Elimine 1 reponse + 5s de bonus', desc_en: 'Removes 1 answer + 5s bonus time', effect: { type: 'hideAnswers', count: 1, bonusTime: 5 } },
-      { desc: 'Elimine 2 mauvaises reponses', desc_en: 'Removes 2 wrong answers', effect: { type: 'hideAnswers', count: 2, bonusTime: 0 } },
+      { desc: 'Élimine 1 mauvaise réponse', desc_en: 'Removes 1 wrong answer', effect: { type: 'hideAnswers', count: 1, bonusTime: 0 } },
+      { desc: 'Élimine 1 réponse + 5s de bonus', desc_en: 'Removes 1 answer + 5s bonus time', effect: { type: 'hideAnswers', count: 1, bonusTime: 5 } },
+      { desc: 'Élimine 2 mauvaises réponses', desc_en: 'Removes 2 wrong answers', effect: { type: 'hideAnswers', count: 2, bonusTime: 0 } },
     ],
     tree: {
       // Cœur : élimine 1 mauvaise réponse, + une chance croissante d'en éliminer
@@ -197,7 +197,7 @@ export const POWERS = {
     name: 'Relance',
     name_en: 'Reroll',
     icon: '\u{1F3B2}',
-    desc: 'Relance le de.',
+    desc: 'Relance le dé.',
     desc_en: 'Rerolls the die.',
     type: 'instant',
     category: 'def',
@@ -206,9 +206,9 @@ export const POWERS = {
     activationCost: 8,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: 'Relance le de 1 fois', desc_en: 'Rerolls the die once', effect: { type: 'reroll', mode: 'replace' } },
-      { desc: 'Relance + garde le meilleur resultat', desc_en: 'Reroll + keep the best result', effect: { type: 'reroll', mode: 'best' } },
-      { desc: 'Relance + avance du total des 2 des', desc_en: 'Reroll + move by the total of both dice', effect: { type: 'reroll', mode: 'sum' } },
+      { desc: 'Relance le dé 1 fois', desc_en: 'Rerolls the die once', effect: { type: 'reroll', mode: 'replace' } },
+      { desc: 'Relance + garde le meilleur résultat', desc_en: 'Reroll + keep the best result', effect: { type: 'reroll', mode: 'best' } },
+      { desc: 'Relance + avance du total des 2 dés', desc_en: 'Reroll + move by the total of both dice', effect: { type: 'reroll', mode: 'sum' } },
     ],
     tree: {
       // Cœur de la relance : MODE de résolution (replace → best → sum, le plus haut
@@ -384,7 +384,7 @@ export const POWERS = {
     name: 'Sablier',
     name_en: 'Hourglass',
     icon: '⏱️',
-    desc: 'Reduit le timer de la cible.',
+    desc: 'Réduit le timer de la cible.',
     desc_en: 'Shortens the target’s timer.',
     type: 'target',
     category: 'off',
@@ -393,9 +393,9 @@ export const POWERS = {
     activationCost: 8,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: 'Timer divise par 2 (15s)', desc_en: 'Timer halved (15s)', effect: { type: 'timerReduce', divisor: 2 } },
-      { desc: 'Timer divise par 3 (10s)', desc_en: 'Timer divided by 3 (10s)', effect: { type: 'timerReduce', divisor: 3 } },
-      { desc: 'Timer divise par 4 (7s)', desc_en: 'Timer divided by 4 (7s)', effect: { type: 'timerReduce', divisor: 4 } },
+      { desc: 'Timer divisé par 2 (15s)', desc_en: 'Timer halved (15s)', effect: { type: 'timerReduce', divisor: 2 } },
+      { desc: 'Timer divisé par 3 (10s)', desc_en: 'Timer divided by 3 (10s)', effect: { type: 'timerReduce', divisor: 3 } },
+      { desc: 'Timer divisé par 4 (7s)', desc_en: 'Timer divided by 4 (7s)', effect: { type: 'timerReduce', divisor: 4 } },
     ],
     tree: {
       // Cœur : diviseur du timer (÷2 → ÷2,5 → ÷3 → ÷4). L4 ajoute l'auto-ciblage
@@ -478,9 +478,9 @@ export const POWERS = {
     activationCost: 10,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: '+1 question au prochain tour (cumulable, sans bonus pieces)', desc_en: '+1 question next turn (stackable, no coin bonus)', effect: { type: 'multiQuestion', add: 1, noBonus: true } },
+      { desc: '+1 question au prochain tour (cumulable, sans bonus pièces)', desc_en: '+1 question next turn (stackable, no coin bonus)', effect: { type: 'multiQuestion', add: 1, noBonus: true } },
       { desc: '+2 questions au prochain tour (cumulable, sans bonus)', desc_en: '+2 questions next turn (stackable, no bonus)', effect: { type: 'multiQuestion', add: 2, noBonus: true } },
-      { desc: '+2 questions (cumulable) + timer divise par 2', desc_en: '+2 questions (stackable) + timer halved', effect: { type: 'multiQuestion', add: 2, noBonus: true, timerDivisor: 2 } },
+      { desc: '+2 questions (cumulable) + timer divisé par 2', desc_en: '+2 questions (stackable) + timer halved', effect: { type: 'multiQuestion', add: 2, noBonus: true, timerDivisor: 2 } },
     ],
     tree: {
       // Cœur : questions imposées garanties (1→2→3, plafond ~5 au runtime) +

@@ -6,6 +6,9 @@ import { useGameStore } from '../store/gameStore.js';
 const Q = (level) => ({ q: '?', a: ['A', 'B', 'C', 'D'], c: 0, level, t: '' });
 const S = () => useGameStore.getState();
 
+// Questions de la base seulement (sans les familles à valeurs variables ajoutées).
+const base = (pool) => pool.filter((q) => !q.extra).length;
+
 describe('getQuestions : filtrage par niveau(x)', () => {
   beforeEach(() => {
     setQuestionData({
@@ -18,17 +21,17 @@ describe('getQuestions : filtrage par niveau(x)', () => {
 
   it('tableau de niveaux : combine les pools', () => {
     const r = getQuestions(['5e', '4e']);
-    expect(r.maths.length).toBe(2);    // 5e + 4e
-    expect(r.francais.length).toBe(2);
+    expect(base(r.maths)).toBe(2);    // 5e + 4e
+    expect(base(r.francais)).toBe(2);
   });
   it('un seul niveau', () => {
-    expect(getQuestions(['5e']).maths.length).toBe(1);
-    expect(getQuestions('4e').maths.length).toBe(1); // chaîne tolérée
+    expect(base(getQuestions(['5e']).maths)).toBe(1);
+    expect(base(getQuestions('4e').maths)).toBe(1); // chaîne tolérée
   });
   it('cycle4 / all = tout le pool (méta)', () => {
-    expect(getQuestions('cycle4').maths.length).toBe(4);
-    expect(getQuestions(['cycle4', '6e']).maths.length).toBe(4); // la méta absorbe
-    expect(getQuestions('all').maths.length).toBe(4);
+    expect(base(getQuestions('cycle4').maths)).toBe(4);
+    expect(base(getQuestions(['cycle4', '6e']).maths)).toBe(4); // la méta absorbe
+    expect(base(getQuestions('all').maths)).toBe(4);
   });
 });
 

@@ -49,7 +49,7 @@ export function spellToPayload(s) {
   };
 }
 
-function rowsToCustom(rows) {
+export function rowsToCustom(rows) {
   return (rows || [])
     .filter((r) => r.enabled !== false && r.key && Array.isArray(r.runes) && r.runes.length)
     .sort((a, b) => (a.ord ?? 0) - (b.ord ?? 0))

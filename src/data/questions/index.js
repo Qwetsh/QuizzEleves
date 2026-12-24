@@ -1,6 +1,7 @@
 import { CYCLE4_QUESTIONS } from './_cycle4.js';
 import { BREVET_QUESTIONS } from './_brevet.js';
 import { SUBJECT_KEYS, FORCED_SUBJECT_KEYS, SUBJECTS, MODULES } from '../subjects.js';
+import { questionsNouvelles } from '../../logic/questionsVariables.js';
 
 // Un sous-thème est filtré par NIVEAU seulement si son thème (module) est
 // scolaire ('school' → niveaux 6e/5e/…). Les thèmes 'themed' (Film, Sport…)
@@ -9,6 +10,15 @@ import { SUBJECT_KEYS, FORCED_SUBJECT_KEYS, SUBJECTS, MODULES } from '../subject
 function isLevelled(key) {
   const mod = SUBJECTS[key]?.module;
   return !mod || (MODULES[mod]?.kind ?? 'school') === 'school';
+}
+
+// Ajoute les familles à valeurs variables qui n'ont pas de question en base. Un
+// thème vide le reste (il ne doit pas paraître jouable avec une seule question).
+function avecNouvelles(key, pool, level = 'all') {
+  if (!pool.length) return pool;
+  const levelled = isLevelled(key);
+  const plus = questionsNouvelles(key, levelled);
+  return pool.concat(levelled ? filterByLevel(plus, level) : plus);
 }
 
 // Store mutable des questions. Initialisé avec les fichiers JS embarqués (donc
@@ -57,12 +67,12 @@ export function getQuestions(level = 'cycle4', opts = {}) {
     // Thème scolaire → filtre par niveau ; thème non scolaire → transverse.
     const base = isLevelled(key) ? filterByLevel(all, level) : all;
     // Pool Brevet ajoute tel quel (déjà ciblé 3e/DNB, hors filtrage par niveau)
-    result[key] = opts.brevet ? base.concat(STORE.brevet[key] || []) : base;
+    result[key] = avecNouvelles(key, opts.brevet ? base.concat(STORE.brevet[key] || []) : base, level);
   }
   // Matières « forcé-only » (culture générale, hardcore) : transverses, jamais
   // filtrées par niveau — disponibles quel que soit le niveau choisi.
   for (const key of FORCED_SUBJECT_KEYS) {
-    result[key] = (STORE.cycle4[key] || []).concat(STORE.brevet[key] || []);
+    result[key] = avecNouvelles(key, (STORE.cycle4[key] || []).concat(STORE.brevet[key] || []));
   }
   return result;
 }
@@ -95,7 +105,7 @@ export function allSubjectsWithContent() {
 // — pour poser une question « surprise » d'un thème hors partie forcé par un
 // effet. Retourne [] si le thème n'a pas (encore) de questions chargées.
 export function getSubjectPool(key) {
-  return (STORE.cycle4[key] || []).concat(STORE.brevet[key] || []);
+  return avecNouvelles(key, (STORE.cycle4[key] || []).concat(STORE.brevet[key] || []));
 }
 
 export { CYCLE4_QUESTIONS, BREVET_QUESTIONS };

@@ -538,7 +538,7 @@ export const BREVET_QUESTIONS = {
    "t": "Brevet · Types de phrases"
   },
   {
-   "q": "« Ferme la porte ! » est une phrase :",
+   "q": "« Ferme la porte. » est une phrase :",
    "a": [
     "Déclarative",
     "Impérative (injonctive)",
@@ -2282,7 +2282,7 @@ export const BREVET_QUESTIONS = {
    "t": "Brevet · Seconde Guerre mondiale"
   },
   {
-   "q": "Le génocide des Juifs et des Tziganes pendant la Seconde Guerre mondiale est appelé :",
+   "q": "Le génocide des Juifs d'Europe par les nazis est appelé :",
    "a": [
     "La Résistance",
     "Le Blitz",
@@ -2590,7 +2590,7 @@ export const BREVET_QUESTIONS = {
     "La Marseillaise"
    ],
    "c": 3,
-   "e": "La Marseillaise est l'hymne national français depuis la Révolution.",
+   "e": "Composée en 1792 et déclarée chant national en 1795, La Marseillaise est redevenue l'hymne de la France en 1879.",
    "t": "Brevet · Symboles de la République"
   },
   {
@@ -2762,7 +2762,7 @@ export const BREVET_QUESTIONS = {
    "t": "Brevet · Engagement"
   },
   {
-   "q": "La Journée Défense et Citoyenneté (JDC) concerne :",
+   "q": "La journée de mobilisation (ancienne Journée Défense et Citoyenneté, ou JDC) concerne :",
    "a": [
     "Les personnes de plus de 25 ans",
     "Tous les jeunes Français vers 17 ans",
@@ -2770,7 +2770,7 @@ export const BREVET_QUESTIONS = {
     "Seulement les garçons"
    ],
    "c": 1,
-   "e": "La JDC est obligatoire pour tous les jeunes Français (filles et garçons) recensés, généralement vers 17 ans.",
+   "e": "La loi du 16 août 2026 a donné à la JDC le nom de journée de mobilisation. Elle reste obligatoire pour tous les jeunes Français recensés, filles et garçons, en général vers 17 ans.",
    "t": "Brevet · Défense"
   },
   {
@@ -2923,10 +2923,10 @@ export const BREVET_QUESTIONS = {
     "De voter immédiatement",
     "De devenir militaire automatiquement",
     "D'être dispensé d'école",
-    "D'être convoqué à la Journée Défense et Citoyenneté"
+    "D'être convoqué à la journée de mobilisation (ancienne JDC)"
    ],
    "c": 3,
-   "e": "Le recensement à 16 ans est obligatoire ; il permet d'être convoqué à la JDC et facilite l'inscription aux examens et au vote.",
+   "e": "Le recensement à 16 ans est obligatoire ; il permet d'être convoqué à la journée de mobilisation, nom donné à la JDC par la loi du 16 août 2026, et facilite l'inscription aux examens et au vote.",
    "t": "Brevet · Citoyenneté"
   },
   {
@@ -3132,7 +3132,7 @@ export const BREVET_QUESTIONS = {
     "Dans les aires urbaines"
    ],
    "c": 3,
-   "e": "La grande majorité des Français vit dans les aires urbaines (plus de 8 habitants sur 10).",
+   "e": "Plus de neuf habitants sur dix vivent dans une ville ou dans sa zone d'influence. Depuis 2020, l'Insee appelle ces zones des « aires d'attraction des villes ».",
    "t": "Brevet · Urbanisation"
   },
   {

@@ -1,3 +1,6 @@
+import { varier } from './questionsVariables.js';
+import { getLang } from '../i18n/lang.js';
+
 /**
  * Selectionne une question aleatoire pour une matiere donnee,
  * en evitant les questions deja posees (anti-repetition).
@@ -9,17 +12,21 @@
 export function pickQuestion(questions, askedSet) {
   if (!questions || questions.length === 0) return null;
 
+  // Familles à valeurs variables sans traduction : écartées du jeu en anglais.
+  const enAnglais = getLang() === 'en' && questions.some((q) => !q?.extra);
+  const permise = (i) => !(enAnglais && questions[i]?.extra);
+
   // Candidats non encore poses
   const candidates = [];
   for (let i = 0; i < questions.length; i++) {
-    if (!askedSet.has(i)) candidates.push(i);
+    if (!askedSet.has(i) && permise(i)) candidates.push(i);
   }
 
   // Si tout a ete pose, on reinitialise avec un Set vide
   let newAsked;
   if (candidates.length === 0) {
     newAsked = new Set();
-    for (let i = 0; i < questions.length; i++) candidates.push(i);
+    for (let i = 0; i < questions.length; i++) if (permise(i)) candidates.push(i);
   } else {
     newAsked = new Set(askedSet);
   }
@@ -27,7 +34,7 @@ export function pickQuestion(questions, askedSet) {
   const idx = candidates[Math.floor(Math.random() * candidates.length)];
   newAsked.add(idx);
 
-  return { question: shuffleAnswers(questions[idx]), index: idx, newAsked };
+  return { question: shuffleAnswers(varier(questions[idx])), index: idx, newAsked };
 }
 
 /**

@@ -1,0 +1,2858 @@
+[
+ {
+  "id": 1309,
+  "sujet": "cycle4/anglais",
+  "raison": "« She didn't not come » est faux : le « not » est déjà dans l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "« She ___ not come yesterday. »"
+  },
+  "apres": {
+   "q": "« She ___ come yesterday. »"
+  },
+  "question": "« She ___ come yesterday. »",
+  "reponses": [
+   "does",
+   "didn't",
+   "doesn't",
+   "wasn't"
+  ],
+  "correcte": 2,
+  "explication": "Négation au prétérit : didn't + base verbale.",
+  "active": true
+ },
+ {
+  "id": 1573,
+  "sujet": "brevet/histoire",
+  "raison": "La Shoah désigne le génocide des seuls Juifs ; celui des Tziganes a un autre nom (Porajmos ou Samudaripen). L'explication contredit l'énoncé, et l'erreur coûte des points au brevet.",
+  "source": "",
+  "avant": {
+   "q": "Le génocide des Juifs et des Tziganes pendant la Seconde Guerre mondiale est appelé :",
+   "q_en": "The genocide of the Jews and the Roma during World War II is called:"
+  },
+  "apres": {
+   "q": "Le génocide des Juifs d'Europe par les nazis est appelé :",
+   "q_en": "The genocide of Europe's Jews by the Nazis is called:"
+  },
+  "question": "Le génocide des Juifs d'Europe par les nazis est appelé :",
+  "reponses": [
+   "La Résistance",
+   "Le Blitz",
+   "La Shoah",
+   "La Terreur"
+  ],
+  "correcte": 3,
+  "explication": "La Shoah désigne le génocide des Juifs d'Europe par les nazis ; les Tziganes ont aussi été victimes d'un génocide.",
+  "active": true
+ },
+ {
+  "id": 2088,
+  "sujet": "cycle4/cultureG",
+  "raison": "PewDiePie est suédois.",
+  "source": "",
+  "avant": {
+   "q": "Quel youtubeur danois fut longtemps le plus abonné de YouTube ?",
+   "q_en": "Which Danish YouTuber was for a long time the most subscribed on YouTube?"
+  },
+  "apres": {
+   "q": "Quel youtubeur suédois fut longtemps le plus abonné de YouTube ?",
+   "q_en": "Which Swedish YouTuber was for a long time the most subscribed on YouTube?"
+  },
+  "question": "Quel youtubeur suédois fut longtemps le plus abonné de YouTube ?",
+  "reponses": [
+   "PewDiePie",
+   "Markiplier",
+   "Jacksepticeye",
+   "Ninja"
+  ],
+  "correcte": 1,
+  "explication": null,
+  "active": true
+ },
+ {
+  "id": 11418,
+  "sujet": "cycle4/animaux",
+  "raison": "L'ornithorynque n'a pas de piquants sur le dos : le mâle porte un ergot venimeux sur chaque patte arrière, comme le dit l'explication.",
+  "source": "",
+  "avant": {
+   "q": "Quel animal possède des piquants venimeux sur le dos, en Australie ?"
+  },
+  "apres": {
+   "q": "Chez quel mammifère australien le mâle porte-t-il un ergot venimeux aux pattes arrière ?"
+  },
+  "question": "Chez quel mammifère australien le mâle porte-t-il un ergot venimeux aux pattes arrière ?",
+  "reponses": [
+   "L'ornithorynque",
+   "Le wombat",
+   "Le diable de Tasmanie",
+   "Le koala"
+  ],
+  "correcte": 1,
+  "explication": "Le mâle ornithorynque possède un ergot venimeux sur ses pattes arrière.",
+  "active": true
+ },
+ {
+  "id": 11436,
+  "sujet": "cycle4/animaux",
+  "raison": "L'oiseau d'Athéna est la chouette (chevêche), pas le hibou ; « La chouette », proposée, est la meilleure réponse et elle est comptée fausse.",
+  "source": "",
+  "avant": {
+   "q": "Quel animal est le symbole de la sagesse dans de nombreuses cultures ?",
+   "rep_b": "La chouette",
+   "rep_c": "Le hibou",
+   "e": "Le hibou, associé à la déesse Athéna, symbolise traditionnellement la sagesse."
+  },
+  "apres": {
+   "q": "Quel oiseau, emblème de la déesse Athéna, symbolise la sagesse ?",
+   "rep_b": "Le cygne",
+   "rep_c": "La chouette",
+   "e": "La chouette chevêche était l'emblème d'Athéna, déesse grecque de la sagesse."
+  },
+  "question": "Quel oiseau, emblème de la déesse Athéna, symbolise la sagesse ?",
+  "reponses": [
+   "Le paon",
+   "Le cygne",
+   "La chouette",
+   "Le corbeau"
+  ],
+  "correcte": 3,
+  "explication": "La chouette chevêche était l'emblème d'Athéna, déesse grecque de la sagesse.",
+  "active": true
+ },
+ {
+  "id": 11516,
+  "sujet": "cycle4/animaux",
+  "raison": "Le calmar a huit bras PLUS deux longs tentacules (dix appendices), et non « huit tentacules dont deux plus longs ».",
+  "source": "",
+  "avant": {
+   "q": "Quel animal possède huit tentacules dont deux plus longs pour capturer ses proies ?",
+   "e": "Le calmar possède huit bras et deux longs tentacules munis de ventouses pour saisir ses proies."
+  },
+  "apres": {
+   "q": "Quel animal possède huit bras et deux longs tentacules pour capturer ses proies ?",
+   "e": "Le calmar a dix membres ; la pieuvre, elle, a huit bras et pas de longs tentacules."
+  },
+  "question": "Quel animal possède huit bras et deux longs tentacules pour capturer ses proies ?",
+  "reponses": [
+   "L'oursin",
+   "La méduse",
+   "La pieuvre",
+   "Le calmar"
+  ],
+  "correcte": 4,
+  "explication": "Le calmar a dix membres ; la pieuvre, elle, a huit bras et pas de longs tentacules.",
+  "active": true
+ },
+ {
+  "id": 11517,
+  "sujet": "cycle4/animaux",
+  "raison": "« Grâce à ses écailles » exclut le hérisson, qui a des piquants ; « Les trois » est donc faux. Quant aux tatous, seuls ceux du genre à trois bandes se ferment en boule complète.",
+  "source": "",
+  "avant": {
+   "q": "Quel animal peut se rouler en boule complète grâce à ses écailles ?",
+   "rep_a": "Les trois",
+   "rep_b": "Le tatou",
+   "rep_c": "Le pangolin",
+   "rep_d": "Le hérisson",
+   "e": "Le tatou, le pangolin et le hérisson peuvent tous se rouler en boule pour se protéger."
+  },
+  "apres": {
+   "q": "Quel mammifère couvert d'écailles se roule en boule pour se protéger ?",
+   "rep_a": "Le pangolin",
+   "rep_b": "Le fourmilier",
+   "rep_c": "Le blaireau",
+   "rep_d": "La loutre",
+   "e": "Roulé en boule, le pangolin est protégé par ses écailles, très dures."
+  },
+  "question": "Quel mammifère couvert d'écailles se roule en boule pour se protéger ?",
+  "reponses": [
+   "Le pangolin",
+   "Le fourmilier",
+   "Le blaireau",
+   "La loutre"
+  ],
+  "correcte": 1,
+  "explication": "Roulé en boule, le pangolin est protégé par ses écailles, très dures.",
+  "active": true
+ },
+ {
+  "id": 12008,
+  "sujet": "cycle4/athletisme_jo",
+  "raison": "Šebrle est tchèque.",
+  "source": "",
+  "avant": {
+   "q": "Quel athlète français est devenu champion olympique du décathlon à Athènes en 2004 ?",
+   "rep_a": "Bryan Clay",
+   "rep_b": "Romain Barras",
+   "rep_c": "Kevin Mayer"
+  },
+  "apres": {
+   "q": "Quel athlète tchèque est devenu champion olympique du décathlon à Athènes en 2004 ?",
+   "rep_a": "Tomáš Dvořák",
+   "rep_b": "Emil Zátopek",
+   "rep_c": "Jan Železný"
+  },
+  "question": "Quel athlète tchèque est devenu champion olympique du décathlon à Athènes en 2004 ?",
+  "reponses": [
+   "Tomáš Dvořák",
+   "Emil Zátopek",
+   "Jan Železný",
+   "Roman Šebrle"
+  ],
+  "correcte": 4,
+  "explication": "Le Tchèque Roman Šebrle remporta le décathlon d'Athènes 2004.",
+  "active": true
+ },
+ {
+  "id": 12038,
+  "sujet": "cycle4/athletisme_jo",
+  "raison": "Thiam est belge.",
+  "source": "",
+  "avant": {
+   "q": "Quelle athlète française est devenue championne olympique de l'heptathlon aux Jeux de Tokyo en 2020 (disputés en 2021) ?",
+   "rep_a": "Antoinette Nana Djimou",
+   "rep_b": "Marie-José Pérec",
+   "rep_c": "Odile Ahouanwanou",
+   "e": "La Belge Nafissatou Thiam remporta l'heptathlon aux Jeux de Tokyo."
+  },
+  "apres": {
+   "q": "Quelle athlète belge a remporté l'heptathlon olympique à Rio, à Tokyo et à Paris ?",
+   "rep_a": "Tia Hellebaut",
+   "rep_b": "Kim Clijsters",
+   "rep_c": "Justine Henin",
+   "e": "Nafissatou Thiam a gagné trois titres olympiques de suite à l'heptathlon : 2016, 2021 et 2024."
+  },
+  "question": "Quelle athlète belge a remporté l'heptathlon olympique à Rio, à Tokyo et à Paris ?",
+  "reponses": [
+   "Tia Hellebaut",
+   "Kim Clijsters",
+   "Justine Henin",
+   "Nafissatou Thiam"
+  ],
+  "correcte": 4,
+  "explication": "Nafissatou Thiam a gagné trois titres olympiques de suite à l'heptathlon : 2016, 2021 et 2024.",
+  "active": true
+ },
+ {
+  "id": 12198,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Ni pirate ni parodie : gags sur un jeune homme et sa petite amie, dans un décor des années 1950.",
+  "source": "https://en.wikipedia.org/wiki/Modeste_et_Pompon",
+  "avant": {
+   "q": "Quelle série humoristique met en scène un pirate borgne dans un univers parodique de Franquin et Greg ?",
+   "e": "Modeste et Pompon est une série humoristique créée par Franquin."
+  },
+  "apres": {
+   "q": "Quelle série de gags Franquin a-t-il créée en 1955 pour le journal Tintin ?",
+   "e": "Modeste et Pompon, de Franquin, paraît dans le journal Tintin à partir de 1955."
+  },
+  "question": "Quelle série de gags Franquin a-t-il créée en 1955 pour le journal Tintin ?",
+  "reponses": [
+   "Le Petit Spirou",
+   "Achille Talon",
+   "Modeste et Pompon",
+   "Cubitus"
+  ],
+  "correcte": 3,
+  "explication": "Modeste et Pompon, de Franquin, paraît dans le journal Tintin à partir de 1955.",
+  "active": true
+ },
+ {
+  "id": 12226,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Alix est un jeune Gaulois de l'Antiquité, pas un archéologue.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD française est un archéologue aventurier créé par Jacques Martin, disciple d'Hergé ?"
+  },
+  "apres": {
+   "q": "Quel jeune Gaulois, héros d'aventures à l'époque de Jules César, a été créé par Jacques Martin ?"
+  },
+  "question": "Quel jeune Gaulois, héros d'aventures à l'époque de Jules César, a été créé par Jacques Martin ?",
+  "reponses": [
+   "Blake",
+   "Alix",
+   "Bob Morane",
+   "Lefranc"
+  ],
+  "correcte": 2,
+  "explication": "Alix, jeune Gaulois de l'Antiquité romaine, est créé par Jacques Martin.",
+  "active": true
+ },
+ {
+  "id": 12227,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Réponse marquée erronée : c'est Seccotine, créée par Franquin en 1953.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD est une jeune fille intrépide créée par Yoann et Fabien Vehlmann dans Spirou ?",
+   "rep_a": "Zorglub",
+   "rep_b": "Fantasio",
+   "rep_c": "Seccotine",
+   "rep_d": "Spirou",
+   "e": "Seccotine est une reporter apparaissant dans les aventures de Spirou."
+  },
+  "apres": {
+   "q": "Quelle reporter intrépide, créée par Franquin, apparaît dans les aventures de Spirou ?",
+   "rep_a": "Natacha",
+   "rep_b": "Yoko Tsuno",
+   "rep_c": "Adèle Blanc-Sec",
+   "rep_d": "Seccotine",
+   "e": "Seccotine, reporter créée par Franquin, est souvent la rivale de Fantasio."
+  },
+  "question": "Quelle reporter intrépide, créée par Franquin, apparaît dans les aventures de Spirou ?",
+  "reponses": [
+   "Natacha",
+   "Yoko Tsuno",
+   "Adèle Blanc-Sec",
+   "Seccotine"
+  ],
+  "correcte": 4,
+  "explication": "Seccotine, reporter créée par Franquin, est souvent la rivale de Fantasio.",
+  "active": true
+ },
+ {
+  "id": 12248,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Gai-Luron est un chien.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD française est un extraterrestre observant les humains, créé par Gotlib ?",
+   "rep_b": "Le Concombre masqué",
+   "rep_c": "Achille Talon",
+   "rep_d": "Superdupont"
+  },
+  "apres": {
+   "q": "Quel chien mélancolique et flegmatique a été créé par Gotlib ?",
+   "rep_b": "Cubitus",
+   "rep_c": "Rantanplan",
+   "rep_d": "Bill"
+  },
+  "question": "Quel chien mélancolique et flegmatique a été créé par Gotlib ?",
+  "reponses": [
+   "Gai-Luron",
+   "Cubitus",
+   "Rantanplan",
+   "Bill"
+  ],
+  "correcte": 1,
+  "explication": "Gai-Luron est un chien mélancolique créé par Marcel Gotlib.",
+  "active": true
+ },
+ {
+  "id": 12256,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Goudurix est le neveu d'Abraracourcix.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD est un petit Gaulois, en réalité le neveu d'Astérix, dans une série dérivée ?",
+   "e": "Goudurix est le neveu insupportable qui apparaît dans certains albums d'Astérix."
+  },
+  "apres": {
+   "q": "Comment s'appelle le neveu d'Abraracourcix, envoyé de Lutèce dans « Astérix et les Normands » ?",
+   "e": "Goudurix, jeune Lutécien, est le neveu du chef Abraracourcix."
+  },
+  "question": "Comment s'appelle le neveu d'Abraracourcix, envoyé de Lutèce dans « Astérix et les Normands » ?",
+  "reponses": [
+   "Assurancetourix",
+   "Ordralfabetix",
+   "Idéfix",
+   "Goudurix"
+  ],
+  "correcte": 4,
+  "explication": "Goudurix, jeune Lutécien, est le neveu du chef Abraracourcix.",
+  "active": true
+ },
+ {
+  "id": 12266,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Sailor Moon est de Naoko Takeuchi.",
+  "source": "",
+  "avant": {
+   "q": "Quel quatuor de dessinatrices japonaises a créé Sailor Moon et Cardcaptor Sakura, entre autres ?"
+  },
+  "apres": {
+   "q": "Quel quatuor de dessinatrices japonaises a créé « Cardcaptor Sakura » ?"
+  },
+  "question": "Quel quatuor de dessinatrices japonaises a créé « Cardcaptor Sakura » ?",
+  "reponses": [
+   "Studio Pierrot",
+   "CLAMP",
+   "Toei",
+   "Gainax"
+  ],
+  "correcte": 2,
+  "explication": "Le collectif CLAMP a créé Cardcaptor Sakura, X et de nombreux autres mangas.",
+  "active": true
+ },
+ {
+  "id": 12272,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "L'énoncé ne correspond pas à Johan et Pirlouit. Les Schtroumpfs apparaissent en 1958 dans cette série.",
+  "source": "https://www.wikipedia.com/wiki/Peyo",
+  "avant": {
+   "q": "Quel personnage de BD franco-belge est un petit personnage rouge et blanc dans un univers merveilleux, créé par Peyo ?",
+   "e": "Johan et Pirlouit, créés par Peyo, sont à l'origine de l'apparition des Schtroumpfs."
+  },
+  "apres": {
+   "q": "Dans quelle série médiévale de Peyo les Schtroumpfs sont-ils apparus pour la première fois ?",
+   "e": "Les Schtroumpfs apparaissent en 1958 dans une aventure de Johan et Pirlouit."
+  },
+  "question": "Dans quelle série médiévale de Peyo les Schtroumpfs sont-ils apparus pour la première fois ?",
+  "reponses": [
+   "Poussy",
+   "Johan et Pirlouit",
+   "Jacky et Célestin",
+   "Benoît Brisefer"
+  ],
+  "correcte": 2,
+  "explication": "Les Schtroumpfs apparaissent en 1958 dans une aventure de Johan et Pirlouit.",
+  "active": true
+ },
+ {
+  "id": 12334,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "L'énoncé ne correspond en rien à Petit Vampire (Joann Sfar).",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD est un jeune garçon accompagné d'un dinosaure préhistorique, créé par Michel Rodrigue et adapté du dessin animé ?",
+   "rep_a": "Denver",
+   "rep_b": "Marsupilami",
+   "rep_c": "Cubitus",
+   "e": "Petit Vampire est une création de Joann Sfar."
+  },
+  "apres": {
+   "q": "Quel héros de Joann Sfar rêve d'aller à l'école ?",
+   "rep_a": "Titeuf",
+   "rep_b": "Ariol",
+   "rep_c": "Cédric",
+   "e": "Petit Vampire vit dans une maison hantée ; son premier album s'appelle « Petit Vampire va à l'école »."
+  },
+  "question": "Quel héros de Joann Sfar rêve d'aller à l'école ?",
+  "reponses": [
+   "Titeuf",
+   "Ariol",
+   "Cédric",
+   "Petit Vampire"
+  ],
+  "correcte": 4,
+  "explication": "Petit Vampire vit dans une maison hantée ; son premier album s'appelle « Petit Vampire va à l'école ».",
+  "active": true
+ },
+ {
+  "id": 12357,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Léonard est un vieil inventeur, pas un chevalier.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage de BD française est un petit chevalier maladroit dans une série humoristique de Hervé Baru ou de Turk et De Groot ?"
+  },
+  "apres": {
+   "q": "Quel génie inventeur barbu, flanqué d'un disciple paresseux, a été créé par Turk et De Groot ?"
+  },
+  "question": "Quel génie inventeur barbu, flanqué d'un disciple paresseux, a été créé par Turk et De Groot ?",
+  "reponses": [
+   "Cubitus",
+   "Léonard",
+   "Clifton",
+   "Robin Dubois"
+  ],
+  "correcte": 2,
+  "explication": "Léonard, créé par Turk et De Groot, est un génie inventeur accompagné de son disciple.",
+  "active": true
+ },
+ {
+  "id": 12408,
+  "sujet": "cycle4/bd_comics_manga",
+  "raison": "Un hussard de l'époque napoléonienne et son cheval, par Cauvin et Sandron.",
+  "source": "https://www.lambiek.net/artists/s/sandron.htm",
+  "avant": {
+   "q": "Quel personnage de BD de Cauvin et Berck ou de Cauvin et Salveri est un légionnaire dans la série humoristique du désert ?",
+   "e": "Godaille et Godasse est une série humoristique de Cauvin et Salveri sur la Légion."
+  },
+  "apres": {
+   "q": "Quel hussard de l'époque de Napoléon est le héros d'une série de Cauvin et Sandron ?",
+   "e": "« Godaille et Godasse » raconte les aventures d'un hussard et de son cheval."
+  },
+  "question": "Quel hussard de l'époque de Napoléon est le héros d'une série de Cauvin et Sandron ?",
+  "reponses": [
+   "Pierre Tombal",
+   "Sammy",
+   "Godaille",
+   "Cédric"
+  ],
+  "correcte": 3,
+  "explication": "« Godaille et Godasse » raconte les aventures d'un hussard et de son cheval.",
+  "active": true
+ },
+ {
+  "id": 12683,
+  "sujet": "cycle4/cinema",
+  "raison": "Vérifié : la version française de la page porte « Un Tiens vaut mieux que deux Tu l'auras ».",
+  "source": "https://archive.nerdist.com/the-shining-typewriter-had-different-sayings-in-different-countries",
+  "avant": {
+   "q": "Dans « Shining », quelle phrase Jack tape-t-il en boucle à la machine à écrire ?",
+   "rep_b": "Un bon mot vaut mieux qu'un bon repas",
+   "rep_c": "All work and no play",
+   "e": "Dans la version française, Jack tape « Un bon mot vaut mieux qu'un bon repas ».",
+   "rep_a": "Here's Johnny",
+   "rep_d": "Redrum"
+  },
+  "apres": {
+   "q": "Dans la version originale de « Shining », quelle phrase le héros tape-t-il en boucle à la machine à écrire ?",
+   "rep_b": "All work and no play makes Jack a dull boy",
+   "rep_c": "The early bird catches the worm",
+   "e": "C'est un proverbe anglais ; dans la version française, la page affiche « Un tiens vaut mieux que deux tu l'auras ».",
+   "rep_a": "An apple a day keeps the doctor away",
+   "rep_d": "Curiosity killed the cat"
+  },
+  "question": "Dans la version originale de « Shining », quelle phrase le héros tape-t-il en boucle à la machine à écrire ?",
+  "reponses": [
+   "An apple a day keeps the doctor away",
+   "All work and no play makes Jack a dull boy",
+   "The early bird catches the worm",
+   "Curiosity killed the cat"
+  ],
+  "correcte": 2,
+  "explication": "C'est un proverbe anglais ; dans la version française, la page affiche « Un tiens vaut mieux que deux tu l'auras ».",
+  "active": true
+ },
+ {
+  "id": 13055,
+  "sujet": "cycle4/cyclisme",
+  "raison": "L'Iseran est entièrement en Savoie, entre Tarentaise et Maurienne ; ni frontière ni tunnel.",
+  "source": "https://www.francevelotourisme.com/loisirs/patrimoine-naturel/le-col-de-l-iseran-2764-m",
+  "avant": {
+   "q": "Quel col alpin franco-italien très élevé figure parmi les géants du Tour, avec un tunnel à son sommet ?",
+   "e": "Le col de l'Iseran est l'un des plus hauts cols routiers des Alpes emprunté par le Tour."
+  },
+  "apres": {
+   "q": "Quel col de Savoie, à plus de 2 760 m, est le plus haut col routier des Alpes ?",
+   "e": "Le col de l'Iseran relie la Tarentaise à la Maurienne ; le Tour de France l'a plusieurs fois emprunté."
+  },
+  "question": "Quel col de Savoie, à plus de 2 760 m, est le plus haut col routier des Alpes ?",
+  "reponses": [
+   "Le col de l'Iseran",
+   "Le col de Portet-d'Aspet",
+   "Le col de Vars",
+   "Le col d'Aubisque"
+  ],
+  "correcte": 1,
+  "explication": "Le col de l'Iseran relie la Tarentaise à la Maurienne ; le Tour de France l'a plusieurs fois emprunté.",
+  "active": true
+ },
+ {
+  "id": 13070,
+  "sujet": "cycle4/drapeaux_symboles",
+  "raison": "Botswana : bleu ciel, bande noire bordée de blanc, armoiries à deux zèbres. L'énoncé ne décrit aucun drapeau africain.",
+  "source": "",
+  "avant": {
+   "q": "Quel pays africain a un drapeau bleu ciel avec un soleil et des symboles, portant deux perroquets sur ses armoiries ?",
+   "rep_b": "La Dominique (avec un perroquet)",
+   "e": "Le drapeau du Botswana est bleu ciel avec une bande noire bordée de blanc, évoquant l'eau et l'harmonie raciale."
+  },
+  "apres": {
+   "q": "Quel pays africain a un drapeau bleu ciel barré d'une bande noire bordée de blanc ?",
+   "rep_b": "Le Rwanda",
+   "e": "Sur le drapeau du Botswana, le bleu évoque l'eau ; le noir et le blanc évoquent l'harmonie entre les populations."
+  },
+  "question": "Quel pays africain a un drapeau bleu ciel barré d'une bande noire bordée de blanc ?",
+  "reponses": [
+   "Le Botswana",
+   "Le Rwanda",
+   "La Somalie",
+   "Djibouti"
+  ],
+  "correcte": 1,
+  "explication": "Sur le drapeau du Botswana, le bleu évoque l'eau ; le noir et le blanc évoquent l'harmonie entre les populations.",
+  "active": true
+ },
+ {
+  "id": 13102,
+  "sujet": "cycle4/drapeaux_symboles",
+  "raison": "Écusson fidjien : canne à sucre, cocotier, bananes, colombe ; pas d'arbre à pain, et Kiribati porte une frégate.",
+  "source": "",
+  "avant": {
+   "q": "Quel pays a un drapeau montrant une feuille d'arbre à pain et un oiseau, dans le Pacifique ?",
+   "rep_b": "Nauru",
+   "rep_a": "Palaos"
+  },
+  "apres": {
+   "q": "Quel pays du Pacifique a sur son drapeau l'Union Jack et un écusson avec une canne à sucre, un cocotier, des bananes et une colombe ?",
+   "rep_b": "Tuvalu",
+   "rep_a": "Les Palaos"
+  },
+  "question": "Quel pays du Pacifique a sur son drapeau l'Union Jack et un écusson avec une canne à sucre, un cocotier, des bananes et une colombe ?",
+  "reponses": [
+   "Les Palaos",
+   "Tuvalu",
+   "Kiribati",
+   "Les Fidji"
+  ],
+  "correcte": 4,
+  "explication": "Le drapeau des Fidji, bleu clair, porte l'Union Jack et un écusson avec cannes à sucre et colombe.",
+  "active": true
+ },
+ {
+  "id": 13135,
+  "sujet": "cycle4/drapeaux_symboles",
+  "raison": "Armoiries slovaques : double croix sur trois monts. L'aigle bicéphale est serbe, donc la mauvaise réponse est comptée juste.",
+  "source": "",
+  "avant": {
+   "q": "Quel pays a un drapeau bleu-blanc-rouge horizontal avec un aigle bicéphale, souvent confondu avec la Russie ?",
+   "rep_a": "La Serbie (avec armoiries)",
+   "e": "La Slovaquie ajoute ses armoiries à triple colline et double croix au tricolore panslave."
+  },
+  "apres": {
+   "q": "Quel pays a un drapeau blanc-bleu-rouge horizontal, avec une croix blanche à deux barres sur trois monts bleus ?",
+   "rep_a": "La Serbie",
+   "e": "Le drapeau de la Slovénie a les mêmes bandes, mais ses armoiries montrent une montagne et trois étoiles."
+  },
+  "question": "Quel pays a un drapeau blanc-bleu-rouge horizontal, avec une croix blanche à deux barres sur trois monts bleus ?",
+  "reponses": [
+   "La Serbie",
+   "La Slovaquie",
+   "La Slovénie",
+   "La Croatie"
+  ],
+  "correcte": 2,
+  "explication": "Le drapeau de la Slovénie a les mêmes bandes, mais ses armoiries montrent une montagne et trois étoiles.",
+  "active": true
+ },
+ {
+  "id": 13188,
+  "sujet": "cycle4/drapeaux_symboles",
+  "raison": "Pavillon Alpha : blanc et bleu. Le rouge à diagonale blanche est un autre pavillon.",
+  "source": "",
+  "avant": {
+   "q": "Quel pavillon de plongée rouge à bande diagonale blanche signale des plongeurs sous l'eau ?",
+   "e": "Le pavillon Alpha bleu et blanc du code international signale des plongeurs; la version rouge à bande blanche est aussi utilisée."
+  },
+  "apres": {
+   "q": "Quel pavillon blanc et bleu du code international signale des plongeurs sous l'eau ?",
+   "e": "Les plongeurs utilisent aussi un drapeau rouge à diagonale blanche, qui ne fait pas partie du code international."
+  },
+  "question": "Quel pavillon blanc et bleu du code international signale des plongeurs sous l'eau ?",
+  "reponses": [
+   "Le pavillon Alpha",
+   "Le Jolly Roger",
+   "Le pavillon Bravo",
+   "Le pavillon Quebec"
+  ],
+  "correcte": 1,
+  "explication": "Les plongeurs utilisent aussi un drapeau rouge à diagonale blanche, qui ne fait pas partie du code international.",
+  "active": true
+ },
+ {
+  "id": 13191,
+  "sujet": "cycle4/drapeaux_symboles",
+  "raison": "Étoile verte centrale = Sénégal (compté faux) ; celle de l'Éthiopie est jaune sur disque bleu.",
+  "source": "",
+  "avant": {
+   "rep_a": "L'Éthiopie",
+   "rep_d": "Le Sénégal",
+   "e": "L'étoile de David verte, dite étoile de Salomon, figure sur le drapeau éthiopien."
+  },
+  "apres": {
+   "rep_a": "Le Sénégal",
+   "rep_d": "L'Éthiopie",
+   "e": "L'étoile du Sénégal est verte ; celle du Cameroun est jaune et celle du Ghana est noire."
+  },
+  "question": "Quel pays africain a un drapeau vert, jaune et rouge avec une étoile verte au centre ?",
+  "reponses": [
+   "Le Sénégal",
+   "Le Ghana",
+   "Le Cameroun",
+   "L'Éthiopie"
+  ],
+  "correcte": 1,
+  "explication": "L'étoile du Sénégal est verte ; celle du Cameroun est jaune et celle du Ghana est noire.",
+  "active": true
+ },
+ {
+  "id": 13365,
+  "sujet": "cycle4/economie_marques_logos",
+  "raison": "Fond : la relation entre quantité demandée et prix est la « loi de la demande » ; la loi de l'offre et de la demande décrit la formation du prix sur un marché (ce que dit d'ailleurs l'explication). Forme : « demandée » donne la réponse.",
+  "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/18952810/loi-de-loffre-et-de-la-demande",
+  "avant": {
+   "q": "Comment appelle-t-on la loi économique reliant la quantité demandée d'un bien à son prix ?",
+   "rep_d": "La loi de Say",
+   "e": "La loi de l'offre et de la demande décrit la formation des prix sur un marché."
+  },
+  "apres": {
+   "q": "Quelle loi économique explique que le prix se forme par la rencontre des acheteurs et des vendeurs ?",
+   "rep_d": "La loi des rendements décroissants",
+   "e": "L'offre des vendeurs et la demande des acheteurs s'équilibrent autour d'un prix de marché."
+  },
+  "question": "Quelle loi économique explique que le prix se forme par la rencontre des acheteurs et des vendeurs ?",
+  "reponses": [
+   "La loi de l'offre et de la demande",
+   "La loi de Gresham",
+   "La loi de Moore",
+   "La loi des rendements décroissants"
+  ],
+  "correcte": 1,
+  "explication": "L'offre des vendeurs et la demande des acheteurs s'équilibrent autour d'un prix de marché.",
+  "active": true
+ },
+ {
+  "id": 13413,
+  "sujet": "cycle4/economie_marques_logos",
+  "raison": "La fleur verte et jaune est le logo de BP, compté faux ici.",
+  "source": "",
+  "avant": {
+   "q": "Le logo en forme de fleur verte et jaune appartient à quel groupe énergétique français ?",
+   "rep_a": "Engie",
+   "rep_b": "BP",
+   "rep_c": "EDF",
+   "rep_d": "TotalEnergies",
+   "e": "TotalEnergies a adopté un logo multicolore évoquant l'énergie et la diversité."
+  },
+  "apres": {
+   "q": "Le logo en forme de fleur verte et jaune appartient à quel groupe pétrolier ?",
+   "rep_a": "Esso",
+   "rep_b": "Shell",
+   "rep_c": "TotalEnergies",
+   "rep_d": "BP",
+   "e": "BP utilise depuis 2000 ce logo vert et jaune, appelé Helios."
+  },
+  "question": "Le logo en forme de fleur verte et jaune appartient à quel groupe pétrolier ?",
+  "reponses": [
+   "Esso",
+   "Shell",
+   "TotalEnergies",
+   "BP"
+  ],
+  "correcte": 4,
+  "explication": "BP utilise depuis 2000 ce logo vert et jaune, appelé Helios.",
+  "active": true
+ },
+ {
+  "id": 13686,
+  "sujet": "cycle4/fetes_traditions_symboles",
+  "raison": "On demande un « animal » et la bonne réponse est « Les cloches » ; le lapin, seul animal traditionnel proposé (Alsace, Moselle), est compté faux.",
+  "source": "",
+  "avant": {
+   "q": "Quel animal apporte traditionnellement les œufs de Pâques en France ?",
+   "rep_a": "La poule",
+   "rep_b": "Le coucou",
+   "rep_c": "Le lapin"
+  },
+  "apres": {
+   "q": "En France, selon la tradition, qu'est-ce qui apporte les œufs de Pâques en revenant de Rome ?",
+   "rep_a": "Les cigognes",
+   "rep_b": "Les Rois mages",
+   "rep_c": "Les hirondelles"
+  },
+  "question": "En France, selon la tradition, qu'est-ce qui apporte les œufs de Pâques en revenant de Rome ?",
+  "reponses": [
+   "Les cigognes",
+   "Les Rois mages",
+   "Les hirondelles",
+   "Les cloches"
+  ],
+  "correcte": 4,
+  "explication": "En France, la tradition veut que les cloches revenant de Rome déposent les œufs.",
+  "active": true
+ },
+ {
+  "id": 13977,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Pâte à choux, pas feuilletée.",
+  "source": "",
+  "avant": {
+   "q": "Quelle pâtisserie française en forme de couronne est feuilletée et fourrée à la crème ?"
+  },
+  "apres": {
+   "q": "Quelle pâtisserie en forme de couronne est faite de pâte à choux et fourrée de crème pralinée ?"
+  },
+  "question": "Quelle pâtisserie en forme de couronne est faite de pâte à choux et fourrée de crème pralinée ?",
+  "reponses": [
+   "Le mille-feuille",
+   "L'éclair",
+   "Le Paris-Brest",
+   "La religieuse"
+  ],
+  "correcte": 3,
+  "explication": "Le Paris-Brest, en forme de roue, évoque la course cycliste du même nom.",
+  "active": true
+ },
+ {
+  "id": 14058,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Spécialité de Marseille ; le « piège » enseigne une erreur.",
+  "source": "",
+  "avant": {
+   "q": "Quel plat français du Sud-Ouest est une soupe de poissons méditerranéenne ? (piège régional)"
+  },
+  "apres": {
+   "q": "Quelle soupe de poissons est la spécialité de Marseille ?"
+  },
+  "question": "Quelle soupe de poissons est la spécialité de Marseille ?",
+  "reponses": [
+   "La blanquette",
+   "La bouillabaisse",
+   "La garbure",
+   "Le pot-au-feu"
+  ],
+  "correcte": 2,
+  "explication": "La bouillabaisse est une soupe de poissons emblématique de Marseille en Provence.",
+  "active": true
+ },
+ {
+  "id": 14121,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "La bruschetta est italienne.",
+  "source": "",
+  "avant": {
+   "q": "Quel plat français consiste en des tranches de pain grillé frottées d'ail et de tomate en Provence ?",
+   "e": "La bruschetta est un pain grillé frotté d'ail et garni de tomate et huile d'olive."
+  },
+  "apres": {
+   "q": "Quelle spécialité italienne est une tranche de pain grillé frottée d'ail et garnie de tomate ?",
+   "e": "La bruschetta est un pain grillé frotté d'ail, garni de tomate et d'huile d'olive."
+  },
+  "question": "Quelle spécialité italienne est une tranche de pain grillé frottée d'ail et garnie de tomate ?",
+  "reponses": [
+   "La panzanella",
+   "Le pan bagnat",
+   "La bruschetta",
+   "La tapenade"
+  ],
+  "correcte": 3,
+  "explication": "La bruschetta est un pain grillé frotté d'ail, garni de tomate et d'huile d'olive.",
+  "active": true
+ },
+ {
+  "id": 14138,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Le jambon de Parme n'est pas fumé ; la coppa est défendable.",
+  "source": "",
+  "avant": {
+   "q": "Quel produit fumé et salé se découpe en fines tranches pour l'apéritif italien ?",
+   "rep_a": "Le salami de Milan",
+   "rep_c": "Le chorizo",
+   "rep_d": "La coppa",
+   "e": "Le jambon de Parme (prosciutto) est un jambon cru italien tranché finement."
+  },
+  "apres": {
+   "q": "Quelle charcuterie italienne est une cuisse de porc salée puis séchée de longs mois, sans être fumée ?",
+   "rep_a": "La mortadelle",
+   "rep_c": "Le speck",
+   "rep_d": "La pancetta",
+   "e": "Le speck, lui, est légèrement fumé ; la pancetta est faite avec le ventre du porc."
+  },
+  "question": "Quelle charcuterie italienne est une cuisse de porc salée puis séchée de longs mois, sans être fumée ?",
+  "reponses": [
+   "La mortadelle",
+   "Le jambon de Parme",
+   "Le speck",
+   "La pancetta"
+  ],
+  "correcte": 2,
+  "explication": "Le speck, lui, est légèrement fumé ; la pancetta est faite avec le ventre du porc.",
+  "active": true
+ },
+ {
+  "id": 14154,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Le ketchup est rouge ; la description vise la sauce barbecue.",
+  "source": "",
+  "avant": {
+   "q": "Quel condiment brun épais et sucré-salé accompagne les frites et le hamburger ?",
+   "rep_d": "La sauce barbecue",
+   "e": "Le ketchup est une sauce à base de tomate, sucre et vinaigre."
+  },
+  "apres": {
+   "q": "Quel condiment rouge, à base de tomate, accompagne les frites et le hamburger ?",
+   "rep_d": "La sauce tartare",
+   "e": "Le ketchup contient aussi du sucre et du vinaigre."
+  },
+  "question": "Quel condiment rouge, à base de tomate, accompagne les frites et le hamburger ?",
+  "reponses": [
+   "La moutarde",
+   "La mayonnaise",
+   "Le ketchup",
+   "La sauce tartare"
+  ],
+  "correcte": 3,
+  "explication": "Le ketchup contient aussi du sucre et du vinaigre.",
+  "active": true
+ },
+ {
+  "id": 14169,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "« Violet et blanc » décrit le navet, compté faux.",
+  "source": "",
+  "avant": {
+   "q": "Quel légume racine violet et blanc au goût piquant se mange souvent râpé ?"
+  },
+  "apres": {
+   "q": "Quel petit légume racine rose, croquant et piquant se mange cru avec du beurre et du sel ?"
+  },
+  "question": "Quel petit légume racine rose, croquant et piquant se mange cru avec du beurre et du sel ?",
+  "reponses": [
+   "Le céleri-rave",
+   "Le radis",
+   "Le navet",
+   "Le rutabaga"
+  ],
+  "correcte": 2,
+  "explication": "Le radis, petit et croquant, se mange cru, souvent avec du beurre et du sel.",
+  "active": true
+ },
+ {
+  "id": 14720,
+  "sujet": "cycle4/inventions_technologies",
+  "raison": "Ampère a posé le principe du galvanomètre et a aussi une unité liée au magnétisme ; Tesla n'a pas inventé le galvanomètre.",
+  "source": "",
+  "avant": {
+   "q": "Quel physicien a inventé un galvanomètre et donné son nom à une unité liée au magnétisme ?",
+   "e": "Le tesla, unité d'induction magnétique, honore Nikola Tesla, pionnier du courant alternatif."
+  },
+  "apres": {
+   "q": "Quel inventeur, pionnier du courant alternatif, a donné son nom à l'unité de champ magnétique ?",
+   "e": "Le tesla mesure le champ magnétique ; son nom rend hommage à Nikola Tesla."
+  },
+  "question": "Quel inventeur, pionnier du courant alternatif, a donné son nom à l'unité de champ magnétique ?",
+  "reponses": [
+   "Nikola Tesla",
+   "James Watt",
+   "André-Marie Ampère",
+   "Georg Ohm"
+  ],
+  "correcte": 1,
+  "explication": "Le tesla mesure le champ magnétique ; son nom rend hommage à Nikola Tesla.",
+  "active": true
+ },
+ {
+  "id": 14724,
+  "sujet": "cycle4/jeux_de_societe",
+  "raison": "On demande cinq pions, la réponse est le Puissance 4 : contradiction.",
+  "source": "",
+  "avant": {
+   "q": "Dans quel jeu cherche-t-on à aligner cinq pions de sa couleur ?",
+   "rep_a": "Le Puissance 5",
+   "e": "Au Puissance 4, on doit aligner quatre jetons ; l'alignement de cinq est une variante, mais le but classique reste quatre. Ici la bonne réponse est le jeu d'alignement vertical."
+  },
+  "apres": {
+   "q": "Dans quel jeu fait-on tomber des jetons dans une grille verticale pour les aligner ?",
+   "rep_a": "Les dames",
+   "e": "Au Puissance 4, on gagne en alignant quatre jetons de sa couleur."
+  },
+  "question": "Dans quel jeu fait-on tomber des jetons dans une grille verticale pour les aligner ?",
+  "reponses": [
+   "Les dames",
+   "Le Puissance 4",
+   "Le morpion",
+   "L'awalé"
+  ],
+  "correcte": 2,
+  "explication": "Au Puissance 4, on gagne en alignant quatre jetons de sa couleur.",
+  "active": true
+ },
+ {
+  "id": 14741,
+  "sujet": "cycle4/jeux_de_societe",
+  "raison": "Le Skat est un jeu de plis sans rapport avec des familles d'oiseaux ou de fleurs.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de cartes allemand consiste à collectionner des familles d'oiseaux et de fleurs ?",
+   "e": "Le Skat est un célèbre jeu de cartes allemand, mais la description exacte renvoie à un jeu de plis traditionnel ; ici on retient le Skat."
+  },
+  "apres": {
+   "q": "Quel jeu de plis, très populaire en Allemagne, se joue à trois avec 32 cartes ?",
+   "e": "Le Skat est né en Allemagne au début du XIXe siècle."
+  },
+  "question": "Quel jeu de plis, très populaire en Allemagne, se joue à trois avec 32 cartes ?",
+  "reponses": [
+   "Le Uno",
+   "Le Rami",
+   "Le Jungle Speed",
+   "Le Skat"
+  ],
+  "correcte": 4,
+  "explication": "Le Skat est né en Allemagne au début du XIXe siècle.",
+  "active": true
+ },
+ {
+  "id": 14744,
+  "sujet": "cycle4/jeux_de_societe",
+  "raison": "Le Mölkky est finlandais, et le jeu suédois proposé (Kubb) est compté faux. 14745 et 14829 couvrent déjà le sujet (vérifié).",
+  "source": "",
+  "avant": {
+   "enabled": true
+  },
+  "apres": {
+   "enabled": false
+  },
+  "question": "Quel jeu de société suédois consiste à retirer des baguettes de bois avec un lancer ?",
+  "reponses": [
+   "Le croquet",
+   "Le Mölkky",
+   "La pétanque",
+   "Le Kubb"
+  ],
+  "correcte": 2,
+  "explication": "Le Mölkky, d'origine finlandaise, se joue en abattant des quilles numérotées avec un lanceur.",
+  "active": false
+ },
+ {
+  "id": 14756,
+  "sujet": "cycle4/jeux_de_societe",
+  "raison": "Carcassonne forme un paysage de villes et de routes, pas des îles.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu se joue en posant des tuiles pour créer une carte d'îles et de mers ?"
+  },
+  "apres": {
+   "q": "Quel jeu se joue en posant des tuiles pour former un paysage de villes, de routes et de prés ?"
+  },
+  "question": "Quel jeu se joue en posant des tuiles pour former un paysage de villes, de routes et de prés ?",
+  "reponses": [
+   "Le Scrabble",
+   "Carcassonne",
+   "Le Backgammon",
+   "Le Yam's"
+  ],
+  "correcte": 2,
+  "explication": "Carcassonne repose sur la pose progressive de tuiles formant un paysage.",
+  "active": true
+ },
+ {
+  "id": 15049,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Sorti en 2015 ; Ori est un esprit de la forêt ; titre dans l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de plateforme et de réflexion de 2016 met en scène un enfant et sa grande sœur nommée Ori ?"
+  },
+  "apres": {
+   "q": "Quel jeu de plateforme de 2015 suit un petit esprit lumineux qui doit sauver la forêt de Nibel ?"
+  },
+  "question": "Quel jeu de plateforme de 2015 suit un petit esprit lumineux qui doit sauver la forêt de Nibel ?",
+  "reponses": [
+   "Ori and the Blind Forest",
+   "Gris",
+   "Fe",
+   "Rime"
+  ],
+  "correcte": 1,
+  "explication": "Ori and the Blind Forest suit l'esprit Ori dans une forêt enchantée.",
+  "active": true
+ },
+ {
+  "id": 15076,
+  "sujet": "cycle4/jeux_video",
+  "raison": "L'explication elle-même désigne Braid.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de réflexion de 2011 fait manipuler la lumière et le temps avec un pinceau ?",
+   "rep_c": "Braid",
+   "rep_d": "The Witness",
+   "e": "Braid, de Jonathan Blow, fait manipuler le temps ; The Witness est de 2016. Braid est le jeu décrit."
+  },
+  "apres": {
+   "q": "Quel jeu de réflexion de Jonathan Blow, sorti en 2008, fait remonter le temps pour résoudre des énigmes ?",
+   "rep_c": "The Witness",
+   "rep_d": "Braid",
+   "e": "Dans Braid, on remonte le temps ; The Witness, du même auteur, date de 2016."
+  },
+  "question": "Quel jeu de réflexion de Jonathan Blow, sorti en 2008, fait remonter le temps pour résoudre des énigmes ?",
+  "reponses": [
+   "Fez",
+   "The Talos Principle",
+   "The Witness",
+   "Braid"
+  ],
+  "correcte": 4,
+  "explication": "Dans Braid, on remonte le temps ; The Witness, du même auteur, date de 2016.",
+  "active": true
+ },
+ {
+  "id": 15085,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Raton laveur, pas chat ; réponse dans l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de plateforme et d'action met en scène un chat cambrioleur nommé Sly Cooper ?",
+   "rep_a": "Ratchet & Clank",
+   "rep_b": "Jak and Daxter",
+   "e": "Sly Cooper met en scène un raton laveur cambrioleur (Sly)."
+  },
+  "apres": {
+   "q": "Quel héros de jeu vidéo est un raton laveur cambrioleur ?",
+   "rep_a": "Ratchet",
+   "rep_b": "Daxter",
+   "e": "Sly Cooper, héros de la série du même nom, vient d'une longue lignée de voleurs."
+  },
+  "question": "Quel héros de jeu vidéo est un raton laveur cambrioleur ?",
+  "reponses": [
+   "Ratchet",
+   "Daxter",
+   "Sly Cooper",
+   "Spyro"
+  ],
+  "correcte": 3,
+  "explication": "Sly Cooper, héros de la série du même nom, vient d'une longue lignée de voleurs.",
+  "active": true
+ },
+ {
+  "id": 15096,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Toad : tête blanche à pois rouges. Les pois blancs sont ceux de Toadette.",
+  "source": "",
+  "avant": {
+   "q": "Quel champignon serviteur du Royaume Champignon porte souvent un chapeau à pois blancs ?"
+  },
+  "apres": {
+   "q": "Quel petit serviteur de la princesse Peach a une tête de champignon blanche à pois rouges ?"
+  },
+  "question": "Quel petit serviteur de la princesse Peach a une tête de champignon blanche à pois rouges ?",
+  "reponses": [
+   "Kamek",
+   "Toadette",
+   "Boo",
+   "Toad"
+  ],
+  "correcte": 4,
+  "explication": "Toad est le champignon serviteur du Royaume Champignon.",
+  "active": true
+ },
+ {
+  "id": 15137,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Fez est canadien, sans miroirs, et son titre est dans l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de plateforme et de réflexion suédois demande de faire ricocher la lumière avec des miroirs, appelé Fez ?"
+  },
+  "apres": {
+   "q": "Quel jeu de Phil Fish fait pivoter un monde en 2D pour révéler sa troisième dimension ?"
+  },
+  "question": "Quel jeu de Phil Fish fait pivoter un monde en 2D pour révéler sa troisième dimension ?",
+  "reponses": [
+   "Antichamber",
+   "The Witness",
+   "Fez",
+   "Braid"
+  ],
+  "correcte": 3,
+  "explication": "Fez, de Phil Fish, joue sur la perspective d'un monde 2D/3D.",
+  "active": true
+ },
+ {
+  "id": 15170,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Créateur finlandais (Arvi Teikari), et titre dans l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de réflexion et de plateforme suisse au style noir et blanc a été créé par une seule personne, appelé Baba Is You ?"
+  },
+  "apres": {
+   "q": "Dans quel jeu de réflexion change-t-on les règles en poussant des mots ?"
+  },
+  "question": "Dans quel jeu de réflexion change-t-on les règles en poussant des mots ?",
+  "reponses": [
+   "Baba Is You",
+   "Stephen's Sausage Roll",
+   "Snakebird",
+   "The Witness"
+  ],
+  "correcte": 1,
+  "explication": "Baba Is You fait modifier les règles du jeu en déplaçant des mots.",
+  "active": true
+ },
+ {
+  "id": 15868,
+  "sujet": "cycle4/maths_logique",
+  "raison": "En France, 0 est à la fois positif et négatif.",
+  "source": "https://www.larousse.fr/dictionnaires/francais/positif",
+  "avant": {
+   "q": "Quel est le seul nombre entier ni positif ni négatif ?",
+   "e": "Zéro n'est ni positif ni négatif."
+  },
+  "apres": {
+   "q": "Selon la convention française, quel est le seul nombre à la fois positif et négatif ?",
+   "e": "En France, zéro est à la fois positif et négatif ; dans les pays anglophones, il n'est ni l'un ni l'autre."
+  },
+  "question": "Selon la convention française, quel est le seul nombre à la fois positif et négatif ?",
+  "reponses": [
+   "Aucun",
+   "-1",
+   "1",
+   "0"
+  ],
+  "correcte": 4,
+  "explication": "En France, zéro est à la fois positif et négatif ; dans les pays anglophones, il n'est ni l'un ni l'autre.",
+  "active": true
+ },
+ {
+  "id": 15950,
+  "sujet": "cycle4/mers_deserts_reperes",
+  "raison": "Le désert de Libye est en Afrique (Libye, Égypte, Soudan), pas dans le sud de la péninsule Arabique ; l'explication contredit l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quel désert se trouve dans le sud de la péninsule Arabique et sépare partiellement le Sahara du reste ?"
+  },
+  "apres": {
+   "q": "Quel désert forme la partie nord-est du Sahara, à l'ouest du Nil ?"
+  },
+  "question": "Quel désert forme la partie nord-est du Sahara, à l'ouest du Nil ?",
+  "reponses": [
+   "Le désert du Sinaï",
+   "Le désert du Néguev",
+   "Le désert de Nubie",
+   "Le désert de Libye"
+  ],
+  "correcte": 4,
+  "explication": "Le désert de Libye fait partie du Sahara oriental, en Afrique du Nord.",
+  "active": true
+ },
+ {
+  "id": 15995,
+  "sujet": "cycle4/mers_deserts_reperes",
+  "raison": "Le Danemark ne borde pas la mer de Norvège mais la mer du Nord et la Baltique ; la mer Baltique, proposée, borde bien le Danemark.",
+  "source": "",
+  "avant": {
+   "q": "Quelle mer bordée par le Danemark et la Norvège fait partie de l'Atlantique nord ?"
+  },
+  "apres": {
+   "q": "Quelle mer s'étend entre l'Islande et la Scandinavie ?"
+  },
+  "question": "Quelle mer s'étend entre l'Islande et la Scandinavie ?",
+  "reponses": [
+   "La mer Noire",
+   "La mer de Norvège",
+   "La mer d'Irlande",
+   "La mer Baltique"
+  ],
+  "correcte": 2,
+  "explication": "La mer de Norvège borde la côte ouest de la Norvège.",
+  "active": true
+ },
+ {
+  "id": 17183,
+  "sujet": "cycle4/photographie_arts_visuels",
+  "raison": "Modotti est italienne ; Lola Álvarez Bravo, mexicaine, répond mieux à l'énoncé.",
+  "source": "",
+  "avant": {
+   "q": "Quelle photographe mexicaine, muse et artiste, côtoya Diego Rivera et le milieu communiste ?",
+   "e": "Tina Modotti, photographe italo-mexicaine, mélangeait art et engagement politique."
+  },
+  "apres": {
+   "q": "Quelle photographe, militante communiste, fut expulsée du Mexique en 1930 ?",
+   "e": "Née en Italie, Tina Modotti travailla au Mexique dans les années 1920 et côtoya le peintre Diego Rivera."
+  },
+  "question": "Quelle photographe, militante communiste, fut expulsée du Mexique en 1930 ?",
+  "reponses": [
+   "Tina Modotti",
+   "Flor Garduño",
+   "Lola Álvarez Bravo",
+   "Graciela Iturbide"
+  ],
+  "correcte": 1,
+  "explication": "Née en Italie, Tina Modotti travailla au Mexique dans les années 1920 et côtoya le peintre Diego Rivera.",
+  "active": true
+ },
+ {
+  "id": 17468,
+  "sujet": "cycle4/physique",
+  "raison": "Avogadro n'a jamais mesuré ce nombre : il a formulé une hypothèse sur les gaz en 1811. La première estimation est de Loschmidt (1865) et la mesure précise de Jean Perrin (vers 1909).",
+  "source": "",
+  "avant": {
+   "q": "Quel scientifique italien mesura la valeur du nombre reliant quantité de matière et particules ?",
+   "e": "Le nombre d'Avogadro porte le nom d'Amedeo Avogadro."
+  },
+  "apres": {
+   "q": "Quel scientifique italien a donné son nom au nombre d'entités contenues dans une mole ?",
+   "e": "Le nombre d'Avogadro vaut environ 6,02 × 10²³ ; il rend hommage à Amedeo Avogadro."
+  },
+  "question": "Quel scientifique italien a donné son nom au nombre d'entités contenues dans une mole ?",
+  "reponses": [
+   "Guglielmo Marconi",
+   "Amedeo Avogadro",
+   "Alessandro Volta",
+   "Enrico Fermi"
+  ],
+  "correcte": 2,
+  "explication": "Le nombre d'Avogadro vaut environ 6,02 × 10²³ ; il rend hommage à Amedeo Avogadro.",
+  "active": true
+ },
+ {
+  "id": 18000,
+  "sujet": "cycle4/religions_mythologies",
+  "raison": "Description inversée : tête de taureau, corps d'homme.",
+  "source": "",
+  "avant": {
+   "q": "Quel monstre au corps de taureau et à tête d'homme vivait dans le Labyrinthe ?",
+   "rep_b": "La Méduse"
+  },
+  "apres": {
+   "q": "Quel monstre au corps d'homme et à tête de taureau vivait dans le Labyrinthe ?",
+   "rep_b": "Méduse"
+  },
+  "question": "Quel monstre au corps d'homme et à tête de taureau vivait dans le Labyrinthe ?",
+  "reponses": [
+   "Le Centaure",
+   "Méduse",
+   "Le Cyclope",
+   "Le Minotaure"
+  ],
+  "correcte": 4,
+  "explication": "Le Minotaure, mi-homme mi-taureau, était enfermé dans le Labyrinthe de Crète.",
+  "active": true
+ },
+ {
+  "id": 18362,
+  "sujet": "cycle4/revolutions_xixe",
+  "raison": "Contresens : les Sioux et les Cheyennes ont gagné à Little Bighorn.",
+  "source": "",
+  "avant": {
+   "q": "Quel peuple amérindien fut vaincu à Little Bighorn en 1876 face au général Custer ?",
+   "rep_a": "Les Sioux et Cheyennes",
+   "e": "À Little Bighorn (1876), les Sioux et Cheyennes, menés notamment par Sitting Bull, défirent Custer."
+  },
+  "apres": {
+   "q": "Quel peuple amérindien, allié aux Cheyennes, a vaincu le général Custer à Little Bighorn en 1876 ?",
+   "rep_a": "Les Sioux",
+   "e": "Les Sioux étaient menés notamment par Sitting Bull et Crazy Horse."
+  },
+  "question": "Quel peuple amérindien, allié aux Cheyennes, a vaincu le général Custer à Little Bighorn en 1876 ?",
+  "reponses": [
+   "Les Sioux",
+   "Les Iroquois",
+   "Les Apaches",
+   "Les Comanches"
+  ],
+  "correcte": 1,
+  "explication": "Les Sioux étaient menés notamment par Sitting Bull et Crazy Horse.",
+  "active": true
+ },
+ {
+  "id": 18712,
+  "sujet": "cycle4/sports_collectifs",
+  "raison": "Les World Series sont une finale, pas un trophée. Le trophée de la MLB est le Commissioner's Trophy, attribué à tort à la NBA dans une réponse comptée fausse.",
+  "source": "",
+  "avant": {
+   "q": "Quel trophée nord-américain récompense le champion de la ligue de baseball (MLB) ?",
+   "rep_b": "Le Commissioner's Trophy de la NBA",
+   "e": "Les World Series désignent la finale et le titre de champion de la MLB de baseball."
+  },
+  "apres": {
+   "q": "Quel nom porte la finale du championnat nord-américain de baseball (MLB) ?",
+   "rep_b": "Le Final Four",
+   "e": "Le vainqueur des World Series reçoit le Commissioner's Trophy."
+  },
+  "question": "Quel nom porte la finale du championnat nord-américain de baseball (MLB) ?",
+  "reponses": [
+   "La Stanley Cup",
+   "Le Final Four",
+   "Les World Series",
+   "Le Super Bowl"
+  ],
+  "correcte": 3,
+  "explication": "Le vainqueur des World Series reçoit le Commissioner's Trophy.",
+  "active": true
+ },
+ {
+  "id": 18869,
+  "sujet": "cycle4/sports_mecaniques",
+  "raison": "Un stoppie se fait sur la roue avant (l'explication le dit) ; rouler sur la seule roue arrière est un wheeling, qui figure parmi les réponses.",
+  "source": "",
+  "avant": {
+   "q": "Comment appelle-t-on le fait de rouler à moto sur la seule roue arrière en freinant ?"
+  },
+  "apres": {
+   "q": "Comment appelle-t-on le fait de rouler à moto sur la seule roue avant, en freinant fort ?"
+  },
+  "question": "Comment appelle-t-on le fait de rouler à moto sur la seule roue avant, en freinant fort ?",
+  "reponses": [
+   "Un drift",
+   "Un stoppie",
+   "Un burnout",
+   "Un wheeling"
+  ],
+  "correcte": 2,
+  "explication": "Le stoppie consiste à lever la roue arrière au freinage, en appui sur l'avant.",
+  "active": true
+ },
+ {
+  "id": 19021,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Vérifié : Gildas de 1987 à 1997, puis Durand ; Denisot a lancé Le Grand Journal en 2004.",
+  "source": "https://wikimonde.com/article/Nulle_Part_Ailleurs",
+  "avant": {
+   "q": "Quelle émission phare de l'access de Canal+ était présentée par Michel Denisot dans les années 1990 ?",
+   "e": "Nulle part ailleurs était l'émission phare de l'access de Canal+."
+  },
+  "apres": {
+   "q": "Quelle émission phare de Canal+ était présentée par Philippe Gildas dans les années 1990 ?",
+   "e": "Philippe Gildas a présenté « Nulle part ailleurs » de 1987 à 1997."
+  },
+  "question": "Quelle émission phare de Canal+ était présentée par Philippe Gildas dans les années 1990 ?",
+  "reponses": [
+   "Nulle part ailleurs",
+   "20h10 pétantes",
+   "Le Grand Journal",
+   "Le Cercle"
+  ],
+  "correcte": 1,
+  "explication": "Philippe Gildas a présenté « Nulle part ailleurs » de 1987 à 1997.",
+  "active": true
+ },
+ {
+  "id": 19042,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "NCIS n'est pas dérivée des Experts mais de la série « JAG ». L'élève apprend une filiation fausse.",
+  "source": "",
+  "avant": {
+   "q": "Quelle série policière américaine, dérivée des Experts, se concentre sur les enquêtes de la marine ?",
+   "rep_c": "New York Unité Spéciale",
+   "e": "NCIS suit le Naval Criminal Investigative Service."
+  },
+  "apres": {
+   "q": "Quelle série policière américaine, dérivée de « JAG », suit des affaires criminelles liées à la marine ?",
+   "rep_c": "New York, unité spéciale",
+   "e": "Le NCIS est un vrai service américain, qui enquête sur les crimes liés à la marine militaire."
+  },
+  "question": "Quelle série policière américaine, dérivée de « JAG », suit des affaires criminelles liées à la marine ?",
+  "reponses": [
+   "NCIS : Enquêtes spéciales",
+   "Cold Case",
+   "New York, unité spéciale",
+   "Bones"
+  ],
+  "correcte": 1,
+  "explication": "Le NCIS est un vrai service américain, qui enquête sur les crimes liés à la marine militaire.",
+  "active": true
+ },
+ {
+  "id": 19111,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Vérifié : diffusé sur TF1 de juillet 2001 à 2007.",
+  "source": "https://fr.vikidia.org/wiki/Laurence_Boccolini",
+  "avant": {
+   "q": "Quelle animatrice a incarné le jeu « Le Maillon faible » sur France 2 avec son ton cinglant ?"
+  },
+  "apres": {
+   "q": "Quelle animatrice présentait « Le Maillon faible » sur TF1 avec un ton cinglant ?"
+  },
+  "question": "Quelle animatrice présentait « Le Maillon faible » sur TF1 avec un ton cinglant ?",
+  "reponses": [
+   "Laurence Boccolini",
+   "Flavie Flament",
+   "Julie Snyder",
+   "Sophie Davant"
+  ],
+  "correcte": 1,
+  "explication": "Laurence Boccolini a incarné « Le Maillon faible ».",
+  "active": true
+ },
+ {
+  "id": 19117,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Vérifié : mort le 31 décembre 1999, à 49 ans.",
+  "source": "https://www.jesuismort.com/tombe/alain-gillot-petre",
+  "avant": {
+   "q": "Quel présentateur emblématique de la météo de TF1, pionnier des bulletins télévisés, est décédé en 1994 ?"
+  },
+  "apres": {
+   "q": "Quel présentateur emblématique de la météo de TF1 est décédé en 1999 ?"
+  },
+  "question": "Quel présentateur emblématique de la météo de TF1 est décédé en 1999 ?",
+  "reponses": [
+   "Louis Bodin",
+   "Laurent Cabrol",
+   "Alain Gillot-Pétré",
+   "Albert Simon"
+  ],
+  "correcte": 3,
+  "explication": "Alain Gillot-Pétré a modernisé la présentation de la météo télévisée.",
+  "active": true
+ },
+ {
+  "id": 19425,
+  "sujet": "cycle4/villes_monuments",
+  "raison": "La flèche de Viollet-le-Duc est à Notre-Dame de Paris.",
+  "source": "",
+  "avant": {
+   "q": "Dans quelle ville se trouve la cathédrale gothique dotée de la flèche de Viollet-le-Duc et d'un labyrinthe au sol ?"
+  },
+  "apres": {
+   "q": "Quelle ville a une cathédrale connue pour son grand labyrinthe médiéval circulaire et le bleu de ses vitraux ?"
+  },
+  "question": "Quelle ville a une cathédrale connue pour son grand labyrinthe médiéval circulaire et le bleu de ses vitraux ?",
+  "reponses": [
+   "Chartres",
+   "Amiens",
+   "Reims",
+   "Bourges"
+  ],
+  "correcte": 1,
+  "explication": "La cathédrale de Chartres conserve un labyrinthe au sol de sa nef.",
+  "active": true
+ },
+ {
+  "id": 20966,
+  "sujet": "cycle4/peinture_sculpture",
+  "raison": "Le tableau du Met daté v. 1510-1515 est de Gérard David. Jacques-Louis David est né en 1748.",
+  "source": "",
+  "avant": {
+   "rep_a": "John Constable",
+   "rep_b": "Jacques Louis David",
+   "rep_d": "Jean-Honoré Fragonard",
+   "e": "« Virgin and Child with Four Angels » (ca. 1510–15), par Jacques Louis David. (Source : The Met, domaine public.)",
+   "e_en": "\"Virgin and Child with Four Angels\" (ca. 1510–15), by Jacques Louis David. (Source: The Met, public domain.)"
+  },
+  "apres": {
+   "rep_a": "Rembrandt",
+   "rep_b": "Gérard David",
+   "rep_d": "Jacques-Louis David",
+   "e": "« La Vierge et l'Enfant avec quatre anges » (vers 1510-1515), par Gérard David. (Source : The Met, domaine public.)",
+   "e_en": "\"Virgin and Child with Four Angels\" (ca. 1510–15), by Gerard David. (Source: The Met, public domain.)"
+  },
+  "question": "Qui a peint ce tableau ?",
+  "reponses": [
+   "Rembrandt",
+   "Gérard David",
+   "Eugène Delacroix",
+   "Jacques-Louis David"
+  ],
+  "correcte": 2,
+  "explication": "« La Vierge et l'Enfant avec quatre anges » (vers 1510-1515), par Gérard David. (Source : The Met, domaine public.)",
+  "active": true
+ },
+ {
+  "id": 20984,
+  "sujet": "cycle4/ephemeride",
+  "raison": "Le 7 janvier 1972 est la date des relations avec le Vietnam ; celles avec la Chine populaire remontent à 1950.",
+  "source": "https://en.wikipedia.org/wiki/India%E2%80%93Vietnam_relations",
+  "avant": {
+   "enabled": true
+  },
+  "apres": {
+   "enabled": false
+  },
+  "question": "En quelle année ? « l'Inde noue des relations diplomatiques avec sa voisine la république populaire de Chine. »",
+  "reponses": [
+   "1964",
+   "1961",
+   "1972",
+   "1965"
+  ],
+  "correcte": 3,
+  "explication": "l'Inde noue des relations diplomatiques avec sa voisine la république populaire de Chine. — 1972 (le 7/1).",
+  "active": false
+ },
+ {
+  "id": 21042,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Le tempura est japonais, seul le nuoc cham est vietnamien.",
+  "source": "",
+  "avant": {
+   "enabled": true
+  },
+  "apres": {
+   "enabled": false
+  },
+  "question": "De quel pays est originaire ce plat ?",
+  "reponses": [
+   "Vietnam",
+   "Philippines",
+   "Malaisie",
+   "Italie"
+  ],
+  "correcte": 1,
+  "explication": "« Purple sprouting broccoli tempura with nuoc cham » — cuisine Vietnam.",
+  "active": false
+ },
+ {
+  "id": 21062,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Plat des Minangkabau de Sumatra occidental, en Indonésie.",
+  "source": "https://en.wikipedia.org/wiki/Rendang",
+  "avant": {
+   "rep_b": "Malaisie",
+   "e": "« Beef Rendang » — cuisine Malaisie.",
+   "rep_b_en": "Malaysia",
+   "e_en": "\"Beef Rendang\" — Malaysia cuisine.",
+   "rep_c": "Mexique",
+   "rep_c_en": "Mexico"
+  },
+  "apres": {
+   "rep_b": "Indonésie",
+   "e": "Le rendang de bœuf vient de l'ouest de Sumatra, en Indonésie.",
+   "rep_b_en": "Indonesia",
+   "e_en": "Beef rendang comes from West Sumatra, Indonesia.",
+   "rep_c": "Pologne",
+   "rep_c_en": "Poland"
+  },
+  "question": "De quel pays est originaire ce plat ?",
+  "reponses": [
+   "Japon",
+   "Indonésie",
+   "Pologne",
+   "Canada"
+  ],
+  "correcte": 2,
+  "explication": "Le rendang de bœuf vient de l'ouest de Sumatra, en Indonésie.",
+  "active": true
+ },
+ {
+  "id": 21074,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Char siu bao : spécialité cantonaise.",
+  "source": "",
+  "avant": {
+   "rep_c": "Vietnam",
+   "e": "« Barbecue pork buns » — cuisine Vietnam.",
+   "rep_c_en": "Vietnam",
+   "e_en": "\"Barbecue pork buns\" — Vietnam cuisine."
+  },
+  "apres": {
+   "rep_c": "Chine",
+   "e": "Ces petits pains au porc laqué (char siu bao) viennent de la région de Canton, dans le sud de la Chine.",
+   "rep_c_en": "China",
+   "e_en": "Barbecue pork buns (char siu bao) come from the Canton region, in southern China."
+  },
+  "question": "De quel pays est originaire ce plat ?",
+  "reponses": [
+   "Portugal",
+   "Mexique",
+   "Chine",
+   "Turquie"
+  ],
+  "correcte": 3,
+  "explication": "Ces petits pains au porc laqué (char siu bao) viennent de la région de Canton, dans le sud de la Chine.",
+  "active": true
+ },
+ {
+  "id": 21465,
+  "sujet": "cycle4/seigneur_des_anneaux",
+  "raison": "Le palantír est pris à Gandalf endormi.",
+  "source": "",
+  "avant": {
+   "q": "À qui Pippin dérobe-t-il le palantír pendant son sommeil ?",
+   "rep_a": "Gandalf",
+   "rep_c": "Saroumane",
+   "e": "Le palantír de Saroumane, ramassé dans les eaux d’Isengard, tombe entre les mains curieuses de Pippin."
+  },
+  "apres": {
+   "q": "À quel personnage endormi Pippin dérobe-t-il le palantír ?",
+   "rep_a": "Saroumane",
+   "rep_c": "Gandalf",
+   "e": "La pierre venait de Saroumane, mais c'est près de Gandalf endormi que Pippin la prend."
+  },
+  "question": "À quel personnage endormi Pippin dérobe-t-il le palantír ?",
+  "reponses": [
+   "Saroumane",
+   "Sauron",
+   "Gandalf",
+   "Denethor"
+  ],
+  "correcte": 3,
+  "explication": "La pierre venait de Saroumane, mais c'est près de Gandalf endormi que Pippin la prend.",
+  "active": true
+ },
+ {
+  "id": 23310,
+  "sujet": "cycle4/kaamelott",
+  "raison": "Cryda est la tante d'Arthur, pas la mère de Léodagan.",
+  "source": "https://fr.wikipedia.org/wiki/Personnages_de_Kaamelott",
+  "avant": {
+   "q": "Comment s'appelle la mère de Léodagan, incarnée par Claire Nadeau ?",
+   "e": "Cryda de Tintagel, mère de Léodagan, est une figure autoritaire de la série."
+  },
+  "apres": {
+   "q": "Comment s'appelle la tante d'Arthur, incarnée par Claire Nadeau ?",
+   "e": "Cryda de Tintagel est la sœur d'Ygerne, la mère d'Arthur."
+  },
+  "question": "Comment s'appelle la tante d'Arthur, incarnée par Claire Nadeau ?",
+  "reponses": [
+   "Cryda de Tintagel",
+   "Anna de Tintagel",
+   "Séli de Carmélide",
+   "Ygerne de Tintagel"
+  ],
+  "correcte": 1,
+  "explication": "Cryda de Tintagel est la sœur d'Ygerne, la mère d'Arthur.",
+  "active": true
+ },
+ {
+  "id": 2019,
+  "sujet": "cycle4/cultureG",
+  "raison": "« Fèves torréfiées » désigne d'abord le cacao.",
+  "source": "",
+  "avant": {
+   "q": "Quelle boisson chaude obtient-on à partir de fèves torréfiées ?",
+   "rep_d": "le chocolat chaud",
+   "q_en": "Which hot drink is made from roasted beans?",
+   "rep_d_en": "hot chocolate"
+  },
+  "apres": {
+   "q": "Quelle boisson chaude obtient-on à partir de grains torréfiés puis moulus ?",
+   "rep_d": "la tisane",
+   "q_en": "Which hot drink is made from roasted and ground beans?",
+   "rep_d_en": "herbal tea"
+  },
+  "question": "Quelle boisson chaude obtient-on à partir de grains torréfiés puis moulus ?",
+  "reponses": [
+   "le café",
+   "le thé",
+   "le lait",
+   "la tisane"
+  ],
+  "correcte": 1,
+  "explication": null,
+  "active": true
+ },
+ {
+  "id": 2622,
+  "sujet": "cycle4/hp_livre1",
+  "raison": "Quirrell boit lui-même le sang pour Voldemort, dont il partage le corps : deux réponses exactes.",
+  "source": "",
+  "avant": {
+   "rep_b": "Quirrell",
+   "e": "Voldemort, pour survivre.",
+   "q": "Qui boit le sang de licorne dans la forêt interdite pour rester en vie ?"
+  },
+  "apres": {
+   "rep_b": "Malefoy",
+   "e": "Quirrell, possédé par Voldemort, boit ce sang pour maintenir son maître en vie.",
+   "q": "Qui a besoin de boire du sang de licorne, dans la Forêt interdite, pour rester en vie ?"
+  },
+  "question": "Qui a besoin de boire du sang de licorne, dans la Forêt interdite, pour rester en vie ?",
+  "reponses": [
+   "Rogue",
+   "Malefoy",
+   "Voldemort",
+   "Un loup-garou"
+  ],
+  "correcte": 3,
+  "explication": "Quirrell, possédé par Voldemort, boit ce sang pour maintenir son maître en vie.",
+  "active": true
+ },
+ {
+  "id": 11408,
+  "sujet": "cycle4/animaux",
+  "raison": "La vipère des sables, proposée, est justement connue pour son déplacement latéral (déroulement latéral) dans le sable ; elle est comptée fausse.",
+  "source": "",
+  "avant": {
+   "q": "Quel animal est connu pour son déplacement latéral dans le sable ?",
+   "rep_a": "La vipère des sables"
+  },
+  "apres": {
+   "q": "Quel animal marche de côté sur la plage ?",
+   "rep_a": "La tortue"
+  },
+  "question": "Quel animal marche de côté sur la plage ?",
+  "reponses": [
+   "La tortue",
+   "Le crabe",
+   "Le lézard",
+   "Le scorpion"
+  ],
+  "correcte": 2,
+  "explication": "Le crabe se déplace typiquement de côté grâce à l'articulation de ses pattes.",
+  "active": true
+ },
+ {
+  "id": 11496,
+  "sujet": "cycle4/animaux",
+  "raison": "Le mastodonte, proposé, avait aussi une trompe et un pelage et a aussi disparu.",
+  "source": "",
+  "avant": {
+   "rep_c": "Le mastodonte",
+   "q": "Quel animal possède une trompe et un corps couvert de poils, aujourd'hui disparu ?"
+  },
+  "apres": {
+   "rep_c": "Le rhinocéros laineux",
+   "q": "Quel animal, aujourd'hui disparu, avait une trompe et le corps couvert de poils ?"
+  },
+  "question": "Quel animal, aujourd'hui disparu, avait une trompe et le corps couvert de poils ?",
+  "reponses": [
+   "Le mammouth laineux",
+   "Le smilodon",
+   "Le rhinocéros laineux",
+   "Le mégathérium"
+  ],
+  "correcte": 1,
+  "explication": "Le mammouth laineux, adapté au froid glaciaire, s'est éteint il y a quelques milliers d'années.",
+  "active": true
+ },
+ {
+  "id": 11524,
+  "sujet": "cycle4/animaux",
+  "raison": "« Le galéopithèque » et « Le colugo » sont deux noms du même animal : une bonne réponse est comptée fausse.",
+  "source": "",
+  "avant": {
+   "rep_a": "Le galéopithèque",
+   "q": "Quel animal est reconnu comme le meilleur planeur parmi les mammifères non volants ?",
+   "e": "Le colugo, ou lémur volant, est le mammifère planeur le plus performant grâce à sa vaste membrane."
+  },
+  "apres": {
+   "rep_a": "Le loir",
+   "q": "Quel mammifère planeur est surnommé « lémur volant » ?",
+   "e": "Le colugo plane d'arbre en arbre grâce à une vaste membrane de peau ; malgré son surnom, ce n'est pas un lémur."
+  },
+  "question": "Quel mammifère planeur est surnommé « lémur volant » ?",
+  "reponses": [
+   "Le loir",
+   "Le colugo",
+   "L'écureuil volant",
+   "Le pétaure du sucre"
+  ],
+  "correcte": 2,
+  "explication": "Le colugo plane d'arbre en arbre grâce à une vaste membrane de peau ; malgré son surnom, ce n'est pas un lémur.",
+  "active": true
+ },
+ {
+  "id": 11534,
+  "sujet": "cycle4/architecture_design",
+  "raison": "L'Érechthéion, proposé en distracteur, est lui aussi un temple dédié à Athéna (Athéna Polias) avec Poséidon-Érechthée.",
+  "source": "",
+  "avant": {
+   "rep_a": "L'Érechthéion"
+  },
+  "apres": {
+   "rep_a": "Le théâtre de Dionysos"
+  },
+  "question": "Quel édifice antique d'Athènes est dédié à la déesse Athéna ?",
+  "reponses": [
+   "Le théâtre de Dionysos",
+   "Le Panthéon",
+   "Le temple de Zeus",
+   "Le Parthénon"
+  ],
+  "correcte": 4,
+  "explication": "Le Parthénon, sur l'Acropole d'Athènes, était consacré à Athéna.",
+  "active": true
+ },
+ {
+  "id": 11540,
+  "sujet": "cycle4/architecture_design",
+  "raison": "« Il Duomo » désigne la cathédrale entière, pas la coupole ; la coupole s'appelle au contraire « le dôme de Florence », proposé comme mauvaise réponse.",
+  "source": "",
+  "avant": {
+   "q": "Comment nomme-t-on la grande coupole de la cathédrale de Florence, chef-d'œuvre de Brunelleschi ?",
+   "rep_a": "Le Duomo",
+   "rep_b": "Le baldaquin",
+   "rep_c": "Le dôme de Florence",
+   "rep_d": "La rotonde",
+   "e": "Brunelleschi éleva le Duomo, coupole emblématique de Santa Maria del Fiore."
+  },
+  "apres": {
+   "q": "Quel architecte a élevé la coupole de la cathédrale de Florence ?",
+   "rep_a": "Brunelleschi",
+   "rep_b": "Palladio",
+   "rep_c": "Michel-Ange",
+   "rep_d": "Le Bernin",
+   "e": "Brunelleschi dirigea la construction de cette immense coupole de 1420 à 1436."
+  },
+  "question": "Quel architecte a élevé la coupole de la cathédrale de Florence ?",
+  "reponses": [
+   "Brunelleschi",
+   "Palladio",
+   "Michel-Ange",
+   "Le Bernin"
+  ],
+  "correcte": 1,
+  "explication": "Brunelleschi dirigea la construction de cette immense coupole de 1420 à 1436.",
+  "active": true
+ },
+ {
+  "id": 11689,
+  "sujet": "cycle4/architecture_design",
+  "raison": "Prospect Park, proposé en distracteur, est aussi un parc de New York (Brooklyn) conçu par Olmsted et Vaux.",
+  "source": "",
+  "avant": {
+   "rep_b": "Prospect Park",
+   "rep_c": "Le parc de la Villette",
+   "rep_d": "Hyde Park"
+  },
+  "apres": {
+   "rep_b": "Bryant Park",
+   "rep_c": "La High Line",
+   "rep_d": "Battery Park"
+  },
+  "question": "Quel parc urbain de New York a été conçu par Frederick Law Olmsted ?",
+  "reponses": [
+   "Central Park",
+   "Bryant Park",
+   "La High Line",
+   "Battery Park"
+  ],
+  "correcte": 1,
+  "explication": "Central Park a été dessiné par Olmsted et Calvert Vaux.",
+  "active": true
+ },
+ {
+  "id": 12781,
+  "sujet": "cycle4/corps_humain_sante",
+  "raison": "Les antibiotiques agissent contre les bactéries : ils sont inefficaces contre les virus mais aussi contre les champignons, proposés comme mauvaise réponse.",
+  "source": "",
+  "avant": {
+   "rep_a": "Les microbes",
+   "rep_d": "Les champignons",
+   "e": "Les antibiotiques n'agissent pas sur les virus, comme celui de la grippe.",
+   "q": "Contre quel type d'agent les antibiotiques sont-ils inefficaces ?"
+  },
+  "apres": {
+   "rep_a": "Les staphylocoques",
+   "rep_d": "Les streptocoques",
+   "e": "Les antibiotiques agissent sur les bactéries (comme les staphylocoques), pas sur les virus, comme celui de la grippe.",
+   "q": "Contre quels microbes les antibiotiques sont-ils inefficaces ?"
+  },
+  "question": "Contre quels microbes les antibiotiques sont-ils inefficaces ?",
+  "reponses": [
+   "Les staphylocoques",
+   "Les virus",
+   "Les bactéries",
+   "Les streptocoques"
+  ],
+  "correcte": 2,
+  "explication": "Les antibiotiques agissent sur les bactéries (comme les staphylocoques), pas sur les virus, comme celui de la grippe.",
+  "active": true
+ },
+ {
+  "id": 13707,
+  "sujet": "cycle4/fetes_traditions_symboles",
+  "raison": "La hanoukkia compte neuf bougies avec le chamach : « Neuf » est la réponse la plus exacte à l'énoncé actuel.",
+  "source": "",
+  "avant": {
+   "q": "Combien de bougies compte le chandelier allumé progressivement pendant Hanoucca ?",
+   "rep_d": "Neuf",
+   "e": "Hanoucca dure huit jours et l'on allume une bougie de plus chaque soir."
+  },
+  "apres": {
+   "q": "Combien de jours dure la fête juive de Hanoucca ?",
+   "rep_d": "Trois",
+   "e": "Chaque soir de Hanoucca, on allume une bougie de plus."
+  },
+  "question": "Combien de jours dure la fête juive de Hanoucca ?",
+  "reponses": [
+   "Huit",
+   "Sept",
+   "Douze",
+   "Trois"
+  ],
+  "correcte": 1,
+  "explication": "Chaque soir de Hanoucca, on allume une bougie de plus.",
+  "active": true
+ },
+ {
+  "id": 13757,
+  "sujet": "cycle4/fetes_traditions_symboles",
+  "raison": "Le cygne est aussi un symbole de fidélité. Il faut aussi retirer « Le pigeon » : les oiseaux lâchés aux mariages sont le plus souvent des pigeons blancs.",
+  "source": "",
+  "avant": {
+   "q": "Quel oiseau blanc, symbole de fidélité, est souvent associé aux mariages ?",
+   "rep_a": "Le pigeon",
+   "rep_c": "Le cygne",
+   "e": "La colombe symbolise l'amour et la fidélité lors des mariages.",
+   "rep_d": "L'oie"
+  },
+  "apres": {
+   "q": "Quel oiseau blanc, symbole d'amour, est associé aux mariages ?",
+   "rep_a": "La mouette",
+   "rep_c": "La cigogne",
+   "e": "La colombe est un symbole de paix et d'amour.",
+   "rep_d": "L'ibis"
+  },
+  "question": "Quel oiseau blanc, symbole d'amour, est associé aux mariages ?",
+  "reponses": [
+   "La mouette",
+   "La colombe",
+   "La cigogne",
+   "L'ibis"
+  ],
+  "correcte": 2,
+  "explication": "La colombe est un symbole de paix et d'amour.",
+  "active": true
+ },
+ {
+  "id": 13954,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Escoffier porte lui aussi le titre de « roi des cuisiniers ».",
+  "source": "https://www.universalis.fr/encyclopedie/auguste-escoffier/",
+  "avant": {
+   "q": "Quel est le nom du célèbre chef français surnommé le roi des cuisiniers au XIXe siècle ?",
+   "e": "Antonin Carême fut surnommé le roi des chefs et le chef des rois."
+  },
+  "apres": {
+   "q": "Quel chef français, mort en 1833 et célèbre pour ses pièces montées, fut surnommé « le roi des chefs et le chef des rois » ?",
+   "e": "Antonin Carême a cuisiné pour Talleyrand et pour plusieurs souverains d'Europe."
+  },
+  "question": "Quel chef français, mort en 1833 et célèbre pour ses pièces montées, fut surnommé « le roi des chefs et le chef des rois » ?",
+  "reponses": [
+   "Auguste Escoffier",
+   "Alain Ducasse",
+   "Paul Bocuse",
+   "Antonin Carême"
+  ],
+  "correcte": 4,
+  "explication": "Antonin Carême a cuisiné pour Talleyrand et pour plusieurs souverains d'Europe.",
+  "active": true
+ },
+ {
+  "id": 14062,
+  "sujet": "cycle4/gastronomie_cuisine",
+  "raison": "Le paprikash est aussi un ragoût hongrois au paprika.",
+  "source": "",
+  "avant": {
+   "rep_b": "Le paprikash"
+  },
+  "apres": {
+   "rep_b": "La moussaka"
+  },
+  "question": "Quel plat hongrois est un ragoût de viande au paprika ?",
+  "reponses": [
+   "Le langos",
+   "La moussaka",
+   "Le strudel",
+   "Le goulasch"
+  ],
+  "correcte": 4,
+  "explication": "Le goulasch est un ragoût hongrois de bœuf mijoté avec du paprika.",
+  "active": true
+ },
+ {
+  "id": 14214,
+  "sujet": "cycle4/geographie_physique",
+  "raison": "L'Elbe, proposée en distracteur, traverse elle aussi l'Allemagne (Dresde, Magdebourg, Hambourg) et se jette dans la mer du Nord, en Allemagne même.",
+  "source": "",
+  "avant": {
+   "rep_c": "L'Elbe"
+  },
+  "apres": {
+   "rep_c": "Le Danube"
+  },
+  "question": "Quel grand fleuve traverse l'Allemagne et se jette dans la mer du Nord ?",
+  "reponses": [
+   "L'Oder",
+   "Le Rhin",
+   "Le Danube",
+   "Le Main"
+  ],
+  "correcte": 2,
+  "explication": "Le Rhin traverse notamment l'Allemagne et se jette dans la mer du Nord aux Pays-Bas.",
+  "active": true
+ },
+ {
+  "id": 14956,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Bloodborne répond aussi à l'énoncé.",
+  "source": "",
+  "avant": {
+   "rep_d": "Bloodborne"
+  },
+  "apres": {
+   "rep_d": "Dragon's Dogma"
+  },
+  "question": "Quel jeu d'aventure de FromSoftware est reconnu pour sa grande difficulté et son ambiance sombre ?",
+  "reponses": [
+   "Skyrim",
+   "The Witcher",
+   "Dark Souls",
+   "Dragon's Dogma"
+  ],
+  "correcte": 3,
+  "explication": "Dark Souls est célèbre pour son exigence et son univers médiéval sombre.",
+  "active": true
+ },
+ {
+  "id": 15037,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Zoo Tycoon et Wildlife Park correspondent aussi.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de gestion de zoo permet de construire des enclos pour des animaux réalistes ?"
+  },
+  "apres": {
+   "q": "Quel jeu de gestion de zoo le studio Frontier a-t-il sorti en 2019 ?"
+  },
+  "question": "Quel jeu de gestion de zoo le studio Frontier a-t-il sorti en 2019 ?",
+  "reponses": [
+   "Planet Zoo",
+   "Let's Build a Zoo",
+   "Wildlife Park",
+   "Zoo Tycoon"
+  ],
+  "correcte": 1,
+  "explication": "Planet Zoo est un jeu de gestion de zoo aux animaux réalistes.",
+  "active": true
+ },
+ {
+  "id": 15057,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Les quatre jeux font piloter un vaisseau dans une galaxie.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de simulation de vol spatial fait piloter un vaisseau dans une galaxie réaliste ?"
+  },
+  "apres": {
+   "q": "Quel jeu de pilotage spatial de Frontier, sorti en 2014, reproduit la Voie lactée en taille réelle ?"
+  },
+  "question": "Quel jeu de pilotage spatial de Frontier, sorti en 2014, reproduit la Voie lactée en taille réelle ?",
+  "reponses": [
+   "Elite Dangerous",
+   "EVE Online",
+   "No Man's Sky",
+   "X4"
+  ],
+  "correcte": 1,
+  "explication": "Elite Dangerous simule le pilotage spatial dans une galaxie réaliste.",
+  "active": true
+ },
+ {
+  "id": 15069,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Prison Tycoon correspond exactement.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de gestion de prison fait construire et gérer un pénitencier ?",
+   "rep_a": "Prison Tycoon",
+   "rep_d": "Rimworld"
+  },
+  "apres": {
+   "q": "Quel jeu de gestion fait construire et diriger un pénitencier ?",
+   "rep_a": "Papers, Please",
+   "rep_d": "RimWorld"
+  },
+  "question": "Quel jeu de gestion fait construire et diriger un pénitencier ?",
+  "reponses": [
+   "Papers, Please",
+   "Prison Architect",
+   "The Escapists",
+   "RimWorld"
+  ],
+  "correcte": 2,
+  "explication": "Prison Architect fait construire et gérer une prison.",
+  "active": true
+ },
+ {
+  "id": 15072,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Supersonic Acrobatic Rocket-Powered Battle-Cars est aussi un football en voitures de Psyonix.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de football en salle avec des voitures a été développé par Psyonix ?",
+   "rep_d": "SuperSonic Acrobatic"
+  },
+  "apres": {
+   "q": "Quel jeu de football avec des voitures, sorti en 2015, a été développé par Psyonix ?",
+   "rep_d": "Trackmania"
+  },
+  "question": "Quel jeu de football avec des voitures, sorti en 2015, a été développé par Psyonix ?",
+  "reponses": [
+   "Turbo Golf",
+   "Roller Champions",
+   "Rocket League",
+   "Trackmania"
+  ],
+  "correcte": 3,
+  "explication": "Rocket League est développé par le studio Psyonix.",
+  "active": true
+ },
+ {
+  "id": 15150,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Satisfactory et Dyson Sphere Program correspondent aussi.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu d'automatisation et d'usine fait construire des chaînes de production sur une planète alien ?"
+  },
+  "apres": {
+   "q": "Quel jeu d'usine du studio tchèque Wube fait construire des chaînes de production sur une planète extraterrestre ?"
+  },
+  "question": "Quel jeu d'usine du studio tchèque Wube fait construire des chaînes de production sur une planète extraterrestre ?",
+  "reponses": [
+   "Satisfactory",
+   "Factorio",
+   "Dyson Sphere Program",
+   "Shapez"
+  ],
+  "correcte": 2,
+  "explication": "Factorio fait construire et optimiser des usines automatisées.",
+  "active": true
+ },
+ {
+  "id": 15168,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Populous est aussi un jeu de dieu de Peter Molyneux.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de type dieu de Peter Molyneux fait incarner une divinité guidant un village ?"
+  },
+  "apres": {
+   "q": "Quel jeu de Peter Molyneux, sorti en 2001, fait incarner un dieu qui éduque une créature géante ?"
+  },
+  "question": "Quel jeu de Peter Molyneux, sorti en 2001, fait incarner un dieu qui éduque une créature géante ?",
+  "reponses": [
+   "Populous",
+   "Reus",
+   "Black & White",
+   "From Dust"
+  ],
+  "correcte": 3,
+  "explication": "Black & White, de Peter Molyneux, fait incarner une divinité.",
+  "active": true
+ },
+ {
+  "id": 15186,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Ghost Recon est aussi un Tom Clancy d'Ubisoft.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de tir tactique furtif d'Ubisoft, en escouade, porte le nom d'un auteur de best-sellers d'espionnage ?",
+   "rep_b": "Tom Clancy's Rainbow Six",
+   "e": "Rainbow Six fait partie des jeux Tom Clancy's d'Ubisoft."
+  },
+  "apres": {
+   "q": "Quelle série Tom Clancy d'Ubisoft fait incarner des unités antiterroristes, avec l'épisode « Siege » ?",
+   "rep_b": "Rainbow Six",
+   "e": "La série porte le nom de Tom Clancy, le romancier américain qui a écrit le livre « Rainbow Six »."
+  },
+  "question": "Quelle série Tom Clancy d'Ubisoft fait incarner des unités antiterroristes, avec l'épisode « Siege » ?",
+  "reponses": [
+   "ARMA",
+   "Rainbow Six",
+   "Ghost Recon",
+   "SOCOM"
+  ],
+  "correcte": 2,
+  "explication": "La série porte le nom de Tom Clancy, le romancier américain qui a écrit le livre « Rainbow Six ».",
+  "active": true
+ },
+ {
+  "id": 15199,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Opus Magnum est aussi de Zachtronics.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de réflexion et d'exploration de Zachtronics ou similaires fait programmer des solutions, très apprécié des amateurs de code ?"
+  },
+  "apres": {
+   "q": "Quel jeu de réflexion de Zachtronics, sorti en 2011, fait fabriquer des molécules ?"
+  },
+  "question": "Quel jeu de réflexion de Zachtronics, sorti en 2011, fait fabriquer des molécules ?",
+  "reponses": [
+   "SpaceChem",
+   "Human Resource Machine",
+   "Opus Magnum",
+   "Baba Is You"
+  ],
+  "correcte": 1,
+  "explication": "SpaceChem, de Zachtronics, fait résoudre des énigmes de type programmation.",
+  "active": true
+ },
+ {
+  "id": 15203,
+  "sujet": "cycle4/jeux_video",
+  "raison": "Les deux jeux cités sont proposés.",
+  "source": "",
+  "avant": {
+   "q": "Quel jeu de simulation de marche et d'aventure fait tenir une boutique dans Recettear ou Moonlighter ?",
+   "rep_d": "Recettear"
+  },
+  "apres": {
+   "q": "Dans quel jeu de 2018 Will tient-il une boutique le jour et explore-t-il des donjons la nuit ?",
+   "rep_d": "Stardew Valley"
+  },
+  "question": "Dans quel jeu de 2018 Will tient-il une boutique le jour et explore-t-il des donjons la nuit ?",
+  "reponses": [
+   "Moonlighter",
+   "Potion Craft",
+   "Winkeltje",
+   "Stardew Valley"
+  ],
+  "correcte": 1,
+  "explication": "Moonlighter fait gérer une boutique le jour et explorer des donjons la nuit.",
+  "active": true
+ },
+ {
+  "id": 15604,
+  "sujet": "cycle4/litterature_auteurs",
+  "raison": "Le Renaudot est annoncé chez Drouant le même jour que le Goncourt.",
+  "source": "https://en.wikipedia.org/wiki/Prix_Renaudot",
+  "avant": {
+   "rep_b": "Le prix Renaudot",
+   "e": "Le prix Goncourt est proclamé chez Drouant depuis 1914."
+  },
+  "apres": {
+   "rep_b": "Le prix Médicis",
+   "e": "Le jury du prix Goncourt se réunit chez Drouant depuis 1914."
+  },
+  "question": "Quel prix littéraire français est décerné chaque année au restaurant Drouant à Paris ?",
+  "reponses": [
+   "Le prix Femina",
+   "Le prix Médicis",
+   "Le prix Interallié",
+   "Le prix Goncourt"
+  ],
+  "correcte": 4,
+  "explication": "Le jury du prix Goncourt se réunit chez Drouant depuis 1914.",
+  "active": true
+ },
+ {
+  "id": 15648,
+  "sujet": "cycle4/litterature_auteurs",
+  "raison": "Mallarmé, poète symboliste, a succédé à Verlaine comme prince des poètes en 1896.",
+  "source": "https://en.wikipedia.org/wiki/Prince_des_po%C3%A8tes",
+  "avant": {
+   "q": "Quel poète symboliste a été surnommé « le prince des poètes » de son vivant ?",
+   "e": "Paul Verlaine fut élu « prince des poètes » en 1894."
+  },
+  "apres": {
+   "q": "Quel poète a été élu « prince des poètes » en 1894, à la mort de Leconte de Lisle ?",
+   "e": "À la mort de Verlaine, en 1896, Mallarmé devient à son tour « prince des poètes »."
+  },
+  "question": "Quel poète a été élu « prince des poètes » en 1894, à la mort de Leconte de Lisle ?",
+  "reponses": [
+   "Charles Baudelaire",
+   "Stéphane Mallarmé",
+   "José-Maria de Heredia",
+   "Paul Verlaine"
+  ],
+  "correcte": 4,
+  "explication": "À la mort de Verlaine, en 1896, Mallarmé devient à son tour « prince des poètes ».",
+  "active": true
+ },
+ {
+  "id": 15986,
+  "sujet": "cycle4/mers_deserts_reperes",
+  "raison": "Le détroit de Messine relie la mer Tyrrhénienne et la mer Ionienne : les deux sont proposées et aucune n'est plus juste que l'autre, comme le montre l'explication.",
+  "source": "",
+  "avant": {
+   "q": "Quelle mer se trouve entre l'Italie du Sud et la Sicile, franchie par le détroit de Messine ?",
+   "rep_a": "La mer Adriatique",
+   "rep_b": "La mer Égée",
+   "rep_c": "La mer Tyrrhénienne",
+   "rep_d": "La mer Ionienne",
+   "e": "Le détroit de Messine relie la mer Tyrrhénienne à la mer Ionienne près de la Sicile."
+  },
+  "apres": {
+   "q": "Quel détroit relie la mer Tyrrhénienne à la mer Ionienne ?",
+   "rep_a": "Le détroit de Bonifacio",
+   "rep_b": "Le détroit de Gibraltar",
+   "rep_c": "Le détroit du Bosphore",
+   "rep_d": "Le détroit de Messine",
+   "e": "Le détroit de Messine sépare la Sicile du sud de l'Italie."
+  },
+  "question": "Quel détroit relie la mer Tyrrhénienne à la mer Ionienne ?",
+  "reponses": [
+   "Le détroit de Bonifacio",
+   "Le détroit de Gibraltar",
+   "Le détroit du Bosphore",
+   "Le détroit de Messine"
+  ],
+  "correcte": 4,
+  "explication": "Le détroit de Messine sépare la Sicile du sud de l'Italie.",
+  "active": true
+ },
+ {
+  "id": 16666,
+  "sujet": "cycle4/musique_populaire",
+  "raison": "Aladdin Sane (1973), proposé en distracteur, est aussi un personnage de Bowie du début des années 1970.",
+  "source": "",
+  "avant": {
+   "q": "Quel personnage David Bowie a-t-il incarné au début des années 1970 ?",
+   "rep_d": "Aladdin Sane",
+   "e": "Ziggy Stardust est le personnage glam rock créé par Bowie en 1972."
+  },
+  "apres": {
+   "q": "Quel personnage aux cheveux rouges David Bowie incarne-t-il sur scène en 1972 ?",
+   "rep_d": "Sgt. Pepper",
+   "e": "Ziggy Stardust, rock star venue de l'espace, donne son nom à l'album de Bowie sorti en juin 1972."
+  },
+  "question": "Quel personnage aux cheveux rouges David Bowie incarne-t-il sur scène en 1972 ?",
+  "reponses": [
+   "Major Tom",
+   "Ziggy Stardust",
+   "The Thin White Duke",
+   "Sgt. Pepper"
+  ],
+  "correcte": 2,
+  "explication": "Ziggy Stardust, rock star venue de l'espace, donne son nom à l'album de Bowie sorti en juin 1972.",
+  "active": true
+ },
+ {
+  "id": 17748,
+  "sujet": "cycle4/politique_institutions",
+  "raison": "La question de confiance donne aussi lieu à un vote par lequel l'Assemblée peut renverser le gouvernement : c'est ainsi qu'est tombé le gouvernement Bayrou le 8 septembre 2025.",
+  "source": "",
+  "avant": {
+   "rep_d": "La question de confiance"
+  },
+  "apres": {
+   "rep_d": "La cohabitation"
+  },
+  "question": "Comment appelle-t-on le vote par lequel l'Assemblée nationale peut renverser le gouvernement ?",
+  "reponses": [
+   "La motion de censure",
+   "La dissolution",
+   "Le référendum",
+   "La cohabitation"
+  ],
+  "correcte": 1,
+  "explication": "La motion de censure permet à l'Assemblée de renverser le gouvernement.",
+  "active": true
+ },
+ {
+  "id": 18614,
+  "sujet": "cycle4/sports_collectifs",
+  "raison": "« Un triplé » est exactement le terme français pour trois buts dans un match, et il est compté faux.",
+  "source": "",
+  "avant": {
+   "rep_a": "Un triplé",
+   "rep_b": "Un hat-trick",
+   "e": "Marquer trois buts dans un match s'appelle un hat-trick, expression venue du cricket."
+  },
+  "apres": {
+   "rep_a": "Un clean sheet",
+   "rep_b": "Un triplé",
+   "e": "On dit aussi un hat-trick, une expression anglaise venue du cricket."
+  },
+  "question": "Au football, comment appelle-t-on le fait de marquer trois buts dans un même match ?",
+  "reponses": [
+   "Un clean sheet",
+   "Un triplé",
+   "Un grand chelem",
+   "Un doublé"
+  ],
+  "correcte": 2,
+  "explication": "On dit aussi un hat-trick, une expression anglaise venue du cricket.",
+  "active": true
+ },
+ {
+  "id": 18853,
+  "sujet": "cycle4/sports_mecaniques",
+  "raison": "Vérifié : Ogier a décroché son neuvième titre au rallye d'Arabie saoudite fin novembre 2025.",
+  "source": "https://www.wrc.com/en/news/ogier-crowned-nine-time-wrc-champion-as-neuville-wins-saudi-arabia-finale",
+  "avant": {
+   "q": "Quel pilote français fut neuf fois champion du monde des rallyes ?",
+   "e": "Sébastien Loeb a remporté neuf titres mondiaux consécutifs en rallye."
+  },
+  "apres": {
+   "q": "Quel pilote français a été champion du monde des rallyes neuf fois de suite, de 2004 à 2012 ?",
+   "e": "Sébastien Ogier a aussi neuf titres mondiaux, mais pas à la suite."
+  },
+  "question": "Quel pilote français a été champion du monde des rallyes neuf fois de suite, de 2004 à 2012 ?",
+  "reponses": [
+   "Sébastien Ogier",
+   "Didier Auriol",
+   "Sébastien Loeb",
+   "Bernard Darniche"
+  ],
+  "correcte": 3,
+  "explication": "Sébastien Ogier a aussi neuf titres mondiaux, mais pas à la suite.",
+  "active": true
+ },
+ {
+  "id": 18992,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Catherine Laborde, proposée, a elle aussi présenté la météo de TF1 pendant 28 ans (1988-2017).",
+  "source": "",
+  "avant": {
+   "rep_c": "Catherine Laborde",
+   "q": "Quelle présentatrice météo est devenue une figure familière de TF1 pendant de longues années ?"
+  },
+  "apres": {
+   "rep_c": "Anaïs Baydemir",
+   "q": "Quelle présentatrice météo a été une figure familière de TF1 pendant de longues années ?"
+  },
+  "question": "Quelle présentatrice météo a été une figure familière de TF1 pendant de longues années ?",
+  "reponses": [
+   "Évelyne Dhéliat",
+   "Chloé Nabédian",
+   "Anaïs Baydemir",
+   "Fabienne Amiach"
+  ],
+  "correcte": 1,
+  "explication": "Évelyne Dhéliat est une présentatrice météo emblématique de TF1.",
+  "active": true
+ },
+ {
+  "id": 19044,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "« The Grand Tour », proposé, a aussi été animé par Clarkson, Hammond et May (2016-2024).",
+  "source": "",
+  "avant": {
+   "q": "Quelle émission britannique automobile culte a été animée par Jeremy Clarkson, Richard Hammond et James May ?",
+   "e": "Top Gear est l'émission automobile de la BBC avec ce trio célèbre."
+  },
+  "apres": {
+   "q": "Quelle émission automobile de la BBC a été animée par Jeremy Clarkson, Richard Hammond et James May ?",
+   "e": "Après « Top Gear », le trio a animé « The Grand Tour » sur Prime Video."
+  },
+  "question": "Quelle émission automobile de la BBC a été animée par Jeremy Clarkson, Richard Hammond et James May ?",
+  "reponses": [
+   "Wheeler Dealers",
+   "Top Gear",
+   "The Grand Tour",
+   "Fifth Gear"
+  ],
+  "correcte": 2,
+  "explication": "Après « Top Gear », le trio a animé « The Grand Tour » sur Prime Video.",
+  "active": true
+ },
+ {
+  "id": 19113,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Vérifié : le duo Brogniart-Beaugrand présente l'émission depuis 2016.",
+  "source": "https://www.ozap.com/actu/-ninja-warrior-denis-brogniart-et-christophe-beaugrand-a-la-tete-du-nouveau-jeu-de-tf1/490571",
+  "avant": {
+   "rep_d": "Christophe Beaugrand",
+   "e": "Denis Brogniart présente « Ninja Warrior » sur TF1."
+  },
+  "apres": {
+   "rep_d": "Arthur",
+   "e": "Denis Brogniart a présenté « Ninja Warrior » dès 2016, avec Christophe Beaugrand."
+  },
+  "question": "Quel présentateur français est associé au jeu d'aventure « Ninja Warrior » sur TF1 ?",
+  "reponses": [
+   "Cyril Hanouna",
+   "Denis Brogniart",
+   "Nagui",
+   "Arthur"
+  ],
+  "correcte": 2,
+  "explication": "Denis Brogniart a présenté « Ninja Warrior » dès 2016, avec Christophe Beaugrand.",
+  "active": true
+ },
+ {
+  "id": 19420,
+  "sujet": "cycle4/villes_monuments",
+  "raison": "Le fort d'Agra s'appelle aussi Fort Rouge ; celui de Delhi est à Old Delhi.",
+  "source": "https://en.wikipedia.org/wiki/Agra_Fort",
+  "avant": {
+   "q": "La forteresse rouge, le Fort Rouge (Red Fort), se trouve dans quelle ville indienne ?",
+   "rep_c": "Agra",
+   "rep_d": "New Delhi",
+   "e": "Le Fort Rouge, en grès rouge, se dresse à Delhi."
+  },
+  "apres": {
+   "q": "Le Fort Rouge (Red Fort) se trouve dans quelle ville indienne ?",
+   "rep_c": "Bombay",
+   "rep_d": "Delhi",
+   "e": "Le Fort Rouge, en grès rouge, se dresse dans la vieille ville de Delhi."
+  },
+  "question": "Le Fort Rouge (Red Fort) se trouve dans quelle ville indienne ?",
+  "reponses": [
+   "Jaipur",
+   "Lucknow",
+   "Bombay",
+   "Delhi"
+  ],
+  "correcte": 4,
+  "explication": "Le Fort Rouge, en grès rouge, se dresse dans la vieille ville de Delhi.",
+  "active": true
+ },
+ {
+  "id": 19443,
+  "sujet": "cycle4/villes_monuments",
+  "raison": "Parme a aussi un baptistère octogonal place du Duomo.",
+  "source": "",
+  "avant": {
+   "q": "Dans quelle ville se trouve l'ensemble religieux de la place du Duomo avec baptistère octogonal ?",
+   "rep_a": "Parme"
+  },
+  "apres": {
+   "q": "Dans quelle ville la cathédrale fait-elle face à un baptistère octogonal, à côté du campanile de Giotto ?",
+   "rep_a": "Venise"
+  },
+  "question": "Dans quelle ville la cathédrale fait-elle face à un baptistère octogonal, à côté du campanile de Giotto ?",
+  "reponses": [
+   "Venise",
+   "Pise",
+   "Sienne",
+   "Florence"
+  ],
+  "correcte": 4,
+  "explication": "Le baptistère octogonal fait face à la cathédrale de Florence.",
+  "active": true
+ },
+ {
+  "id": 19446,
+  "sujet": "cycle4/xxe_siecle",
+  "raison": "Les guerres de Slovénie (1991) et de Croatie (1991-1995) conviennent aussi.",
+  "source": "",
+  "avant": {
+   "q": "Quel conflit du début des années 1990 accompagne l'éclatement de la Yougoslavie ?"
+  },
+  "apres": {
+   "q": "Quel conflit de l'ex-Yougoslavie (1992-1995) est marqué par le siège de Sarajevo ?"
+  },
+  "question": "Quel conflit de l'ex-Yougoslavie (1992-1995) est marqué par le siège de Sarajevo ?",
+  "reponses": [
+   "La guerre de Slovénie",
+   "La guerre de Croatie",
+   "La guerre du Kosovo",
+   "La guerre de Bosnie"
+  ],
+  "correcte": 4,
+  "explication": "La guerre de Bosnie (1992-1995) est l'un des conflits les plus meurtriers de l'ex-Yougoslavie.",
+  "active": true
+ },
+ {
+  "id": 19466,
+  "sujet": "cycle4/xxe_siecle",
+  "raison": "Bush et Gorbatchev se rencontrent à Malte en décembre 1989, sommet symbole de la fin de la guerre froide.",
+  "source": "",
+  "avant": {
+   "q": "Quel président américain rencontre Gorbatchev et symbolise la fin de la guerre froide ?",
+   "e": "Ronald Reagan tient plusieurs sommets avec Gorbatchev dans les années 1980."
+  },
+  "apres": {
+   "q": "Quel président américain signe avec Gorbatchev, en 1987, un traité sur les missiles nucléaires ?",
+   "e": "Reagan et Gorbatchev signent ce traité à Washington le 8 décembre 1987."
+  },
+  "question": "Quel président américain signe avec Gorbatchev, en 1987, un traité sur les missiles nucléaires ?",
+  "reponses": [
+   "Jimmy Carter",
+   "Ronald Reagan",
+   "George H. W. Bush",
+   "Gerald Ford"
+  ],
+  "correcte": 2,
+  "explication": "Reagan et Gorbatchev signent ce traité à Washington le 8 décembre 1987.",
+  "active": true
+ },
+ {
+  "id": 19523,
+  "sujet": "cycle4/xxe_siecle",
+  "raison": "Les Rolling Stones et The Who conviennent aussi.",
+  "source": "",
+  "avant": {
+   "q": "Quel groupe de musique britannique connaît un succès mondial dans les années 1960 ?"
+  },
+  "apres": {
+   "q": "Quel groupe de Liverpool connaît un succès mondial dans les années 1960 ?"
+  },
+  "question": "Quel groupe de Liverpool connaît un succès mondial dans les années 1960 ?",
+  "reponses": [
+   "Les Rolling Stones",
+   "Les Beatles",
+   "Led Zeppelin",
+   "The Who"
+  ],
+  "correcte": 2,
+  "explication": "Les Beatles marquent la musique populaire mondiale durant les années 1960.",
+  "active": true
+ },
+ {
+  "id": 19590,
+  "sujet": "cycle4/skyrim",
+  "raison": "Un dragon tué laisse aussi écailles et os, qui servent à forger des armures.",
+  "source": "",
+  "avant": {
+   "q": "Que gagne le joueur en tuant un dragon ?"
+  },
+  "apres": {
+   "q": "Qu'absorbe le héros après avoir tué un dragon ?"
+  },
+  "question": "Qu'absorbe le héros après avoir tué un dragon ?",
+  "reponses": [
+   "Ses écailles (qui servent à fabriquer une armure)",
+   "Son sang (qui sert à forger des armes)",
+   "Son cœur (qui sert à créer des potions)",
+   "Son âme (qui sert à débloquer des mots de pouvoir)"
+  ],
+  "correcte": 4,
+  "explication": null,
+  "active": true
+ },
+ {
+  "id": 19610,
+  "sujet": "cycle4/skyrim",
+  "raison": "Ulfric dit lui-même que son cri a jeté Torygg à terre et que son épée l'a tué.",
+  "source": "https://en.uesp.net/wiki/Skyrim:Ulfric",
+  "avant": {
+   "q": "Comment Ulfric Sombrage a-t-il tué le haut-roi Torygg ?",
+   "rep_c": "Avec une épée ancienne nordique"
+  },
+  "apres": {
+   "q": "Comment Ulfric Sombrage a-t-il jeté à terre le haut-roi Torygg lors de leur duel ?",
+   "rep_c": "Avec une ancienne épée nordique"
+  },
+  "question": "Comment Ulfric Sombrage a-t-il jeté à terre le haut-roi Torygg lors de leur duel ?",
+  "reponses": [
+   "Avec un poignard empoisonné",
+   "Avec le Thu'um (un cri)",
+   "Avec une ancienne épée nordique",
+   "D'une flèche en plein cœur"
+  ],
+  "correcte": 2,
+  "explication": null,
+  "active": true
+ },
+ {
+  "id": 20999,
+  "sujet": "cycle4/ephemeride",
+  "raison": "Élections en 2018 et aussi le 24 juin 2023 : deux bonnes réponses.",
+  "source": "",
+  "avant": {
+   "rep_b": "2023"
+  },
+  "apres": {
+   "rep_b": "2021"
+  },
+  "question": "En quelle année ? « des élections présidentielles et législatives sont organisées au Sierra Leone. »",
+  "reponses": [
+   "2017",
+   "2021",
+   "2016",
+   "2018"
+  ],
+  "correcte": 4,
+  "explication": "des élections présidentielles et législatives sont organisées au Sierra Leone. — 2018 (le 7/3).",
+  "active": true
+ },
+ {
+  "id": 21509,
+  "sujet": "cycle4/world_of_warcraft",
+  "raison": "Sylvanas ne dirige plus les Réprouvés : c'est le Conseil désolé, dont fait partie l'apothicaire Faranell, proposé comme faux. La Fossoyeuse est inhabitable.",
+  "source": "https://warcraft.wiki.gg/wiki/Forsaken",
+  "avant": {
+   "q": "Qui règne sur les Réprouvés depuis la Fossoyeuse ?",
+   "e": "L’ancienne générale elfe, devenue banshee, a libéré les morts-vivants de l’emprise du Roi-liche."
+  },
+  "apres": {
+   "q": "À l’époque de Classic, qui règne sur les Réprouvés depuis Fossoyeuse ?",
+   "e": "L’ancienne générale elfe, devenue banshee, a rassemblé les morts-vivants qui avaient échappé à l’emprise du Roi-liche."
+  },
+  "question": "À l’époque de Classic, qui règne sur les Réprouvés depuis Fossoyeuse ?",
+  "reponses": [
+   "L’apothicaire Faranell",
+   "Sylvanas Coursevent",
+   "Varimathras",
+   "Nathanos le Flétrisseur"
+  ],
+  "correcte": 2,
+  "explication": "L’ancienne générale elfe, devenue banshee, a rassemblé les morts-vivants qui avaient échappé à l’emprise du Roi-liche.",
+  "active": true
+ },
+ {
+  "id": 21547,
+  "sujet": "cycle4/world_of_warcraft",
+  "raison": "Vol'jin est mort dans Legion ; Rokhan, proposé comme faux, est le chef actuel des Sombrelances.",
+  "source": "https://warcraft.wiki.gg/wiki/Darkspear_tribe",
+  "avant": {
+   "q": "Qui dirige les trolls sombrelances au sein de la Horde ?",
+   "e": "Vol’jin a succédé à son père Sen’jin, tué par des murlocs, et installé sa tribu en Durotar."
+  },
+  "apres": {
+   "q": "À l’époque de Classic, qui dirige les trolls sombrelances au sein de la Horde ?",
+   "e": "Vol’jin a succédé à son père Sen’jin, tué par des murlocs, et a installé sa tribu en Durotar."
+  },
+  "question": "À l’époque de Classic, qui dirige les trolls sombrelances au sein de la Horde ?",
+  "reponses": [
+   "Rokhan",
+   "Sen’jin",
+   "Vol’jin",
+   "Zul’jin"
+  ],
+  "correcte": 3,
+  "explication": "Vol’jin a succédé à son père Sen’jin, tué par des murlocs, et a installé sa tribu en Durotar.",
+  "active": true
+ },
+ {
+  "id": 23242,
+  "sujet": "cycle4/kaamelott",
+  "raison": "Le jeu du Pélican existe bien dans la série (« Perceval fait raitournelle »).",
+  "source": "https://www.thetvdb.com/series/kaamelott/allseasons/official",
+  "avant": {
+   "rep_d": "Le Pélican",
+   "q": "À quel jeu absurde inventé par Perceval et Karadoc joue-t-on dans la taverne ?",
+   "e": "Le Sloubi est un jeu aux règles incompréhensibles, comme le décompte « un sloubi, deux sloubi… »."
+  },
+  "apres": {
+   "rep_d": "Le Jeu de l'oie",
+   "q": "Quel jeu du pays de Galles, aux règles incompréhensibles, Perceval présente-t-il à la taverne ?",
+   "e": "Dans l'épisode « Perceval chante Sloubi », il faut compter à voix haute : « Sloubi 1, Sloubi 2… »."
+  },
+  "question": "Quel jeu du pays de Galles, aux règles incompréhensibles, Perceval présente-t-il à la taverne ?",
+  "reponses": [
+   "Le Sloubi",
+   "La Marelle royale",
+   "Le Tarot breton",
+   "Le Jeu de l'oie"
+  ],
+  "correcte": 1,
+  "explication": "Dans l'épisode « Perceval chante Sloubi », il faut compter à voix haute : « Sloubi 1, Sloubi 2… ».",
+  "active": true
+ },
+ {
+  "id": 13917,
+  "sujet": "cycle4/football",
+  "raison": "Le PSG a gagné en 2025, puis en 2026 contre Arsenal aux tirs au but ; il est proposé comme faux.",
+  "source": "https://fr.euronews.com/my-europe/2026/05/30/paris-saint-germain-remporte-la-ligue-des-champions-aux-tirs-au-but-contre-arsenal",
+  "avant": {
+   "q": "Quel club français est le seul à avoir remporté la Ligue des champions, en 1993 ?",
+   "e": "L'Olympique de Marseille est le seul club français vainqueur de la Ligue des champions, en 1993."
+  },
+  "apres": {
+   "q": "Quel club français a été le premier à remporter la Ligue des champions, en 1993 ?",
+   "e": "L'OM a gagné en 1993, bien avant le Paris Saint-Germain (2025 et 2026)."
+  },
+  "question": "Quel club français a été le premier à remporter la Ligue des champions, en 1993 ?",
+  "reponses": [
+   "Paris Saint-Germain",
+   "AS Monaco",
+   "Olympique de Marseille",
+   "Olympique Lyonnais"
+  ],
+  "correcte": 3,
+  "explication": "L'OM a gagné en 1993, bien avant le Paris Saint-Germain (2025 et 2026).",
+  "active": true
+ },
+ {
+  "id": 18989,
+  "sujet": "cycle4/tele_celebrites",
+  "raison": "Vérifié : Nagui jusqu'en 2021, Boccolini, Jarry, puis Féraud depuis septembre 2024. Féraud est aujourd'hui la bonne réponse.",
+  "source": "https://www.ozap.com/actu/cyril-feraud-arrete-slam-sur-france-3-pour-reprendre-tout-le-monde-veut-prendre-sa-place-sur-france-2/643669",
+  "avant": {
+   "q": "Quel présentateur anime « Tout le monde veut prendre sa place » sur France 2 ?",
+   "e": "Nagui anime « Tout le monde veut prendre sa place »."
+  },
+  "apres": {
+   "q": "Quel animateur a présenté « Tout le monde veut prendre sa place » de 2006 à 2021 ?",
+   "e": "Après Nagui, Laurence Boccolini, Jarry puis Cyril Féraud ont présenté ce jeu."
+  },
+  "question": "Quel animateur a présenté « Tout le monde veut prendre sa place » de 2006 à 2021 ?",
+  "reponses": [
+   "Nagui",
+   "Cyril Féraud",
+   "Laurence Boccolini",
+   "Jean-Luc Reichmann"
+  ],
+  "correcte": 1,
+  "explication": "Après Nagui, Laurence Boccolini, Jarry puis Cyril Féraud ont présenté ce jeu.",
+  "active": true
+ },
+ {
+  "id": 19414,
+  "sujet": "cycle4/villes_monuments",
+  "raison": "La Sagrada Família a dépassé Ulm fin 2025 et atteint 172,5 m en février 2026 ; et Ulm n'est pas une cathédrale.",
+  "source": "https://fr.aleteia.org/2026/02/22/elle-est-desormais-leglise-la-plus-haute-au-monde/",
+  "avant": {
+   "q": "La cathédrale gothique la plus haute du monde par sa flèche unique se trouve dans quelle ville allemande ?",
+   "e": "La cathédrale d'Ulm possède la plus haute flèche d'église du monde."
+  },
+  "apres": {
+   "q": "Quelle ville allemande possède l'église qui fut la plus haute du monde de 1890 à 2025 ?",
+   "e": "L'église d'Ulm (161,5 m) a été dépassée par la Sagrada Família de Barcelone fin 2025."
+  },
+  "question": "Quelle ville allemande possède l'église qui fut la plus haute du monde de 1890 à 2025 ?",
+  "reponses": [
+   "Fribourg",
+   "Ulm",
+   "Ratisbonne",
+   "Cologne"
+  ],
+  "correcte": 2,
+  "explication": "L'église d'Ulm (161,5 m) a été dépassée par la Sagrada Família de Barcelone fin 2025.",
+  "active": true
+ }
+]

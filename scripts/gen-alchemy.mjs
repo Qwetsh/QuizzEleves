@@ -246,7 +246,7 @@ built.forEach((b) => {
   const icon = b.rarity === 'legendaire' ? LEGENDARY_ICON : flavor.icon;
   const { effects, descParts, descPartsEn } = assembleEffects(actions, rollTable);
   effCounts.push((effects[0].do?.length || 0) + (effects[0].table ? 1 : 0));
-  const desc = `Potion ${b.rarity}. ${descParts.slice(0, 5).join(', ') || 'effet mineur'}.`;
+  const desc = `Potion ${b.rarity === 'legendaire' ? 'légendaire' : b.rarity}. ${descParts.slice(0, 5).join(', ') || 'effet mineur'}.`;
   const desc_en = `${RARITY_EN[b.rarity] || 'Common'} potion. ${descPartsEn.slice(0, 5).join(', ') || 'minor effect'}.`;
   // Visuel : fiole choisie par l'effet DOMINANT (art du distributeur) + index
   // déterministe (hash de la combinaison) → variété stable et cohérente.
