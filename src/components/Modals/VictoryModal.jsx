@@ -6,6 +6,7 @@ import { soundVictory } from '../../logic/sounds';
 import TeamAvatar from '../TeamAvatar';
 import ModalOverlay from './ModalOverlay';
 import { OFFLINE } from '../../logic/offline';
+import { finalRanking, winnerIndex } from '../../logic/finalRanking';
 
 const analyseUrl = () => `${window.location.origin}${import.meta.env.BASE_URL || '/'}?analyse`;
 
@@ -16,10 +17,11 @@ export default function VictoryModal() {
   const finished = useGameStore((s) => s.finished);
   const teams = useGameStore((s) => s.teams);
   const currentTeam = useGameStore((s) => s.currentTeam);
+  const board = useGameStore((s) => s.board);
   const reset = useGameStore((s) => s.reset);
 
   const [dismissed, setDismissed] = useState(false);
-  const winner = teams[currentTeam];
+  const winner = teams[winnerIndex({ teams, currentTeam, board })];
 
   useEffect(() => {
     if (finished && !dismissed) soundVictory();
@@ -36,9 +38,7 @@ export default function VictoryModal() {
     }));
   }, []);
 
-  const sorted = isOpen
-    ? [...teams].sort((a, b) => (b.correct - a.correct) || (b.money - a.money))
-    : [];
+  const sorted = isOpen ? finalRanking({ teams, currentTeam, board }) : [];
 
   return (
     <AnimatePresence>
