@@ -26,7 +26,6 @@ const isOne = (n, lang) => typeof n === 'number' && (EN(lang) ? n === 1 : Math.a
 const word = (n, lang, fr1, frN, en1, enN) => (EN(lang) ? (isOne(n, lang) ? en1 : enN) : (isOne(n, lang) ? fr1 : frN));
 const spaceW = (n, lang) => word(n, lang, 'case', 'cases', 'space', 'spaces');
 const coinW = (n, lang) => word(n, lang, 'pièce', 'pièces', 'coin', 'coins');
-const setbackW = (n, lang) => word(n, lang, 'recul', 'reculs', 'setback', 'setbacks');
 const turnW = (n, lang) => word(n, lang, 'tour', 'tours', 'turn', 'turns');
 const wrongAnsW = (n, lang) => word(n, lang, 'mauvaise réponse', 'mauvaises réponses', 'wrong answer', 'wrong answers');
 
@@ -179,7 +178,7 @@ export function describeAction(a, lang = getLang()) {
     case 'hackApp': return en ? `hacks the app: ${who} lose ${amountLabel(a.turns ?? 1, lang)} ${turnW(a.turns ?? 1, lang)}` : `pirate l'app : ${who} perd ${amountLabel(a.turns ?? 1, lang)} ${turnW(a.turns ?? 1, lang)}`;
     case 'loseItem': return en ? `makes ${who} lose an item${a.fallbackGold ? ` (or −${amountLabel(a.fallbackGold, lang)} gold)` : ''}` : `fait perdre un objet à ${who}${a.fallbackGold ? ` (ou −${amountLabel(a.fallbackGold, lang)} or)` : ''}`;
     case 'hideWrong': return en ? `removes ${amountLabel(a.n ?? 1, lang)} ${wrongAnsW(a.n ?? 1, lang)}` : `élimine ${amountLabel(a.n ?? 1, lang)} ${wrongAnsW(a.n ?? 1, lang)}`;
-    case 'shieldNext': return en ? `shield (cancels ${amountLabel(a.n ?? 1, lang)} ${setbackW(a.n ?? 1, lang)})` : `bouclier (annule ${amountLabel(a.n ?? 1, lang)} ${setbackW(a.n ?? 1, lang)})`;
+    case 'shieldNext': return en ? `shield (cancels ${amountLabel(a.n ?? 1, lang)} ${spaceW(a.n ?? 1, lang)} of setback)` : `bouclier (annule ${amountLabel(a.n ?? 1, lang)} ${spaceW(a.n ?? 1, lang)} de recul)`;
     case 'fumigene': return en
       ? `smoke bomb${a.turns ? ` for ${amountLabel(a.turns, lang)} ${turnW(a.turns, lang)}` : ''}`
       : `fumigène${a.turns ? ` pendant ${amountLabel(a.turns, lang)} ${turnW(a.turns, lang)}` : ''}`;
@@ -262,7 +261,7 @@ function describeLegacy(fx, lang) {
     case 'gainMoneyAll': txt = en ? `${v} ${coinW(fx.value, lang)} for all teams` : `${v} pièces pour toutes les équipes`; break;
     case 'moveForward': txt = en ? `move forward ${v} ${spaceW(fx.value, lang)}` : `avance de ${v} ${spaceW(fx.value, lang)}`; break;
     case 'extraTime': txt = en ? `+${v}s on the next question` : `+${v}s à la prochaine question`; break;
-    case 'shieldNext': txt = en ? `cancels ${v} ${setbackW(fx.value, lang)}` : `annule ${v} ${setbackW(fx.value, lang)}`; break;
+    case 'shieldNext': txt = en ? `cancels ${v} ${spaceW(fx.value, lang)} of setback` : `annule ${v} ${spaceW(fx.value, lang)} de recul`; break;
     case 'gainCharge': txt = en ? 'recharge a power' : `recharge un pouvoir`; break;
     case 'fumigene': txt = en ? 'cancels the next offensive power against you' : `annule le prochain pouvoir offensif subi`; break;
     default: txt = fx.type || '';

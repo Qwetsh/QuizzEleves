@@ -195,7 +195,7 @@ export function describeAction(a) {
     case 'loot': return `loot un objet${a.category ? ` (${a.category})` : ''}`;
     case 'buff': { const b = a.buff || {}; return `effet ${b.turns ?? 3} tours : ${BUFF_TYPES.find((t) => t.k === b.type)?.label || b.type}`; }
     case 'hideWrong': return `éliminer ${amountLabel(a.n)} mauvaise réponse(s)`;
-    case 'shieldNext': return 'bouclier (annule 1 recul)';
+    case 'shieldNext': return `bouclier (annule ${amountLabel(a.n ?? 1)} case(s) de recul)`;
     case 'fumigene': return `fumigène${a.turns ? ` (${amountLabel(a.turns)} tours)` : ''}`;
     case 'extraTime': return `+${amountLabel(a.n)}s à la prochaine question`;
     case 'stealTime': return `voler ${amountLabel(a.n)}s à ${who} (cumulé vers moi)`;
@@ -628,7 +628,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
       )}
 
       {(a.action === 'hideWrong') && (<><W>élimine</W><AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit=" rép." /><W>mauvaise(s) réponse(s)</W></>)}
-      {(a.action === 'shieldNext') && (<><W>annule</W><AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit=" recul(s)" /><W>recul(s)</W></>)}
+      {(a.action === 'shieldNext') && (<><W>annule</W><AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit=" case(s)" /><W>case(s) de recul</W></>)}
       {(a.action === 'extraTime') && (<><AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit=" s" /><W>s à la prochaine question</W></>)}
       {(a.action === 'stealTime') && (<><W>je vole</W><AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit=" s" /><W>s à</W><TargetSelect value={a.target || 'target'} onChange={(v) => upd({ target: v })} opts={targetOpts} /><W>(cumulé pour ma prochaine question)</W></>)}
       {a.action === 'startMinigame' && (() => {

@@ -100,7 +100,7 @@ export function getTeamEffects(team, lang = getLang()) {
     const n = team.itemShield;
     push({ key: 'shield', tone: 'buff', icon: '\u{1F6E1}️', n: n > 1 ? n : null, color: '#3b6cb3', link: { type: 'term', key: 'bouclierBois' },
       name: L(lang, 'Bouclier', 'Shield'),
-      desc: L(lang, `Bouclier : annule ${n} recul${plural(n, lang, 's', 's')}`, `Shield: cancels ${n} setback${plural(n, lang, 's', 's')}`) });
+      desc: L(lang, `Bouclier : annule ${n} case${plural(n, lang, 's', 's')} de recul`, `Shield: cancels ${n} space${plural(n, lang, 's', 's')} of setback`) });
   }
   if (team.itemFumigene) {
     const t = team.itemFumigeneTurns || 0;

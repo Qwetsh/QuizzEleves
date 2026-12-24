@@ -106,7 +106,7 @@ export default {
   'game.turnMarker': { fr: 'tour', en: 'turn' },
   'game.timerHalf': { fr: 'Timer /2', en: 'Timer /2' },
   'game.doubleQuestion': { fr: 'Double question', en: 'Double question' },
-  'game.shieldBlocks': { fr: 'Bouclier : annule {n}', en: 'Shield: blocks {n}' },
+  'game.shieldBlocks': { fr: 'Bouclier : recul réduit de {n}', en: 'Shield: setback reduced by {n}' },
   'game.smokeNextOff': { fr: 'Fumigène : prochain pouvoir offensif annulé', en: 'Smoke: next offensive power cancelled' },
   'game.smokeNextOffTurns': { fr: 'Fumigène : prochain pouvoir offensif annulé ({turns})', en: 'Smoke: next offensive power cancelled ({turns})' },
   'game.powersBlocked': { fr: 'Pouvoirs bloqués ({n})', en: 'Powers blocked ({n})' },
