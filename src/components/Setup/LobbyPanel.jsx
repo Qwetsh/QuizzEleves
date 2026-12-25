@@ -41,7 +41,7 @@ function CopyUrl({ url }) {
   return (
     <button type="button" className={`lobby90-url lobby90-url--btn ${copied ? 'is-copied' : ''}`}
       onClick={copy} title="Cliquer pour copier le lien">
-      {copied ? '✓ LIEN COPIÉ !' : <>{url} <span aria-hidden="true">📋</span></>}
+      {copied ? 'Lien copié' : url}
     </button>
   );
 }
@@ -119,11 +119,10 @@ export default function LobbyPanel({ getPerimeter = null }) {
           <TitleBar />
           <div className="lobby90-body">
             <div className="lobby90-offline">
-              &gt; {T('setup.lobbyIntro')}<br />
-              &gt; STATUT : <b>HORS LIGNE</b>_
+              {T('setup.lobbyIntro')}
             </div>
             <div>
-              <button className="lobby90-btn" onClick={openLobby} disabled={busy}>{busy ? '…' : `► ${T('setup.lobbyOpen')}`}</button>
+              <button className="lobby90-btn" onClick={openLobby} disabled={busy}>{busy ? '…' : T('setup.lobbyOpen')}</button>
             </div>
             {err && <div className="lobby90-err">! {err}</div>}
           </div>
@@ -145,16 +144,14 @@ export default function LobbyPanel({ getPerimeter = null }) {
               <span className="lobby90-qrframe">
                 <QRCodeSVG value={url} size={150} level="M" />
               </span>
-              <div className="lobby90-scanlabel">SCANNE-MOI</div>
+              <div className="lobby90-scanlabel">Scanne-moi</div>
             </div>
             <div className="lobby90-crt-side">
               <div className="lobby90-lines">
-                &gt; SCANNE LE CODE<br />
-                &gt; POUR <b>REJOINDRE</b><br />
-                &gt; LA PARTIE
+                Scanne le code avec ton téléphone pour <b>rejoindre la partie</b>.
               </div>
               <div>
-                <div className="lobby90-codelabel">CODE DE SESSION</div>
+                <div className="lobby90-codelabel">Code de la partie</div>
                 <div className="lobby90-led">
                   {sessionCode.split('').map((ch, i) => <span key={i}>{ch}</span>)}
                 </div>
@@ -166,7 +163,7 @@ export default function LobbyPanel({ getPerimeter = null }) {
           {/* Liste terminal des équipes connectées */}
           <div className="lobby90-list">
             <div className="lobby90-list-h">
-              CONNECTÉS ─ {teamsLive.length} {T.plural('setup.teamCount', teamsLive.length)}
+              Connectés : {teamsLive.length} {T.plural('setup.teamCount', teamsLive.length)}
             </div>
             {teamsLive.length === 0 ? (
               <div className="lobby90-waiting">{T('setup.lobbyWaiting')}</div>
@@ -191,7 +188,7 @@ export default function LobbyPanel({ getPerimeter = null }) {
           </div>
 
           <button className="lobby90-start" onClick={start} disabled={!canStart}>
-            ▶▶ {T('setup.lobbyStart', { n: teamsLive.length })}
+            {T('setup.lobbyStart', { n: teamsLive.length })}
           </button>
 
           {devOn() && (

@@ -261,7 +261,7 @@ export default function NordlysWarp({ active, speed = 1, getTiles, onReady, cass
         fontFamily: "'VT323', monospace", fontSize: 20, letterSpacing: 3, color: '#5EE0A0',
         textShadow: '0 0 10px rgba(94,224,160,.6)', display: 'none',
         animation: 'nlw-hint 1.8s ease-in-out infinite',
-      }}>GLISSE-MOI DANS LE CURIOSCOPE →</div>
+      }}>GLISSE-MOI DANS LE CURIOSCOPE ↓</div>
     </div>
   );
 }

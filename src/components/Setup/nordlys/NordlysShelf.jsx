@@ -327,7 +327,7 @@ export default function NordlysShelf({ unlocked }) {
           {hint && (
             <div style={{ textAlign: 'center', paddingBottom: 8, fontFamily: FONT_MONO, fontSize: 14,
               letterSpacing: 1.5, color: '#5EE0A0', textShadow: '0 0 8px rgba(94,224,160,.5)' }}>
-              GLISSE-MOI DANS LE CURIOSCOPE →
+              GLISSE-MOI DANS LE CURIOSCOPE ↓
             </div>
           )}
         </div>

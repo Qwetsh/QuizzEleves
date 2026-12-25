@@ -445,6 +445,22 @@ export function soundClick() {
   playTone(800, 0.05, 'square', 0.1);
 }
 
+// Cassette qui s'enclenche dans le Curioscope : le poids qui tombe, puis le loquet.
+export function soundCassetteIn() {
+  playTone(105, 0.12, 'triangle', 0.45);
+  playNoise(0.05, 0.22, { type: 'lowpass', freq: 1400, q: 0.8 });
+  setTimeout(() => {
+    playTone(210, 0.07, 'triangle', 0.26);
+    playNoise(0.03, 0.16, { type: 'bandpass', freq: 2300, q: 1.2 });
+  }, 165);
+}
+
+// Cassette éjectée : le ressort du loquet, plus clair et plus court.
+export function soundCassetteOut() {
+  playTone(310, 0.07, 'triangle', 0.2);
+  playNoise(0.035, 0.14, { type: 'bandpass', freq: 1900, q: 1.1 });
+}
+
 // Pouvoir SABLIER (sabotage du temps de la cible) : un tic-tac d'horloge régulier
 // qui se DÉRÈGLE — l'engrenage s'emballe, le ressort se détend (glissando grave),
 // puis le mécanisme se bloque (clunk). Accompagne la cinématique <PowerCinematic>.
