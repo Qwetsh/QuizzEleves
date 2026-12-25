@@ -80,20 +80,25 @@ async function envoie(demande) {
   });
 }
 
-// Planches découpées, gardées le temps de l'écran.
+// Planches découpées, gardées le temps de l'écran. Chacune pèse une dizaine de Mo une
+// fois dépliée : passé la limite, la plus anciennement demandée est oubliée (un héros
+// affiché garde les siennes).
 const decoupees = new Map();
+let limite = 40;
+export const limitePlanches = (n) => { limite = n; };
 function planche(cle, demande) {
-  if (!decoupees.has(cle)) {
+  if (decoupees.has(cle)) { const p = decoupees.get(cle); decoupees.delete(cle); decoupees.set(cle, p); } else {
     const p = envoie(demande);
     p.then((t) => { p.images = t; }, () => decoupees.delete(cle));
     decoupees.set(cle, p);
+    if (decoupees.size > limite) decoupees.delete(decoupees.keys().next().value);
   }
   return decoupees.get(cle);
 }
 export const oublie = () => decoupees.clear();
 
 export const idHeros = (team, index) => (characterById(team?.character) || characterById(defaultCharacterFor(index))).id;
-export const plancheHeros = (id, couleur) => planche(`${id}|${couleur}`, { url: HEROS[id], pochoir: HEROS[`${id}-echarpe`], cotes: 5, n: REPOS + JOIE, couleur });
+export const plancheHeros = (id, couleur, taille = 1) => planche(`${id}|${couleur}|${taille}`, { url: HEROS[id], pochoir: HEROS[`${id}-echarpe`], cotes: 5, n: REPOS + JOIE, couleur, taille });
 export const plancheObjet = (k) => planche(k, { url: IMG[`objet-${k}`], cotes: 6, n: TOUR });
 
 // Le menu l'appelle dès qu'une cassette est posée : tout est là après le zoom.

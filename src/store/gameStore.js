@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { couleursLobby, fichesVives, nomsLobby } from '../logic/lobbyTeams.js';
 import { TEAM_COLORS, TEAM_DEFAULTS, TEAM_DEFAULT_EMOJIS, TEAM_BLAZON_GLYPHS } from '../data/teamPresets.js';
 import { defaultCharacterFor } from '../data/characters.js';
 import { EVENTS } from '../data/events.js';
@@ -102,13 +103,12 @@ function resolveStarterGold(cfg) {
 // Dé-doublonne les noms (suffixe), assigne couleur/blason par défaut si absent,
 // et CONSERVE le `token` (lien interne équipe↔téléphone, jamais publié).
 export function buildLobbySetupTeams(rows) {
-  const counts = {};
-  return (rows || []).filter((r) => !r.removed).map((r, i) => {
-    let name = (r.name || '').trim() || `Équipe ${i + 1}`;
-    if (counts[name]) { counts[name] += 1; name = `${name} ${counts[name]}`; } else counts[name] = 1;
+  // Mêmes calculs que la salle d'attente : le plateau garde les noms et couleurs vus là-bas.
+  const vives = fichesVives(rows), noms = nomsLobby(vives), couleurs = couleursLobby(vives);
+  return vives.map((r, i) => {
     return {
-      name,
-      color: r.color || TEAM_COLORS[i % TEAM_COLORS.length],
+      name: noms[i],
+      color: couleurs[i],
       emoji: r.emoji || TEAM_DEFAULT_EMOJIS[i] || '\u{1F3B2}',
       character: r.character || defaultCharacterFor(i),
       blazonGlyph: TEAM_BLAZON_GLYPHS[i] || 'lion',
@@ -374,7 +374,7 @@ export const useGameStore = create((set, get) => ({
   _onlineCode: null,
   setOnlineIdentity: (token, code = null) => set({ _onlineToken: token || null, _onlineCode: code || null }),
   // Session partagée (mode téléphone) : code de lobby/partie + équipes du lobby
-  // (live, alimentées depuis Supabase par LobbyPanel).
+  // (live, alimentées depuis Supabase par la salle d'attente).
   sessionCode: null,
   lobbyTeams: [],
   setSessionCode: (c) => set({ sessionCode: c }),

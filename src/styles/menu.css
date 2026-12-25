@@ -139,39 +139,6 @@ button.cu-pion { cursor: pointer; box-shadow: 0 4px 0 var(--encre); }
 .cu-idees button { height: 50px; border-radius: 9px; border: 3px solid var(--encre); padding: 0 14px; font-size: 20px; font-weight: 800; background: var(--ocre); }
 .cu-idees button:last-child { width: 50px; padding: 0; display: grid; place-items: center; background: #fff6e2; }
 
-/* Le lobby « écran + téléphones » (partagé avec l'ancien Setup) garde sa structure ;
-   seul son habillage change quand il est affiché dans la console. */
-.cu-root .lobby90 { font-family: var(--texte); color: var(--encre); font-size: 22px; }
-.cu-root .lobby90-titlebar, .cu-root .lobby90-crt::before, .cu-root .lobby90-crt::after, .cu-root .lobby90-cursor, .cu-root .lobby90-list-h::before, .cu-root .lobby90-waiting::after, .cu-root .lobby90-scanlabel::after { display: none; }
-.cu-root .lobby90-win { border: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
-.cu-root .lobby90-body { padding: 0; gap: 18px; }
-.cu-root .lobby90-crt { background: #fff6e2; border: 3px solid var(--encre); box-shadow: none; padding: 22px; gap: 34px; }
-.cu-root .lobby90-qrframe { background: #fff; border: 3px solid var(--encre); box-shadow: none; padding: 14px; }
-.cu-root .lobby90-qrframe svg { width: 250px; height: 250px; }
-.cu-root .lobby90-scanlabel { color: var(--encre); text-shadow: none; font-size: 22px; font-weight: 800; letter-spacing: 0; }
-.cu-root .lobby90-lines, .cu-root .lobby90-offline { color: var(--encre); text-shadow: none; font-size: 24px; font-weight: 700; line-height: 1.3; }
-.cu-root .lobby90-lines b, .cu-root .lobby90-offline b { color: #a3391f; }
-.cu-root .lobby90-codelabel { color: #57493a; font-size: 20px; font-weight: 700; letter-spacing: 0; margin-bottom: 4px; }
-.cu-root .lobby90-led { background: var(--encre); border: 0; box-shadow: none; border-radius: 10px; padding: 12px 18px; }
-.cu-root .lobby90-led span { font: 400 56px/1 var(--titre); color: var(--ocre); text-shadow: none; min-width: 46px; }
-.cu-root .lobby90-url { color: #43372c; font-size: 20px; font-weight: 700; max-width: 520px; }
-.cu-root .lobby90-url--btn { border: 3px solid var(--encre); border-radius: 9px; padding: 10px 14px; background: var(--ivoire); }
-.cu-root .lobby90-url--btn:hover, .cu-root .lobby90-url--btn.is-copied { color: var(--encre); border-color: var(--encre); box-shadow: none; background: var(--ocre); }
-.cu-root .lobby90-list { background: #fff6e2; border: 3px solid var(--encre); box-shadow: none; padding: 14px 20px; }
-.cu-root .lobby90-list-h { color: var(--encre); font-size: 23px; font-weight: 800; letter-spacing: 0; }
-.cu-root .lobby90-waiting { color: #57493a; font-size: 22px; }
-.cu-root .lobby90-row { padding: 9px 0; border-color: #2a161033; gap: 14px; }
-.cu-root .lobby90-name { font-size: 25px; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--encre) !important; }
-.cu-root .lobby90-sub { font-size: 20px; font-weight: 700; color: #43372c; }
-.cu-root .lobby90-dot { color: var(--canard); text-shadow: none; }
-.cu-root .lobby90-x { width: 48px; height: 48px; font-size: 22px; background: #fff6e2; color: var(--encre); border: 3px solid var(--encre); border-radius: 9px; }
-.cu-root .lobby90-start, .cu-root .lobby90-btn { font: 400 28px/1.1 var(--titre); letter-spacing: 0; text-transform: none; text-shadow: none; animation: none; color: #fff; padding: 18px 26px 32px; border-radius: 10px 10px 16px 16px; background: linear-gradient(#db5a38, #c4452b 78%, #8f2d1a 79%); border: 3px solid var(--encre); box-shadow: 0 9px 0 var(--encre); margin-bottom: 9px; }
-.cu-root .lobby90-start:active, .cu-root .lobby90-btn:active { transform: translateY(8px); box-shadow: 0 1px 0 var(--encre); }
-.cu-root .lobby90-start:disabled, .cu-root .lobby90-btn:disabled { background: #cbbd9f; color: #6f624f; filter: none; box-shadow: 0 9px 0 var(--encre); }
-.cu-root .lobby90-err { color: #a32c17; text-shadow: none; font-size: 22px; font-weight: 800; }
-.cu-root .lobby90-sim { background: none; border-color: #8b7a5e; }
-.cu-root .lobby90-sim-h, .cu-root .lobby90-sim-desc { color: #57493a; font-size: 18px; }
-.cu-root .lobby90-chip { font: 700 18px var(--texte); background: #fff6e2; color: var(--encre); border: 2px solid var(--encre); padding: 8px 12px; }
 
 /* ---------- 4/3 (1024x768) et tablette debout ---------- */
 .std .cu-lecteur { grid-template-columns: minmax(0, 1fr) 170px; padding-inline: 18px; }
@@ -223,7 +190,5 @@ button.cu-pion { cursor: pointer; box-shadow: 0 4px 0 var(--encre); }
 .tall .cu-tirage h3 { font-size: 22px; }
 .tall .cu-tirage p { font-size: 18px; }
 .tall .cu-idees { right: 10px; width: calc(100% - 20px); }
-.tall.cu-root .lobby90-crt, .tall .lobby90-crt { justify-content: center; }
-.tall .lobby90-led span { font-size: 36px !important; min-width: 30px !important; }
 
 @media (prefers-reduced-motion: reduce) { .cu-root * { animation: none !important; transition: none !important; } }

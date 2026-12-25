@@ -18,16 +18,26 @@ export const Objet = forwardRef(function Objet({ k, className = '', style }, ref
 
 // Le héros d'une équipe sur son île, avec les pouvoirs déjà gagnés qui flottent
 // autour de lui. `ref.current` : { saute(), place(categorie) }.
-const Heros = forwardRef(function Heros({ team, index, def, off }, ref) {
+// Salle d'attente : `ile` (une autre île), `retour` (île en miroir), `pose` (le héros
+// tombe du ciel, puis rebondit quand on en change), `taille` (images réduites).
+const Heros = forwardRef(function Heros({ team, index, def, off, ile = IMG['ile-heros'], retour = false, pose = false, taille = 1 }, ref) {
   const toile = useRef(null), ombre = useRef(null), anim = useRef(null), places = { def: useRef(null), off: useRef(null) };
-  const id = idHeros(team, index), couleur = team.color;
+  const id = idHeros(team, index), couleur = team.color, deja = useRef(false);
   useEffect(() => {
     let vivant = true;
-    plancheHeros(id, couleur).then((p) => {
-      if (vivant && toile.current) anim.current = animeHeros(toile.current, p, sansAnimation());
+    plancheHeros(id, couleur, taille).then((p) => {
+      if (!vivant || !toile.current) return;
+      anim.current = animeHeros(toile.current, p, sansAnimation());
+      if (ombre.current) ombre.current.style.visibility = '';
+      if (!pose || sansAnimation()) return;
+      toile.current.animate([
+        { transform: deja.current ? 'scale(.86,1.06)' : 'translateY(-60%) scale(.9,1.08)', opacity: deja.current ? 0.4 : 0 },
+        { transform: 'translateY(0) scale(1.06,.93)', opacity: 1, offset: 0.6 }, { transform: 'none' },
+      ], { duration: deja.current ? 300 : 620, easing: 'cubic-bezier(.4,0,.5,1)' });
+      deja.current = true;
     }).catch(() => {});
     return () => { vivant = false; anim.current?.arrete(); anim.current = null; };
-  }, [id, couleur]);
+  }, [id, couleur, taille, pose]);
   useImperativeHandle(ref, () => ({
     place: (cat) => places[cat].current?.getBoundingClientRect(),
     saute: () => {
@@ -45,8 +55,8 @@ const Heros = forwardRef(function Heros({ team, index, def, off }, ref) {
   }));
   return (
     <div className="cp-ile cp-bob">
-      <img src={IMG['ile-heros']} alt="" draggable={false} />
-      <i ref={ombre} className="cp-ombre" />
+      <img src={ile} alt="" draggable={false} style={retour ? { transform: 'scaleX(-1)' } : undefined} />
+      <i ref={ombre} className="cp-ombre" style={pose ? { visibility: 'hidden' } : undefined} />
       <canvas ref={toile} className="cp-toile" style={enZone(ZONES.heros)} width="4" height="4" />
       {['def', 'off'].map((c) => (
         <span key={c} ref={places[c]} className={`cp-garde cp-garde-${c}`}>{(c === 'def' ? def : off) && <Objet k={c === 'def' ? def : off} />}</span>

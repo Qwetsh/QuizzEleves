@@ -1,0 +1,4 @@
+Images de la salle d'attente (rendues par Blender, voir quizz-menu-maquette/attente/rendu).
+ile-tele.webp : l'île à la télé (tableau et écran du code sur téléphone).
+ile-heros2 / ile-heros3.webp : deux variantes de l'île des héros (la première est dans assets/pouvoirs).
+tetes.webp : les trente têtes, 6 colonnes sur 5 lignes, dans l'ordre de data/characters.js.

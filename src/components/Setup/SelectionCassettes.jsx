@@ -12,7 +12,7 @@
  * = preview autonome ?cassettes avec des données de démonstration.
  * Voir DESIGN_SELECTION_CASSETTES.md et DESIGN_MODULES.md.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/cassettes.css';
 import '../../styles/menu.css';
 import { useGameStore } from '../../store/gameStore';
@@ -93,6 +93,9 @@ const CONSOLE_TABS = [
   { id: 'mode', label: 'Joueurs', picto: 'ppl' },
   { id: 'reglages', label: 'Réglages', picto: 'regl' },
 ];
+
+const chargeSalle = () => import('../Attente/SalleAttente');
+const SalleAttente = lazy(chargeSalle);
 
 const TOOLS_UNLOCK_KEY = 'quete_tools_unlock';
 const TOOLS_CODE = '54150';
@@ -233,6 +236,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const homeIntent = useGameStore((s) => s.homeIntent);
   const soloConfig = useGameStore((s) => s.soloConfig);
   const phoneMode = connectionMode === 'phone';
+  useEffect(() => { if (main && phoneMode) chargeSalle().catch(() => {}); }, [main, phoneMode]); // prête avant qu'on y entre
   // En ligne : la console est ouverte DEPUIS le lobby (bouton THÈMES) et y retourne.
   const onlineMode = main && connectionMode === 'online';
   // Easter egg Nordlys : indice console au montage + window.lecteur (cet écran
@@ -620,6 +624,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const modeId = connectionMode === 'online' ? 'online' : phoneMode ? (phoneController ? 'manette' : 'companion') : soloConfig ? 'solo' : 'tbi';
   // En partant, les panneaux se ferment : on revoit la chambre pendant que la caméra revient.
   const vue = (!main || tab === 'themes' || quitte) ? (auHasard && !quitte ? 'tirage' : 'themes') : tab;
+  const salle = vue === 'mode' && phoneMode; // téléphones : la salle d'attente prend tout l'écran
 
   // Absentes de l'étagère : insérées, tenue en main, ou en train d'y revenir.
   const parties = new Set([
@@ -730,14 +735,14 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
       {/* ============ PAR-DESSUS : barre, panneaux, fenêtres ============ */}
       <Dans lieu="dessus">
         {etroit && etat === 'cassettes' && vue === 'themes' && !quitte && !plonge && etagere}
-        {vue !== 'themes' && !plonge && (
+        {vue !== 'themes' && !salle && !plonge && (
           <Dessus panneau>
             {/* Tirage au hasard (en ligne) */}
             {vue === 'tirage' && (
               <SurprisePanel groups={surpriseGroups} excluded={excluded} onToggle={toggleExcluded}
                 count={surpriseCount} setCount={setSurpriseCount} poolCount={surprisePool} />
             )}
-            {vue === 'mode' && <PanneauJoueurs phoneMode={phoneMode} plonger={plonger} getPerimeter={() => (loaded.length ? perimeterFor(levels) : null)} />}
+            {vue === 'mode' && <PanneauJoueurs />}
             {vue === 'reglages' && <PanneauReglages rubrique={reglSub} setRubrique={setReglSub} outils={toolsAvailable} />}
             {boutonLancer && (
               <LecteurFin titre={vue === 'tirage' ? 'La Quête surprise' : (title || 'Aucune cassette pour l’instant')}
@@ -761,6 +766,12 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
         {launching && <Dessus><div className="cu-voile"><div className="cu-boite" style={{ width: 'auto' }}><h3>C'est parti !</h3></div></div></Dessus>}
         <div className={`ch-mot ${message.on ? 'ch-mot--la' : ''}`} role="status">{message.texte}</div>
       </Dans>
+
+      {salle && (
+        <Suspense fallback={null}>
+          <SalleAttente getPerimeter={() => (loaded.length ? perimeterFor(levels) : null)} onRetour={() => setTab('themes')} />
+        </Suspense>
+      )}
 
       {/* La cassette tenue et celles en vol suivent l'écran. */}
       {prise && <K7Tenue refMain={mainRef} k7={prise.k7} largeur={geste.current?.rect.width} placer={placerPrise} />}

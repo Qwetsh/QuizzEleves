@@ -666,11 +666,14 @@ export function subscribePresence(code, meta, onSync) {
 
 // --- Lobby : équipes créées depuis les téléphones (avant la partie) ---
 
-// Crée ou met à jour la fiche d'équipe d'un téléphone (clé = code + token).
+// Crée ou met à jour la fiche d'équipe d'un téléphone (clé = code + token). Renvoie la
+// fiche telle qu'elle est en base : le téléphone y voit si le tableau l'a retirée.
 export async function upsertLobbyTeam(code, token, fields) {
-  const { error } = await supabase.from(LOBBY_TABLE)
-    .upsert({ code, token, ...fields, updated_at: new Date().toISOString() }, { onConflict: 'code,token' });
+  const { data, error } = await supabase.from(LOBBY_TABLE)
+    .upsert({ code, token, ...fields, updated_at: new Date().toISOString() }, { onConflict: 'code,token' })
+    .select().single();
   if (error) throw error;
+  return data;
 }
 
 // Liste des équipes d'un lobby (hors retirées), triées par ordre d'arrivée.
@@ -702,7 +705,7 @@ export function subscribeLobby(code, onChange) {
     .channel(`quete-lobby-${code}-${Math.random().toString(36).slice(2, 9)}`)
     .on('postgres_changes',
       { event: '*', schema: 'public', table: LOBBY_TABLE, filter: `code=eq.${code}` },
-      () => onChange())
+      (p) => onChange(p))
     .subscribe();
   return () => { supabase.removeChannel(channel); };
 }

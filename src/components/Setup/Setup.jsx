@@ -20,7 +20,7 @@ import StarterChestConfig from './StarterChestConfig';
 import ExtensionsChecklist from './ExtensionsChecklist';
 import RulesConfig from './RulesConfig';
 import ConnectionMode from './ConnectionMode';
-import LobbyPanel from './LobbyPanel';
+import SalleAttente from '../Attente/SalleAttente';
 import EventsEditor from './EventsEditor';
 import SetupSection from './SetupSection';
 import { EVENTS } from '../../data/events';
@@ -173,6 +173,7 @@ export default function Setup() {
   const phoneMode = !OFFLINE && connectionMode === 'phone';
   const [hasSave, setHasSave] = useState(false);
   const [showToolsPanel, setShowToolsPanel] = useState(false);
+  const [salle, setSalle] = useState(false); // salle d'attente (mode téléphone) ouverte
   // Accès aux outils d'édition hors dev : triple-clic sur le dé + code.
   const [toolsUnlocked, setToolsUnlocked] = useState(() => {
     try { return localStorage.getItem(TOOLS_UNLOCK_KEY) === '1'; } catch { return false; }
@@ -325,7 +326,8 @@ export default function Setup() {
           )}
           <div style={{ marginTop: 18, paddingTop: 18, borderTop: '1px solid rgba(122,94,58,0.14)' }}>
             {phoneMode ? (
-              <LobbyPanel />
+              salle ? <SalleAttente onRetour={() => setSalle(false)} />
+                : <button type="button" className="btn btn--green" onClick={() => setSalle(true)}>{T('setup.roomOpen')}</button>
             ) : (
               <>
                 <TeamCount />

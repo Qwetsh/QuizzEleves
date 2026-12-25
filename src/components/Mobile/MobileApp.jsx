@@ -3,7 +3,7 @@
 // et ses pouvoirs/charges — y compris pendant le tour adverse. Le TBI publie
 // l'état ; ici on ne fait que lire (l'édition viendra en Phase 3).
 import { useState, useEffect, useRef } from 'react';
-import { fetchSession, subscribeSession, fetchLobbyTeams, upsertLobbyTeam, randomToken, sendIntent, createTrade, fetchTrades, setTradeStatus, deleteTrade, subscribeTrades } from '../../logic/sessionConfig';
+import { fetchSession, subscribeSession, fetchLobbyTeams, randomToken, sendIntent, createTrade, fetchTrades, setTradeStatus, deleteTrade, subscribeTrades } from '../../logic/sessionConfig';
 import { POWERS, MAX_CHARGES } from '../../data/powers';
 import { describePowerScale, specSlotForLevel, specOptionsFor, maxPowerLevel, powerUpgradeCost, resolvePowerEffect, tierLevelsFor } from '../../logic/powerEffects';
 import { ITEMS, SLOTS, RARITIES } from '../../data/items';
@@ -32,8 +32,8 @@ import FaceTile from '../Game/FaceTile';
 import HackCinematic from '../Game/HackCinematic';
 import { isDiploTrade, PACT_DEFAULT_TURNS, PACT_MIN_TURNS, PACT_MAX_TURNS } from '../../logic/pacts';
 import { tFor, setLang } from '../../i18n';
-import { CHARACTERS, characterById } from '../../data/characters';
 import TeamAvatar from '../TeamAvatar';
+import EquipeTel, { CodeTel } from '../Attente/EquipeTel';
 import { locName, locDesc, loc } from '../../i18n/content';
 import SetBonusInfo from '../Modals/SetBonusInfo';
 import ScribeView from './ScribeView';
@@ -70,164 +70,6 @@ const powerKeysOf = (t) => {
 
 function Centered({ children }) {
   return <div className="mob-root mob-center">{children}</div>;
-}
-
-function CodeScreen({ code, setCode, error, connecting, T = tFor(false) }) {
-  const [val, setVal] = useState(code || '');
-  return (
-    <div className="mob-root mob-center">
-      <div className="mob-logo">{'\u{1F3B2}'}</div>
-      <h1 className="mob-title">{T('mobile.appTitle')}</h1>
-      <p className="mob-sub">{T('mobile.enterCode')}</p>
-      <input
-        className="mob-code-input"
-        value={val}
-        onChange={(e) => setVal(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4))}
-        placeholder={T('mobile.codePlaceholder')}
-        autoCapitalize="characters"
-        inputMode="text"
-        maxLength={4}
-      />
-      <button className="mob-btn mob-btn--gold" disabled={val.length < 4 || connecting}
-        onClick={() => setCode(val)}>
-        {connecting ? T('mobile.connecting') : T('mobile.join')}
-      </button>
-      {error && <p className="mob-error">{error}</p>}
-    </div>
-  );
-}
-
-// Palette de logos proposés à la création d'équipe (téléphone).
-const EMOJI_CHOICES = ['🦁', '🐯', '🦅', '🐺', '🦊', '🐻', '🐉', '🦄', '🐲', '🦈', '🐙', '🦂', '🐢', '🦉', '🐝', '🦋', '🐶', '🐱', '🐸', '🦖'];
-
-// Écran « crée ton équipe » (mode téléphone, statut lobby). L'élève saisit un
-// nom + un logo, et peut choisir ses 2 pouvoirs. À l'envoi, sa fiche est
-// poussée dans le lobby (upsert par token) ; il attend que le prof démarre.
-// `initial` (optionnel) : ligne quete_lobby_teams déjà créée avec CE jeton —
-// le formulaire se PRÉ-REMPLIT et repart de l'écran « prêt ✓ » (au lieu de
-// proposer une création vierge alors que l'équipe existe, ex. aller-retour
-// lobby ↔ console côté hôte en ligne).
-export function LobbyCreateScreen({ code, token, onSubmitted, lv2Mode, englishMode = false, initial = null }) {
-  const T = tFor(englishMode);
-  const [name, setName] = useState(initial?.name || '');
-  const [character, setCharacter] = useState(initial?.character || CHARACTERS[0].id);
-  const emoji = characterById(character)?.badge || EMOJI_CHOICES[0];
-  const [powerDef, setPowerDef] = useState(initial?.power_def || null);
-  const [powerOff, setPowerOff] = useState(initial?.power_off || null);
-  const [lv2, setLv2] = useState(initial?.lv2 || 'espagnol'); // langue LV2 (si le mode est actif)
-  const [submitted, setSubmitted] = useState(!!initial?.ready);
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(null);
-
-  const defPowers = Object.entries(POWERS).filter(([, p]) => p.category !== 'off');
-  const offPowers = Object.entries(POWERS).filter(([, p]) => p.category === 'off');
-
-  const incomplete = name.trim().length < 1 || !powerDef || !powerOff;
-  const submit = async () => {
-    if (busy || incomplete) return;
-    setBusy(true); setErr(null);
-    try {
-      await upsertLobbyTeam(code, token, { name: name.trim(), emoji, character, power_def: powerDef, power_off: powerOff, lv2: lv2Mode ? lv2 : null, ready: true });
-      setSubmitted(true);
-      onSubmitted?.();
-    } catch (e) { setErr(e.message || T('mobile.sendFailed')); }
-    setBusy(false);
-  };
-
-  if (submitted) {
-    return (
-      <div className="mob-root mob-center">
-        <div className="mob-pick-emoji" style={{ width: 84, height: 84, fontSize: 44, background: 'linear-gradient(135deg,#e8a958,#b8862c)', overflow: 'hidden' }}>
-          {characterById(character)?.body
-            ? <img src={characterById(character).body} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated' }} />
-            : emoji}
-        </div>
-        <h1 className="mob-title" style={{ marginTop: 12 }}>{name}</h1>
-        <p className="mob-sub">{T('mobile.waitingForTeacher')}</p>
-        <div className="mob-spinner" style={{ margin: '8px 0 16px' }} />
-        <button className="mob-btn mob-btn--ghost" onClick={() => setSubmitted(false)}>{T('mobile.editMyTeam')}</button>
-      </div>
-    );
-  }
-
-  const PowerGrid = ({ list, value, onPick }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-      {list.map(([key, p]) => {
-        const on = value === key;
-        return (
-          <button key={key} type="button" onClick={() => onPick(on ? null : key)}
-            style={{
-              textAlign: 'left', padding: '8px 10px', borderRadius: 12, cursor: 'pointer',
-              border: `2px solid ${on ? p.color : 'rgba(122,94,58,0.25)'}`,
-              background: on ? `${p.color}1f` : '#fffefb',
-            }}>
-            <div style={{ fontSize: 13, fontWeight: 700, display: 'flex', gap: 5, alignItems: 'center' }}><span style={{ fontSize: 17 }}>{p.icon}</span>{locName(p)}</div>
-            <div style={{ fontSize: 10.5, color: 'var(--ink-500)', lineHeight: 1.25, marginTop: 2 }}>{locDesc(p)}</div>
-          </button>
-        );
-      })}
-    </div>
-  );
-
-  return (
-    <div className="mob-root" style={{ padding: '18px 16px 30px' }}>
-      <h1 className="mob-title" style={{ textAlign: 'center' }}>{T('mobile.createTeam')}</h1>
-      <p className="mob-sub" style={{ textAlign: 'center', marginBottom: 14 }}>{T('mobile.gameCode', { code })}</p>
-
-      <label className="mob-field-label">{T('mobile.teamName')}</label>
-      <input className="mob-text-input" value={name} maxLength={24}
-        onChange={(e) => setName(e.target.value)} placeholder={T('mobile.teamNamePlaceholder')} />
-
-      <label className="mob-field-label" style={{ marginTop: 14 }}>{T('mobile.logo')}</label>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 6 }}>
-        {CHARACTERS.map((c) => (
-          <button key={c.id} type="button" onClick={() => setCharacter(c.id)} title={englishMode ? c.nameEn : c.name}
-            style={{
-              padding: 3, borderRadius: 10, cursor: 'pointer', aspectRatio: '3 / 4',
-              border: `2px solid ${character === c.id ? 'var(--gold-600)' : 'rgba(122,94,58,0.2)'}`,
-              background: character === c.id ? 'rgba(232,169,88,0.15)' : '#fffefb',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-            <img src={c.body} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated' }} />
-          </button>
-        ))}
-      </div>
-
-      <label className="mob-field-label" style={{ marginTop: 16 }}>{T('mobile.defensePower')}</label>
-      <PowerGrid list={defPowers} value={powerDef} onPick={setPowerDef} />
-      <label className="mob-field-label" style={{ marginTop: 12 }}>{T('mobile.attackPower')}</label>
-      <PowerGrid list={offPowers} value={powerOff} onPick={setPowerOff} />
-
-      {lv2Mode && (
-        <>
-          <label className="mob-field-label" style={{ marginTop: 16 }}>{T('mobile.yourLv2')}</label>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {[['allemand', T('mobile.german')], ['espagnol', T('mobile.spanish')]].map(([key, label]) => {
-              const on = lv2 === key;
-              return (
-                <button key={key} type="button" onClick={() => setLv2(key)}
-                  style={{
-                    padding: '10px', borderRadius: 12, cursor: 'pointer', fontSize: 14, fontWeight: 700,
-                    border: `2px solid ${on ? 'var(--gold-600)' : 'rgba(122,94,58,0.25)'}`,
-                    background: on ? 'rgba(232,169,88,0.18)' : '#fffefb',
-                  }}>{label}</button>
-              );
-            })}
-          </div>
-        </>
-      )}
-
-      <button className="mob-btn mob-btn--gold" style={{ marginTop: 20 }} disabled={busy || incomplete} onClick={submit}>
-        {busy ? T('mobile.sending') : T('mobile.joinGame')}
-      </button>
-      {incomplete && !busy && (
-        <p className="mob-sub" style={{ textAlign: 'center', marginTop: 8, fontSize: 12.5 }}>
-          {name.trim().length < 1 ? T('mobile.pickName') : !powerDef ? T('mobile.pickDefense') : T('mobile.pickAttack')}
-        </p>
-      )}
-      {err && <p className="mob-error">{err}</p>}
-    </div>
-  );
 }
 
 function TeamPicker({ session, onPick }) {
@@ -2584,12 +2426,12 @@ export default function MobileApp() {
   const T = tFor(session?.englishMode);
   let content;
   if (!code || code.length < 4 || (error && !session)) {
-    content = <CodeScreen code={code} setCode={setCode} error={error} connecting={connecting} T={T} />;
+    content = <CodeTel code={code} setCode={setCode} error={error} connecting={connecting} T={T} />;
   } else if (!session) {
     content = <Centered>{T('mobile.connectingTo', { code })}</Centered>;
   } else if (session.status === 'lobby') {
     // Lobby (mode téléphone) : l'élève crée son équipe et attend le démarrage.
-    content = token ? <LobbyCreateScreen code={code} token={token} lv2Mode={!!session?.lv2Mode} englishMode={!!session?.englishMode} /> : <Centered>{T('mobile.connectingTo', { code })}</Centered>;
+    content = token ? <EquipeTel key={code} plein code={code} token={token} lv2Mode={!!session?.lv2Mode} englishMode={!!session?.englishMode} /> : <Centered>{T('mobile.connectingTo', { code })}</Centered>;
   } else if (teamIdx == null || !session.teams?.[teamIdx]) {
     content = <TeamPicker session={session} onPick={chooseTeam} />;
   } else {
