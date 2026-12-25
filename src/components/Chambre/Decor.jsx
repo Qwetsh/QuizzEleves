@@ -6,6 +6,7 @@
 // au pixel près (places mesurées dans la scène 3D : reperes.json, repère 1920 × 1080)
 // et suit les films image par image : rien ne disparaît pendant que la caméra bouge.
 // Petit écran : pas de film entre la télé et les cassettes.
+import { useGameStore } from '../../store/gameStore';
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { sansAnimation } from '../Menu/useScene';
@@ -62,6 +63,8 @@ function neige(c) {
   x.putImageData(im, 0, 0);
 }
 const pose = (e, [x, y, l, h]) => Object.assign(e.style, { left: `${x}px`, top: `${y}px`, width: `${l}px`, height: `${h}px` });
+
+const MENU = ['home', 'setup', 'compose']; // phases où l'on est encore dans la chambre
 
 /**
  * @param {'ecran'|'cassettes'} cible  ce que la caméra doit regarder
@@ -249,9 +252,10 @@ export default function Decor({ cible, children }) {
   // La caméra va où le jeu lui demande d'aller.
   useEffect(() => {
     if (film.current) return;
+    if (plonge) return; // la chambre s'en va : la caméra ne bouge plus
     if (etat === 'devant' && cible === 'cassettes') { if (etroit) setEtat('cassettes'); else jouer('aller', 'aller', 'cassettes'); }
     if (etat === 'cassettes' && cible === 'ecran') { if (etroit) setEtat('devant'); else jouer('retour', 'revient', 'devant'); }
-  }, [etat, cible, etroit, jouer]);
+  }, [etat, cible, etroit, plonge, jouer]);
 
   // Lancement : on plonge dans la télé, puis `apres` ouvre la suite. Un rideau aux
   // couleurs de l'écran couvre le changement de page, puis s'efface sur le jeu.
@@ -265,13 +269,23 @@ export default function Decor({ cible, children }) {
     const suite = () => {
       document.body.append(rideau);
       Promise.resolve(apres()).finally(() => {
-        setTimeout(() => {
+        const lever = () => {
           const a = rideau.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-in', fill: 'forwards' });
           a.onfinish = () => rideau.remove();
           setTimeout(() => rideau.remove(), 1200);
-        }, 700);
-        // La partie n'a pas démarré (choix impossible, réseau) : la caméra ressort.
-        setTimeout(() => { if (monte.current) { plongee.current = false; setPlonge(false); } }, 1000);
+        };
+        // On attend que la chambre ait vraiment disparu : sur un ordinateur lent, un
+        // délai fixe la laisserait réapparaître un instant.
+        const t0 = performance.now();
+        const guet = setInterval(() => {
+          const passe = performance.now() - t0;
+          if (!monte.current) { clearInterval(guet); setTimeout(lever, 350); return; }
+          // La partie n'a pas démarré (choix impossible, réseau) : la caméra ressort.
+          const rate = passe > 1000 && MENU.includes(useGameStore.getState().phase);
+          if (!rate && passe < 8000) return;
+          clearInterval(guet); lever();
+          plongee.current = false; setPlonge(false);
+        }, 100);
       });
     };
     if (sansAnimation()) { suite(); return; }
