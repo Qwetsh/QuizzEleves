@@ -14,6 +14,7 @@
 //   CLEANUP_ANON_OK=1 node scripts/recompress-question-wav.mjs --apply
 //
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import ffmpegPath from 'ffmpeg-static';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -23,7 +24,7 @@ import { join } from 'node:path';
 
 const run = promisify(execFile);
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase({ ecriture: process.argv.includes('--apply') });
 const BUCKET = 'quete-questions';
 const APPLY = process.argv.includes('--apply');
 const ANON_OK = process.env.CLEANUP_ANON_OK === '1';

@@ -10,9 +10,10 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const DIR = path.join(process.cwd(), 'scripts', 'generated', 'pool');

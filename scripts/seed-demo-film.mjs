@@ -4,9 +4,10 @@
 //
 //   node scripts/seed-demo-film.mjs
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const moduleRow = { key: 'film', name: 'Film', name_en: 'Movies', icon: '🎬', kind: 'themed', description: 'Thème démo : cinéma.', color: '#c0392b', color_soft: '#f3d4cf', color_deep: '#5e1a13', biome: 'Le Grand Écran', biome_en: 'The Silver Screen', enabled: true, ord: 1 };

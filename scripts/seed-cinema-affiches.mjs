@@ -23,11 +23,12 @@
 //   node scripts/seed-cinema-affiches.mjs [nbFilms] [nbSeries]
 //     défauts : 200 films, 100 séries.
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const URL_ = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL_, KEY, { auth: { persistSession: false } });
 
 const BUCKET = 'quete-questions';

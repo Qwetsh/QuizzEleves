@@ -1,0 +1,998 @@
+[
+ {
+  "id": 11442,
+  "subject": "animaux",
+  "groupe": "A",
+  "champs": {
+   "rep_d": {
+    "ancien": "La termite",
+    "nouveau": "Le termite"
+   }
+  },
+  "bonne": "C (La fourmi coupe-feuille)"
+ },
+ {
+  "id": 11503,
+  "subject": "animaux",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "La femelle adulte du cheval s'appelle la jument ; la pouliche est un jeune femelle.",
+    "nouveau": "La femelle adulte du cheval s'appelle la jument ; la pouliche est une jeune femelle."
+   }
+  },
+  "bonne": "B (La jument)"
+ },
+ {
+  "id": 11513,
+  "subject": "animaux",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le lamantin, ou dugong, est un mammifère herbivore parfois appelé vache marine.",
+    "nouveau": "Le lamantin est un mammifère marin herbivore, parfois appelé vache marine, comme son cousin le dugong."
+   }
+  },
+  "bonne": "B (Le lamantin)",
+  "note": "Lamantin et dugong sont deux animaux différents.",
+  "source": "https://www.universalis.fr/encyclopedie/sireniens/"
+ },
+ {
+  "id": 11579,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Les rosaces gothiques sont composées de vitraux colorés serties de plomb.",
+    "nouveau": "Les rosaces gothiques sont composées de vitraux colorés sertis de plomb."
+   }
+  },
+  "bonne": "C (Le vitrail)"
+ },
+ {
+  "id": 11609,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel abbaye et îlot rocheux normand couronné d'une église gothique est célèbre dans le monde entier ?",
+    "nouveau": "Quelle abbaye normande, bâtie sur un îlot rocheux et couronnée d'une église gothique, est célèbre dans le monde entier ?"
+   }
+  },
+  "bonne": "C (Le Mont-Saint-Michel)"
+ },
+ {
+  "id": 11613,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Les passages couverts vitrés se multiplient aux XIXe siècle dans les grandes villes.",
+    "nouveau": "Les passages couverts vitrés se multiplient au XIXe siècle dans les grandes villes."
+   }
+  },
+  "bonne": "D (Le passage ou la galerie)"
+ },
+ {
+  "id": 11617,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "Le thermes",
+    "nouveau": "Les thermes"
+   }
+  },
+  "bonne": "C (L'aqueduc)"
+ },
+ {
+  "id": 11653,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "Le pagode",
+    "nouveau": "La pagode"
+   }
+  },
+  "bonne": "A (Le torii)"
+ },
+ {
+  "id": 11692,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle célèbre avenue-monument de Barcelone, la Casa Batlló et la Casa Milà, portent la signature de Gaudí ?",
+    "nouveau": "À quel style architectural appartiennent la Casa Batlló et la Casa Milà, construites par Gaudí à Barcelone ?"
+   }
+  },
+  "bonne": "A (Le modernisme catalan)"
+ },
+ {
+  "id": 11743,
+  "subject": "architecture_design",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Le CAO simple",
+    "nouveau": "La CAO simple"
+   }
+  },
+  "bonne": "B (Le BIM (maquette numérique))"
+ },
+ {
+  "id": 12109,
+  "subject": "bd_comics_manga",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel personnage de Franquin est un antihhéros paresseux employé de bureau ?",
+    "nouveau": "Quel personnage de Franquin est un antihéros paresseux employé de bureau ?"
+   }
+  },
+  "bonne": "B (Gaston Lagaffe)"
+ },
+ {
+  "id": 12141,
+  "subject": "bd_comics_manga",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel dieu nordique du tonnerre est un héros Marvel armed d'un marteau ?",
+    "nouveau": "Quel dieu nordique du tonnerre est un héros Marvel armé d'un marteau ?"
+   }
+  },
+  "bonne": "A (Thor)"
+ },
+ {
+  "id": 12242,
+  "subject": "bd_comics_manga",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel super-vilain de Batman est un homme-plante obsédé par les énigmes ?",
+    "nouveau": "Quel super-vilain de Batman est obsédé par les énigmes ?"
+   }
+  },
+  "bonne": "C (Le Sphinx)",
+  "note": "Le Sphinx n'est pas un homme-plante.",
+  "source": "https://www.dc.com/characters/riddler"
+ },
+ {
+  "id": 12341,
+  "subject": "bd_comics_manga",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel personnage de BD de René Goscinny et Albert Uderzo, avant Astérix, était un Indien nommé ainsi ?",
+    "nouveau": "Quel personnage de BD amérindien René Goscinny et Albert Uderzo ont-ils créé avant Astérix ?"
+   },
+   "rep_d": {
+    "ancien": "Umpah-Pah",
+    "nouveau": "Blueberry"
+   }
+  },
+  "bonne": "B (Oumpah-Pah)",
+  "note": "B et D désignaient le même personnage.",
+  "source": "https://en.wikipedia.org/wiki/Oumpah-pah"
+ },
+ {
+  "id": 12379,
+  "subject": "bd_comics_manga",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel scénariste britannique est célèbre pour Watchmen, V pour Vendetta et Sandman n'est pas de lui mais de qui ?",
+    "nouveau": "Quel scénariste britannique a écrit Watchmen et V pour Vendetta ?"
+   }
+  },
+  "bonne": "C (Alan Moore)"
+ },
+ {
+  "id": 12946,
+  "subject": "cyclisme",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Un critère",
+    "nouveau": "Un critérium"
+   }
+  },
+  "bonne": "B (Une classique)"
+ },
+ {
+  "id": 12971,
+  "subject": "cyclisme",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel coureur luxembourgeois a dominé le Tour de France dans les années 1950 en le gagnant à quatre reprises ?",
+    "nouveau": "Quel coureur luxembourgeois a remporté le Tour de France en 1927 et en 1928 ?"
+   },
+   "e": {
+    "ancien": "Nicolas Frantz fait partie des grands vainqueurs luxembourgeois du Tour, gagné notamment en 1927 et 1928.",
+    "nouveau": "Nicolas Frantz a gagné le Tour de France deux fois de suite, en 1927 et en 1928."
+   }
+  },
+  "bonne": "A (Nicolas Frantz)",
+  "note": "Deux victoires, pas quatre, et pas dans les années 1950.",
+  "source": "https://www.universalis.fr/encyclopedie/nicolas-frantz/"
+ },
+ {
+  "id": 12974,
+  "subject": "cyclisme",
+  "groupe": "A",
+  "champs": {
+   "rep_d": {
+    "ancien": "Un critère",
+    "nouveau": "Un critérium"
+   }
+  },
+  "bonne": "B (Un court contre-la-montre)"
+ },
+ {
+  "id": 12990,
+  "subject": "cyclisme",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Comment appelle-t-on la première femme à courir professionnellement, discipline en plein essor ?",
+    "nouveau": "Quelle discipline, en plein essor, compte Jeannie Longo et Pauline Ferrand-Prévot parmi ses championnes ?"
+   }
+  },
+  "bonne": "C (Le cyclisme féminin)",
+  "note": "L'année 2022 est évitée : c'est la réponse de la question 12991.",
+  "source": "https://www.uci.org/article/uci-womens-worldtour-ferrand-prevot-a-prophet-in-her-own-land/3RiJWTiyxvqjJYK2punKwX"
+ },
+ {
+  "id": 12996,
+  "subject": "cyclisme",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "En quelle année le Tour de France 1989 s'est-il joué pour huit secondes lors du dernier contre-la-montre ?",
+    "nouveau": "En quelle année le Tour de France s'est-il joué pour huit secondes, lors du dernier contre-la-montre ?"
+   }
+  },
+  "bonne": "D (1989)"
+ },
+ {
+  "id": 13951,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel épice donne au curry et au riz safrané sa couleur jaune ?",
+    "nouveau": "Quelle épice donne sa couleur jaune au risotto à la milanaise ?"
+   }
+  },
+  "bonne": "C (Le safran)",
+  "note": "Le jaune du curry vient du curcuma (réponse B) : il y avait deux bonnes réponses.",
+  "source": "https://www.slate.fr/boire-manger/spaghetti-wars/recette-risotto-a-la-milanaise-al-salto-safran"
+ },
+ {
+  "id": 13955,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Le madeleine",
+    "nouveau": "La madeleine"
+   }
+  },
+  "bonne": "D (Le macaron)"
+ },
+ {
+  "id": 13968,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel fruit de mer est à la base de la spécialité les huîtres ?",
+    "nouveau": "Quel coquillage, élevé à Marennes-Oléron, se mange souvent cru ?"
+   }
+  },
+  "bonne": "C (L'huître)",
+  "source": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_5_l_ostreiculture.pdf"
+ },
+ {
+  "id": 13987,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle épice provient du fruit séchée d'une orchidée tropicale ?",
+    "nouveau": "Quelle épice provient du fruit séché d'une orchidée tropicale ?"
+   }
+  },
+  "bonne": "B (La vanille)"
+ },
+ {
+  "id": 13993,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel fruit sert à préparer le traditionnel tarte Tatin ?",
+    "nouveau": "Quel fruit sert à préparer la traditionnelle tarte Tatin ?"
+   }
+  },
+  "bonne": "D (La pomme)"
+ },
+ {
+  "id": 13999,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le croissant est fait de pâte levée feuilletée, tourbée au beurre.",
+    "nouveau": "Le croissant est fait de pâte levée feuilletée, tourée au beurre."
+   }
+  },
+  "bonne": "A (La pâte feuilletée levée)"
+ },
+ {
+  "id": 14012,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Le profiterole",
+    "nouveau": "La profiterole"
+   }
+  },
+  "bonne": "D (L'éclair)"
+ },
+ {
+  "id": 14066,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle herbe aromatique en brins fins accompagne souvent le saumon et l'aneth ?",
+    "nouveau": "Quelle herbe aromatique en brins fins accompagne souvent le saumon ?"
+   }
+  },
+  "bonne": "A (L'aneth)"
+ },
+ {
+  "id": 14107,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_d": {
+    "ancien": "Le bisque",
+    "nouveau": "La bisque"
+   }
+  },
+  "bonne": "A (Le consommé)"
+ },
+ {
+  "id": 14119,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "Le harissa",
+    "nouveau": "La harissa"
+   }
+  },
+  "bonne": "B (La harissa)"
+ },
+ {
+  "id": 14142,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Le onigiri",
+    "nouveau": "L'onigiri"
+   }
+  },
+  "bonne": "A (Le ramen)"
+ },
+ {
+  "id": 14148,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_a": {
+    "ancien": "Le lentille",
+    "nouveau": "La lentille"
+   }
+  },
+  "bonne": "C (Le petit pois)"
+ },
+ {
+  "id": 14163,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel plat français est une omelette soufflé emblématique du Mont-Saint-Michel ?",
+    "nouveau": "Quel plat français est une omelette soufflée emblématique du Mont-Saint-Michel ?"
+   }
+  },
+  "bonne": "A (L'omelette de la mère Poulard)"
+ },
+ {
+  "id": 14167,
+  "subject": "gastronomie_cuisine",
+  "groupe": "A",
+  "champs": {
+   "rep_a": {
+    "ancien": "Le dame blanche",
+    "nouveau": "La dame blanche"
+   }
+  },
+  "bonne": "D (La poire Belle-Hélène)"
+ },
+ {
+  "id": 14934,
+  "subject": "jeux_video",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel accessoire coloriste équipe le studio Nintendo pour sa console portable à deux écrans ?",
+    "nouveau": "Quelle console portable de Nintendo possède deux écrans ?"
+   }
+  },
+  "bonne": "D (Nintendo DS)"
+ },
+ {
+  "id": 15090,
+  "subject": "jeux_video",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel jeu de plateforme et de puzzle scandinave fait coopérer deux joueurs, primG.O.T.Y. 2021 ?",
+    "nouveau": "Quel jeu de plateforme et de puzzle scandinave, élu jeu de l'année 2021, fait coopérer deux joueurs ?"
+   }
+  },
+  "bonne": "C (It Takes Two)",
+  "source": "https://www.pcgamer.com/it-takes-two-wins-game-of-the-year-at-the-game-awards"
+ },
+ {
+  "id": 15092,
+  "subject": "jeux_video",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel jeu de tir à la troisième personne de Epic Games a introduit le système de couverture avec Marcus Fenix ?",
+    "nouveau": "Quel jeu de tir à la troisième personne d'Epic Games a popularisé le système de couverture avec Marcus Fenix ?"
+   }
+  },
+  "bonne": "D (Gears of War)",
+  "note": "Le système existait déjà en 2003 (kill.switch) : « popularisé » plutôt qu'« introduit », comme dans l'explication.",
+  "source": "https://en.wikipedia.org/wiki/Cover_system"
+ },
+ {
+  "id": 15140,
+  "subject": "jeux_video",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel jeu de tir à la carte de Valve, humoristique, oppose deux équipes avec des classes coloreees ?",
+    "nouveau": "Quel jeu de tir à la première personne de Valve, humoristique, oppose deux équipes avec des classes colorées ?"
+   }
+  },
+  "bonne": "B (Team Fortress 2)"
+ },
+ {
+  "id": 15209,
+  "subject": "jeux_video",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel jeu de puzzle et de réflexion coopératif à deux joueurs fait coopérer un feu et une eau dans une temple ?",
+    "nouveau": "Quel jeu de puzzle et de réflexion coopératif à deux joueurs réunit un personnage de feu et un personnage d'eau dans un temple ?"
+   }
+  },
+  "bonne": "B (Fireboy and Watergirl)"
+ },
+ {
+  "id": 15291,
+  "subject": "langues_expressions",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "Fraiche",
+    "nouveau": "Frèche"
+   },
+   "e": {
+    "ancien": "Le féminin de « frais » est « fraîche ».",
+    "nouveau": "Le féminin de « frais » est « fraîche » (« fraiche » est aussi accepté depuis 1990)."
+   }
+  },
+  "bonne": "D (Fraîche)",
+  "note": "« Fraiche » est une forme admise : elle ne peut pas être une mauvaise réponse.",
+  "source": "https://dictionnaire-academie.fr/annexes/rectifications-orthographe"
+ },
+ {
+  "id": 15301,
+  "subject": "langues_expressions",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "serre",
+    "nouveau": "serrés"
+   }
+  },
+  "bonne": "C (serré)",
+  "note": "« serrés » est l'erreur classique, et l'explication dit déjà pourquoi c'est faux."
+ },
+ {
+  "id": 15347,
+  "subject": "langues_expressions",
+  "groupe": "A",
+  "champs": {
+   "rep_a": {
+    "ancien": "C'est inccompréhensible",
+    "nouveau": "C'est incompréhensible"
+   }
+  },
+  "bonne": "A (C'est incompréhensible)"
+ },
+ {
+  "id": 15699,
+  "subject": "litterature_auteurs",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel recueil ouvre l'œuvre poétique de Victor Hugo avec « Odes et Ballades » ?",
+    "nouveau": "Quel poète a publié le recueil « Odes et Ballades » ?"
+   }
+  },
+  "bonne": "A (Victor Hugo)"
+ },
+ {
+  "id": 16159,
+  "subject": "monde_contemporain",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel intergouvernemental a publié des rapports d'alerte sur le réchauffement climatique ?",
+    "nouveau": "Quel organisme intergouvernemental a publié des rapports d'alerte sur le réchauffement climatique ?"
+   }
+  },
+  "bonne": "A (Le GIEC)"
+ },
+ {
+  "id": 16204,
+  "subject": "monde_contemporain",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel logiciel de messagerie instantanée a racheté par Facebook a dominé les années 2010 ?",
+    "nouveau": "Quel logiciel de messagerie instantanée, racheté par Facebook, a dominé les années 2010 ?"
+   }
+  },
+  "bonne": "B (WhatsApp)",
+  "source": "https://about.fb.com/news/2014/02/facebook-to-acquire-whatsapp/"
+ },
+ {
+  "id": 16210,
+  "subject": "monde_contemporain",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Pékin a organisé les Jeux olympiques d'hiver en 2022, devenant la première ville hôte des JE d'été et d'hiver.",
+    "nouveau": "Pékin a organisé les Jeux olympiques d'hiver en 2022, devenant la première ville hôte des JO d'été et d'hiver."
+   }
+  },
+  "bonne": "D (Les Jeux olympiques d'hiver de Pékin)"
+ },
+ {
+  "id": 17058,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle photographe américaine documenta la Grande Dépression avec « Mother, Migrant » ?",
+    "nouveau": "Quelle photographe américaine documenta la Grande Dépression avec « Migrant Mother » ?"
+   }
+  },
+  "bonne": "A (Dorothea Lange)",
+  "source": "https://www.loc.gov/exhibitions/images-from-americas-library/about-this-exhibition/icons/dorothea-lange-migrant-mother/"
+ },
+ {
+  "id": 17106,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle photographe brita.. quel photographe brésilien réalise de vastes reportages en noir et blanc, dont « Genesis » ?",
+    "nouveau": "Quel photographe brésilien a réalisé de vastes reportages en noir et blanc, dont « Genesis » ?"
+   }
+  },
+  "bonne": "D (Sebastião Salgado)"
+ },
+ {
+  "id": 17143,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle botaniste britannique publia des cyanotypes d'algues, considéré comme un des premiers livres photo ?",
+    "nouveau": "Quelle botaniste britannique publia un recueil de cyanotypes d'algues, considéré comme un des premiers livres photo ?"
+   }
+  },
+  "bonne": "C (Anna Atkins)",
+  "source": "https://www.nhm.ac.uk/discover/anna-atkins-cyanotypes-the-first-book-of-photographs"
+ },
+ {
+  "id": 17160,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "rep_a": {
+    "ancien": "Le solarisation",
+    "nouveau": "La solarisation"
+   }
+  },
+  "bonne": "B (Le maquillage (burning))"
+ },
+ {
+  "id": 17179,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel photographe américain d'origine documenta l'Ouest et fonda le Center for Creative Photography ?",
+    "nouveau": "Quel photographe américain documenta l'Ouest et cofonda le Center for Creative Photography ?"
+   }
+  },
+  "bonne": "C (Ansel Adams)",
+  "note": "Cofondé en 1975 avec John Schaefer ; l'explication dit déjà « cofonda ».",
+  "source": "https://news.arizona.edu/news/framing-legacies-center-creative-photography-turns-50"
+ },
+ {
+  "id": 17187,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel musée parisien, ouvert en 1996 au château de Bry alentours... est le premier musée national dédié à la photographie ?",
+    "nouveau": "Quel lieu parisien, installé depuis 1996 dans un hôtel particulier du Marais, est consacré à la photographie ?"
+   }
+  },
+  "bonne": "C (La Maison européenne de la photographie)",
+  "note": "La MEP n'est ni à Bry ni un musée national.",
+  "source": "https://www.universalis.fr/encyclopedie/maison-europeenne-de-la-photographie-paris/"
+ },
+ {
+  "id": 17193,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "rep_a": {
+    "ancien": "Suraturée",
+    "nouveau": "Sursaturée"
+   }
+  },
+  "bonne": "D (Sous-exposée)"
+ },
+ {
+  "id": 17219,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel photographe et océanographe français popularisa l'image sous-marine, notamment avec le commandant Cousteau ?",
+    "nouveau": "Quel biologiste français fut un pionnier de la photographie sous-marine dès 1893 ?"
+   },
+   "e": {
+    "ancien": "Louis Boutan réalisa dès le XIXe siècle les premières photographies sous-marines.",
+    "nouveau": "Louis Boutan prit des photographies sous-marines dès 1893 à Banyuls-sur-Mer, bien avant Cousteau."
+   }
+  },
+  "bonne": "C (Louis Boutan)",
+  "note": "Boutan n'a pas travaillé avec Cousteau, né en 1910.",
+  "source": "https://en.wikipedia.org/wiki/Louis_Boutan"
+ },
+ {
+  "id": 17234,
+  "subject": "photographie_arts_visuels",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le catalogage (avec mots-clés, notes) organise une photothhèque numérique.",
+    "nouveau": "Le catalogage (avec mots-clés, notes) organise une photothèque numérique."
+   }
+  },
+  "bonne": "A (Le catalogage)"
+ },
+ {
+  "id": 17378,
+  "subject": "physique",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel scientifique italien mesura la vitesse de la lumière par une méthode astronomique impliquant Jupiter, au XVIIe siècle ?",
+    "nouveau": "Quel astronome danois montra au XVIIe siècle, grâce aux satellites de Jupiter, que la vitesse de la lumière n'est pas infinie ?"
+   },
+   "e": {
+    "ancien": "L'astronome Ole Romer estima la vitesse de la lumière grâce aux satellites de Jupiter.",
+    "nouveau": "En 1676, Ole Romer montra grâce aux satellites de Jupiter que la lumière met un certain temps à nous parvenir."
+   }
+  },
+  "bonne": "B (Ole Romer)",
+  "note": "Danois, pas italien. Il n'a pas calculé la vitesse lui-même.",
+  "source": "https://observatoiredeparis.psl.eu/il-y-a-340-ans-romer-demontre.html"
+ },
+ {
+  "id": 17404,
+  "subject": "physique",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "La ionisation",
+    "nouveau": "L'ionisation"
+   }
+  },
+  "bonne": "A (L'induction électromagnétique)"
+ },
+ {
+  "id": 17511,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le safran provient des stigmates séchées du crocus à safran.",
+    "nouveau": "Le safran provient des stigmates séchés du crocus à safran."
+   }
+  },
+  "bonne": "D (Le crocus)"
+ },
+ {
+  "id": 17522,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "rep_d": {
+    "ancien": "Les gramainées (Poacées)",
+    "nouveau": "Les graminées (Poacées)"
+   },
+   "e": {
+    "ancien": "Ces céréales sont des Poacées, aussi appelées gramainées.",
+    "nouveau": "Ces céréales sont des Poacées, aussi appelées graminées."
+   }
+  },
+  "bonne": "D (Les graminées (Poacées))"
+ },
+ {
+  "id": 17523,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "rep_b": {
+    "ancien": "Les crucifers",
+    "nouveau": "Les crucifères"
+   },
+   "rep_d": {
+    "ancien": "Les gramainées",
+    "nouveau": "Les graminées"
+   }
+  },
+  "bonne": "A (Les légumineuses (Fabacées))"
+ },
+ {
+  "id": 17560,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le bambou est botaniquement une gramainée, donc une herbe.",
+    "nouveau": "Le bambou est botaniquement une graminée, donc une herbe."
+   }
+  },
+  "bonne": "B (Le bambou)"
+ },
+ {
+  "id": 17581,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel épice très prisé provient de l'écorce séchée d'un arbre tropical ?",
+    "nouveau": "Quelle épice très prisée provient de l'écorce séchée d'un arbre tropical ?"
+   }
+  },
+  "bonne": "D (La cannelle)"
+ },
+ {
+  "id": 17630,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Les gramainées comme le blé et le maïs sont des monocotylédones.",
+    "nouveau": "Les graminées comme le blé et le maïs sont des monocotylédones."
+   }
+  },
+  "bonne": "C (Les monocotylédones)"
+ },
+ {
+  "id": 17643,
+  "subject": "plantes_botanique",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quelle plante méditerranée épineuse et aromatique domine la garrigue ?",
+    "nouveau": "Quelle plante méditerranéenne aromatique est typique de la garrigue ?"
+   }
+  },
+  "bonne": "C (Le thym)",
+  "note": "« épineuse » retiré : le thym n'a pas d'épines."
+ },
+ {
+  "id": 19146,
+  "subject": "tennis_raquettes",
+  "groupe": "A",
+  "champs": {
+   "rep_c": {
+    "ancien": "Le triple couronne",
+    "nouveau": "La triple couronne"
+   }
+  },
+  "bonne": "D (Le Grand Chelem)"
+ },
+ {
+  "id": 19165,
+  "subject": "tennis_raquettes",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Remporter un set 6-0 sans concder de jeu est une manche 'blanche' (bagel).",
+    "nouveau": "Remporter un set 6-0 sans concéder de jeu est une manche 'blanche' (bagel)."
+   }
+  },
+  "bonne": "C (Une manche blanche)"
+ },
+ {
+  "id": 19196,
+  "subject": "tennis_raquettes",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Quel Français a remporté Wimbledon en 1946 et donne son nom à un célèbre polo à crocodile ?",
+    "nouveau": "Quel Français a remporté Wimbledon en 1925 et 1928, et donne son nom à un célèbre polo à crocodile ?"
+   }
+  },
+  "bonne": "A (René Lacoste)",
+  "note": "En 1946, le vainqueur est Yvon Petra.",
+  "source": "https://tennisfame.com/hall-of-famers/inductees/rene-lacoste"
+ },
+ {
+  "id": 19232,
+  "subject": "tennis_raquettes",
+  "groupe": "A",
+  "champs": {
+   "e": {
+    "ancien": "Le smash, frappe descendant et puissant, est l'arme offensive majeure au badminton.",
+    "nouveau": "Le smash, frappe descendante et puissante, est l'arme offensive majeure au badminton."
+   }
+  },
+  "bonne": "D (Un smash)"
+ },
+ {
+  "id": 19310,
+  "subject": "villes_monuments",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Les temples de Bagan, parsemé de milliers de pagodes, se trouvent dans quel pays ?",
+    "nouveau": "Le site de Bagan, parsemé de milliers de pagodes, se trouve dans quel pays ?"
+   }
+  },
+  "bonne": "B (Birmanie)"
+ },
+ {
+  "id": 19381,
+  "subject": "villes_monuments",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Dans quelle ville se trouve la Bibliothèque nationale et le Colisée est-il absent ?",
+    "nouveau": "Dans quelle ville se trouvent la place Navone et la villa Borghèse ?"
+   },
+   "e": {
+    "ancien": "Le Colisée est bien présent à Rome, ville de la réponse.",
+    "nouveau": "La place Navone et la villa Borghèse sont deux lieux célèbres de Rome."
+   }
+  },
+  "bonne": "B (Rome)",
+  "note": "Cinq questions portent déjà sur le Colisée à Rome (11532, 17902, 19246, 19264, 19305) et une sur Trevi (19272) : autre sujet choisi, même réponse."
+ },
+ {
+  "id": 19407,
+  "subject": "villes_monuments",
+  "groupe": "A",
+  "champs": {
+   "q": {
+    "ancien": "Dans quelle ville se trouve la vieille ville fortifiée de Dubrovnik, sur l'Adriatique ?",
+    "nouveau": "Dans quel pays se trouve la vieille ville fortifiée de Dubrovnik, sur l'Adriatique ?"
+   }
+  },
+  "bonne": "B (Croatie)"
+ },
+ {
+  "id": 11579,
+  "subject": "architecture_design",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Quel matériau translucide, travaillé en fusion, orne les cathédrales gothiques sous forme de rosaces ?",
+    "nouveau": "Quel assemblage de morceaux de verre coloré orne les rosaces des cathédrales gothiques ?"
+   }
+  },
+  "bonne": "C (Le vitrail)",
+  "note": "Le vitrail n'est pas un matériau."
+ },
+ {
+  "id": 12946,
+  "subject": "cyclisme",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Comment appelle-t-on la course cycliste sur route la plus longue des classiques, Milan-San Remo ?",
+    "nouveau": "De quel type de course fait partie Milan-San Remo, disputée en une seule journée ?"
+   }
+  },
+  "bonne": "B (Une classique)",
+  "note": "La réponse « classique » était dans la question."
+ },
+ {
+  "id": 12974,
+  "subject": "cyclisme",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Comment appelle-t-on la première étape de prologue d'un grand tour ?",
+    "nouveau": "En quoi consiste le prologue d'un grand tour ?"
+   }
+  },
+  "bonne": "B (Un court contre-la-montre)",
+  "note": "Question mal construite."
+ },
+ {
+  "id": 14012,
+  "subject": "gastronomie_cuisine",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Quel dessert français consiste en une pâte à choux garnie et glacée au chocolat ?",
+    "nouveau": "Quel dessert français de forme allongée est fait de pâte à choux garnie de crème et glacée au chocolat ?"
+   }
+  },
+  "bonne": "D (L'éclair)",
+  "note": "La religieuse (réponse A) convenait aussi."
+ },
+ {
+  "id": 14148,
+  "subject": "gastronomie_cuisine",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Quel légume vert en gousse se consomme frais, écossé ou en conserve ?",
+    "nouveau": "Quel légume vert à petites graines rondes, en gousse, se consomme frais, écossé ou en conserve ?"
+   }
+  },
+  "bonne": "C (Le petit pois)",
+  "note": "La fève (réponse D) convenait aussi."
+ },
+ {
+  "id": 19232,
+  "subject": "tennis_raquettes",
+  "groupe": "B",
+  "champs": {
+   "q": {
+    "ancien": "Comment appelle-t-on un point remporté au filet d'un coup smashé puissant au badminton ?",
+    "nouveau": "Comment appelle-t-on, au badminton, une frappe puissante dirigée du haut vers le bas ?"
+   }
+  },
+  "bonne": "D (Un smash)",
+  "note": "La réponse « smash » était dans la question (« smashé »)."
+ }
+]

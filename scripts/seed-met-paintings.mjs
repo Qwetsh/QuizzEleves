@@ -11,10 +11,11 @@
 //
 //   node scripts/seed-met-paintings.mjs
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { randomUUID } from 'node:crypto';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const SUBJECT = 'peinture_sculpture';

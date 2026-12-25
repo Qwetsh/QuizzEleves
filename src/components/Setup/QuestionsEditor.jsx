@@ -13,6 +13,7 @@ import {
 import {
   fetchQuestionRows, saveQuestionRow, deleteQuestionRow, refreshQuestions, uploadQuestionMedia,
 } from '../../logic/questionsConfig';
+import { currentAdmin, signInAdmin, signOutAdmin } from '../../logic/adminAuth';
 import { useGameStore } from '../../store/gameStore';
 import ThemesEditor from './ThemesEditor';
 import '../../styles/questions-editor.css';
@@ -75,6 +76,32 @@ function MediaPicker({ url, onChange, label, compact }) {
   );
 }
 
+// Connexion : lire est libre, enregistrer demande un compte autorisé (quete_admins).
+function LoginBar({ onLogin }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(null);
+  const submit = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true); setErr(null);
+    try { onLogin(await signInAdmin(email, password)); }
+    catch (ex) { setErr(ex.message || 'Connexion impossible'); setPassword(''); setBusy(false); }
+  };
+  return (
+    <form className="qed-toolbar" onSubmit={submit}>
+      <span style={{ fontSize: 13 }}>{'\u{1F512}'} Lecture seule. Connecte-toi pour modifier les questions.</span>
+      <input className="qed-search" type="email" required autoComplete="username" placeholder="Adresse e-mail"
+        aria-label="Adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input className="qed-search" type="password" required autoComplete="current-password" placeholder="Mot de passe"
+        aria-label="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button type="submit" className="btn btn--green btn--sm" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
+      {err && <span className="qed-err" role="alert">{err}</span>}
+    </form>
+  );
+}
+
 // Validation : énoncé + 2 réponses mini, et la bonne réponse non vide.
 function validate(d) {
   if (!d.q.trim() || !d.rep_a.trim() || !d.rep_b.trim()) return false;
@@ -101,8 +128,9 @@ export default function QuestionsEditor({ onClose }) {
   const [draft, setDraft] = useState(null);   // question éditée (ou null)
   const [busy, setBusy] = useState(false);
   const [showEn, setShowEn] = useState(false);
+  const [admin, setAdmin] = useState(null);   // adresse du compte connecté (ou null)
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); currentAdmin().then(setAdmin).catch(() => {}); }, []);
   async function load() {
     setError(null);
     try { setRows(await fetchQuestionRows()); }
@@ -265,8 +293,14 @@ export default function QuestionsEditor({ onClose }) {
           <button className="btn btn--ghost btn--sm" onClick={load} disabled={busy}>
             {'↻'} Recharger
           </button>
+          {admin && (
+            <button className="btn btn--ghost btn--sm" title={admin} disabled={busy}
+              onClick={async () => { await signOutAdmin(); setAdmin(null); setError(null); }}>Se déconnecter</button>
+          )}
           <button className="btn btn--ghost btn--sm" onClick={onClose}>{'✕'} Fermer</button>
         </div>
+
+        {!admin && <LoginBar onLogin={setAdmin} />}
 
         {showThemes && <ThemesEditor onClose={() => { setShowThemes(false); load(); }} />}
 
@@ -279,7 +313,7 @@ export default function QuestionsEditor({ onClose }) {
                 onClick={() => setTierFilter(k)}>{label}</button>
             ))}
           </div>
-          <button className="btn btn--green btn--sm" disabled={!defaultSubject()}
+          <button className="btn btn--green btn--sm" disabled={!admin || !defaultSubject()}
             onClick={() => { setDraft(emptyDraft(defaultSubject())); setShowEn(false); }}>
             {'+'} Nouvelle
           </button>
@@ -492,15 +526,16 @@ export default function QuestionsEditor({ onClose }) {
 
               <div className="qed-actions">
                 <button className="btn btn--green" onClick={handleSave}
-                  disabled={busy || !validate(draft)}>
+                  disabled={!admin || busy || !validate(draft)}>
                   {busy ? 'Enregistrement…' : (draft.id ? 'Enregistrer' : 'Créer')}
                 </button>
                 {draft.id && (
-                  <button className="btn btn--ghost" onClick={handleDelete} disabled={busy}
+                  <button className="btn btn--ghost" onClick={handleDelete} disabled={!admin || busy}
                     style={{ color: '#b5341f' }}>Supprimer</button>
                 )}
                 <button className="btn btn--ghost" onClick={() => setDraft(null)} disabled={busy}>Annuler</button>
                 {!validate(draft) && <span className="qed-err">Énoncé, 2 réponses min. et bonne réponse requise.</span>}
+                {!admin && <span className="qed-err">Connecte-toi (en haut) pour enregistrer.</span>}
                 {error && <span className="qed-err">{error}</span>}
               </div>
             </div>

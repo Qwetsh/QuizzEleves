@@ -12,10 +12,11 @@
 // Idempotent CIBLÉ : delete-then-insert sur (subject='cinema', t='Scène') —
 // préserve les questions texte du thème.
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { randomUUID } from 'node:crypto';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const TMDB = process.env.TMDB_API_KEY;
 if (!TMDB) { console.error('Manque TMDB_API_KEY (variable d\'environnement).'); process.exit(1); }
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });

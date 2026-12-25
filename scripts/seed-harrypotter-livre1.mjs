@@ -4,9 +4,10 @@
 //
 //   node scripts/seed-harrypotter-livre1.mjs
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const moduleRow = { key: 'harrypotter', name: 'Harry Potter (livre)', name_en: 'Harry Potter (book)', icon: '🪄', kind: 'themed', description: 'Les romans Harry Potter, livre par livre.', color: '#5b3a8c', color_soft: '#ddd2ec', color_deep: '#2e1c4a', biome: 'Le Château de Poudlard', biome_en: 'Hogwarts Castle', enabled: true, ord: 2 };

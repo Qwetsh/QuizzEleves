@@ -180,8 +180,10 @@ export async function saveQuestionRow(row) {
 }
 
 export async function deleteQuestionRow(id) {
-  const { error } = await supabase.from('quete_questions').delete().eq('id', id);
+  // Sans droit d'écriture, la RLS n'efface rien et ne renvoie PAS d'erreur : on compte.
+  const { data, error } = await supabase.from('quete_questions').delete().eq('id', id).select('id');
   if (error) throw error;
+  if (!data.length) throw new Error("Rien n'a été supprimé : connexion requise, ou question déjà supprimée.");
 }
 
 // --- Médias de question (bucket Storage public 'quete-questions') ---

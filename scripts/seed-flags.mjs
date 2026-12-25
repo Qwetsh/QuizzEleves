@@ -20,10 +20,11 @@
 //   node scripts/seed-flags.mjs [limit] [style]
 //     limit = nb de pays (défaut tous) ; style = both | country | flag (défaut both)
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { randomUUID } from 'node:crypto';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 // Les questions à image de drapeaux sont fusionnées dans le THÈME sélectionnable
