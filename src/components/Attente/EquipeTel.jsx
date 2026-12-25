@@ -30,7 +30,7 @@ const LUEUR = { bouclier: '#5aa0ff', indice: '#ffc93a', relance: '#b06aff', foud
 const lueur = (k) => LUEUR[k] || POWERS[k].color;
 const Fleche = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} /></svg>;
 
-function Ecran({ plein, attaque, couleur, vol, pas, children }) {
+export function Ecran({ plein, attaque, couleur, vol, pas, children }) {
   return (
     <div className={`sa-tel${plein ? ' sa-plein' : ''}${attaque ? ' sa-att' : ''}`} data-pas={pas} style={{ '--c': couleur }}>
       <div className="sa-fond" aria-hidden="true">
@@ -43,6 +43,27 @@ function Ecran({ plein, attaque, couleur, vol, pas, children }) {
   );
 }
 
+/** La petite télé et ses quatre lettres. Sans `setVal`, on les lit seulement ; `attend` les fait clignoter ; `refuse` : ce code vient d'être refusé. */
+export function PetiteTele({ val, setVal, onOk, label, champ, attend = false, refuse = false }) {
+  const ecrit = (e) => {
+    const v = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+    // Sur un code refusé, la lettre suivante en commence un autre : rien à effacer.
+    setVal(refuse && val.length === 4 && v.length === 5 ? v[Math.max(0, e.target.selectionStart - 1)] : v.slice(0, 4));
+  };
+  return (
+    <label className={`sa-petite${attend ? ' sa-cherche' : ''}`}>
+      <img src={ileTele} alt="" />
+      <span className="sa-vitre2">
+        {[0, 1, 2, 3].map((k) => <b key={k} className={k === Math.min(val.length, 3) ? 'sa-ici' : ''}>{val[k] || ''}</b>)}
+        {setVal && (
+          <input ref={champ} value={val} aria-label={label} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
+            onChange={ecrit} onKeyDown={(e) => { if (e.key === 'Enter') onOk(); }} />
+        )}
+      </span>
+    </label>
+  );
+}
+
 // Les quatre lettres s'écrivent dans la petite télé.
 export function CodeTel({ code, setCode, error, connecting, T = tFor(false) }) {
   const [val, setVal] = useState(code || ''), [faux, setFaux] = useState(false);
@@ -51,14 +72,7 @@ export function CodeTel({ code, setCode, error, connecting, T = tFor(false) }) {
   return (
     <Ecran plein pas="code">
       <header className="sa-logo"><h1>{T('mobile.appTitle')}</h1></header>
-      <label className="sa-petite">
-        <img src={ileTele} alt="" />
-        <span className="sa-vitre2">
-          {[0, 1, 2, 3].map((k) => <b key={k} className={k === val.length ? 'sa-ici' : ''}>{val[k] || ''}</b>)}
-          <input value={val} maxLength={4} aria-label={T('mobile.enterCode')} autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
-            onChange={(e) => { setFaux(false); setVal(e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4)); }} onKeyDown={(e) => { if (e.key === 'Enter') ok(); }} />
-        </span>
-      </label>
+      <PetiteTele val={val} setVal={(v) => { setFaux(false); setVal(v); }} onOk={ok} label={T('mobile.enterCode')} refuse={faux && !!error} />
       <p className={`sa-dit${faux && error ? ' sa-faux' : ''}`} role="status">{faux && error ? error : T('mobile.enterCode')}</p>
       <button type="button" className="sa-gros-b" disabled={val.length < 4 || connecting} onClick={ok}>{T(connecting ? 'mobile.connecting' : 'mobile.join')}</button>
     </Ecran>

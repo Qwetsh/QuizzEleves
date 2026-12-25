@@ -139,6 +139,22 @@
 .sa-tel .sa-langues button[aria-pressed=true]{background:linear-gradient(#ffa040,#ef6a1e);box-shadow:inset 0 2px 0 #ffd09a,0 6px 0 #a53c0c;color:#2b0f02}.sa-langues [aria-pressed=true] small{color:inherit}
 @container (max-height:640px){.sa-tetes{grid-template-rows:60px}}
 
+/* ---------- la porte d'une partie en ligne (Online/PorteEnLigne) ---------- */
+[data-pas=porte] .sa-page{justify-content:safe center}
+[data-pas=porte] .sa-page>div{--W:min(100cqw - 36px,48cqh,480px);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,2cqh,18px);width:100%}
+[data-pas=porte] .sa-petite{width:var(--W);margin:0}[data-pas=porte] .sa-vitre2 b{font-size:calc(var(--W)*.077)}
+.sa-porte{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.sa-porte h1{padding:0}.sa-tel .sa-porte .sa-gros-b{margin:6px 0}
+.sa-tel .sa-lien{padding:10px 14px;color:#eae0ff;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 8px #1c0b45}.sa-tel .sa-lien:hover{color:#fff}.sa-lien:focus-visible{outline:3px solid #ffd98a;outline-offset:1px;border-radius:8px}
+.sa-cherche b{animation:sa-cherche 1.2s ease-in-out infinite alternate}.sa-cherche b:nth-child(2){animation-delay:.15s}.sa-cherche b:nth-child(3){animation-delay:.3s}.sa-cherche b:nth-child(4){animation-delay:.45s}
+@keyframes sa-cherche{to{opacity:.35}}
+/* Une connexion rapide n'affiche que le ciel : pas d'éclair avant la salle d'attente. */
+.sa-doux{animation:sa-parait .4s .35s backwards}@keyframes sa-parait{from{opacity:0}}
+@container (max-height:560px) and (min-aspect-ratio:13/10){
+  [data-pas=porte] .sa-page>div{--W:min(44cqw,84cqh);flex-direction:row;justify-content:center;gap:4cqw}
+  .sa-porte{width:min(46cqw,400px);gap:8px}
+}
+
 /* ---------- en ligne : la salle et mon équipe côte à côte ---------- */
 .sa-enligne{position:fixed;inset:0;display:grid;grid-template:1fr/1fr min(400px,34vw);background:#130830;color:#fff}
 .sa-enligne>div{position:relative}

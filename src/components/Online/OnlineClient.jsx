@@ -12,6 +12,7 @@ import { hydrateSnapshot } from '../../logic/onlineSnapshot';
 import { bindMirrorTurnActions } from '../../logic/onlineMirror';
 import OnlineController from './OnlineController';
 import OnlineLobby from './OnlineLobby';
+import PorteEnLigne from './PorteEnLigne';
 
 const chargeThemes = () => import('./OnlineThemeClient');
 const OnlineThemeClient = lazy(chargeThemes);
@@ -28,19 +29,12 @@ function readTestParams() {
   return { token: p.get('token') || '', claim: claim != null && claim !== '' ? Number(claim) : null };
 }
 
-function Splash({ code, children }) {
-  return (
-    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', background: '#0b0e12', color: '#bfeccb', fontFamily: 'var(--font-ui)', textAlign: 'center', padding: 20 }}>
-      <div>
-        <div style={{ fontSize: 26, color: '#66ff8a', marginBottom: 8 }}>🌐 Jeu en ligne</div>
-        <div>{children} <b style={{ letterSpacing: 2 }}>{code || '—'}</b></div>
-      </div>
-    </div>
-  );
-}
-
 export default function OnlineClient({ code }) {
   const [data, setData] = useState(undefined); // undefined = pas encore ; null = introuvable ; objet = session
+  const [panne, setPanne] = useState(false);   // pas de réponse du serveur
+  const [essai, setEssai] = useState(0);       // chaque essai relit la partie et rouvre le direct
+  const [occupe, setOccupe] = useState(false); // « Réessayer » en cours
+  const [englishMode, setEnglishMode] = useState(() => !!useGameStore.getState().englishMode);
   const [started, setStarted] = useState(false);
   // Choix des thèmes : dernier état diffusé, puis `lance` = la partie démarre et l'écran
   // plonge dans la télé avant d'ouvrir le plateau.
@@ -59,6 +53,8 @@ export default function OnlineClient({ code }) {
     const apply = (d) => {
       if (!alive) return;
       setData(d ?? null);
+      setPanne(false); setOccupe(false);
+      if (typeof d?.englishMode === 'boolean') setEnglishMode(d.englishMode); // l'annonce de fin ne le redit pas
       const isGame = !!(d && d.v && d.phase === 'game'); // instantané de jeu (vs payload lobby)
       // Transition lobby → jeu IRRÉVERSIBLE : une fois lancé, un éventuel message
       // non-jeu (heartbeat lobby résiduel) ne doit pas renvoyer au lobby.
@@ -67,10 +63,19 @@ export default function OnlineClient({ code }) {
       setCtrl(d?.ctrl ?? null);
       setLastSync(Date.now());
     };
-    fetchSession(code).then((d) => apply(d)).catch(() => { if (alive) setData(null); });
+    fetchSession(code).then((d) => apply(d)).catch(() => { if (alive) { setPanne(true); setOccupe(false); } });
     const unsub = subscribeSession(code, apply);
     return () => { alive = false; unsub(); };
-  }, [code]);
+  }, [code, essai]);
+
+  // Pas de réponse : on réessaie tout seul, et dès que le réseau revient.
+  const sansReponse = panne && data === undefined;
+  useEffect(() => {
+    if (!sansReponse) return undefined;
+    const encore = () => setEssai((k) => k + 1), t = setInterval(encore, 6000);
+    window.addEventListener('online', encore);
+    return () => { clearInterval(t); window.removeEventListener('online', encore); };
+  }, [sansReponse]);
 
   const ouvrirPlateau = useCallback(() => setStarted(true), []);
   useEffect(() => { chargeThemes().catch(() => {}); }, []); // prêt avant que l'hôte y passe
@@ -117,13 +122,15 @@ export default function OnlineClient({ code }) {
   // Session CLOSE par l'hôte (⏹ Quitter) : fini pour tout le monde — on
   // n'entre ni au lobby ni dans le jeu fantôme (prioritaire, même « started »).
   if (data?.status === 'ended') {
-    return <Splash code={code}>L'hôte a mis fin à cette partie. Demande-lui un nouveau lien ! Code :</Splash>;
+    return <PorteEnLigne etat="finie" englishMode={englishMode} />;
   }
 
   // --- Phase LOBBY (partie pas encore lancée) : créer son équipe ---
   if (!started) {
-    if (data === undefined) return <Splash code={code}>Connexion à la partie</Splash>;
-    if (data === null) return <Splash code={code}>Partie introuvable — vérifie le code (l’hôte doit avoir ouvert le lobby) :</Splash>;
+    if (!data) {
+      const etat = !code ? 'code' : data === null ? 'introuvable' : panne ? 'reseau' : 'connexion';
+      return <PorteEnLigne etat={etat} code={code || ''} englishMode={englishMode} occupe={occupe} onReessayer={() => { setOccupe(true); setEssai((k) => k + 1); }} />;
+    }
     // L'hôte a lancé la phase de CHOIX DES THÈMES (partagée) : on l'affiche pour
     // que le joueur propose des cassettes / voie le tirage surprise à venir.
     if (compose && (lance || data.status === 'compose')) {

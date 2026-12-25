@@ -10,6 +10,16 @@ export default {
   'mobile.connectingTo': { fr: 'Connexion à la partie {code}…', en: 'Connecting to game {code}…' },
   'mobile.noGameForCode': { fr: 'Aucune partie pour ce code.', en: 'No game found for this code.' },
   'mobile.connectFailed': { fr: 'Connexion impossible.', en: 'Could not connect.' },
+  // — Porte du jeu en ligne (PorteEnLigne) —
+  'mobile.doorCode': { fr: 'Tape les quatre lettres de la partie.', en: 'Type the four letters of the game.' },
+  'mobile.doorLost': { fr: 'Partie introuvable', en: 'Game not found' },
+  'mobile.doorLostHow': { fr: 'Touche la télé pour corriger les quatre lettres.', en: 'Tap the TV to fix the four letters.' },
+  'mobile.doorOffline': { fr: 'Pas de réponse', en: 'No answer' },
+  'mobile.doorOfflineHow': { fr: 'Vérifie ta connexion à Internet. La partie s’ouvrira dès qu’elle revient.', en: 'Check your internet connection. The game will open as soon as it is back.' },
+  'mobile.doorEnded': { fr: 'Partie terminée', en: 'Game over' },
+  'mobile.doorEndedHow': { fr: 'L’hôte a fermé cette partie. Tape un nouveau code pour en rejoindre une autre.', en: 'The host closed this game. Type a new code to join another one.' },
+  'mobile.doorRetry': { fr: 'Réessayer', en: 'Try again' },
+  'mobile.doorHome': { fr: 'Aller à l’accueil du jeu', en: 'Go to the home screen' },
 
   // — Lobby : création d'équipe —
   'mobile.gameCode': { fr: 'Partie {code}', en: 'Game {code}' },
