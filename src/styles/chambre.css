@@ -111,6 +111,8 @@
 .ch-tranche:hover i { background: #d2391f; }
 .ch-tranche--pousse { animation: ch-pousse .3s cubic-bezier(.3, 1.6, .6, 1); }
 @keyframes ch-pousse { from { transform: scale(1.07, 1.16); } }
+.ch-tranche--lue { cursor: default; }
+.ch-tranche--lue span { right: 8%; }
 .ch-tri { position: absolute; right: 17%; top: 14%; bottom: 14%; padding: 0 8px; border-radius: 5px; background: #3a5fc0; color: #fff; font: 600 16px/1 var(--texte); }
 .ch-tri:hover { background: #2c4aa0; }
 
@@ -131,6 +133,11 @@
 .ch-nom--m { font-size: 6.5cqw; }
 .ch-nom--l { font-size: 5.5cqw; }
 .ch-case--vide .ch-k7 { opacity: 0; pointer-events: none; }
+.ch-case--marque .ch-k7 { cursor: default; transform: none !important; }
+.ch-case--marque .ch-k7 img { opacity: .72; }
+.ch-bandeau { position: absolute; left: 50%; top: 34%; translate: -50% -50%; rotate: -5deg; padding: .34em .7em .4em; border-radius: .35em; background: #ffd84f; color: #2a1610; font: 400 11cqw/1 var(--titre); white-space: nowrap; box-shadow: 0 3px 8px rgba(0, 0, 0, .5); animation: ch-tampon .28s cubic-bezier(.3, 1.6, .5, 1); }
+.ch-bandeau--non { background: #7a2a1c; color: #ffe8d8; }
+@keyframes ch-tampon { from { transform: scale(1.9); opacity: 0; } }
 .ch-plus { position: absolute; right: -9px; top: -9px; min-width: 46px; height: 38px; border-radius: 19px; background: #ffd84f; color: #2a1610; text-align: center !important; font: 600 18px/1 var(--texte); box-shadow: 0 3px 7px rgba(0, 0, 0, .5); }
 .ch-plus:hover { background: #ffe88e; }
 .ch-k7--vole { position: fixed; left: 0; top: 0; z-index: 400; aspect-ratio: 290 / 162; height: auto; pointer-events: none; transition: none; will-change: transform; }
@@ -159,6 +166,9 @@
 .ch-barre > button[aria-pressed=true] { background: #f7eed8; color: #2a1610; }
 .ch-barre > .ch-bascule[aria-pressed=true], .ch-barre > .cu-btn--ocre { background: #ffc45c; color: #2a1610; }
 .ch-dev { order: 9; }
+.ch-consigne { position: absolute; left: 1vw; top: 1.3vh; z-index: 30; display: flex; align-items: center; gap: .55em; margin: 0; padding: .7em 1em .75em; max-width: 46vw; border-radius: .65em; background: rgba(20, 10, 14, .84); color: #ffe2b0; font: 600 calc(var(--b) * 1.15)/1.2 var(--texte); }
+.ch-consigne .cu-i { font-size: 1.35em; }
+.ch-consigne span { text-wrap: balance; }
 .ch-mode { margin-left: .6em; font: 400 1.05em/1 var(--titre); color: #ffe2b0; cursor: default; }
 .ch-barre .cu-idees { left: 0; right: auto; top: calc(100% + 8px); width: min(440px, 92vw); }
 
@@ -188,6 +198,8 @@
 .ch-debout .ch-barre, .ch-debout .ch-barre:has(.ch-mode) { left: 0; right: 0; top: auto; bottom: 0; max-width: none; min-height: 60px; padding: 8px; background: #2c140a; justify-content: center; }
 .ch-debout .ch-dessus--panneau.cu-root { top: 0; bottom: 60px; }
 .ch-debout .ch-barre .cu-idees { top: auto; bottom: calc(100% + 8px); left: 8px; }
+.ch-etroit:not(.ch-debout) .ch-consigne { left: 0; top: 0; width: var(--bac); max-width: none; border-radius: 0; }
+.ch-debout .ch-consigne { left: 0; right: 0; top: auto; bottom: 0; max-width: none; min-height: 60px; padding: 8px 16px; border-radius: 0; background: #2c140a; justify-content: center; font-size: 16px; }
 .ch-debout .ch-mot { bottom: 72px; }
 /* téléphone debout : la télé en haut, les choix en dessous, en grand */
 .ch-debout .ch-menu-texte { justify-content: flex-start; top: 7cqh; }

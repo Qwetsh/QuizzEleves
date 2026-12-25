@@ -1,5 +1,5 @@
 // Dans la télé : une île flottante par cassette insérée. La dernière arrive en grand,
-// puis rejoint les autres.
+// puis rejoint les autres. `invite` = [titre, phrase] tant qu'il n'y a aucune île.
 import { imageIle } from './images';
 
 // Places des îles selon leur nombre : [centre x, centre y, largeur] en % de l'écran.
@@ -12,7 +12,9 @@ const PLACES = {
   6: [[18, 25, 32], [50, 23, 32], [82, 25, 32], [18, 65, 32], [50, 63, 32], [82, 65, 32]],
 };
 
-export default function Archipel({ voies, neuve = null, titre }) {
+const INVITE = ['Choisis une cassette', 'Elle se glisse toute seule dans le Curioscope'];
+
+export default function Archipel({ voies, neuve = null, titre, invite = INVITE }) {
   const places = PLACES[voies.length] || [];
   return (
     <div className={`ch-archipel ${voies.length ? 'ch-archipel--garni' : ''}`}>
@@ -28,7 +30,7 @@ export default function Archipel({ voies, neuve = null, titre }) {
           );
         })}
       </div>
-      <div className="ch-invite"><b>Choisis une cassette</b><span>Elle se glisse toute seule dans le Curioscope</span></div>
+      <div className="ch-invite"><b>{invite[0]}</b><span>{invite[1]}</span></div>
       <p className="ch-titre" aria-live="polite">{titre}</p>
     </div>
   );

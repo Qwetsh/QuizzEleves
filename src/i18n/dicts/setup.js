@@ -147,6 +147,30 @@ export default {
   'setup.roomTabTeam': { fr: 'Mon équipe', en: 'My team' },
   'setup.roomTabRoom': { fr: 'La salle ({n})', en: 'The room ({n})' },
 
+  // --- Choix des thèmes vu par l'invité (OnlineThemeClient.jsx) ---
+  'setup.themesHostPicks': { fr: 'L’hôte choisit les thèmes', en: 'The host is choosing' },
+  'setup.themesHostPicksHow': { fr: 'Ses cassettes apparaîtront ici', en: 'The tapes will show up here' },
+  'setup.themesHostStarts': { fr: 'L’hôte lancera la partie', en: 'The host will start the game' },
+  'setup.themesDraw': { fr: 'Tirage surprise', en: 'Surprise draw' },
+  'setup.themesDrawHow': { fr: '{n} thèmes tirés au hasard au lancement', en: '{n} random themes when the game starts' },
+  'setup.themesWithout': { fr: 'Sans : {noms}', en: 'Without: {noms}' },
+  'setup.themesWithoutMore': { fr: 'Sans : {noms} et {n} autres', en: 'Without: {noms} and {n} more' },
+  'setup.themesSuggest': { fr: 'Touche une cassette pour la proposer à l’hôte', en: 'Tap a tape to suggest it to the host' },
+  'setup.themesWatch': { fr: 'Les thèmes seront une surprise pour tout le monde', en: 'The themes will be a surprise for everyone' },
+  'setup.themesSent': { fr: '« {nom} » proposé à l’hôte', en: '“{nom}” suggested to the host' },
+  'setup.themesTaken': { fr: 'L’hôte a mis « {nom} » dans le Curioscope', en: 'The host put “{nom}” in the Curioscope' },
+  'setup.themesFailed': { fr: '« {nom} » n’est pas parti. Réessaie.', en: '“{nom}” was not sent. Try again.' },
+  'setup.themesMine': { fr: 'Proposée', en: 'Suggested' },
+  'setup.themesOut': { fr: 'Écartée', en: 'Left out' },
+  'setup.themesHint': { fr: 'Proposer « {nom} » à l’hôte', en: 'Suggest “{nom}” to the host' },
+  'setup.themesBack': { fr: 'Revenir à {nom}', en: 'Back to {nom}' },
+  'setup.themesInside': { fr: 'Dans « {nom} »', en: 'Inside “{nom}”' },
+  'setup.themesNext': { fr: 'Suite', en: 'More' },
+  'setup.themesAll': { fr: 'Tout le rayon {nom}', en: 'The whole {nom} shelf' },
+  'setup.themesMore': { fr: 'Voir les {n} cassettes rangées avec {nom}', en: 'See the {n} tapes stored with {nom}' },
+  'setup.themesShelf': { fr: 'Voir le rayon {nom}', en: 'See the {nom} shelf' },
+  'setup.themesAllShort': { fr: 'Tout : {nom}', en: 'All: {nom}' },
+
   // --- ExtensionsChecklist.jsx ---
   'setup.extensionsTitle': { fr: '🧩 Extensions de jeu', en: '🧩 Game extensions' },
   'setup.extensionsHint': {

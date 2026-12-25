@@ -598,7 +598,8 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // donc OnlineClient reste sur l'écran de thèmes (pas en jeu).
   useEffect(() => {
     if (!onlineMode || !sessionCode) return undefined;
-    const voies = loaded.map((v) => ({ label: voieLabel(v), color: v.color }));
+    // `uid`, `themeId`, `domain` et `fente` : l'invité revoit les mêmes cassettes, au même endroit.
+    const voies = slots.flatMap((v, fente) => (v ? [{ uid: v.uid, themeId: v.themeId, domain: v.domain, fente, label: voieLabel(v), color: v.color }] : []));
     const excludedList = surpriseGroups.flatMap((g) => g.items).filter((it) => excluded.has(it.key)).map((it) => ({ key: it.key, name: it.name }));
     const payload = {
       status: 'compose',

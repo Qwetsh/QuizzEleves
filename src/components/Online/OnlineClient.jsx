@@ -4,7 +4,7 @@
 //  2) JEU : une fois l'hôte lancé, hydrate le plateau depuis l'instantané diffusé
 //     et rend l'app complète ; le joueur possède son équipe (via son jeton) et
 //     joue son tour / gère son équipe depuis son écran.
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import App from '../../App';
 import { useGameStore } from '../../store/gameStore';
 import { fetchSession, subscribeSession, subscribePresence, onlineToken, sendIntent } from '../../logic/sessionConfig';
@@ -12,7 +12,9 @@ import { hydrateSnapshot } from '../../logic/onlineSnapshot';
 import { bindMirrorTurnActions } from '../../logic/onlineMirror';
 import OnlineController from './OnlineController';
 import OnlineLobby from './OnlineLobby';
-import OnlineThemeClient from './OnlineThemeClient';
+
+const chargeThemes = () => import('./OnlineThemeClient');
+const OnlineThemeClient = lazy(chargeThemes);
 
 // Jeton local persistant (identité du joueur → possession de son équipe) :
 // helper partagé onlineToken (même clé que OnlineController / OnlineLobby).
@@ -40,6 +42,11 @@ function Splash({ code, children }) {
 export default function OnlineClient({ code }) {
   const [data, setData] = useState(undefined); // undefined = pas encore ; null = introuvable ; objet = session
   const [started, setStarted] = useState(false);
+  // Choix des thèmes : dernier état diffusé, puis `lance` = la partie démarre et l'écran
+  // plonge dans la télé avant d'ouvrir le plateau.
+  const [compose, setCompose] = useState(null);
+  const [lance, setLance] = useState(false);
+  const surThemes = useRef(false);
   const [ctrl, setCtrl] = useState(null);
   const [lastSync, setLastSync] = useState(0);
   const [hostOnline, setHostOnline] = useState(false);
@@ -55,7 +62,8 @@ export default function OnlineClient({ code }) {
       const isGame = !!(d && d.v && d.phase === 'game'); // instantané de jeu (vs payload lobby)
       // Transition lobby → jeu IRRÉVERSIBLE : une fois lancé, un éventuel message
       // non-jeu (heartbeat lobby résiduel) ne doit pas renvoyer au lobby.
-      if (isGame) { const slice = hydrateSnapshot(d); if (slice) useGameStore.setState(slice); setStarted(true); }
+      if (isGame) { const slice = hydrateSnapshot(d); if (slice) useGameStore.setState(slice); if (surThemes.current) setLance(true); else setStarted(true); }
+      else if (d) { surThemes.current = d.status === 'compose'; if (surThemes.current) setCompose({ ...d.compose, englishMode: !!d.englishMode }); }
       setCtrl(d?.ctrl ?? null);
       setLastSync(Date.now());
     };
@@ -63,6 +71,15 @@ export default function OnlineClient({ code }) {
     const unsub = subscribeSession(code, apply);
     return () => { alive = false; unsub(); };
   }, [code]);
+
+  const ouvrirPlateau = useCallback(() => setStarted(true), []);
+  useEffect(() => { chargeThemes().catch(() => {}); }, []); // prêt avant que l'hôte y passe
+  // Quoi qu'il arrive à l'animation, le plateau s'ouvre.
+  useEffect(() => {
+    if (!lance || started) return undefined;
+    const t = setTimeout(ouvrirPlateau, 4000);
+    return () => clearTimeout(t);
+  }, [lance, started, ouvrirPlateau]);
 
   // Partie lancée : cette fenêtre appartient à MON équipe (jeton) et les
   // actions de tour du store deviennent des émetteurs d'intents (le clic sur
@@ -109,8 +126,12 @@ export default function OnlineClient({ code }) {
     if (data === null) return <Splash code={code}>Partie introuvable — vérifie le code (l’hôte doit avoir ouvert le lobby) :</Splash>;
     // L'hôte a lancé la phase de CHOIX DES THÈMES (partagée) : on l'affiche pour
     // que le joueur propose des cassettes / voie le tirage surprise à venir.
-    if (data.status === 'compose') {
-      return <OnlineThemeClient code={code} token={token} compose={data.compose} />;
+    if (compose && (lance || data.status === 'compose')) {
+      return (
+        <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#130830' }} />}>
+          <OnlineThemeClient code={code} token={token} compose={compose} englishMode={compose.englishMode} lance={lance} onParti={ouvrirPlateau} />
+        </Suspense>
+      );
     }
     // Sinon lobby (variante client : pas de bouton thèmes / lancer / retrait),
     // avec MA création d'équipe intégrée.

@@ -72,6 +72,13 @@ if (import.meta.env.VITE_OFFLINE === '1') {
   // (noms de pouvoirs) pour résoudre ITEMS/POWERS dans les libellés.
   applyCachedCategories();
   refreshCategories().catch(() => {});
+  // Jeu en ligne : l'invité choisit ses idées dans la même vidéothèque que l'hôte.
+  if (onlineMode) {
+    applyCachedThemes();
+    refreshThemes()
+      .then((n) => { if (n) useGameStore.getState().bumpQuestionsVersion(); })
+      .catch(() => {});
+  }
   applyCachedItems();
   refreshItems().catch(() => {});
   applyCachedRecipes();

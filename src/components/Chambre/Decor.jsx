@@ -68,9 +68,10 @@ const MENU = ['home', 'setup', 'compose']; // phases où l'on est encore dans la
 
 /**
  * @param {'ecran'|'cassettes'} cible  ce que la caméra doit regarder
+ * @param {boolean} fixe              la caméra ne bougera pas : aucun film à charger
  * @param {React.ReactNode} children   ce qui se pose dans le décor (via useChambre().lieux)
  */
-export default function Decor({ cible, children }) {
+export default function Decor({ cible, fixe = false, children }) {
   const [etat, setEtat] = useState(() => (cible === 'cassettes' ? 'cassettes' : dejaVue ? 'devant' : 'chambre'));
   const [taille, setTaille] = useState(() => [window.innerWidth, window.innerHeight]);
   const [plonge, setPlonge] = useState(false);
@@ -218,6 +219,7 @@ export default function Decor({ cible, children }) {
   // Arrivée : la chambre s'affiche pendant le chargement, puis la caméra avance.
   const entrer = useRef(() => {});
   useEffect(() => {
+    if (fixe) return undefined;
     if (etatRef.current !== 'chambre') {
       const t = setTimeout(() => { preparer('aller'); preparer('retour'); }, 600);
       return () => clearTimeout(t);
@@ -237,7 +239,7 @@ export default function Decor({ cible, children }) {
     imgDebut.current.decode().catch(() => {}).then(() => { if (la) t1 = setTimeout(() => { assez = true; entrer.current(); }, PAUSE_CHAMBRE); });
     const t2 = setTimeout(() => entrer.current(true), PATIENCE);
     return () => { la = false; clearTimeout(t1); clearTimeout(t2); };
-  }, [preparer, jouer]);
+  }, [preparer, jouer, fixe]);
 
   // Un clic ou une touche passe l'arrivée.
   useEffect(() => {
@@ -308,7 +310,7 @@ export default function Decor({ cible, children }) {
           <img className="ch-plein ch-img-sombre" ref={imgSombre} src={dejaVue ? undefined : sombre} alt="" />
           <canvas className="ch-neige" ref={toileNeige} width="96" height="72" aria-hidden="true" />
           <video className="ch-plein ch-film-zoom" ref={films.zoom} muted playsInline preload="none" aria-hidden="true" />
-          <img className="ch-plein ch-img-fin" ref={imgFin} src={fin} alt="" />
+          <img className="ch-plein ch-img-fin" ref={imgFin} src={fixe ? undefined : fin} alt="" />
           <video className="ch-haut ch-film-aller" ref={films.aller} muted playsInline preload="none" aria-hidden="true" />
           <video className="ch-haut ch-film-retour" ref={films.retour} muted playsInline preload="none" aria-hidden="true" />
           <img className="ch-haut ch-img-comp" src={comp} alt="" />
