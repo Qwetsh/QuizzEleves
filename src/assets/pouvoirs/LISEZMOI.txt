@@ -1,0 +1,13 @@
+Images du choix des pouvoirs (src/components/Pouvoirs).
+
+ciel, ciel-rouge : fonds de la défense et de l'attaque.
+ile-<pouvoir>, ile-heros : les îles. objet-<pouvoir> : 36 images d'un tour, 6 × 6.
+heros/<personnage> : 25 images, 5 × 5 (16 d'attente, 9 de joie), écharpe blanche.
+heros/<personnage>-echarpe : pochoir de l'écharpe, que la page teinte à la couleur de l'équipe.
+
+Calculées par Blender à partir de code maison, sans image extérieure. Les scripts
+sont hors du dépôt : quizz-menu-maquette/pouvoirs/rendu (finir-jeu.py écrit ici).
+Le découpage et la teinture se font dans decoupe.worker.js.
+Les places du héros, des objets et des têtes sont dans
+src/components/Pouvoirs/reperes.json : elles vont avec ces images, à refaire ensemble.
+Un nouveau personnage sans planche ferait un héros absent : lui en calculer une.

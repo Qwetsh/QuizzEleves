@@ -33,6 +33,7 @@ import Magneto from '../Chambre/Magneto';
 import VolK7 from '../Chambre/VolK7';
 import { K7Tenue, enPlace } from '../Chambre/K7';
 import { imageIle } from '../Chambre/images';
+import { prechauffe } from '../Pouvoirs/planches';
 import { Picto } from '../Menu/Picto';
 import { useScene } from '../Menu/useScene';
 import { SurprisePanel, SuggestionTray } from './OnlineComposeExtras';
@@ -448,6 +449,9 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   };
 
   const loaded = slots.filter(Boolean);
+  // Une cassette posée : l'écran suivant (choix des pouvoirs) se charge déjà.
+  const pose = loaded.length > 0;
+  useEffect(() => { if (main && pose) prechauffe(); }, [main, pose]);
   const hasScolaire = loaded.some((v) => v.domain === 'scolaire'); // cycle utile seulement si scolaire chargé
 
   // Sélection courante → format buildPerimeter (thème + sous-thèmes exclus).

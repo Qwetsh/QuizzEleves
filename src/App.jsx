@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { setLang } from './i18n';
 import { playMusic } from './logic/music';
 import Setup from './components/Setup/Setup';
-import PowerSetup from './components/Setup/PowerSetup';
 import GameLayout from './components/Game/GameLayout';
 import OnlineHost from './components/Online/OnlineHost';
 import BotDriver from './components/Game/BotDriver';
@@ -12,6 +11,8 @@ import BotDriver from './components/Game/BotDriver';
 // Console de setup « CURIOSCOPE » (écran principal) : paresseuse. Repli vers
 // l'ancien Setup via ?classic (filet de sécurité pendant la transition).
 const Chambre = lazy(() => import('./components/Chambre/Chambre'));
+// Choix des pouvoirs : le menu le précharge à l'ouverture de la fenêtre de lancement.
+const ChoixPouvoirs = lazy(() => import('./components/Pouvoirs/ChoixPouvoirs'));
 const OnlineLobby = lazy(() => import('./components/Online/OnlineLobby'));
 const CLASSIC_SETUP = new URLSearchParams(window.location.search).has('classic');
 
@@ -63,7 +64,7 @@ export default function App() {
         )}
         {phase === 'powerSelect' && (
           <motion.div key="power" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
-            <PowerSetup />
+            <Suspense fallback={<div className="absolute inset-0" style={{ background: '#130830' }} />}><ChoixPouvoirs /></Suspense>
           </motion.div>
         )}
         {phase === 'game' && (

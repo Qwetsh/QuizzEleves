@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Choix des pouvoirs : îles flottantes dans le ciel de la télé.
+   Tout est préfixé `cp-`. L'unité --u vaut 1 % de la largeur d'un écran 16:9
+   qui tient dans la fenêtre : la mise en page garde ses proportions partout.
+   Aucun filtre animé : seuls transform et opacity bougent.
+   ========================================================================== */
+.cp-root{--u:min(1vw,1.7778vh);--titre:'Archivo Black',system-ui,sans-serif;position:absolute;inset:0;overflow:hidden;background:#130830;color:#fff;font:600 16px/1.35 'Hanken Grotesk',system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.cp-root *{box-sizing:border-box;min-width:0}
+.cp-root :is(h1,p,ol){margin:0;padding:0}
+.cp-root button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.cp-root img{max-width:none}
+
+/* le ciel : bleu nuit pour la défense, braise pour l'attaque */
+.cp-ciel{position:absolute;inset:-4%;background:linear-gradient(rgba(16,6,48,.5),rgba(16,6,48,.12) 45%,rgba(16,6,48,.62)),var(--ciel) center/cover;opacity:0;transition:opacity 1.2s;will-change:transform;animation:cp-derive 70s ease-in-out infinite alternate}
+.cp-ouvert .cp-ciel:not(.cp-rouge),.cp-att .cp-rouge{opacity:1}
+@keyframes cp-derive{to{transform:scale(1.08) translate(-1.5%,1%)}}
+
+/* au loin, les îles des thèmes de la partie (le filtre est sur l'image immobile, pas sur ce qui bouge) */
+.cp-loin{opacity:0;transition:opacity 1.2s .2s}.cp-ouvert .cp-loin{opacity:.9}
+.cp-loin span{position:absolute;will-change:transform;animation:cp-flotte 11s ease-in-out infinite alternate}
+.cp-loin img{display:block;width:100%;filter:saturate(.85) brightness(.62) blur(.8px)}
+.cp-loin span:nth-child(1){width:calc(15*var(--u));left:28%;top:calc(50% - 18.4*var(--u))}
+.cp-loin span:nth-child(2){width:calc(10*var(--u));right:3%;top:19%;animation-delay:-4s}
+.cp-loin span:nth-child(3){width:calc(11*var(--u));left:57%;bottom:-2%;animation-delay:-7s}
+.cp-fini .cp-loin span:nth-child(3){visibility:hidden}
+@keyframes cp-flotte{to{transform:translateY(calc(-1.1*var(--u)))}}
+
+/* titre */
+.cp-root header{position:absolute;z-index:4;left:0;right:0;top:calc(50vh - 25.6*var(--u));text-align:center;pointer-events:none}
+.cp-root header p{font:400 max(16px,calc(1.7*var(--u)))/1.2 var(--titre);max-width:60vw;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:color-mix(in srgb,var(--c) 42%,#fff);text-shadow:0 2px 0 rgba(15,4,45,.8),0 0 18px rgba(15,4,45,.9)}
+.cp-root h1{font:400 max(26px,calc(4.3*var(--u)))/1.05 var(--titre);letter-spacing:-.01em;color:#fff;text-shadow:0 calc(.28*var(--u)) 0 #1c0b45,0 0 calc(3*var(--u)) rgba(20,5,60,.9);text-wrap:balance}
+.cp-root header>*{animation:cp-pose .5s cubic-bezier(.2,1.3,.4,1) backwards}
+.cp-root header h1{animation-delay:.07s}
+@keyframes cp-pose{from{opacity:0;transform:translateY(-16px) scale(.94)}}
+
+/* les équipes : chacune garde ses deux pouvoirs à côté d'elle */
+.cp-equipes{--t:max(28px,calc(min(3.5,19/var(--nb))*var(--u)));position:absolute;z-index:5;left:calc(1.6*var(--u) + env(safe-area-inset-left));top:calc(1.6*var(--u));list-style:none;display:flex;flex-direction:column;gap:calc(.7*var(--u))}
+.cp-equipes li{display:flex;align-items:center;gap:calc(.35*var(--u));opacity:.6;transition:opacity .4s}
+.cp-equipes li.cp-ici,.cp-equipes li.cp-pret{opacity:1}
+.cp-tete{width:var(--t);height:var(--t);border-radius:50%;background:color-mix(in srgb,var(--c) 55%,#1a0a44);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 85%,#fff);transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.cp-ici .cp-tete{transform:scale(1.14);box-shadow:0 0 0 3px #fff,0 0 18px color-mix(in srgb,var(--c) 70%,#fff)}
+.cp-minis{display:flex}
+.cp-root .cp-mini{position:static;width:var(--t);height:var(--t);margin:0 calc(-.35*var(--u)) 0 0;animation:cp-gonfle .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes cp-gonfle{from{transform:scale(0)}}
+
+/* une île : l'image, et par-dessus l'objet ou le héros (places : reperes.json) */
+.cp-ile{position:relative;display:block;aspect-ratio:1000/1080;width:100%}
+.cp-ile>img{position:absolute;inset:0;width:100%;height:100%}
+.cp-objet{display:block;position:absolute}
+.cp-toile{position:absolute}
+.cp-ombre{position:absolute;left:39.5%;top:50.8%;width:22%;height:6.2%;border-radius:50%;background:radial-gradient(closest-side,rgba(38,12,40,.78),rgba(48,18,48,.5) 45%,rgba(60,25,55,0))}
+.cp-bob{will-change:transform;animation:cp-bob 4.6s ease-in-out infinite alternate}
+@keyframes cp-bob{from{transform:translateY(calc(.35*var(--u)))}to{transform:translateY(calc(-.55*var(--u)))}}
+.cp-lueur{position:absolute;left:16%;top:-2%;width:68%;height:62%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 75%,#fff),color-mix(in srgb,var(--p) 55%,transparent) 38%,transparent);opacity:.22;transition:opacity .3s,transform .3s}
+
+.cp-scene{position:absolute;left:50%;top:50%;width:calc(100*var(--u));height:calc(56.25*var(--u));transform:translate(-50%,-50%)}
+.cp-heros{position:absolute;width:calc(41*var(--u));left:calc(-1*var(--u));bottom:calc(-1.5*var(--u));animation:cp-entre .8s cubic-bezier(.2,1.1,.35,1) backwards}
+@keyframes cp-entre{from{transform:translate(-70vw,8vh)}}
+.cp-heros.cp-sort{animation:cp-sort .46s cubic-bezier(.6,0,.9,.5) forwards}
+@keyframes cp-sort{to{transform:translate(-75vw,8vh)}}
+.cp-garde{position:absolute;width:23%;aspect-ratio:1;z-index:2}
+.cp-garde .cp-objet{width:100%;height:100%}
+.cp-garde-def{left:7%;top:25%}.cp-garde-off{right:5%;top:17%}
+
+.cp-choix{position:absolute;left:calc(37*var(--u));right:calc(.5*var(--u));top:calc(13*var(--u));display:flex}
+.cp-pouvoir{flex:1 1 0;position:relative;text-align:center;outline:0;animation:cp-monte .85s cubic-bezier(.2,1.15,.35,1) calc(var(--n)*110ms) backwards}
+@keyframes cp-monte{from{transform:translateY(75vh) scale(.8)}}
+.cp-pouvoir.cp-coule{animation:cp-coule .4s cubic-bezier(.6,0,.9,.5) calc(var(--n)*30ms) forwards}
+@keyframes cp-coule{to{transform:translateY(80vh) scale(.8)}}
+.cp-corps{display:block;margin:0 -13%;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.cp-pouvoir:nth-child(2){top:calc(1.6*var(--u))}
+.cp-pouvoir:nth-child(2) .cp-bob{animation-delay:-1.7s}.cp-pouvoir:nth-child(3) .cp-bob{animation-delay:-3.1s}
+.cp-pouvoir b{display:block;font:400 max(17px,calc(2.1*var(--u)))/1.1 var(--titre);margin-top:calc(-1.2*var(--u));text-shadow:0 2px 0 #1c0b45,0 0 14px #1c0b45;transition:color .2s;position:relative}
+.cp-pouvoir small{display:block;font-size:max(14px,calc(1.3*var(--u)));line-height:1.3;color:#eae0ff;margin:calc(.4*var(--u)) auto 0;max-width:15em;text-shadow:0 1px 8px #1c0b45,0 0 3px #1c0b45;text-wrap:balance}
+.cp-vise .cp-corps{transform:translateY(calc(-.9*var(--u))) scale(1.05)}
+.cp-vise .cp-lueur{opacity:.62;transform:scale(1.12)}
+.cp-vise b{color:color-mix(in srgb,var(--p) 65%,#fff)}
+.cp-pouvoir:focus-visible b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.cp-choix:not(.cp-bloque) .cp-pouvoir:active .cp-corps{transform:scale(.97)}
+.cp-root .cp-bloque .cp-pouvoir{cursor:default}
+.cp-vide .cp-lueur{opacity:0!important}.cp-vide .cp-objet{visibility:hidden}
+
+/* l'objet qui file vers le héros */
+.cp-vol{position:absolute;inset:0;pointer-events:none;z-index:6}
+.cp-vol>*{position:absolute;left:0;top:0;will-change:transform}
+.cp-trainee{border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 80%,#fff),transparent);opacity:.55}
+.cp-grain{background:radial-gradient(closest-side,#fff 22%,var(--p) 38%,transparent)}
+
+/* tout le monde est prêt : un clic passe à la partie */
+.cp-root .cp-fin{position:absolute;inset:0;z-index:3;display:flex;justify-content:center;align-items:center;padding-top:calc(5*var(--u))}
+.cp-un{display:block;flex:none;width:calc(min(30,98/var(--nb))*var(--u));margin:0 calc(-.3*var(--u));text-align:center;animation:cp-monte .85s cubic-bezier(.2,1.15,.35,1) calc(var(--n)*110ms) backwards}
+.cp-un:nth-child(even){position:relative;top:calc(2*var(--u))}
+.cp-un em{display:block;font:400 max(13px,calc(min(1.7,8/var(--nb))*var(--u)))/1.15 var(--titre);margin-top:calc(-.6*var(--u));text-shadow:0 2px 0 #1c0b45,0 0 12px #1c0b45;overflow-wrap:anywhere}
+
+/* écran en hauteur : le héros en haut, les pouvoirs en liste */
+@media (max-aspect-ratio:1/1){
+  .cp-root{--u:min(1.9vw,1vh)}
+  .cp-root header{top:calc(7*var(--u) + 34px)}.cp-root header p{max-width:92vw}
+  .cp-equipes{--t:max(30px,calc(3.4*var(--u)));left:0;right:0;top:calc(1.2*var(--u) + env(safe-area-inset-top));flex-direction:row;justify-content:center;gap:calc(1.6*var(--u))}
+  .cp-equipes li{flex-direction:column}
+  .cp-minis{height:max(20px,calc(2.6*var(--u)))}
+  .cp-root .cp-mini{width:max(20px,calc(2.6*var(--u)));height:max(20px,calc(2.6*var(--u)));margin:0 -1px}
+  .cp-scene{left:0;top:0;width:100%;height:100%;transform:none}
+  .cp-heros{width:calc(36*var(--u));left:50%;margin-left:calc(-18*var(--u));top:calc(16*var(--u) + 32px);bottom:auto}
+  .cp-choix{left:0;right:0;top:auto;bottom:calc(1*var(--u) + env(safe-area-inset-bottom));flex-direction:column;align-items:center}
+  .cp-pouvoir{flex:none;display:grid;grid-template-columns:calc(17*var(--u)) 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:calc(1.2*var(--u));text-align:left;width:min(94vw,calc(50*var(--u)));height:calc(14.4*var(--u));top:0!important}
+  .cp-corps{grid-row:1/5;margin:calc(-1.6*var(--u)) 0 0}
+  .cp-pouvoir b{grid-area:2/2;margin:0;font-size:max(18px,calc(2.6*var(--u)))}
+  .cp-pouvoir small{grid-area:3/2;margin:3px 0 0;font-size:max(14px,calc(1.7*var(--u)))}
+  .cp-root .cp-fin{flex-wrap:wrap;align-content:center;padding:calc(8*var(--u)) calc((100vw - 52*var(--u))/2) 0}
+  .cp-un{width:calc(25*var(--u));margin:0 0 calc(1.5*var(--u))}
+  .cp-un em{font-size:max(13px,calc(1.8*var(--u)))}
+  .cp-foule .cp-un{width:calc(17.3*var(--u))}
+  .cp-loin span:nth-child(1){left:-4%;top:24%}.cp-loin span:nth-child(2){top:34%;right:-3%}.cp-loin span:nth-child(3){display:none}
+}
+@media (max-height:520px){.cp-loin span:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.cp-root *{animation:none!important;transition:none!important}}

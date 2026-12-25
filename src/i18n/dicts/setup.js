@@ -203,10 +203,14 @@ export default {
   'setup.eventsBadgePhone': { fr: 'Téléphone', en: 'Phone' },
   'setup.eventsBadgeSchool': { fr: 'Scolaire', en: 'School' },
 
-  // --- PowerSetup.jsx (chrome only) ---
-  'setup.powerDef': { fr: '🛡 Pouvoir défensif', en: '🛡 Defensive power' },
-  'setup.powerOff': { fr: '⚔️ Pouvoir offensif', en: '⚔️ Offensive power' },
-  'setup.powerStep': { fr: ' · étape {n} / {total}', en: ' · step {n} / {total}' },
+  // --- Pouvoirs/ChoixPouvoirs.jsx ---
+  'setup.powerPickDef': { fr: 'Choisis ta défense', en: 'Choose your defense' },
+  'setup.powerPickOff': { fr: 'Choisis ton attaque', en: 'Choose your attack' },
+  'setup.powerBotDef': { fr: 'Il choisit sa défense…', en: 'Choosing a defense…' },
+  'setup.powerBotOff': { fr: 'Il choisit son attaque…', en: 'Choosing an attack…' },
+  'setup.powerReady': { fr: 'Tout le monde est prêt !', en: 'Everyone is ready!' },
+  'setup.powerGo': { fr: 'Commencer la partie', en: 'Start the game' },
+  'setup.powerTeams': { fr: 'Les équipes', en: 'Teams' },
   'setup.powerChooseAria': { fr: 'Choisir le pouvoir {name}', en: 'Choose the {name} power' },
   'setup.powerTeamAria': { fr: 'Équipe {name}', en: 'Team {name}' },
   'setup.powerTeamAriaCurrent': { fr: 'Équipe {name} (en cours)', en: 'Team {name} (current)' },

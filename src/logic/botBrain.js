@@ -240,9 +240,12 @@ export function pendingDecision(state) {
         fallback: { action: 'selectPower', args: [idx, cat, pool[0]] },
       };
     }
+    // Le temps que l'objet vole vers le héros ; après le tout dernier choix, on
+    // laisse aussi voir le tableau « tout le monde est prêt ».
+    const dernier = cat === 'off' && idx === teams.length - 1;
     return {
       sig: `power|${cat}|${idx}|next`,
-      decide: () => ({ action: 'advancePowerSetup', args: [], delayMs: 900 }),
+      decide: () => ({ action: 'advancePowerSetup', args: [], delayMs: dernier ? 4000 : 1500 }),
       fallback: { action: 'advancePowerSetup', args: [] },
     };
   }
