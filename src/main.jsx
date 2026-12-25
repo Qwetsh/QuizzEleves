@@ -7,7 +7,7 @@ import MobileApp from './components/Mobile/MobileApp';
 const DashboardApp = lazy(() => import('./components/Dashboard/DashboardApp'));
 // Preview autonome du nouvel écran de sélection « Lecteur de cassettes » (?cassettes) :
 // données mock, non câblé au jeu. Paresseux pour ne pas l'embarquer dans le flux TBI.
-const CassettesPreview = lazy(() => import('./components/Setup/SelectionCassettes'));
+const CassettesPreview = lazy(() => import('./components/Chambre/Chambre'));
 // Calibrateur de continents de l'univers espace (?calibrate) : outil DEV
 // autonome (maps v2), aucune donnée Supabase requise.
 const MapCalibrator = lazy(() => import('./components/Dev/MapCalibrator'));
@@ -137,7 +137,7 @@ if (import.meta.env.VITE_OFFLINE === '1') {
 function Root() {
   if (import.meta.env.VITE_OFFLINE === '1') return <App />;
   if (calibrateMode) return <Suspense fallback={null}><MapCalibrator /></Suspense>;
-  if (cassettesMode) return <Suspense fallback={null}><CassettesPreview /></Suspense>;
+  if (cassettesMode) return <Suspense fallback={null}><CassettesPreview demo /></Suspense>;
   if (analyseMode) return <Suspense fallback={null}><DashboardApp /></Suspense>;
   if (onlineMode) return <Suspense fallback={null}><OnlineClient code={params.get('online')} /></Suspense>;
   if (joinMode) return <MobileApp />;

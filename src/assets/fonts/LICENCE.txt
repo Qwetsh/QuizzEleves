@@ -1,8 +1,0 @@
-Polices embarquées pour l'accueil et la console des cassettes (aucun appel réseau).
-Sous-ensemble latin, tel que distribué par Fontsource 5.3.1.
-
-- bowlby.woff2 : Bowlby One — Copyright (c) Vernon Adams. SIL Open Font License 1.1.
-- sofia-500/700/800.woff2 : Sofia Sans Semi Condensed — Copyright The Sofia Sans
-  Project Authors (https://github.com/lettersoup/Sofia-Sans). SIL Open Font License 1.1.
-
-Texte de la licence : https://openfontlicense.org

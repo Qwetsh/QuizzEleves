@@ -461,6 +461,11 @@ export function soundCassetteOut() {
   playNoise(0.035, 0.14, { type: 'bandpass', freq: 1900, q: 1.1 });
 }
 
+// La télé change d'image : un souffle de neige, très léger.
+export function soundGresil(duree = 0.26) {
+  playNoise(duree, 0.045, { type: 'lowpass', freq: 5200, q: 0.5 });
+}
+
 // Pouvoir SABLIER (sabotage du temps de la cible) : un tic-tac d'horloge régulier
 // qui se DÉRÈGLE — l'engrenage s'emballe, le ressort se détend (glissando grave),
 // puis le mécanisme se bloque (clunk). Accompagne la cinématique <PowerCinematic>.

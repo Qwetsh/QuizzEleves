@@ -40,13 +40,13 @@ function Robots({ teams }) {
 
 // Contextuel au mode choisi à l'accueil : écran tactile = création d'équipes ici,
 // téléphones = lobby QR. (En ligne, l'onglet n'existe pas : écran LOBBY dédié.)
-export function PanneauJoueurs({ phoneMode, getPerimeter }) {
+export function PanneauJoueurs({ phoneMode, getPerimeter, plonger }) {
   const soloConfig = useGameStore((s) => s.soloConfig);
   const setupTeams = useGameStore((s) => s.setupTeams);
   return (
     <div className="cu-atelier cu-atelier--seul">
       <div className="cu-feuille">
-        {phoneMode ? <LobbyPanel getPerimeter={getPerimeter} /> : soloConfig ? (<>
+        {phoneMode ? <LobbyPanel getPerimeter={getPerimeter} plonger={plonger} /> : soloConfig ? (<>
           <div className="cu-section">Ton équipe</div>
           <TeamCustomization indices={[0]} />
           <div className="cu-section">Adversaires (ordinateur)</div>

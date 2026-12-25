@@ -1,20 +1,18 @@
 /**
- * SelectionCassettes — la console de préparation d'une partie (« Le disquaire »).
+ * SelectionCassettes — la console de préparation d'une partie, dans la chambre.
  *
- * En haut le bac à cassettes (un thème = une cassette), en bas le Curioscope à
- * six voies (une cassette = une voie du plateau). Les onglets Joueurs et Réglages
- * hébergent les composants Setup existants.
+ * À droite la vidéothèque (un thème = une cassette), à gauche la télé et le
+ * Curioscope à six fentes (une cassette = une voie du plateau). Les onglets Joueurs
+ * et Réglages hébergent les composants Setup existants, par-dessus la chambre.
  *
  * Ce fichier porte la LOGIQUE (voies, glisser-déposer, lancement, mode en ligne) ;
- * le dessin est dans ./console/ et ../Menu/, les styles dans styles/menu.css.
- * Montages : `main` (console du jeu), `live` (composition seule), ou aucun des deux
+ * le décor et les cassettes sont dans ../Chambre/, les panneaux dans ./console/.
+ * Toujours monté DANS le décor (voir Chambre/Chambre.jsx) :
+ * `main` (console du jeu), `live` (composition seule), ou aucun des deux
  * = preview autonome ?cassettes avec des données de démonstration.
  * Voir DESIGN_SELECTION_CASSETTES.md et DESIGN_MODULES.md.
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import '@fontsource/vt323/400.css';          // l'étagère Nordlys et les éditeurs s'en servent
-import '@fontsource/archivo-black/400.css';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/cassettes.css';
 import '../../styles/menu.css';
 import { useGameStore } from '../../store/gameStore';
@@ -28,15 +26,19 @@ import {
 import { soundCassetteIn, soundCassetteOut } from '../../logic/sounds';
 import { OFFLINE } from '../../logic/offline';
 import { THEMES } from '../../data/themes';
-import Cassette from '../Menu/Cassette';
-import { Picto, pictoRayon } from '../Menu/Picto';
+import { Dans, useChambre } from '../Chambre/Decor';
+import Archipel from '../Chambre/Archipel';
+import Etagere from '../Chambre/Etagere';
+import Magneto from '../Chambre/Magneto';
+import VolK7 from '../Chambre/VolK7';
+import { K7Tenue, enPlace } from '../Chambre/K7';
+import { imageIle } from '../Chambre/images';
+import { Picto } from '../Menu/Picto';
 import { useScene } from '../Menu/useScene';
 import { SurprisePanel, SuggestionTray } from './OnlineComposeExtras';
-import Bac from './console/Bac';
-import Curioscope, { BoutonLancer, LecteurFin } from './console/Curioscope';
+import { BoutonLancer, LecteurFin } from './console/LecteurFin';
 import { FenetreLancement, FenetreSujets } from './console/Fenetres';
 import { PanneauJoueurs, PanneauReglages } from './console/Panneaux';
-import Vol from './console/Vol';
 // Easter egg « Nordlys » (escape game) : indice console + cassette secrète.
 // Autonome — voir nordlys/NordlysShelf.jsx ; aucun impact sur le flux normal.
 // ⚠️ À importer d'ICI et sous ce chemin exact : vite.config.js le remplace par un
@@ -94,7 +96,7 @@ const CONSOLE_TABS = [
 const TOOLS_UNLOCK_KEY = 'quete_tools_unlock';
 const TOOLS_CODE = '54150';
 
-// Rappel du mode en cours. Le CHOIX se fait sur la page d'accueil (HomeScreen).
+// Rappel du mode en cours. Le CHOIX se fait dans le menu de la télé (Chambre/MenuTele).
 // `companion` reste défini pour la rétrocompat (saves / bascule interne).
 const NOM_MODE = {
   tbi: 'Écran tactile',
@@ -136,34 +138,46 @@ const themeById = (id) => {
   return null;
 };
 
-// Cassette à dessiner pour une carte du bac (voir Menu/Cassette.jsx).
-const k7De = (it, domaineId) => {
-  const dom = domainById(domaineId);
-  const tout = !it.depth && !!it.sub?.length; // « tout le rayon »
-  return {
-    id: it.id, label: it.label, color: dom?.color || '#8a6a3a', picto: pictoRayon(domaineId), tout,
-    bandes: tout ? (ACTIVE.GROUPS.find((g) => g.domain === domaineId)?.items || []).filter((x) => x.id !== it.id && !x.parentId).map((x) => x.id) : [],
-  };
-};
+// Cassette à dessiner pour une carte de l'étagère (voir Chambre/K7.jsx).
+const k7De = (it, rayon) => ({ id: it.id, label: it.label, rayon, tout: !it.depth && !!it.sub?.length });
 const k7Voie = (v) => {
   const t = themeById(v.themeId);
-  return t ? k7De(t, t.domain) : { id: v.themeId, label: v.label, color: v.color, picto: 'k7' };
+  return t ? k7De(t, t.domain) : { id: v.themeId, label: v.label, rayon: v.domain, tout: false };
 };
 const rectSimple = (r) => ({ left: r.left, top: r.top, width: r.width, height: r.height });
 
-// Cassette tenue au doigt ou à la souris (portail body, coordonnées écran).
-function CassetteTenue({ refMain, k7, largeur, placer }) {
-  useLayoutEffect(() => { placer(); });
-  return createPortal(<div ref={refMain} className="cu-vol" style={{ width: largeur }}><Cassette k7={k7} /></div>, document.body);
+// Les cassettes restent dans le Curioscope quand on passe par l'accueil ou qu'une
+// partie se termine (le temps de la visite ; en ligne, c'est le store qui s'en charge).
+const memoire = { slots: [], rayon: null };
+export const cassettesEnPlace = () => memoire.slots;
+
+// Devant la télé, on aperçoit le bord du rayon Scolaire : on y pose les titres.
+export function EtagereAuRepos() {
+  useGameStore((s) => s.questionsVersion); // les thèmes arrivent de la base après le premier affichage
+  const { DOMAINS, GROUPS } = themesToCassetteModel();
+  const items = GROUPS.find((g) => g.domain === 'scolaire')?.items;
+  if (!items?.length) return null;
+  const domaines = DOMAINS.map((d) => ({ ...d, label: THEMES[d.id]?.name || d.name }));
+  return <Etagere domaines={domaines} rayon="scolaire" items={items} k7De={(it) => k7De(it, 'scolaire')} parties={new Set()} />;
 }
 
-export default function SelectionCassettes({ voies = 6, live = false, main = false }) {
+// Panneau ou fenêtre par-dessus la chambre (floutée derrière les panneaux).
+function Dessus({ panneau, children }) {
+  const { ref, scene, style } = useScene();
+  return (
+    <div className={`cu-root ch-dessus ${panneau ? 'ch-dessus--panneau' : ''}`} ref={ref}>
+      <div className={`cu-scene ${panneau ? 'cu-console--panneau' : ''} ${scene.mode}`} style={style}>{children}</div>
+    </div>
+  );
+}
+
+export default function SelectionCassettes({ voies = 6, live = false, main = false, quitte = false }) {
   const liveData = live || main; // `main` (console de setup) implique les données réelles
   // Source de données : arbre réel (live/main) ou mocks (preview ?cassettes).
   const model = liveData ? themesToCassetteModel() : { DOMAINS: MOCK_DOMAINS, GROUPS: MOCK_GROUPS };
   ACTIVE = model;
   const { DOMAINS, GROUPS } = model;
-  const { ref: racineRef, scene, style: styleScene } = useScene();
+  const { etat, etroit, plonge, gresiller, plonger } = useChambre();
   // Actions store (toujours appelées ; utilisées seulement en live/main).
   const startGameFromPerimeter = useGameStore((s) => s.startGameFromPerimeter);
   const setPhase = useGameStore((s) => s.setPhase);
@@ -226,7 +240,10 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
 
   // Composition : en ligne, restaurée depuis le store (aller-retour lobby ↔
   // console sans perdre les cassettes insérées) ; sinon state local pur.
-  const [slots, setSlots] = useState(() => (onlineMode ? (useGameStore.getState().onlineCompose.slots || []) : []));
+  const [slots, setSlots] = useState(() => {
+    if (onlineMode) return useGameStore.getState().onlineCompose.slots || [];
+    return main ? memoire.slots.map((v) => (v && themeById(v.themeId) ? v : null)) : [];
+  });
   // --- Choix des thèmes PARTAGÉ (jeu en ligne) : mode composer/surprise,
   // suggestions des joueurs, exclusions du tirage aléatoire. Gate `onlineMode`. ---
   const startOnlineGame = useGameStore((s) => s.startOnlineGame);
@@ -238,12 +255,15 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const [excluded, setExcluded] = useState(() => new Set());  // clés de thème bannies (surprise)
   const [surpriseCount, setSurpriseCount] = useState(4);      // nb de voies tirées
   // --- Affichage ---
-  const [rayonChoisi, setRayon] = useState(null);
+  // On ouvre sur le rayon Scolaire : c'est lui qu'on voit arriver dans le film.
+  const [rayonChoisi, setRayon] = useState(() => (main && memoire.rayon) || 'scolaire');
   const rayon = DOMAINS.some((d) => d.id === rayonChoisi) ? rayonChoisi : DOMAINS[0]?.id;
+  const [tiroir, setTiroir] = useState(null); // thème dont on regarde les cassettes rangées avec lui
   const [prise, setPrise] = useState(null);     // cassette tenue : { id, k7 }
   const [visee, setVisee] = useState(-1);       // voie sous le doigt
-  const [vols, setVols] = useState([]);         // cassettes en vol (voir console/Vol.jsx)
-  const [secousse, setSecousse] = useState(0);  // +1 à chaque cassette posée
+  const [vols, setVols] = useState([]);         // cassettes en vol (voir Chambre/VolK7.jsx)
+  const [neuve, setNeuve] = useState(null);     // voie dont l'île s'affiche en grand
+  const [posee, setPosee] = useState(null);     // dernière voie posée (petit choc dans la fente)
   const [sujetsDe, setSujetsDe] = useState(-1); // voie dont on choisit les thèmes
   const [message, setMessage] = useState({ texte: '', on: false });
   const [launching, setLaunching] = useState(false);
@@ -251,7 +271,8 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // Copie toujours fraîche des voies, lue par les gestes (deux cassettes lâchées
   // coup sur coup ne doivent jamais viser la même voie).
   const slotsRef = useRef(slots);
-  const poser = (next) => { slotsRef.current = next; setSlots(next); };
+  const poser = (next) => { slotsRef.current = next; setSlots(next); if (main && !onlineMode) memoire.slots = next; };
+  useEffect(() => { if (main) memoire.rayon = rayon; }, [main, rayon]);
   const timers = useRef({});
   const voiesCount = Math.max(3, Math.min(6, voies || 6));
   useEffect(() => { const t = timers.current; return () => Object.values(t).forEach(clearTimeout); }, []);
@@ -295,12 +316,19 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     clearTimeout(timers.current.message);
     timers.current.message = setTimeout(() => setMessage((m) => ({ ...m, on: false })), 2600);
   };
-  const annoncerPlein = () => annoncer(`Les ${voiesCount} voies sont prises. Éjecte une cassette pour faire de la place.`);
+  const annoncerPlein = () => annoncer(`Les ${voiesCount} fentes sont prises. Touche une cassette du Curioscope pour l’éjecter.`);
 
   const finVol = useCallback((vol) => {
     setVols((cur) => cur.filter((x) => x.cle !== vol.cle));
-    if (vol.genre === 'in') { soundCassetteIn(); setSecousse((n) => n + 1); }
-  }, []);
+    if (vol.genre !== 'in') return;
+    soundCassetteIn();
+    const v = slotsRef.current[vol.slot];
+    if (!v || v.themeId !== vol.k7.id) return; // éjectée entre-temps
+    setPosee(v.uid); setNeuve(v.uid);
+    gresiller(480);
+    clearTimeout(timers.current.neuve);
+    timers.current.neuve = setTimeout(() => setNeuve(null), 1600);
+  }, [gresiller]);
   const envoler = (vol) => setVols((cur) => [...cur, { ...vol, cle: `${vol.genre}_${vol.k7.id}_${Math.random().toString(36).slice(2, 7)}` }]);
 
   // Insère le thème `id` dans la voie `idx`, en partant de `de` (rectangle écran).
@@ -312,22 +340,23 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     const next = slotsRef.current.slice();
     next[idx] = makeVoie(t);
     poser(next);
+    new Image().src = imageIle(id); // l'île est prête quand la cassette arrive
     if (de) envoler({ genre: 'in', slot: idx, k7: k7De(t, t.domain), de });
   };
 
   const depart = (i) => {
-    const r = document.querySelector(`[data-slot="${i}"] .cu-k7`)?.getBoundingClientRect();
+    const r = document.querySelector(`[data-slot="${i}"]`)?.getBoundingClientRect();
     return r ? rectSimple(r) : null;
   };
   const eject = (i, delai = 0) => {
     const v = slotsRef.current[i];
-    if (!v) return;
+    if (!v || vols.some((x) => x.genre === 'in' && x.slot === i)) return;
     const de = depart(i);
     const next = slotsRef.current.slice();
     next[i] = null;
     poser(next);
     if (de) envoler({ genre: 'out', slot: i, k7: k7Voie(v), de, delai });
-    setTimeout(soundCassetteOut, delai);
+    setTimeout(() => { soundCassetteOut(); gresiller(200); }, delai);
   };
   const reset = () => slotsRef.current.map((v, i) => (v ? i : -1)).filter((i) => i >= 0).forEach((i, n) => eject(i, n * 70));
 
@@ -355,7 +384,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   };
   const placerPrise = () => {
     const p = geste.current?.pos;
-    if (p && mainRef.current) mainRef.current.style.transform = `translate(${p.left}px, ${p.top}px) rotate(-3deg) scale(1.04)`;
+    if (p && mainRef.current) mainRef.current.style.transform = enPlace(p.width, p.left + p.width / 2, p.top + p.width * 0.28, 1.04, 0, -3);
   };
   const gestes = useRef({});
   gestes.current = {
@@ -365,6 +394,8 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
       const dx = e.clientX - g.x, dy = e.clientY - g.y;
       if (!g.actif) {
         if (Math.hypot(dx, dy) < 9) return;
+        // Petit écran, au doigt : un geste vertical fait défiler les cassettes.
+        if (etroit && e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) { geste.current = null; return; }
         g.actif = true;
         setPrise({ id: g.id, k7: g.k7 });
       }
@@ -397,6 +428,13 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     const types = ['pointermove', 'pointerup', 'pointercancel'];
     types.forEach((t) => window.addEventListener(t, relais));
     return () => types.forEach((t) => window.removeEventListener(t, relais));
+  }, []);
+
+  // Pendant un glisser au doigt, l'étagère ne défile pas.
+  useEffect(() => {
+    const f = (e) => { if (geste.current?.actif && e.cancelable) e.preventDefault(); };
+    window.addEventListener('touchmove', f, { passive: false });
+    return () => window.removeEventListener('touchmove', f);
   }, []);
 
   const prendre = (it, e) => {
@@ -485,8 +523,8 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     }
     if (!perimeter.boardSubjects.length) return;
     setShowLaunch(false);
-    if (onlineMode) { startOnlineNow(perimeter); return; }
-    startGameFromPerimeter(perimeter);
+    // La caméra plonge dans la télé, puis la partie prend tout l'écran.
+    plonger(() => (onlineMode ? startOnlineNow(perimeter) : startGameFromPerimeter(perimeter)));
   };
 
   // DÉMO (dev, données réelles) : insère les 3 premières cassettes du bac, pour
@@ -512,7 +550,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     if (!uniq.length) return null;
     const shown = uniq.slice(0, 3);
     const joined = shown.length === 1 ? shown[0] : `${shown.slice(0, -1).join(', ')} & ${shown[shown.length - 1]}`;
-    return `La Quête de ${joined}${uniq.length > 3 ? '…' : ''}`;
+    return `La Quête : ${joined}${uniq.length > 3 ? '…' : ''}`;
   };
 
   // --- Choix des thèmes partagé (en ligne) : dérivés + actions ---
@@ -576,9 +614,10 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const boutonLancer = peutLancer ? <BoutonLancer actif={launchOn} onClick={onLaunchClick} /> : null;
 
   const modeId = connectionMode === 'online' ? 'online' : phoneMode ? (phoneController ? 'manette' : 'companion') : soloConfig ? 'solo' : 'tbi';
-  const vue = (!main || tab === 'themes') ? (auHasard ? 'tirage' : 'themes') : tab;
+  // En partant, les panneaux se ferment : on revoit la chambre pendant que la caméra revient.
+  const vue = (!main || tab === 'themes' || quitte) ? (auHasard && !quitte ? 'tirage' : 'themes') : tab;
 
-  // Absentes du bac : insérées, tenue en main, ou en train d'y revenir.
+  // Absentes de l'étagère : insérées, tenue en main, ou en train d'y revenir.
   const parties = new Set([
     ...loaded.map((v) => v.themeId), ...(prise ? [prise.id] : []),
     ...vols.filter((x) => x.genre !== 'in').map((x) => x.k7.id),
@@ -586,111 +625,142 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // Noms de rayon tels qu'écrits en base (le modèle les fournit en majuscules).
   const domaines = DOMAINS.map((d) => ({ ...d, label: THEMES[d.id]?.name || d.name.charAt(0) + d.name.slice(1).toLowerCase() }));
   const items = GROUPS.find((g) => g.domain === rayon)?.items || [];
+  const enVol = (i) => vols.some((x) => x.genre === 'in' && x.slot === i);
+
+  // La touche orange du Curioscope. Avec les téléphones, la partie démarre depuis
+  // l'onglet Joueurs (lobby) : elle y mène.
+  const touche = peutLancer ? { label: 'Lancer', actif: launchOn && !vols.length, onClick: onLaunchClick }
+    : main && phoneMode && homeIntent === 'play' ? { label: 'Joueurs', actif: true, onClick: () => setTab('mode') } : null;
+
+  // Échap : ferme le tiroir, puis le panneau, puis revient à l'accueil.
+  const sortir = () => setPhase(onlineMode ? 'onlineLobby' : 'home');
+  const fenetreOuverte = showLaunch || sujetsDe >= 0;
+  const echap = useRef(() => {});
+  echap.current = () => {
+    if (fenetreOuverte || quitte || plonge || !main) return; // les fenêtres gèrent leur propre Échap
+    if (vue === 'themes' && tiroir) setTiroir(null);
+    else if (tab !== 'themes' && homeIntent !== 'settings') setTab('themes');
+    else sortir();
+  };
+  useEffect(() => {
+    const f = (e) => { if (e.key === 'Escape' && !e.target.closest?.('input, textarea')) echap.current(); };
+    window.addEventListener('keydown', f);
+    return () => window.removeEventListener('keydown', f);
+  }, []);
+
+  const barre = etat !== 'aller' && !quitte && !plonge && (
+    <nav className="ch-barre">
+      {/* Retour : page d'accueil, ou LOBBY quand la console est ouverte depuis
+          le lobby en ligne (bouton THÈMES). */}
+      {main && (
+        <button type="button" onClick={sortir}>
+          <Picto n={onlineMode ? 'back' : 'home'} /><span>{onlineMode ? 'Lobby' : 'Accueil'}</span>
+        </button>
+      )}
+      {live && !main && <button type="button" onClick={() => setPhase('setup')}><Picto n="back" /><span>Retour</span></button>}
+      {!liveData && <button type="button" onClick={demo}><span>Scénario démo</span></button>}
+      {main && homeIntent === 'play' && CONSOLE_TABS.filter((tb) => !onlineMode || tb.id !== 'mode').map((tb) => ( // en ligne : les joueurs vivent dans le LOBBY
+        <button key={tb.id} type="button" aria-pressed={tab === tb.id} aria-label={tb.label} onClick={() => setTab(tb.id)}>
+          <Picto n={tb.picto} /><span>{tb.label}</span>
+        </button>
+      ))}
+      {/* Bascule composer / tirage au hasard (jeu en ligne). */}
+      {onlineMode && homeIntent === 'play' && tab === 'themes' && [['composer', 'k7', 'Composer'], ['surprise', 'de', 'Au hasard']].map(([id, picto, mot]) => (
+        <button key={id} type="button" className="ch-bascule" aria-pressed={composeMode === id} aria-label={mot} onClick={() => setComposeMode(id)}>
+          <Picto n={picto} /><span>{mot}</span>
+        </button>
+      ))}
+      {vue === 'themes' && loaded.length > 1 && (
+        <button type="button" onClick={reset} aria-label="Tout éjecter"><Picto n="ej" /><span>Tout éjecter</span></button>
+      )}
+      {/* Idées des joueurs (hôte en ligne, mode composer). */}
+      {onlineMode && composeMode === 'composer' && tab === 'themes' && (
+        <SuggestionTray suggestions={visibleSuggestions} onTake={takeSuggestion} onDismiss={dismissSuggestion} />
+      )}
+      {import.meta.env.DEV && main && homeIntent === 'play' && (
+        <button type="button" className="ch-dev" onClick={demoLive} title="DEV : insère 3 cassettes (test sans glisser)"><span>Démo</span></button>
+      )}
+      {main && (<>
+        <button type="button" onClick={toggleAudioMuted} title={audioMuted ? 'Rétablir le son' : 'Couper le son'} aria-label={audioMuted ? 'Rétablir le son' : 'Couper le son'}>
+          <Picto n={audioMuted ? 'mute' : 'son'} />
+        </button>
+        <button type="button" onClick={() => setEnglishMode(!englishMode)} title="Langue des questions" aria-label={`Langue des questions : ${englishMode ? 'anglais' : 'français'}`}>
+          <b>{englishMode ? 'EN' : 'FR'}</b>
+        </button>
+      </>)}
+      {vue !== 'themes' && (
+        <span className="ch-mode" onClick={handleLogoClick}>{homeIntent === 'play' ? NOM_MODE[modeId] : 'Curioscope'}</span>
+      )}
+    </nav>
+  );
+
+  const etagere = (
+    <Etagere domaines={domaines} rayon={rayon} setRayon={setRayon} tiroir={tiroir} setTiroir={setTiroir} items={items} k7De={(it) => k7De(it, rayon)}
+      parties={parties} etroit={etroit} onPrendre={prendre} onToucher={toucher}>
+      <NordlysShelf unlocked={nordlys.unlocked} />
+    </Etagere>
+  );
 
   return (
-    <div ref={racineRef} className="cu-root">
+    <>
       {/* La voile (easter egg Nordlys) : à laisser telle quelle, elle se lit au F12. */}
       <NordlysVoile />
-      <div className={`cu-scene cu-console ${vue === 'themes' ? '' : 'cu-console--panneau'} ${scene.mode}`} style={styleScene}>
 
-        {/* ============ BARRE ============ */}
-        <header className="cu-barre">
-          {/* Retour : page d'accueil, ou LOBBY quand la console est ouverte depuis
-              le lobby en ligne (bouton THÈMES). */}
-          {main && (
-            <button type="button" className="cu-btn" aria-label={onlineMode ? 'Retour au lobby' : 'Accueil'} onClick={() => setPhase(onlineMode ? 'onlineLobby' : 'home')}>
-              <Picto n={onlineMode ? 'back' : 'home'} /><span className="cu-mot">{onlineMode ? 'Lobby' : 'Accueil'}</span>
-            </button>
-          )}
-          {live && !main && <button type="button" className="cu-btn" onClick={() => setPhase('setup')}><Picto n="back" />Retour</button>}
-          {!liveData && <button type="button" className="cu-btn" onClick={demo}>Scénario démo</button>}
-          {main && CONSOLE_TABS.filter((tb) =>
-            homeIntent === 'browse' ? tb.id === 'themes'
-            : homeIntent === 'settings' ? tb.id === 'reglages'
-            : onlineMode ? tb.id !== 'mode' // en ligne : les joueurs vivent dans le LOBBY
-            : true).map((tb) => (
-            <button key={tb.id} type="button" className="cu-btn" aria-pressed={tab === tb.id} aria-label={tb.label} onClick={() => setTab(tb.id)}>
-              <Picto n={tb.picto} /><span className="cu-mot">{tb.label}</span>
-            </button>
-          ))}
-          {/* Bascule composer / tirage au hasard (jeu en ligne). */}
-          {onlineMode && homeIntent === 'play' && tab === 'themes' && (
-            <div className="cu-bascule">
-              {[['composer', 'k7', 'Composer'], ['surprise', 'de', 'Au hasard']].map(([id, picto, mot]) => (
-                <button key={id} type="button" className="cu-btn" aria-pressed={composeMode === id} aria-label={mot} onClick={() => setComposeMode(id)}>
-                  <Picto n={picto} /><span className="cu-mot">{mot}</span>
-                </button>
-              ))}
-            </div>
-          )}
-          <i />
-          {/* Idées des joueurs (hôte en ligne, mode composer). */}
-          {onlineMode && composeMode === 'composer' && tab === 'themes' && (
-            <SuggestionTray suggestions={visibleSuggestions} onTake={takeSuggestion} onDismiss={dismissSuggestion} />
-          )}
-          {import.meta.env.DEV && main && (
-            <button type="button" className="cu-btn" onClick={demoLive} title="DEV : insère 3 cassettes (test sans glisser)">Démo</button>
-          )}
-          {/* La marque sert aussi d'accès discret aux outils (triple-clic + code). */}
-          <div className="cu-marque" onClick={handleLogoClick}>
-            <b><Picto n="k7" />Curioscope</b>
-            {main && homeIntent === 'play' && <span>{NOM_MODE[modeId]}</span>}
-          </div>
-          {main && (<>
-            <button type="button" className="cu-btn" onClick={toggleAudioMuted} title={audioMuted ? 'Rétablir le son' : 'Couper le son'} aria-label={audioMuted ? 'Rétablir le son' : 'Couper le son'}>
-              <Picto n={audioMuted ? 'mute' : 'son'} />
-            </button>
-            <button type="button" className="cu-btn" onClick={() => setEnglishMode(!englishMode)} title="Langue des questions" aria-label={`Langue des questions : ${englishMode ? 'anglais' : 'français'}`}>
-              {englishMode ? 'EN' : 'FR'}
-            </button>
-          </>)}
-        </header>
+      {/* ============ LA CHAMBRE : télé, Curioscope, étagère ============ */}
+      {etat !== 'devant' && (
+        <Dans lieu="ecran"><Archipel voies={slots.filter((v, i) => v && !enVol(i))} neuve={neuve} titre={title} /></Dans>
+      )}
+      <Dans lieu="magneto">
+        <Magneto slots={slots} enVol={enVol} visee={visee} posee={posee} action={quitte ? null : touche}
+          onEjecter={eject} onSujets={setSujetsDe} onMarque={handleLogoClick} />
+      </Dans>
+      {!etroit && (
+        <Dans lieu="mur">
+          {(etat === 'cassettes' || rayon === 'scolaire') && etagere}
+          {/* Rayon secret Nordlys (easter egg), posé sur l'oreiller — rien tant que la
+              cassette n'a pas été « insérée » via la console du navigateur. */}
+          <div className="ch-secret"><NordlysShelf unlocked={nordlys.unlocked} /></div>
+        </Dans>
+      )}
 
-        {/* ============ THÈMES : bac + Curioscope ============ */}
-        {vue === 'themes' && (<>
-          <Bac domaines={domaines} rayon={rayon} setRayon={setRayon} items={items} k7De={(it) => k7De(it, rayon)} parties={parties}
-            scene={scene} nordlys={nordlys.unlocked} onPrendre={prendre} onToucher={toucher}>
-            {/* Rayon secret Nordlys (easter egg) — rien tant que la cassette n'a pas
-                été « insérée » via la console du navigateur. */}
-            <NordlysShelf unlocked={nordlys.unlocked} />
-          </Bac>
-          <Curioscope slots={slots} nbVoies={voiesCount} titre={title} k7Voie={k7Voie} vols={vols} visee={visee} secousse={secousse}
-            onEjecter={eject} onSujets={setSujetsDe} onToutEjecter={reset}
-            action={boutonLancer || (main && phoneMode && homeIntent === 'play' ? (
-              // Avec les téléphones, la partie démarre depuis l'onglet Joueurs (lobby).
-              <button type="button" className="cu-key cu-key--go" onClick={() => setTab('mode')}><strong><Picto n="ppl" />Joueurs</strong></button>
-            ) : null)} />
-        </>)}
-
-        {/* ============ TIRAGE AU HASARD (en ligne) ============ */}
-        {vue === 'tirage' && (
-          <SurprisePanel groups={surpriseGroups} excluded={excluded} onToggle={toggleExcluded}
-            count={surpriseCount} setCount={setSurpriseCount} poolCount={surprisePool} />
+      {/* ============ PAR-DESSUS : barre, panneaux, fenêtres ============ */}
+      <Dans lieu="dessus">
+        {etroit && etat === 'cassettes' && vue === 'themes' && !quitte && !plonge && etagere}
+        {vue !== 'themes' && !plonge && (
+          <Dessus panneau>
+            {/* Tirage au hasard (en ligne) */}
+            {vue === 'tirage' && (
+              <SurprisePanel groups={surpriseGroups} excluded={excluded} onToggle={toggleExcluded}
+                count={surpriseCount} setCount={setSurpriseCount} poolCount={surprisePool} />
+            )}
+            {vue === 'mode' && <PanneauJoueurs phoneMode={phoneMode} plonger={plonger} getPerimeter={() => (loaded.length ? perimeterFor(levels) : null)} />}
+            {vue === 'reglages' && <PanneauReglages rubrique={reglSub} setRubrique={setReglSub} outils={toolsAvailable} />}
+            {boutonLancer && (
+              <LecteurFin titre={vue === 'tirage' ? 'La Quête surprise' : (title || 'Aucune cassette pour l’instant')}
+                compte={vue === 'tirage' ? `${surpriseCount} voies au hasard` : `${loaded.length} voie${loaded.length > 1 ? 's' : ''} sur ${voiesCount}`}>
+                {boutonLancer}
+              </LecteurFin>
+            )}
+          </Dessus>
         )}
-        {vue === 'mode' && <PanneauJoueurs phoneMode={phoneMode} getPerimeter={() => (loaded.length ? perimeterFor(levels) : null)} />}
-        {vue === 'reglages' && <PanneauReglages rubrique={reglSub} setRubrique={setReglSub} outils={toolsAvailable} />}
-        {vue !== 'themes' && boutonLancer && (
-          <LecteurFin titre={vue === 'tirage' ? 'La Quête surprise' : (title || 'Aucune cassette pour l’instant')}
-            compte={vue === 'tirage' ? `${surpriseCount} voies au hasard` : `${loaded.length} voie${loaded.length > 1 ? 's' : ''} sur ${voiesCount}`}>
-            {boutonLancer}
-          </LecteurFin>
-        )}
-
+        {barre}
         {sujetsDe >= 0 && slots[sujetsDe] && (
-          <FenetreSujets voie={slots[sujetsDe]} onBasculer={(si) => toggleSub(sujetsDe, si)} onFermer={() => setSujetsDe(-1)} />
+          <Dessus><FenetreSujets voie={slots[sujetsDe]} onBasculer={(si) => toggleSub(sujetsDe, si)} onFermer={() => setSujetsDe(-1)} /></Dessus>
         )}
         {showLaunch && (
-          <FenetreLancement titre={title} niveaux={SCHOOL_LEVELS} choisis={levels} onNiveau={toggleLevel} info={levelInfo}
-            classe={classLabel || ''} setClasse={setClassLabel} onLancer={doLaunch} onFermer={() => setShowLaunch(false)} />
+          <Dessus>
+            <FenetreLancement titre={title} niveaux={SCHOOL_LEVELS} choisis={levels} onNiveau={toggleLevel} info={levelInfo}
+              classe={classLabel || ''} setClasse={setClassLabel} onLancer={doLaunch} onFermer={() => setShowLaunch(false)} />
+          </Dessus>
         )}
         {/* Preview seulement : il n'y a pas de plateau à ouvrir. */}
-        {launching && <div className="cu-voile"><div className="cu-boite" style={{ width: 'auto' }}><h3>C'est parti !</h3></div></div>}
-        <div className={`cu-message ${message.on ? 'cu-message--on' : ''}`} role="status">{message.texte}</div>
-      </div>
+        {launching && <Dessus><div className="cu-voile"><div className="cu-boite" style={{ width: 'auto' }}><h3>C'est parti !</h3></div></div></Dessus>}
+        <div className={`ch-mot ${message.on ? 'ch-mot--la' : ''}`} role="status">{message.texte}</div>
+      </Dans>
 
-      {/* Hors de la scène : la cassette tenue et celles en vol suivent l'écran. */}
-      {prise && <CassetteTenue refMain={mainRef} k7={prise.k7} largeur={geste.current?.rect.width} placer={placerPrise} />}
-      {vols.map((v) => <Vol key={v.cle} vol={v} onFin={finVol} />)}
-    </div>
+      {/* La cassette tenue et celles en vol suivent l'écran. */}
+      {prise && <K7Tenue refMain={mainRef} k7={prise.k7} largeur={geste.current?.rect.width} placer={placerPrise} />}
+      {vols.map((v) => <VolK7 key={v.cle} vol={v} onFin={finVol} />)}
+    </>
   );
 }

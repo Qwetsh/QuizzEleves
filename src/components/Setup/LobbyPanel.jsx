@@ -66,7 +66,9 @@ function TitleBar() {
 // `getPerimeter` (optionnel) : fourni par l'écran cassettes en mode téléphone —
 // renvoie le périmètre de thèmes composé (ou null) à honorer au démarrage. Absent
 // sur le Setup classique (les thèmes viennent alors des matières cochées).
-export default function LobbyPanel({ getPerimeter = null }) {
+// `plonger` (optionnel) : l'écran cassettes fait entrer la caméra dans la télé avant
+// que la partie ne s'ouvre.
+export default function LobbyPanel({ getPerimeter = null, plonger = (suite) => suite() }) {
   const T = useT();
   const sessionCode = useGameStore((s) => s.sessionCode);
   const setSessionCode = useGameStore((s) => s.setSessionCode);
@@ -109,7 +111,7 @@ export default function LobbyPanel({ getPerimeter = null }) {
     try { await assignLobbyIndices(sessionCode, byToken); } catch { /* best effort */ }
     // Écran cassettes : honore le périmètre de thèmes composé. Sinon (Setup
     // classique) : startFromLobby retombe sur les matières cochées.
-    startFromLobby(getPerimeter ? getPerimeter() : null);
+    plonger(() => startFromLobby(getPerimeter ? getPerimeter() : null));
   };
 
   if (!sessionCode) {

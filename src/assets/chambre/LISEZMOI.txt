@@ -1,0 +1,6 @@
+Images et films de la chambre (accueil et choix des cassettes).
+
+Calculés par Blender à partir de code maison, sans image extérieure. Les scripts
+sont hors du dépôt : quizz-menu-maquette/chambre-3d/rendu (tout.sh refait tout).
+Les repères qui posent le menu et les cassettes au bon endroit sont dans
+src/components/Chambre/reperes.json : ils vont avec ces images, à refaire ensemble.

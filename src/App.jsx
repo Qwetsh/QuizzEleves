@@ -11,8 +11,7 @@ import BotDriver from './components/Game/BotDriver';
 
 // Console de setup « CURIOSCOPE » (écran principal) : paresseuse. Repli vers
 // l'ancien Setup via ?classic (filet de sécurité pendant la transition).
-const SelectionCassettes = lazy(() => import('./components/Setup/SelectionCassettes'));
-const HomeScreen = lazy(() => import('./components/Home/HomeScreen'));
+const Chambre = lazy(() => import('./components/Chambre/Chambre'));
 const OnlineLobby = lazy(() => import('./components/Online/OnlineLobby'));
 const CLASSIC_SETUP = new URLSearchParams(window.location.search).has('classic');
 
@@ -42,11 +41,14 @@ export default function App() {
 
   return (
     <div className="absolute inset-0 no-select" style={{ fontFamily: 'var(--font-ui)' }}>
+      {/* Fond sombre derrière la chambre, le temps qu'elle s'affiche. */}
+      {(phase === 'home' || phase === 'setup') && !CLASSIC_SETUP && <div className="absolute inset-0" style={{ background: '#120b10' }} />}
       <AnimatePresence mode="wait">
-        {phase === 'home' && (
-          <motion.div key="home" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
+        {/* Accueil et cassettes : un seul décor, la caméra va de l'un à l'autre. */}
+        {(phase === 'home' || phase === 'setup') && (
+          <motion.div key="chambre" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
             {/* ?classic n'a pas d'accueil : l'ancien Setup tout-en-un directement. */}
-            {CLASSIC_SETUP ? <Setup /> : <Suspense fallback={null}><HomeScreen /></Suspense>}
+            {CLASSIC_SETUP ? <Setup /> : <Suspense fallback={null}><Chambre /></Suspense>}
           </motion.div>
         )}
         {phase === 'onlineLobby' && (
@@ -54,14 +56,9 @@ export default function App() {
             <Suspense fallback={null}><OnlineLobby /></Suspense>
           </motion.div>
         )}
-        {phase === 'setup' && (
-          <motion.div key="setup" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
-            {CLASSIC_SETUP ? <Setup /> : <Suspense fallback={null}><SelectionCassettes main /></Suspense>}
-          </motion.div>
-        )}
         {phase === 'compose' && (
           <motion.div key="compose" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
-            <Suspense fallback={null}><SelectionCassettes live /></Suspense>
+            <Suspense fallback={null}><Chambre live /></Suspense>
           </motion.div>
         )}
         {phase === 'powerSelect' && (
