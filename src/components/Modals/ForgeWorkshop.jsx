@@ -1,18 +1,18 @@
 // Atelier de Forge (TBI) — ouvert en cliquant le dé 3D du HUD. REPREND le visuel
 // de l'atelier MOBILE (creuset en croix sur foyer de lave, réserve, vitrine,
 // coulée à la pose, modale de détail) mais avec une disposition « grand écran »
-// (creuset à gauche, réserve + vitrine à droite). Actions branchées en DIRECT
-// sur le store (pas d'intents) ; forgeFace(…, fromIntent=true) saute la cérémonie
-// plein écran TBI au profit de la coulée in-slot, comme sur le téléphone.
+// (creuset à gauche, réserve + vitrine à droite). La logique (équipe, achat, pose,
+// textes) est dans useForge, partagée avec l'affichage « Monde 3D » ; ici ne
+// restent que le dessin, le glisser-déposer et la coulée in-slot.
 import { useState, useRef, useEffect } from 'react';
-import { useGameStore } from '../../store/gameStore';
-import { tFor } from '../../i18n';
-import { getDieFaces, isFaceForged, clampFaceValue } from '../../logic/forge';
-import { faceEffectLabel, faceEffectDescriptions, faceColor } from '../../logic/forgeEffects';
+import { isFaceForged } from '../../logic/forge';
+import { faceEffectLabel, faceColor } from '../../logic/forgeEffects';
 import FaceTile from '../Game/FaceTile';
-import { soundClick, soundCast } from '../../logic/sounds';
+import { soundClick } from '../../logic/sounds';
+import { useForge, ficheFace, numeroCible } from './useForge';
 import '../../styles/forge.css';
 import '../../styles/forge-mobile.css';
+import { aiguiller } from './aiguiller';
 
 const DESK_EMBERS = [
   ['18%', '12px', '5s', '0s'], ['34%', '-10px', '6.1s', '1s'], ['50%', '8px', '5.2s', '1.8s'],
@@ -29,24 +29,10 @@ const SPLASH = Array.from({ length: 14 }, (_, i) => {
 // `dock` (jeu en ligne) : atelier PRIVÉ de MON équipe (dock.teamIdx) — achat et
 // pose de face via les intents `buyFace`/`forgeFace` (dock.dispatch), mêmes
 // gardes que l'atelier téléphone. Sans `dock` : TBI historique (direct).
-export default function ForgeModal({ dock = null }) {
-  const showForgeState = useGameStore((s) => s.showForge);
-  const closeForge = useGameStore((s) => s.closeForge);
-  const buyFaceStore = useGameStore((s) => s.buyFace);
-  const forgeFaceStore = useGameStore((s) => s.forgeFace);
-  const shopFaces = useGameStore((s) => s.shopFaceStock) || [];
-  const teamActive = useGameStore((s) => s.teams[s.currentTeam]);
-  const teamDock = useGameStore((s) => (dock ? s.teams[dock.teamIdx] : null));
-  const en = useGameStore((s) => s.englishMode);
-  const T = tFor(en);
-
-  const showForge = dock ? dock.open : showForgeState;
-  const team = dock ? teamDock : teamActive;
-  const onClose = dock ? dock.onClose : closeForge;
-  const buyFace = dock ? (i) => dock.dispatch('buyFace', { faceIndex: i }) : buyFaceStore;
-  const forgeFace = dock
-    ? (slot, stockIndex) => dock.dispatch('forgeFace', { slotIndex: slot, stockIndex })
-    : forgeFaceStore;
+function ForgeClassique({ dock = null }) {
+  const {
+    ouvert, fermer: onClose, en, T, or: gold, faces, reserve, vitrine: shopFaces, acheter, forger,
+  } = useForge(dock);
 
   const [fusion, setFusion] = useState(null);    // { slot, oldFace, newFace } coulée
   const [drag, setDrag] = useState(null);        // { stockIndex, slot, face, x, y }
@@ -58,23 +44,14 @@ export default function ForgeModal({ dock = null }) {
 
   useEffect(() => () => clearTimeout(badT.current), []);
   useEffect(() => { if (!fusion) return undefined; const id = setTimeout(() => setFusion(null), 1000); return () => clearTimeout(id); }, [fusion]);
-  useEffect(() => { if (!showForge) { setDetail(null); setDrag(null); setFusion(null); setHoverSlot(null); } }, [showForge]);
+  useEffect(() => { if (!ouvert) { setDetail(null); setDrag(null); setFusion(null); setHoverSlot(null); } }, [ouvert]);
 
-  if (!showForge || !team) return null;
-
-  const faces = getDieFaces(team);
-  const reserve = team.faceStock || [];
-  const gold = team.money ?? 0;
-  const colorOf = faceColor;
+  if (!ouvert) return null;
 
   // Pose une face de la réserve sur SON slot + coulée in-slot (cérémonie TBI sautée).
   const doForge = (stockIndex) => {
-    const f = reserve[stockIndex]; if (!f) return;
-    const slot = (f.slot || 1) - 1;
-    setFusion({ slot, oldFace: isFaceForged(faces[slot]) ? faces[slot] : null, newFace: f });
-    try { soundCast(); } catch { /* audio indispo */ }
-    if (dock) forgeFace(slot, stockIndex);
-    else forgeFace(slot, stockIndex, undefined, true);
+    const coulee = forger(stockIndex);
+    if (coulee) setFusion(coulee);
   };
 
   // --- Glisser-déposer (réserve → emplacement) via pointer capture ---
@@ -92,7 +69,7 @@ export default function ForgeModal({ dock = null }) {
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const slotEl = el && el.closest && el.closest('[data-forge-slot]');
     const f = reserve[d.stockIndex];
-    setDrag({ stockIndex: d.stockIndex, slot: f.slot || 1, face: f, x: e.clientX, y: e.clientY, moved: true });
+    setDrag({ stockIndex: d.stockIndex, slot: numeroCible(f), face: f, x: e.clientX, y: e.clientY, moved: true });
     setHoverSlot(slotEl ? Number(slotEl.dataset.forgeSlot) : null);
     if (e.cancelable) e.preventDefault();
   };
@@ -104,7 +81,7 @@ export default function ForgeModal({ dock = null }) {
     resetDrag(); setDrag(null); setHoverSlot(null);
     const f = reserve[stockIndex]; if (!f) return;
     if (!moved) { setDetail({ face: f, stockIndex }); return; } // tap → modale
-    const targetSlot = f.slot || 1;
+    const targetSlot = numeroCible(f);
     const el = document.elementFromPoint(e.clientX, e.clientY);
     const slotEl = el && el.closest && el.closest('[data-forge-slot]');
     const slot = slotEl ? Number(slotEl.dataset.forgeSlot) : null;
@@ -218,13 +195,13 @@ export default function ForgeModal({ dock = null }) {
                     const eff = faceEffectLabel(f, en);
                     const broke = gold < (f.price || 0);
                     return (
-                      <div key={i} className="forge-desk-buy-row" style={{ '--fam': colorOf(f) }}>
+                      <div key={i} className="forge-desk-buy-row" style={{ '--fam': faceColor(f) }}>
                         <FaceTile face={f} size={46} slotTag={f.slot} />
                         <div className="forge-desk-buy-info">
                           <div className="forge-desk-buy-slot">{T('mobile.faceSlotShort', { n: f.slot })}</div>
                           <div className="forge-desk-buy-eff">{eff || T('mobile.forgeDie')}</div>
                         </div>
-                        <button className="forge-mob-buy" disabled={broke} onClick={() => { soundClick(); buyFace(i); }}>
+                        <button className="forge-mob-buy" disabled={broke} onClick={() => acheter(i)}>
                           {T('mobile.buyFaceFor', { price: f.price || 0 })}
                         </button>
                       </div>
@@ -239,11 +216,9 @@ export default function ForgeModal({ dock = null }) {
         {/* Modale de détail (zoom + effets) */}
         {detail && (() => {
           const f = detail.face;
-          const descs = faceEffectDescriptions(f, en);
-          const moveVal = clampFaceValue(f.value);
-          const accent = colorOf(f);
+          const { effets: descs, titre, deplacement, couleur: accent } = ficheFace(f, en);
           const fromReserve = detail.stockIndex != null;
-          const targetSlot = f.slot || 1;
+          const targetSlot = numeroCible(f);
           const willReplace = fromReserve && isFaceForged(faces[targetSlot - 1]);
           return (
             <div className="forge-mob-modal" onClick={() => setDetail(null)}>
@@ -252,8 +227,8 @@ export default function ForgeModal({ dock = null }) {
                 <div className="forge-mob-modal-zoom">
                   <FaceTile face={f} size={132} slotTag={fromReserve ? f.slot : undefined} base={fromReserve ? undefined : targetSlot} />
                 </div>
-                <div className="forge-mob-modal-name">{descs.length ? descs.map((d) => `${d.icon} ${d.name}`).join(' · ') : T('mobile.forgeNoEffect')}</div>
-                <div className="forge-mob-modal-move">{moveVal > 0 ? T('mobile.forgeMove', { n: moveVal, s: moveVal > 1 ? 's' : '' }) : T('mobile.forgeMoveSafe')}</div>
+                <div className="forge-mob-modal-name">{titre}</div>
+                <div className="forge-mob-modal-move">{deplacement}</div>
                 {descs.length > 0 && (
                   <div className="forge-mob-modal-desc">
                     {descs.map((d, i) => (
@@ -287,3 +262,5 @@ export default function ForgeModal({ dock = null }) {
     </div>
   );
 }
+
+export default aiguiller(ForgeClassique, () => import('../../monde3d/menus/Forge3D'));

@@ -1,11 +1,14 @@
 import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import BoardPreview from './BoardPreview';
+import { useUiStore } from '../../store/uiStore';
 
 export default function BoardParams() {
   const T = useT();
   const params = useGameStore((s) => s.boardParams);
   const setBoardParam = useGameStore((s) => s.setBoardParam);
+  const affichage = useUiStore((s) => s.affichage);
+  const setAffichage = useUiStore((s) => s.setAffichage);
 
   return (
     <div>
@@ -13,6 +16,23 @@ export default function BoardParams() {
 
       {/* Aperçu schématique live (longueur × largeur) */}
       <BoardPreview />
+
+      {/* Affichage : propre à cet appareil, ne change rien aux règles ni à la partie */}
+      <ChipGroup
+        label={T('setup.boardView')}
+        value={affichage}
+        options={[
+          { value: 'classique', label: T('setup.boardViewClassic') },
+          { value: 'beau', label: T('setup.boardViewBeau') },
+          { value: 'allege', label: T('setup.boardViewLight') },
+        ]}
+        onChange={setAffichage}
+      />
+      {affichage !== 'classique' && (
+        <div style={{ fontSize: 12.5, color: 'var(--ink-500)', margin: '-6px 0 14px' }}>
+          {T(affichage === 'beau' ? 'setup.boardViewBeauHint' : 'setup.boardViewLightHint')}
+        </div>
+      )}
 
       <div style={{ marginBottom: 14 }}>
         <div style={{ fontSize: 13, color: 'var(--ink-600)', marginBottom: 6 }}>

@@ -15,6 +15,7 @@ import ItemIcon from './ItemIcon';
 import TeamAvatar from '../TeamAvatar';
 import { soundClick, soundHyperspace } from '../../logic/sounds';
 import '../../styles/event-modal.css';
+import { aiguiller } from './aiguiller';
 
 const DICE_FACES = [null, '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const isImgSrc = (v) => typeof v === 'string' && v.includes('/');
@@ -61,7 +62,7 @@ function EventFrame({ leftSrc, leftEmoji, actions, children }) {
   );
 }
 
-export default function EventModal() {
+function EventModalClassique() {
   const T = useT();
   const showEvent = useGameStore((s) => s.showEvent);
   const teams = useGameStore((s) => s.teams);
@@ -386,7 +387,7 @@ function ChoiceBody({ eventKey, team, teams, data, onChoice, onMarcheNoirBuy, on
         {SUBJECT_KEYS.map((s) => (
           <button key={s} className="evm-opt" onClick={() => { soundClick(); onStartBoss(s); }}>
             <span style={{ fontSize: 20 }}>{SUBJECTS[s]?.icon}</span>
-            <span style={{ flex: 1 }}>{getMinigame(s).name}</span>
+            <span style={{ flex: 1 }}>{T(getMinigame(s).name)}</span>
           </button>
         ))}
       </>
@@ -514,3 +515,5 @@ function ChoiceBody({ eventKey, team, teams, data, onChoice, onMarcheNoirBuy, on
 
   return null;
 }
+
+export default aiguiller(EventModalClassique, () => import('../../monde3d/tour/Evenement3D'));

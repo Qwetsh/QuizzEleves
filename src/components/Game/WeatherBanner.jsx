@@ -6,8 +6,9 @@ import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import { weatherName, weatherIcon } from '../../data/weather';
 import '../../styles/weather.css';
+import { aiguiller } from '../Modals/aiguiller';
 
-export default function WeatherBanner() {
+function WeatherBannerClassique() {
   const weather = useGameStore((s) => s.weather);
   const notice = useGameStore((s) => s.weatherNotice);
   const T = useT();
@@ -30,3 +31,5 @@ export default function WeatherBanner() {
   }
   return null;
 }
+
+export default aiguiller(WeatherBannerClassique, () => import('../../monde3d/effets/Bandeau3D'));

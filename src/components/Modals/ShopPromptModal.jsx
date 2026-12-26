@@ -11,6 +11,7 @@ import { useT } from '../../i18n';
 import ModalOverlay from './ModalOverlay';
 import { soundClick } from '../../logic/sounds';
 import '../../styles/shop-prompt.css';
+import { aiguiller } from './aiguiller';
 
 const PANEL = {
   background: 'linear-gradient(180deg,#0f1c2e,#0a1220)',
@@ -20,7 +21,7 @@ const PANEL = {
   color: '#cfe8f5',
 };
 
-export default function ShopPromptModal() {
+function ShopPromptModalClassique() {
   const T = useT();
   const show = useGameStore((s) => s.showShopPrompt);
   const team = useGameStore((s) => s.teams[s.currentTeam]);
@@ -64,3 +65,5 @@ export default function ShopPromptModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(ShopPromptModalClassique, () => import('../../monde3d/tour/Echoppe3D'));

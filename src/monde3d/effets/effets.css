@@ -1,0 +1,60 @@
+/* EFFETS DU PLATEAU : ce qui reste en HTML par-dessus le monde (messages, nom de la météo, cercle autour d'un médaillon). Tout est rangé sous .fx3. */
+.fx3 { position: fixed; inset: 0; pointer-events: none; z-index: 252; --texte: 0 2px 0 #1d0b03, 0 0 7px #1d0b03, 0 0 3px #1d0b03; font: 500 19px/1.3 var(--fredoka); color: #ffe9b0; text-align: center; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.fx3 .volume { position: absolute; display: block; }
+.fx3 .plein { inset: 0; width: 100%; height: 100%; }
+/* objet posé à côté du médaillon : (--x, --y) son centre, --t sa taille */
+.fx3 .pose { left: calc(var(--x) - var(--t) / 2); top: calc(var(--y) - var(--t) / 2); width: var(--t); height: var(--t); }
+.fx3 .vole { animation: fx-vole 1.78s linear both; }
+@keyframes fx-vole {
+  0% { transform: translate(var(--dx), var(--dy)) scale(.05); animation-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
+  16% { transform: translate(var(--dx), var(--dy)) scale(1.75); animation-timing-function: linear; }
+  24% { transform: translate(var(--dx), var(--dy)) scale(1.7); animation-timing-function: cubic-bezier(.6, 0, .85, .5); }
+  44% { transform: none; }
+  84% { transform: none; animation-timing-function: cubic-bezier(.6, -.4, .9, .6); }
+  100% { transform: translate(var(--mx), var(--my)) scale(.12); }
+}
+/* cercle de lumière qui se referme sur le médaillon touché */
+.fx3 .cercle { position: absolute; left: var(--mx0); top: var(--my0); width: var(--md); height: var(--md); margin: calc(var(--md) / -2); border-radius: 50%; border: 5px solid var(--c); box-shadow: 0 0 16px 3px var(--c), inset 0 0 14px 2px var(--c); opacity: 0; animation: fx-cercle 1s var(--d, 0s) cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes fx-cercle { 0% { opacity: 0; transform: scale(1.9); } 28% { opacity: 1; transform: scale(.98); } 45% { transform: scale(1.08); } 65% { opacity: .9; transform: scale(1.02); } 100% { opacity: 0; transform: scale(1.1); } }
+/* messages d'effet : une planchette de bois, l'icône dans un médaillon */
+.fx3.mots { top: 21%; inset-inline: 0; bottom: auto; display: grid; justify-items: center; gap: 6px; overflow: visible; z-index: 260; }
+.fx3.mots.plus-bas { top: 67%; } /* le nom de la météo occupe le haut */
+.fx3 .mot { display: flex; align-items: center; animation: fx-mot .34s cubic-bezier(.2, 1.5, .4, 1) both; }
+.fx3 .mot.part { animation: fx-part .22s ease-in both; }
+.fx3 .mot .plaque { font-size: 21px; max-width: min(620px, 80vw); padding-left: 3em; }
+.fx3 .mot i { position: relative; z-index: 1; flex: none; width: 66px; height: 66px; margin-right: -46px; display: grid; place-items: center; font: normal 32px/1 var(--fredoka); }
+.fx3 .mot i::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--i-disque) center/112% 112%, var(--c); background-blend-mode: hard-light; z-index: -1; }
+.fx3 .mot i::after { content: ""; position: absolute; inset: 0; background: var(--i-anneau) center/100% 100%; z-index: -1; }
+@keyframes fx-mot { from { opacity: 0; transform: scale(.4) translateY(24px); } }
+@keyframes fx-part { to { opacity: 0; transform: scale(.85) translateY(-24px); } }
+/* nom de la météo qui frappe */
+.fx3.temps { z-index: 90; display: grid; justify-items: center; align-content: start; gap: 6px; padding-top: 176px; animation: fx-temps var(--duree, 2.6s) linear both; }
+.fx3.temps .plaque { font-size: clamp(30px, 3.1vw, 48px); animation: fx-mot .5s .1s cubic-bezier(.2, 1.4, .4, 1) both; }
+.fx3.temps p { margin: 0; padding: 8px 56px 10px; font: 500 clamp(20px, 1.6vw, 26px)/1.25 var(--fredoka); color: #ffeec2; text-shadow: var(--texte); max-width: 34em; text-wrap: balance; background: radial-gradient(closest-side, #0d0524c8, #0d052490 55%, #0000); animation: fx-mot .4s .28s ease-out both; }
+@keyframes fx-temps { 0%, 86% { opacity: 1; } 100% { opacity: 0; } }
+/* météo installée ou annoncée : petite planchette sous la traversée */
+.fx3-temps { position: fixed; z-index: 57; top: 148px; left: 50%; transform: translateX(-50%); pointer-events: none; animation: fx-temps-entre .4s ease-out both; }
+.fx3-temps .plaque { font-size: 19px; white-space: nowrap; }
+.fx3-temps.annonce .plaque { color: #ffc46a; }
+.fx3-temps.annonce .plaque b { animation: fx-annonce 1.3s ease-in-out infinite; }
+.fx3-temps b { font-weight: 400; }
+@keyframes fx-annonce { 50% { opacity: .62; } }
+@keyframes fx-temps-entre { from { opacity: 0; transform: translate(-50%, -16px); } }
+body.en-menu3d .fx3-temps, body.en-tour3d .fx3-temps { opacity: 0; visibility: hidden; }
+@media (max-width: 900px) { .fx3 .mot .plaque { font-size: 18px; } .fx3.temps { padding-top: 190px; } .fx3-temps { top: 178px; } .fx3-temps .plaque { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .fx3 *, .fx3, .fx3-temps, .fx3-temps * { animation: none !important; } .fx3 .cercle { opacity: .9; } }
+/* cérémonie de sort */
+.fx3.sort { z-index: 240; }
+.fx3.sort .cercle-sort { left: 50%; top: 46%; width: min(76vh, 96vw); height: min(76vh, 96vw); translate: -50% -50%; }
+.fx3.sort :is(h2, p) { margin: 0; }
+.fx3.sort > :not(.volume) { position: absolute; left: 50%; translate: -50% 0; }
+.fx3.sort .qui { top: 22px; white-space: nowrap; max-width: 94vw; overflow: hidden; text-overflow: ellipsis; padding: 4px 34px 6px; font: 400 clamp(20px, 2vw, 28px)/1.2 var(--lilita); color: #ffe9b0; text-shadow: var(--texte); animation: fx-mot .3s .12s ease-out both, fx-eteint .3s var(--fin) ease-in forwards; }
+.fx3.sort .nom { top: calc(46% + min(38vh, 48vw) - 1.6em); font-size: clamp(30px, 4.2vw, 56px); animation: fx-mot .32s 1.78s cubic-bezier(.2, 1.4, .4, 1) both, fx-eteint .3s var(--fin) ease-in forwards; }
+.fx3.sort .nom, .fx3.sort .nom h2 { font-family: var(--lilita); font-weight: 400; line-height: 1.05; color: #fff1c4; text-shadow: 0 3px 0 #1d0b03, 0 0 14px #1d0b03, 0 0 26px var(--c); }
+.fx3.sort .nom h2 { font-size: 1em; width: max-content; max-width: 94vw; text-wrap: balance; }
+.fx3.sort .nom p { font-size: .55em; margin-top: .2em; color: #e6d4ff; }
+.fx3.sort .nom.rate { width: max-content; max-width: 94vw; top: 46%; translate: -50% -50%; color: #fff1dc; animation-delay: 1.45s, var(--fin); }
+.fx3.sort .annonce { bottom: 3.5vh; font-size: clamp(22px, 2.4vw, 34px); animation: fx-mot .38s 1.86s cubic-bezier(.2, 1.5, .4, 1) both, fx-eteint .3s var(--fin) ease-in forwards; }
+@keyframes fx-eteint { from { opacity: 1; } to { opacity: 0; } }
+body.en-sort3d .hud3 :is(.traversee, .ceinture) { opacity: 0; pointer-events: none; transition: opacity .2s; }
+@media (max-aspect-ratio: 1/1) { .fx3.sort .qui { top: calc(46% - min(38vh, 48vw) - 2.1em); } }

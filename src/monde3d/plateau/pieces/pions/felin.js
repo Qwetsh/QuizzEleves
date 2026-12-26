@@ -1,0 +1,42 @@
+/* LE FÉLIN : chat des nuits, pelage bleu-gris à marques dorées, oreilles à pinceaux, tunique et armure d'or, queue fine enroulée */
+import { V3, corne, galet, melange, lisse, jambes, bras, buste, ceinture, pans, poidsQueue } from './communs.js';
+import { tete, modeler, pelage, yeux, truffe, oreille, trait, bande, moustaches, coller, corps, epaulieres, brassards, fourreau, galonPans } from './_museaux.js';
+const BLEU = '#536b92', FONCE = '#34476a', CREME = '#f4e6cb', OR = '#f2b23c', NUIT = '#2b2c40', TURQ = '#35c4c0', Y = .845;
+const QUEUE = [[0, .33, -.075], [.075, .235, -.23], [.205, .235, -.31], [.29, .34, -.315], [.318, .42, -.31], [.4, .42, -.3]]; // les os ; la dernière portion emporte toute la volute
+const VOLUTE = [...QUEUE.slice(0, 4), ...Array.from({ length: 13 }, (_, i) => { const u = i / 12, a = 3.3 - u * 7.6, r = .08 - .056 * u; return [.4 + Math.cos(a) * r, .42 + Math.sin(a) * r, -.31 + .012 * u]; })];
+export default {
+  graine: 43, col: .68, cou: .097, haut: 1.16, queue: QUEUE, os: { oreilleG: ['tete', .09, Y + .1, -.01], oreilleD: ['tete', -.09, Y + .1, -.01], tablier: ['bassin', 0, .345, .1] },
+  anime(os, t, dt, { m, s, r, d }) { os.tablier.rotation.x = -m * .62 * Math.abs(s) - .03 * r * Math.sin(t * 2.5 + d - 1); }, // le tablier passe devant les genoux
+  construire(A, col) { const { k, sur } = A;
+    const orteils = (x, s) => { galet(k, 'lisse', BLEU, d => { d.set(d.x * .058, d.y > 0 ? d.y * (.066 - .02 * d.z) : d.y * .036, d.z * .078); }, x, .036, .018, 6); for (let i = 0; i < 4; i++) { const q = (i - 1.5), X = x + q * .0285, Z = .092 - Math.abs(q) * .011; galet(k, 'lisse', melange(BLEU, '#ffffff', .1), d => { d.set(d.x * .0185, d.y > 0 ? d.y * .027 : d.y * .022, d.z * .031); }, X, .024, Z, 4); corne(k, 'lisse', CREME, [[X, .026, Z + .021], [X, .025, Z + .035], [X, .013, Z + .043]], .0072, .0018, 5, 6); } };
+    jambes(A, { pantalon: '#3c4a68', bottes: BLEU, revers: OR, haut: .15, large: .84, pied: orteils });
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) sur('pied' + L, () => { const x = s * .0735; k.tore('metal', OR, .058, .0065, x, .098, -.004, { rx: Math.PI / 2, n: 22 }); k.boule('cristal', TURQ, .012, x, .15, .064, { n: 12, sz: .6 }); });
+    bras(A, { manche: '#435677', gant: CREME, doigts: 3 });
+    const B = corps(1.04);
+    sur('torse', () => { buste(k, 'lisse', NUIT, 1.04);
+      for (const s of [-1, 1]) { bande(k, B, OR, [[s * .012, .4, .1], [s * .028, .47, .1], [s * .062, .55, .1], [s * .085, .625, .05]], .0085, { m: 'metal', bout: [0, 0], h: .006, n: 16 }); bande(k, B, '#4d5f86', [[s * .055, .385, .09], [s * .06, .46, .09], [s * .09, .53, .08]], .019, { h: .004, bout: [0, 1], n: 10 }); bande(k, B, OR, [[s * .1, .385, .06], [s * .1, .45, .06], [s * .118, .52, .04]], .005, { m: 'metal', n: 10 }); bande(k, B, OR, [[s * .075, .64, -.04], [s * .06, .56, -.09], [s * .02, .47, -.1], [0, .41, -.1]], .007, { m: 'metal', n: 14 }); }
+      /* agrafe d'or ciselée */ galet(k, 'metal', OR, d => { d.set(d.x * .046 * (1 - .35 * Math.abs(d.y)), d.y * .034, d.z * .018); }, 0, .43, .097, 5); k.boule('cristal', TURQ, .0165, 0, .433, .111, { n: 14, sz: .5 }); for (const s of [-1, 1]) corne(k, 'metal', OR, [[s * .03, .435, .1], [s * .056, .45, .096], [s * .066, .474, .088]], .011, .003, 7, 7); k.boule('metal', OR, .021, 0, .545, -.1, { n: 14, sz: .45 }); k.boule('cristal', TURQ, .012, 0, .545, -.107, { n: 12, sz: .5 }); });
+    pans(A, { c: '#3e5f92', lisere: TURQ, bas: .175, r: .196, ouvert: 1.05, plis: 6, dentele: .026, haut: .356, rh: .126 }); galonPans(A, OR, { m: 'metal', bas: .175, r: .197, ouvert: 1.05, plis: 6, haut: .356, rh: .127 });
+    ceinture(A, { c: '#6b3f28', boucle: OR, r: .133, y: .347 });
+    sur('tablier', () => { const T = (l, h, z, c, y1) => k.plaque('lisse', c, [[-l, y1], [l, y1], [l * .92, h + .03], [0, h], [-l * .92, h + .03]], .008, 0, 0, z, { bord: .003 }); T(.046, .165, .113, '#c9682c', .352); T(.036, .182, .119, '#6b3527', .352); k.plaque('metal', OR, [[0, -.02], [.011, 0], [0, .02], [-.011, 0]], .005, 0, .255, .126); });
+    epaulieres(A, { c: OR, bord: '#ffdc8a', motif: ['#35507c', '#ffe9b0'] }); brassards(A, { c: OR, bord: '#ffdc8a', joyau: '#3f7fd0', r: .049 });
+    /* tête : museau court, nez rose, joues à favoris */
+    const f = tete({ crane: [.152, .138, .138], leve: .02, joue: [.074, -.04, .02, .084], museau: { y0: -.04, z0: .08, r0: .058, y1: -.05, z1: .138, r1: .034, sx: .8, k: .05 }, menton: { y: -.092, z: .128, r: .022 }, babines: { x: .025, y: -.064, z: .148, r: .033 }, orbite: [.068, .012, .036], arcade: 0,
+      meches: [[[.1, .0, -.01], [.206, .024, -.045], .042, .007], [[.1, -.035, .0], [.214, -.04, -.03], .046, .007], [[.095, -.07, .005], [.185, -.108, -.02], .044, .008], [[.06, -.09, .04], [.098, -.152, .05], .032, .007],
+        [[.0, .13, .045], [.03, .205, .035], .032, .006, .02], [[.045, .12, .02], [.082, .192, -.0], .03, .006, .02], [[.0, .13, -.02], [.022, .215, -.06], .036, .006, .02], [[.05, .1, -.06], [.098, .115, -.135], .036, .007, .02], [[.0, .075, -.1], [.012, .005, -.178], .046, .008], [[.062, .06, -.09], [.082, -.012, -.16], .045, .008], [[.03, -.03, -.11], [.042, -.108, -.172], .046, .008], [[.095, -.01, -.07], [.135, -.082, -.125], .045, .008]] });
+    const clair = (x, y, z) => lisse(1.1, .92, long3(x / .066, (y + .082) / .046)) * lisse(.07, .09, z);
+    const peint = pelage(BLEU, [[FONCE, (x, y, z) => .8 * lisse(.02, .13, y - .25 * z)], [FONCE, (x, y, z) => .6 * lisse(.0, -.12, z)], [CREME, clair]]);
+    sur('tete', () => { k.pousse(0, Y, 0); modeler(k, 'lisse', f, peint, [-.235, -.21, -.21, .235, .235, .2], .0109);
+      yeux(k, f, .068, .01, { r: .0365, iris: '#a8c22e', haute: 1.45, large: .36, ry: .36, cerne: '#1d2233', dedans: -.001, coin: .45, paup: { c: '#5f78a2', cil: '#1a1c2c', y: .7, pente: .13 } });
+      /* marques dorées */ bande(k, f, OR, [[0, .062, .15], [0, .082, .14], [0, .118, .13]], .0125, { h: .005, n: 10 });
+      for (const s of [-1, 1]) { bande(k, f, OR, [[s * .03, .05, .15], [s * .056, .068, .14], [s * .1, .07, .11]], .0085, { h: .005 }); bande(k, f, OR, [[s * .022, .1, .14], [s * .035, .118, .12], [s * .045, .13, .1]], .0055, { h: .004, n: 8 }); for (const [y0, y1, z1] of [[.0, .012, -.0], [-.028, -.03, .005], [-.055, -.075, .012]]) bande(k, f, OR, [[s * .108, y0, .1], [s * .14, (y0 + y1) / 2, .06], [s * .172, y1, z1]], .0075, { h: .004, n: 10 });
+        trait(k, f, '#3a2a35', [[0, -.071, .18], [s * .014, -.084, .18], [s * .034, -.082, .165], [s * .052, -.068, .145]], .0034, { r1: .0018 }); for (const [x, y] of [[.026, -.056], [.036, -.064], [.03, -.07]]) { const p = coller(f, V3(s * x, y, .18)); k.boule('lisse', '#9a8874', .0025, p.x, p.y, p.z, { n: 6 }); } }
+      trait(k, f, '#3a2a35', [[0, -.045, .185], [0, -.071, .18]], .003, { n: 4 }); moustaches(k, f, [[[.036, -.055, .17], [.18, -.035, .15]], [[.038, -.063, .17], [.185, -.07, .145]], [[.036, -.071, .165], [.17, -.105, .14]]], '#ffffff', .002);
+      truffe(k, 0, -.034, .176, .0165, '#ee8064', { narines: '#8a3a30', plat: .68, rx: -.2 }); k.tire(); });
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) sur('oreille' + L, () => { k.pousse(0, Y, 0); oreille(k, s, { pied: [.088, .082, -.01], haut: [.156, .24, -.025], r0: .06, r1: .008, plat: .7, avance: .036, dos: FONCE, dedans: '#eab79a', bord: BLEU, tourne: .3 });
+      /* pinceaux et poils */ for (const [dx, dy, dz] of [[.012, .058, -.012], [.026, .044, -.022], [.0, .044, -.004]]) corne(k, 'lisse', '#1f2a44', [[s * .15, .226, -.024], [s * (.158 + dx * .5), .24 + dy * .5, -.026 + dz * .4], [s * (.158 + dx), .24 + dy, -.026 + dz]], .0075, .0012, 6, 6); for (const [x, h] of [[.074, .055], [.088, .066], [.1, .05]]) corne(k, 'lisse', CREME, [[s * x, .105, .012], [s * (x + .012), .105 + h * .6, .018], [s * (x + .026), .105 + h, .01]], .0095, .0015, 6, 6); k.tire(); });
+    const Q = melange(BLEU, BLEU, 0), Qf = melange(FONCE, FONCE, 0), Qo = melange(OR, OR, 0), Qt = melange(TURQ, TURQ, 0);
+    sur(poidsQueue(QUEUE), () => fourreau(k, 'lisse', VOLUTE, u => (.031 - .014 * lisse(.35, 1, u)) * Math.min(1, Math.sqrt(Math.max(0, 1 - u) * 14)), (u, a) => { const c = Qf.clone().lerp(Q, lisse(0, .3, u)); c.lerp(Qt, .8 * lisse(.5, .68, u)); for (const q of [.34, .42, .5]) c.lerp(Qo, lisse(.016, .008, Math.abs(u - q + .01 * Math.sin(a * 3)))); return c.lerp(Qo, lisse(.74, .8, u)); }, { n: 92, rad: 16 }));
+  },
+};
+const long3 = (a, b) => Math.sqrt(a * a + b * b);

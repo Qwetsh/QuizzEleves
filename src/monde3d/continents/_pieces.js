@@ -1,0 +1,16 @@
+/* PRÉSENTOIR des pièces du plateau (pour voir.mjs) : trois rangées dans le vide. */
+import { THREE } from '../socle/index.js';
+import { ilot, socle, TYPES, cristalSauvegarde, coffre, pion, chemin, portail, navire } from '../plateau/pieces.js';
+export default { id: '_pieces', nom: 'Pièces du plateau', couleur: '#8f7bff', construire() {
+  const G = new THREE.Group(), L = [], pose = (p, x, y, z, ry = 0, s = 1) => { p.groupe.position.set(x, y, z); p.groupe.rotation.y = ry; p.groupe.scale.setScalar(s); G.add(p.groupe); L.push(p); return p; }, V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const T = Object.keys(TYPES), H = [['aventuriere', '#46b8ff'], ['aigle', '#ffc23a'], ['extraterrestre', '#6bff8a'], ['exploratrice', '#ff7ad0']], px = i => -16.5 + i * 6.6, pz = i => (i % 2 ? -1 : 1) * .7;
+  /* rangée du milieu : six îlots reliés, un type de case sur chacun */
+  for (let i = 0; i < 6; i++) { pose(ilot(i + 1, { variante: i }), px(i), 0, pz(i)); pose(socle(T[i]), px(i), 0, pz(i)); if (i) { const a = V(px(i - 1), 0, pz(i - 1)), b = V(px(i), 0, pz(i)), d = b.clone().sub(a).normalize(); pose(chemin([a.addScaledVector(d, 2.25), a.clone().lerp(b, .5).add(V(0, -.25, 0)), b.addScaledVector(d, -2.25)], '#9fd8ff'), 0, 0, 0); } }
+  /* rangée de devant : héros, cristaux, coffres */
+  pose(ilot(11, { variante: 5, rayon: 2.6 }), -13.5, 0, 9); H.forEach(([n, c], i) => pose(pion(n, c), -15 + i, 0, 9.3 + .25 * Math.abs(i - 1.5)));
+  pose(ilot(12, { variante: 0 }), -5, 0, 9); pose(cristalSauvegarde(true), -5, 0, 9); pose(ilot(13, { variante: 2 }), 1, 0, 9); pose(cristalSauvegarde(false), 1, 0, 9);
+  pose(ilot(14, { variante: 1 }), 7, 0, 9); pose(socle('coffre'), 7, 0, 9); pose(coffre(false), 7, .16, 9); pose(ilot(15, { variante: 4 }), 13, 0, 9); pose(socle('coffre'), 13, 0, 9); pose(coffre(true), 13, .16, 9);
+  H.forEach(([n, c], i) => { const x = (px(i) + px(i + 1)) / 2, p = pose(pion(n, c), x, -.1, 0, 1.45); p.groupe.userData.marche = 1; }); // ils marchent sur les chemins
+  /* fond : portail et nef */
+  pose(ilot(20, { variante: 5, rayon: 4 }), 8, 0, -9.5); pose(portail(), 8, 0, -9.8); pose(navire(), -8, 2.4, -9);
+  return { groupe: G, maj(t, dt) { for (const p of L) p.maj(t, dt); }, vues: { ...Object.fromEntries(H.map(([n], i) => [n, { cible: [-15 + i, .62, 9.6], dist: 3.6, az: -14, el: 10 }])), ...Object.fromEntries(T.map((n, i) => ['case_' + n, { cible: [px(i), .4, pz(i)], dist: 6.5, az: 8, el: 36 }])), marche: { cible: [-10, .4, 0], dist: 9, az: 20, el: 14 }, large: { cible: [0, .5, 0], dist: 62, az: 0, el: 36 }, heros: { cible: [-13.5, .6, 9.4], dist: 7.2, az: 0, el: 12 }, heros2: { cible: [-13.5, .6, 9.4], dist: 7.2, az: 155, el: 18 }, cases: { cible: [-10, 0, 0], dist: 24, az: 0, el: 42 }, cases2: { cible: [10, 0, 0], dist: 24, az: 0, el: 42 }, cristal: { cible: [-5, .7, 9], dist: 10, az: 8, el: 22 }, eteint: { cible: [1, .7, 9], dist: 10, az: 8, el: 22 }, ferme: { cible: [7, .55, 9], dist: 4.6, az: 22, el: 24 }, ouvert: { cible: [13, .7, 9], dist: 4.8, az: -20, el: 26 }, portail2: { cible: [8, 2.6, -9.5], dist: 12, az: 18, el: 14 }, pont: { cible: [-8, 2.6, -9], dist: 9, az: 30, el: 32 }, coffres: { cible: [10, .3, 9], dist: 16, az: 6, el: 26 }, portail: { cible: [8, 2.3, -9.5], dist: 20, az: -12, el: 16 }, nef: { cible: [-8, 3.6, -9], dist: 17, az: 18, el: 10 } } }; } };

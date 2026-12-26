@@ -1,0 +1,41 @@
+/* LA MAIRIE DE QUARTIER, son beffroi à horloge, et le BUREAU DE VOTE sous son velum : urne transparente, isoloirs, file d'attente. */
+import { THREE } from '../../socle/index.js';
+import { C, Kit, rev, gradins, pilastre, corniche, bandeau, soubassement, baie, porte, marches, mansart, cheminee, epi, habitant, allure, disque, garde, colonne, barre, PI, sin, cos, tourne } from './communs.js';
+const BRIQUE = '#e08a5c', CAD = [4.85, .44]; // hauteur et rayon des cadrans
+export function mairie(k, D, fum) {
+  k.eclat = 1.6; k.varie = .035; const l = 3.5, p = 2.2, f = p / 2;
+  soubassement(k, l, p, .5); k.boite('brique', BRIQUE, l, 2.75, p, 0, .45, 0); for (const a of [-1, 1]) for (const b of [-1, 1]) for (let i = 0; i < 9; i++) k.boite('lisse', C.clair, i % 2 ? .3 : .22, .28, i % 2 ? .3 : .22, a * (l / 2 - .08), .52 + i * .3, b * (f - .08)); bandeau(k, l, p, 1.72, { e: .07, h: .11 });
+  k.dans(0, 0, f, 0, 1, () => { for (const x of [-1.25, 1.25]) { baie(k, x, .72, .46, .8, { arc: true, allume: true }); baie(k, x, 2, .42, .82, { fronton: 'plat', vitre: C.vitreC, fleurs: ['#e8455a', '#ffd24a'] }); } });
+  for (const s of [-1, 1]) k.dans(s * l / 2, 0, 0, s * PI / 2, 1, () => { for (const x of [-.5, .5]) { baie(k, x, .72, .4, .8, { arc: true }); baie(k, x, 2, .38, .8, { fronton: 'plat', allume: x > 0 }); } });
+  corniche(k, l, p, 3.16, { s: .16, h: .22, dents: true }); mansart(k, l + .06, p + .06, .95, 3.38, { c: C.zinc, pente: .42, lucarnes: 0, fleche: .22 }); for (const s of [-1, 1]) cheminee(k, s * 1.38, 3.7, -.35, .95, { l: .36, fum: s > 0 ? fum : null });
+  /* avant-corps et beffroi */
+  k.dans(0, 0, f - .25, 0, 1, () => { const w = 1.24, z = w / 2 - .02; k.boite('pierre', C.blond, w, 3.4, w, 0, 0, 0); k.boite('lisse', C.blond, w - .1, 1.75, w - .1, 0, 3.6, 0); corniche(k, w, w, 3.38, { s: .13, h: .2 });
+    for (const x of [-1, 1]) for (const [y, h] of [[.5, 1.22], [1.84, 1.54]]) pilastre(k, x * (w / 2 - .1), y, h, .18, { z }); k.dans(0, .5, z, 0, 1, () => porte(k, 0, .62, 1.05, { c: C.nuitC })); baie(k, 0, 1.98, .56, 1.12, { z, arc: true, allume: true }); k.dans(0, 1.92, z, 0, 1, () => garde(k, 1.05, .05, .3, .3, .02));
+    for (const r of [0]) k.dans(sin(r) * (w / 2 - .05), CAD[0] - .42, cos(r) * (w / 2 - .05), r, 1, () => { k.cyl('lisse', C.clair, CAD[1] + .09, CAD[1] + .09, .1, 28, 0, 0, -.04, { rx: PI / 2 }); k.cyl('lumineux', '#fff1cc', CAD[1], CAD[1], .02, 28, 0, 0, .06, { rx: PI / 2 }); k.tore('metal', C.or, CAD[1] + .02, .035, 0, 0, .07, { n: 28 }); for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI; k.boite('lisse', C.nuit, i % 3 ? .025 : .045, i % 3 ? .07 : .11, .015, sin(a) * .35, cos(a) * .35 - (i % 3 ? .035 : .055), .085, 0, 0, -a); } });
+    for (const r of [PI / 2, -PI / 2]) k.dans(sin(r) * (w / 2 - .05), 4.05, 0, r, 1, () => baie(k, 0, 0, .4, .85, { arc: true, allume: true })); for (const a of [-1, 1]) for (const b of [-1, 1]) k.boite('lisse', C.clair, .16, 1.75, .16, a * (w / 2 - .1), 3.6, b * (w / 2 - .1)); corniche(k, w - .08, w - .08, 5.3, { s: .15, h: .2 });
+    k.boite('lisse', C.clair, .95, .1, .95, 0, 5.48); for (const a of [-1, 1]) for (const b of [-1, 1]) colonne(k, a * .36, 5.56, b * .36, .62, .05, { n: 7 }); rev(k, 'metal', C.or, [[.2, 0], [.19, .06], [.12, .16], [.1, .3], [.03, .34]], 12, 0, 5.72, 0); // cloche
+    gradins(k, 'lisse', C.clair, [[.48, .48, 0], [.54, .54, .04], [.54, .54, .1], [.4, .4, .12]], 0, 6.18, 0); gradins(k, 'ardoise', C.cuivre, [[.5, .5, 0], [.4, .4, .2], [.2, .2, .42], [.12, .12, .62], [.03, .03, 1.05]], 0, 6.3, 0); epi(k, 0, 7.3, 0, .42);
+    D.mat(k, -.42, 2.2, z + .28, .9, .72, .42, C.turq, C.blanc, { ry: .1 }); D.mat(k, .42, 2.2, z + .28, .9, .72, .42, C.rouge, C.or, { ry: .1 }); });
+  k.dans(0, 0, f + .36, 0, 1, () => marches(k, 1.5, 2, .5, .62, 4)); for (const s of [-1, 1]) for (let i = 0; i < 2; i++) k.boite('lisse', C.clair, .05, .02, .05, s * .8, .5, f + .4);
+}
+export function aiguilles(ile, [x, z, ry]) { // les deux aiguilles
+  const g = new THREE.Group(); g.position.set(x, ile.hauteur(x, z), z); g.rotation.y = ry; const L = []; for (const r of [0]) { const c = new THREE.Group(); c.position.set(sin(r) * .69, CAD[0] - .42, .85 + cos(r) * .69); c.rotation.y = r; g.add(c); for (const [w, h] of [[.045, .22], [.03, .33]]) { const k = new Kit(5).fondre({ metal: 'lisse' }); k.boite('lisse', C.nuit, w, h + .06, .02, 0, -.06, w); k.boule('metal', C.or, .035, 0, 0, w + .01, { n: 8 }); const q = k.groupe({ ombre: false }); c.add(q); L.push([q, h > .3 ? 12 : 1]); } }
+  ile.groupe.add(g); return t => { for (const [q, v] of L) q.rotation.z = -(5.306 + t * .02) * v; }; // il est 10 h 08 au départ ; la grande aiguille fait douze tours quand la petite en fait un
+}
+/* Bureau de vote. Repère : centre du velum, +z vers la route */
+export function vote(k, D) {
+  k.eclat = 1.6; const T = C.nuitC; k.boite('lisse', '#e9c98a', 1.6, .08, 1.5, 0, -.02); for (const a of [-1, 1]) for (const b of [-1, 1]) { k.cyl('metal', C.fer, .022, .026, 1.42, 6, a * .74, 0, b * .66); k.boule('metal', C.or, .035, a * .74, 1.44 + (b < 0 ? .2 : 0), b * .66, { n: 6 }); if (b < 0) k.cyl('metal', C.fer, .022, .022, .22, 6, a * .74, 1.4, b * .66); }
+  for (let i = 0; i < 8; i++) { const X = (i - 3.5) * .19; barre(k, 'tissu', i % 2 ? C.blanc : T, [X, 1.62, -.68], [X, 1.42, .0], .19, .018); }
+  /* deux isoloirs à rideau, au fond */
+  for (const s of [-1, 1]) k.dans(s * .38, .06, -.42, 0, 1, () => { k.boite('lisse', '#f3e4c4', .7, 1.02, .03, 0, 0, -.24); for (const a of [-1, 1]) k.boite('lisse', '#f3e4c4', .03, 1.02, .5, a * .34, 0, 0); k.boite('metal', '#9aa6b8', .7, .02, .02, 0, 1, .24); k.boite('planches', C.boisC, .62, .03, .2, 0, .5, -.12); for (let i = 0; i < 7; i++) { if (s > 0 && i > 3) continue; k.cyl('tissu', C.turq, .052, .062, .84, 6, -.29 + i * .096, .15, .24 + .015 * (i % 2)); } });
+  habitant(k, .5, .06, -.4, PI, { ...allure(12), bras: 'devant' });
+  /* table, urne transparente, registre */
+  k.boite('planches', C.boisC, .92, .05, .42, -.2, .36, .32); for (const a of [-1, 1]) for (const b of [-1, 1]) k.boite('bois', C.bois, .04, .32, .04, -.2 + a * .4, .05, .32 + b * .16); k.boite('tissu', C.rouge, .94, .2, .01, -.2, .22, .535);
+  k.dans(-.1, .41, .32, 0, 1, () => { k.boite('vitrage', '#bfe4ff', .36, .4, .3); for (const a of [-1, 1]) for (const b of [-1, 1]) k.boite('metal', '#e8eef6', .02, .42, .02, a * .18, 0, b * .15); k.boite('lisse', C.nuit, .4, .04, .34, 0, .4); k.boite('lumineux', '#fff3c8', .16, .006, .03, 0, .441); k.boite('metal', C.or, .06, .05, .03, 0, .38, .17); for (let i = 0; i < 16; i++) k.boite('lisse', ['#fffdf4', '#f4e6c6', '#e6eef8'][i % 3], .14, .012, .09, k.r(-.08, .08), .01 + i * .012, k.r(-.07, .07), k.r(0, 3), k.r(-.15, .15)); });
+  k.boite('lisse', '#fffdf4', .2, .02, .15, -.5, .41, .34, .1); k.boite('lisse', '#fffdf4', .12, .05, .09, .14, .41, .3, -.2);
+  habitant(k, -.55, .06, .02, .1, { ...allure(5), bras: 'devant', assis: false }); habitant(k, -.16, .0, .82, PI, { p: 4, ch: 0, coif: 'long', haut: '#f0a830', bas: '#34406a', bras: 'leve' }); 
+  habitant(k, -.62, 0, 1.05, 2.4, { p: 0, ch: 5, haut: '#4f7a5a', bas: '#5a4632', canne: true }); 
+}
+export const FILE = [[-1.15, 1.02, 1.3, { p: 2, ch: 1, fauteuil: true, haut: '#8a4a9a', bas: '#34406a', bras: 'devant', tient: 'papier' }], [-1.7, .95, 1.4, { p: 5, ch: 3, coif: 'chignon', robe: true, haut: '#2f8f8a', tient: 'sac' }], [-1.95, 1.2, 1.5, { p: 5, ch: 3, s: .62, coif: 'couettes', haut: '#e8738a' }], [-2.4, .85, 1.5, { p: 1, voile: '#5b7fc4', robe: true, haut: '#5b7fc4', bras: 'devant', tient: 'papier' }]];
+/* L'enveloppe qui tombe dans l'urne */
+export function enveloppe(ile, [x, z, ry]) { const g = new THREE.Group(), k = new Kit(6); g.position.set(x, ile.hauteur(x, z), z); g.rotation.y = ry; k.boite('lisse', '#fffdf4', .16, .11, .015, 0, 0, 0); k.boite('lisse', '#d8c8a0', .14, .008, .018, 0, .07, 0); const e = k.groupe({ ombre: false }); g.add(e); g.userData.vif = true; ile.groupe.add(g); return t => { const u = t * .28 % 1, a = Math.min(1, u / .45), b = Math.max(0, Math.min(1, (u - .5) / .28)); e.position.set(-.1, 1.12 - .16 * a - .62 * b * b, .32); e.rotation.y = (1 - a) * 2.5; e.rotation.z = (1 - a) * .3; e.scale.setScalar(u > .9 ? .001 : 1); }; }

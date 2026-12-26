@@ -23,12 +23,25 @@ import logFight from './dicts/logFight.js';
 import logTurn from './dicts/logTurn.js';
 import logMagic from './dicts/logMagic.js';
 import weather from './dicts/weather.js';
+// Menus du Monde 3D : un dictionnaire par lieu.
+import m3dBoutique from './dicts/m3dBoutique.js';
+import m3dInventaire from './dicts/m3dInventaire.js';
+import m3dForge from './dicts/m3dForge.js';
+import m3dAlchimie from './dicts/m3dAlchimie.js';
+import m3dAutel from './dicts/m3dAutel.js';
+import m3dSorts from './dicts/m3dSorts.js';
+import m3dTour from './dicts/m3dTour.js';
+import m3dDuel from './dicts/m3dDuel.js';
+import m3dTroc from './dicts/m3dTroc.js';
+import m3dPirate from './dicts/m3dPirate.js';
+import m3dService from './dicts/m3dService.js';
 
 // DICT[key] = { fr, en } (ou { fr:[sing,plur], en:[sing,plur] } pour les pluriels).
 export const DICT = {
   ...common, ...setup, ...game, ...modals, ...mobile, ...fight,
   ...logStore, ...logEffects, ...logEvents, ...logPowers, ...logItems, ...logFight, ...logTurn,
   ...logMagic, ...weather,
+  ...m3dBoutique, ...m3dInventaire, ...m3dForge, ...m3dAlchimie, ...m3dAutel, ...m3dSorts, ...m3dTour, ...m3dDuel, ...m3dTroc, ...m3dPirate, ...m3dService,
 };
 
 const interpolate = (s, vars) => (vars

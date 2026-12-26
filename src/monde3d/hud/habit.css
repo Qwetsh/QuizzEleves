@@ -1,0 +1,72 @@
+/* PIÈCES SCULPTÉES DU MONDE 3D, reprises de la maquette : bois, laiton, parchemin. Tout est rangé sous .habit :
+   rien ne déborde sur l'affichage classique, même quand cette feuille a déjà été chargée.
+   Les tailles suivent la police (em). --sous : aplat glissé sous le milieu, il cache les filets entre les morceaux étirés. */
+@font-face { font-family: 'Lilita 3D'; src: url(polices/lilita-one-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Fredoka 3D'; font-weight: 500; src: url(polices/fredoka-latin-500-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Fredoka 3D'; font-weight: 600 700; src: url(polices/fredoka-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+.habit {
+  --lilita: 'Lilita 3D', var(--font-display), sans-serif; --fredoka: 'Fredoka 3D', var(--font-ui), sans-serif;
+  --texte: 0 2px 0 #1d0b03, 0 0 7px #1d0b03, 0 0 3px #1d0b03;
+  --h-plaque:url(images/plaque.webp);
+  --h-fleuron:url(images/fleuron.webp);
+  --h-parchemin:url(images/parchemin.webp);
+  --h-or:url(images/bouton.webp);
+  --h-or2:url(images/bouton-survol.webp);
+  --h-or3:url(images/bouton-enfonce.webp);
+  --h-or4:url(images/bouton-eteint.webp);
+  --h-bois:url(images/bois.webp);
+  --h-bois3:url(images/bois-enfonce.webp);
+  --h-monture:url(images/monture.webp);
+  --h-piece:url(images/piece.webp);
+  --h-bandeau:url(images/bandeau.webp);
+  --h-bouclier:url(images/pouvoir-bouclier.webp);
+  --h-indice:url(images/pouvoir-indice.webp);
+  --h-relance:url(images/pouvoir-relance.webp);
+  --h-foudre:url(images/pouvoir-foudre.webp);
+  --h-sablier:url(images/pouvoir-sablier.webp);
+  --h-double:url(images/pouvoir-double.webp);
+  --i-anneau:url(images/anneau.webp);
+  --i-disque:url(images/disque.webp);
+  --i-ruban:url(images/ruban.webp);
+  --i-traversee:url(images/traversee.webp);
+  --i-ceinture:url(images/ceinture.webp);
+  --i-poche:url(images/poche.webp);
+  --i-jeton:url(images/jeton.webp);
+  --i-flamme:url(images/flamme.webp);
+  --i-ecriteau:url(images/ecriteau.webp);
+  --i-pl:url(images/plaquette.webp);
+  --i-pl-oui:url(images/plaquette-juste.webp);
+  --i-pl-non:url(images/plaquette-faux.webp);
+  --i-md:url(images/medaille.webp);
+  --i-md-oui:url(images/medaille-juste.webp);
+  --i-md-non:url(images/medaille-faux.webp);
+  --i-tube:url(images/tube.webp);
+  --i-navire:url(images/navire.webp);
+}
+:where(.habit) button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.habit .plaque { position:relative;font: 400 26px/1.1 var(--lilita);color:#ffe9b0;text-shadow:0 2px 0 #1d0b03,0 0 10px #1d0b03;text-align:center;text-wrap:balance;padding:.78em 2.5em .82em;background:linear-gradient(#592713 0 0) center/calc(100% - 2em) calc(100% - 1em) no-repeat;border:1px solid transparent;border-image:var(--h-plaque) 88 136 fill/1.7em 2.62em/0 stretch;filter:drop-shadow(0 6px 7px #0a031ca0) }
+.habit .plaque::before { content:"";position:absolute;left:50%;top:0;width:2.7em;height:2.31em;margin:-1.27em 0 0 -1.35em;background:var(--h-fleuron) center/100% 100%;pointer-events:none }
+.habit .plaque.nue::before { display:none }
+.habit .parchemin { color:#3a2110;padding:58px 44px 56px;background:linear-gradient(#f1e0bf 0 0) center/calc(100% - 70px) calc(100% - 30px) no-repeat;border:1px solid transparent;border-image:var(--h-parchemin) 92 88 fill/54px 52px/8px 10px stretch;filter:drop-shadow(0 12px 16px #0a031cb0) }
+.habit .bouton { position:relative;display:inline-grid;grid-auto-flow:column;gap:.5em;align-items:center;justify-content:center;min-height:52px;font: 400 22px/1 var(--lilita);color:#4a1c05;text-shadow:0 1px 0 #ffe9a0b0;padding:.86em 1.9em .9em;--sous:#fabf2d;background:linear-gradient(var(--sous) 0 0) center/calc(100% - 2em) calc(100% - 1.2em) no-repeat;border:1px solid transparent;border-image:var(--h-or) 74 130 fill/1.62em 2.9em/0 stretch;filter:drop-shadow(0 5px 5px #0a031ca0);cursor:pointer;transition:transform .15s,filter .15s }
+.habit .bouton:hover, .habit .bouton.survol { border-image-source:var(--h-or2);transform:translateY(-2px) }
+.habit .bouton:active, .habit .bouton.enfonce { border-image-source:var(--h-or3);transform:translateY(2px);filter:drop-shadow(0 1px 2px #0a031ca0) }
+.habit .bouton:disabled { --sous:#a98562;border-image-source:var(--h-or4);color:#d8d0c2;text-shadow:0 1px 0 #221d18;transform:none;cursor:default;filter:drop-shadow(0 4px 4px #0a031c90) }
+.habit .bouton.sombre { --sous:#793211;color:#ffe9b0;text-shadow:0 2px 0 #1d0b03,0 0 8px #1d0b03;border-image-source:var(--h-bois) }
+.habit .bouton.sombre:hover, .habit .bouton.sombre.survol { border-image-source:var(--h-bois);filter:brightness(1.3) drop-shadow(0 6px 6px #0a031ca0) }
+.habit .bouton.sombre:active, .habit .bouton.sombre.enfonce { border-image-source:var(--h-bois3);filter:drop-shadow(0 1px 2px #0a031ca0) }
+.habit .bouton.sombre:disabled { border-image-source:var(--h-bois);color:#b9a68a;filter:grayscale(.65) brightness(.75) }
+.habit .gemme { width:72px;height:72px;position:relative;isolation:isolate;display:grid;place-items:center;border:0;padding:0;background:none;font: 400 1.25em/1 var(--lilita);color:#fff;text-shadow:0 2px 3px #000c }
+.habit .gemme::before { content:"";position:absolute;inset:9%;border-radius:50%;background:var(--h-pierre) center/122% 122%,var(--c,#3b8cff);background-blend-mode:hard-light;z-index:-2 }
+.habit .gemme::after { content:"";position:absolute;inset:0;background:var(--h-monture) center/100% 100%;z-index:-1;pointer-events:none }
+.habit .annonce { font: 400 24px/1.15 var(--lilita);color:#ffeec2;text-shadow:0 2px 0 #2a0512,0 0 8px #2a0512;text-align:center;text-wrap:balance;max-width:calc(100vw - 24px);width:max-content;padding:20px 78px 22px;background:linear-gradient(#88011d 0 0) center/calc(100% - 140px) calc(100% - 44px) no-repeat;border:1px solid transparent;border-image:var(--h-bandeau) 80 160 fill/46px 93px/5px 0 stretch;filter:drop-shadow(0 9px 10px #0a031cb0) }
+.habit .gemme[data-pouvoir]::before { display:none }
+.habit .gemme[data-pouvoir]::after { background-image:var(--p) }
+.habit .gemme[data-pouvoir].eteinte::after { filter:grayscale(.85) brightness(.42) }
+.habit .gemme[data-pouvoir=bouclier] { --p:var(--h-bouclier) }
+.habit .gemme[data-pouvoir=indice] { --p:var(--h-indice) }
+.habit .gemme[data-pouvoir=relance] { --p:var(--h-relance) }
+.habit .gemme[data-pouvoir=foudre] { --p:var(--h-foudre) }
+.habit .gemme[data-pouvoir=sablier] { --p:var(--h-sablier) }
+.habit .gemme[data-pouvoir=double] { --p:var(--h-double) }
+:where(.habit) img { max-width: none; }

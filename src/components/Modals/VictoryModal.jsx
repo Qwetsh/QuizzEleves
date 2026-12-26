@@ -7,12 +7,13 @@ import TeamAvatar from '../TeamAvatar';
 import ModalOverlay from './ModalOverlay';
 import { OFFLINE } from '../../logic/offline';
 import { finalRanking, winnerIndex } from '../../logic/finalRanking';
+import { aiguiller } from './aiguiller';
 
-const analyseUrl = () => `${window.location.origin}${import.meta.env.BASE_URL || '/'}?analyse`;
+export const analyseUrl = () => `${window.location.origin}${import.meta.env.BASE_URL || '/'}?analyse`;
 
 const CONFETTI_COLORS = ['#f3c969', '#e85d6b', '#2f9d5a', '#2f6fd8', '#8745d4', '#129fb0'];
 
-export default function VictoryModal() {
+function VictoryModalClassique() {
   const T = useT();
   const finished = useGameStore((s) => s.finished);
   const teams = useGameStore((s) => s.teams);
@@ -165,3 +166,5 @@ export default function VictoryModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(VictoryModalClassique, () => import('../../monde3d/tour/Victoire3D'));

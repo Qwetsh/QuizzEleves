@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import '../../styles/power-fx.css';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Cinematiques d'IDENTITE des pouvoirs, ancrees sur la carte d'une equipe dans la
 // bande du bas (HUD). Pilote par le canal store `powerFx` (liste MULTI-cibles :
@@ -125,7 +126,7 @@ function DoubleEcho({ inst, onDone }) {
 
 const RENDERERS = { sablier: SablierClock, sablierSelf: SablierClock, double: DoubleEcho };
 
-export default function PowerCinematic() {
+function PowerCinematicClassique() {
   const powerFx = useGameStore((s) => s.powerFx) || [];
   const clearPowerFx = useGameStore((s) => s.clearPowerFx);
   if (!powerFx.length) return null;
@@ -138,3 +139,5 @@ export default function PowerCinematic() {
     </div>
   );
 }
+
+export default aiguiller(PowerCinematicClassique, () => import('../../monde3d/effets/Pouvoirs3D'));

@@ -1,0 +1,18 @@
+/* CÉRÉMONIE DU DÉ dans le Monde 3D : même fenêtre, même durée, habillée de bois, d'or et d'ivoire. */
+.rg-root--3d .dice-modal { --lil: 'Lilita 3D', var(--font-display), sans-serif; --ombre: 0 3px 0 #1d0b03, 0 0 12px #1d0b03; }
+.rg-root--3d .dice-modal-bg { background: radial-gradient(circle at 50% 48%, #2a1258a0 0, #150a30d9 70%); backdrop-filter: none; }
+.rg-root--3d .dice-modal-vignette { background: radial-gradient(circle at 50% 50%, #0000 45%, #0a031cb0 100%); }
+.rg-root--3d .dice-modal-team { gap: 16px; padding: 22px 62px 24px 46px; border: 1px solid transparent; border-radius: 0; box-shadow: none; background: linear-gradient(#592713 0 0) center/calc(100% - 50px) calc(100% - 26px) no-repeat; border-image: url(images/plaque.webp) 88 136 fill/44px 68px/0 stretch; filter: drop-shadow(0 8px 10px #0a031cb0); }
+.rg-root--3d .dice-modal-team > div:first-child { border-radius: 50% !important; box-shadow: 0 0 0 3px #e0a13a, 0 0 0 5px #4a1c05, inset 0 -4px 8px #0006 !important; }
+.rg-root--3d .dice-modal-team-kicker { font: 400 17px/1 var(--lil); letter-spacing: 0; text-transform: none; color: #ffd877; text-shadow: 0 2px 0 #1d0b03; }
+.rg-root--3d .dice-modal-team-name { font: 400 30px/1.05 var(--lil); color: #fff3d6 !important; text-shadow: var(--ombre); }
+.rg-root--3d .dice-modal-podium-ring { border-color: #e0a13a90; }
+.rg-root--3d .dice3d-face { border-radius: 15%; background: linear-gradient(150deg, #fffaf0, #f6e6c4 55%, #dcb878); box-shadow: inset 0 0 0 5px #d69a34, inset 0 0 0 7px #8a4a10, inset 0 0 26px #a8641c60; }
+.rg-root--3d .dice3d-pip { background: radial-gradient(circle at 34% 28%, #c2591d, #5a1f05 62%, #351002); box-shadow: inset 0 0 0 2px #e0a13a90, 0 1px 1px #fff8; }
+.rg-root--3d .dice-modal-value-badge { width: 92px; height: 92px; right: -6px; bottom: -6px; border: 0; box-shadow: none; background: url(images/jeton.webp) center/100% 100%; filter: drop-shadow(0 8px 10px #0a031cb0); }
+.rg-root--3d .dice-modal-value-num { font: 400 44px/1 var(--lil); color: #fff2c8; text-shadow: var(--ombre); }
+.rg-root--3d .dice-modal-caption { font-family: var(--lil); margin-top: 14px; }
+.rg-root--3d .dice-modal-caption .dim { color: #ffe9b0; font-size: 22px; text-shadow: var(--ombre); }
+.rg-root--3d .dice-modal-caption-roll { text-shadow: var(--ombre); }
+.rg-root--3d .dice-modal-caption-big { background: none; color: #ffdf8a; -webkit-text-fill-color: #ffdf8a; text-shadow: 0 4px 0 #1d0b03, 0 0 16px #1d0b03; filter: none; font-size: 50px; letter-spacing: 0; }
+.rg-root--3d .dice-modal-caption-sub { font: 400 20px/1.2 var(--lil); letter-spacing: 0; text-transform: none; color: #fff3d6; text-shadow: var(--ombre); }

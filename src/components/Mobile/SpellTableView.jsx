@@ -10,21 +10,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { recognizeRune } from '../../logic/gestures';
 import { MAGIC } from '../../logic/balanceConfig';
-import { matchSpell, spellName } from '../../data/spells';
+import { spellName } from '../../data/spells';
+import { RUNES_MAX as MAX_SEQ, attenteSort, demandeSort, lireSuite, magieDuMoment as magicNowLocal } from '../../logic/tableSorts';
 import { tFor } from '../../i18n';
 import { soundClick } from '../../logic/sounds';
 import { RuneGlyph } from './CodexView';
 import '../../styles/magic-mobile.css';
-
-const MAX_SEQ = 4;
-
-// Valeur courante de la barre : accrual local depuis {stored, lastTs,
-// regenPerMin, max} (résolus côté TBI) — AUCUN état serveur ne tick.
-const magicNowLocal = (m) => {
-  if (!m || typeof m.stored !== 'number') return 0;
-  const perMin = m.regenPerMin || 0;
-  return Math.max(0, Math.min(m.max || 0, m.stored + (Math.max(0, Date.now() - (m.lastTs || Date.now())) / 60000) * perMin));
-};
 
 // Barre de magie animée localement (~2 ticks/s, transition CSS 0.5s = continu).
 function MagicBar({ magic, T }) {
@@ -107,8 +98,7 @@ export default function SpellTableView({ magic, knownRunes = [], knownSpells = [
   // Compte à rebours anti-spam (MAGIC.castCooldownMs depuis le dernier cast TBI).
   useEffect(() => {
     const tick = () => {
-      const until = (magic?.lastCastAt || 0) + (MAGIC.castCooldownMs || 0);
-      setCooldownLeft(Math.max(0, until - Date.now()));
+      setCooldownLeft(attenteSort(magic));
     };
     tick();
     const id = setInterval(tick, 300);
@@ -184,37 +174,28 @@ export default function SpellTableView({ magic, knownRunes = [], knownSpells = [
   };
 
   // --- Analyse de la séquence (SECRET préservé pour les sorts non connus) ---
-  const spell = seq.length ? matchSpell(seq) : null;
-  const known = !!spell && knownSpells.includes(spell.key);
+  const { sort: spell, connu: known, cout: cost, blocage } = lireSuite({ seq, magic, knownSpells, target, face, locked });
   const others = teams.filter((t, i) => (t.idx ?? i) !== myIdx);
-  const now = magicNowLocal(magic);
-  const needTarget = known && spell.targeted && target == null;
-  const needFace = known && spell.facePick && face == null;
-  const cost = known ? (spell.cost || 0) : (MAGIC.fizzleCost || 0);
-  const enough = now >= cost;
-  const ready = !locked && !flying && seq.length >= 2 && cooldownLeft <= 0 && enough && !needTarget && !needFace;
+  const ready = !flying && !blocage;
 
   const clearSeq = () => { setSeq([]); setTarget(null); setFace(null); };
   const cast = () => {
     if (!ready || !onCast) return;
-    onCast({
-      runes: seq,
-      ...(known && spell.targeted && target != null ? { target } : {}),
-      ...(known && spell.facePick && face != null ? { face } : {}),
-    });
+    onCast(demandeSort({ sort: spell, seq, target, face }));
     setFlying(true);
     flash(T('mobile.magic.sent'), 1800);
     setTimeout(() => { setFlying(false); clearSeq(); }, 520);
   };
 
   // Libellé du bouton (raison du blocage, la plus prioritaire d'abord).
-  const castLabel = locked ? T('mobile.magic.lockedBtn')
-    : cooldownLeft > 0 ? T('mobile.magic.cooldown', { s: Math.ceil(cooldownLeft / 1000) })
-    : seq.length < 2 ? T('mobile.magic.needRunes')
-    : !enough ? T('mobile.magic.needMagic', { n: cost })
-    : needTarget ? T('mobile.magic.chooseTarget')
-    : needFace ? T('mobile.magic.chooseFace')
-    : `\u{2728} ${T('mobile.magic.cast')}${known ? ` · −${cost} \u{2728}` : ''}`;
+  const castLabel = {
+    verrou: () => T('mobile.magic.lockedBtn'),
+    attente: () => T('mobile.magic.cooldown', { s: Math.ceil(cooldownLeft / 1000) }),
+    runes: () => T('mobile.magic.needRunes'),
+    magie: () => T('mobile.magic.needMagic', { n: cost }),
+    cible: () => T('mobile.magic.chooseTarget'),
+    face: () => T('mobile.magic.chooseFace'),
+  }[blocage]?.() ?? `\u{2728} ${T('mobile.magic.cast')}${known ? ` · −${cost} \u{2728}` : ''}`;
 
   return (
     // minHeight (et non height) : si le contenu dépasse l'écran, la racine

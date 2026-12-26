@@ -55,7 +55,7 @@ export function bindMirrorTurnActions(code, token) {
       const s = useGameStore.getState();
       const team = s.teams[s.currentTeam];
       const key = cellKey(normalizeBag(team?.bag)[i]);
-      if (key) send('turnUseConsumable', { key });
+      if (key) send('turnUseConsumable', { key, i }); // `i` départage deux objets identiques
     },
 
     // --- Pickers (interrupts moteur d'effets / pouvoirs) ---

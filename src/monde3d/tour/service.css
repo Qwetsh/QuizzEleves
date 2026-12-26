@@ -1,0 +1,72 @@
+/* FORGE POUR UNE AUTRE ÉQUIPE : encart au-dessus du dé. Les objets en 3D se peignent dessous : aucun fond ici, seulement le cadre. */
+.srv3 { --d: clamp(150px, 13.2vw, 200px); --l: clamp(236px, min(21vw, 36vh), 340px); position: fixed; z-index: 57; right: 14px; bottom: calc(var(--d) * .86 + 96px); width: var(--l); box-sizing: border-box; padding: calc(var(--l) * .04); display: grid; gap: calc(var(--l) * .02); color: #ffe9b0; font: 600 15px/1.15 var(--fredoka); text-align: center; pointer-events: none; user-select: none; -webkit-user-select: none; animation: srv-entre .4s cubic-bezier(.2, 1.2, .4, 1) both; }
+.srv3::before { content: ""; position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 2px #3a1a06, inset 0 0 0 5px #c98a2c, inset 0 1px 0 6px #ffe09a70, inset 0 0 0 7px #3a1a06, 0 0 0 2px #3a1a06, 0 6px 16px #0a031c90; pointer-events: none; }
+.srv3 .volume { display: block; pointer-events: none; }
+.srv3 .nuit { position: absolute; inset: 2px; }
+.srv3 .titre { position: relative; margin: 0; padding: 3px 4px 0; display: grid; place-items: center; min-height: 2.2em; font: 400 clamp(15px, calc(var(--l) * .06), 20px)/1.1 var(--lilita); color: #ffe9b0; text-shadow: 0 2px 0 #1d0b03, 0 0 6px #1d0b03; text-wrap: balance; overflow-wrap: anywhere; }
+.srv3 .titre > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-bottom: 2px; }
+.srv3 .long { font-size: clamp(14px, calc(var(--l) * .05), 17px); }
+.srv3 .alerte { font: 600 clamp(14px, calc(var(--l) * .05), 17px)/1.15 var(--fredoka); color: #ffe3dc; background: #8e1f16e0; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #ff8a70; padding: 4px 8px; animation: srv-refus .5s both; }
+.srv3 .scene { position: relative; display: grid; grid-template-columns: 28% 1fr 28%; align-items: end; }
+.srv3 .enclume { height: calc(var(--l) * .5); margin: 0 -10%; }
+.srv3 .eq { display: grid; justify-items: center; gap: 1px; text-shadow: 0 1px 2px #1d0b03, 0 0 4px #1d0b03; }
+.srv3 .eq b { font: 400 15px/1.1 var(--lilita); }
+.srv3 .eq small { font: 600 14px/1.05 var(--fredoka); color: #d9c8ee; white-space: nowrap; }
+.srv3 .eq.ok small { color: #a8ffb4; }
+.srv3 .sceau { width: calc(var(--l) * .13); height: calc(var(--l) * .13); }
+.srv3 .medaille { position: relative; width: calc(var(--l) * .19); height: calc(var(--l) * .19); }
+.srv3 .medaille .fond { position: absolute; inset: 12%; border-radius: 50%; background: var(--i-disque) center/112% 112%, var(--c); background-blend-mode: hard-light; }
+.srv3 .medaille .cercle { position: absolute; inset: 0; background: var(--h-monture) center/100% 100%; }
+.srv3 .tete { position: absolute; left: 7%; top: -6%; width: 86%; height: 86%; z-index: 1; -webkit-mask: linear-gradient(#000 0 0) top/100% 46% no-repeat, radial-gradient(circle at 50% 64%, #000 41%, #0000 42%); mask: linear-gradient(#000 0 0) top/100% 46% no-repeat, radial-gradient(circle at 50% 64%, #000 41%, #0000 42%); }
+.srv3 .tete img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.srv3 .tete i { position: absolute; inset: 0; -webkit-mask: var(--e) 0 0/100% 100%; mask: var(--e) 0 0/100% 100%; }
+.srv3 .tete.dessin { left: 12%; top: 12%; width: 76%; height: 76%; overflow: hidden; border-radius: 50%; -webkit-mask: none; mask: none; }
+.srv3 .tete.dessin > span { position: absolute; left: 50%; top: 12%; width: 86%; aspect-ratio: var(--ar, 1); transform: translateX(-50%); }
+.srv3 .tete.emoji { left: 0; top: 0; width: 100%; height: 100%; display: grid; place-items: center; font-size: calc(var(--l) * .09); -webkit-mask: none; mask: none; }
+/* Les écriteaux des îles sont du HTML posé sur la toile : on les découpe à la place de l'encart, ils passent ainsi derrière lui (et ne se cliquent plus dessous) */
+body.avec-service .m3d-calque { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--srv-g) var(--srv-h), var(--srv-d) var(--srv-h), var(--srv-d) var(--srv-b), var(--srv-g) var(--srv-b), var(--srv-g) var(--srv-h), 0 0); }
+/* six faces : le gril en 3D, et par-dessus le numéro de chacune */
+.srv3 .faces { position: relative; aspect-ratio: 3.72 / 2.58; }
+.srv3 .plateau { position: absolute; inset: 0; }
+.srv3 ol { position: absolute; inset: 3.9% 2.7%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.srv3 li { position: relative; }
+.srv3 li i { position: absolute; left: -1px; top: -1px; width: 1.35em; height: 1.35em; display: grid; place-items: center; border-radius: 50%; font: normal 400 clamp(13px, calc(var(--l) * .048), 16px)/1 var(--lilita); color: #ffe9b0; background: #35170a; box-shadow: 0 0 0 1.5px #d99a34, 0 1px 3px 1px #0a031c; }
+.srv3 li.neuve i { color: #4a1c05; background: #ffd35a; box-shadow: 0 0 0 1.5px #fff3b8, 0 0 8px 2px #ff8a1a; }
+.srv3 li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.srv3 .bouton.sombre { justify-self: center; pointer-events: auto; min-height: 44px; font-size: clamp(16px, calc(var(--l) * .056), 19px); padding: .5em 1.5em .55em; white-space: nowrap; }
+.srv3 .bouton:focus-visible { outline: 3px solid #fff3b8; outline-offset: 2px; border-radius: 14px; }
+/* la dernière ligne du journal se décale à côté de l'encart */
+body:has(.srv3:not(.bande)) .hud3 .fil { right: calc(clamp(236px, min(21vw, 36vh), 340px) + 28px); }
+/* écrans bas : tout se tasse, les faces gardent leur taille */
+@media (max-height: 790px) {
+  .srv3 { --l: 240px; padding: 8px 10px; gap: 3px; }
+  .srv3 .titre { min-height: 0; font-size: 15px; padding-top: 1px; }
+  .srv3 .enclume { height: 106px; }
+  .srv3 .medaille { width: 42px; height: 42px; }
+  .srv3 .eq small { font-size: 13px; letter-spacing: -.01em; }
+  .srv3 .bouton.sombre { min-height: 36px; padding: .35em 1.4em .4em; }
+  body:has(.srv3:not(.bande)) .hud3 .fil { right: 268px; }
+}
+/* le journal ouvert prend la droite : l'encart passe à gauche, au-dessus des ateliers, sans cacher l'équipe au centre */
+body:has(.hud3 .journal) .srv3:not(.bande) { right: auto; left: 100px; bottom: calc(clamp(84px, 8vw, 126px) + 46px); }
+/* pendant une question : une simple barre sous le parchemin, qui se tasse d'autant */
+.srv3.bande { width: min(480px, calc(100vw - 28px)); bottom: 10px; padding: 8px 12px 9px; grid-template: "titre titre stop stop" auto "forgeron faces faces client" auto / 80px 1fr auto 80px; gap: 5px 4px; align-items: center; }
+.srv3.bande .titre { grid-area: titre; min-height: 0; padding: 0 4px; font-size: 15px; justify-items: start; text-align: left; }
+.srv3.bande .titre > span { -webkit-line-clamp: 2; }
+.srv3.bande .alerte { padding: 5px 9px; }
+.srv3.bande .bouton.sombre { grid-area: stop; justify-self: end; min-height: 34px; font-size: 15px; padding: .3em 1.2em .35em; }
+.srv3.bande .scene { display: contents; }
+.srv3.bande .eq { display: flex; align-items: center; justify-content: center; gap: 3px; }
+.srv3.bande .eq:first-child { grid-area: forgeron; }
+.srv3.bande .eq:last-child { grid-area: client; flex-direction: row-reverse; }
+.srv3.bande .eq :is(b, small) { display: none; }
+.srv3.bande .medaille { width: 44px; height: 44px; }
+.srv3.bande .sceau { width: 32px; height: 32px; }
+.srv3.bande .faces { grid-area: faces; aspect-ratio: 7.14 / 1.44; }
+.srv3.bande ol { inset: 7% 1.4%; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr; }
+.srv3.bande li i { font-size: 12px; left: -3px; top: -3px; }
+body:has(.srv3.bande) .q3 .feuille, body:has(.srv3.bande) .q3 .feuille.large { top: calc(50% - 10px); max-height: calc(100vh - 262px); }
+@media (max-aspect-ratio: 4/5) { .srv3:not(.bande) { --l: clamp(236px, 34vw, 330px); } body:has(.srv3:not(.bande)) .hud3 .fil { right: calc(clamp(236px, 34vw, 330px) + 28px); } }
+@keyframes srv-entre { from { opacity: 0; transform: translateY(26px); } }
+@keyframes srv-refus { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
+@media (prefers-reduced-motion: reduce) { .srv3, .srv3 * { animation: none !important; transition: none !important; } }

@@ -6,10 +6,6 @@
 //
 // v1 volontairement centrée sur l'échange (or / sac / équipement) + pacte de
 // non-agression (extension Complots). La prestation de forgeage reste à venir.
-import { useState } from 'react';
-import { useGameStore } from '../../store/gameStore';
-import { createTrade, setTradeStatus } from '../../logic/sessionConfig';
-import { extOn } from '../../extensions/registry';
 import { ITEMS, SLOTS } from '../../data/items';
 import { normalizeBag, cellKey, cellN } from '../../store/itemHandlers';
 import { itemImg } from '../../logic/itemAssets';
@@ -17,12 +13,12 @@ import { locName } from '../../i18n/content';
 import { PACT_DEFAULT_TURNS, PACT_MIN_TURNS, PACT_MAX_TURNS } from '../../logic/pacts';
 import { soundClick } from '../../logic/sounds';
 import TeamAvatar from '../TeamAvatar';
+import { aiguiller } from '../Modals/aiguiller';
 import { TemplePanel } from '../Modals/TempleDecor';
+import { basculer, bornerOr, bornerTours, useTroc } from './useTroc';
 import { useT } from '../../i18n';
 import '../../styles/inventory.css';
 import '../../styles/shop.css';
-
-const EMPTY = () => ({ gold: 0, bag: [], equip: [], pact: false, pactTurns: PACT_DEFAULT_TURNS });
 
 // Petite puce cliquable pour un objet (sac ou équipement).
 function ItemChip({ itemKey, count = 1, slotLabel, selected, onToggle }) {
@@ -55,8 +51,8 @@ function ItemChip({ itemKey, count = 1, slotLabel, selected, onToggle }) {
 function SideColumn({ title, team, spec, setSpec, pactLabel, T }) {
   const bag = normalizeBag(team?.bag).filter(Boolean);
   const equipment = team?.equipment || {};
-  const toggleBag = (key) => setSpec((s) => ({ ...s, bag: s.bag.includes(key) ? s.bag.filter((k) => k !== key) : [...s.bag, key] }));
-  const toggleEquip = (slot) => setSpec((s) => ({ ...s, equip: s.equip.includes(slot) ? s.equip.filter((k) => k !== slot) : [...s.equip, slot] }));
+  const toggleBag = (key) => setSpec((s) => ({ ...s, bag: basculer(s.bag, key) }));
+  const toggleEquip = (slot) => setSpec((s) => ({ ...s, equip: basculer(s.equip, slot) }));
   const maxGold = team?.money ?? 0;
   return (
     <div style={{ flex: 1, minWidth: 0, background: 'rgba(255,253,246,0.65)', border: '1px solid rgba(122,94,58,0.3)', borderRadius: 14, padding: 10 }}>
@@ -68,7 +64,7 @@ function SideColumn({ title, team, spec, setSpec, pactLabel, T }) {
         <span className="coin" />
         <input
           type="number" min={0} max={maxGold} value={spec.gold}
-          onChange={(e) => setSpec((s) => ({ ...s, gold: Math.max(0, Math.min(maxGold, Math.trunc(+e.target.value || 0))) }))}
+          onChange={(e) => setSpec((s) => ({ ...s, gold: bornerOr(e.target.value, maxGold) }))}
           style={{ width: 80, padding: '4px 6px', borderRadius: 8, border: '1px solid rgba(122,94,58,0.4)', background: '#fff', fontSize: 14 }}
         />
         <span style={{ opacity: 0.65, fontSize: 12 }}>/ {maxGold}</span>
@@ -95,7 +91,7 @@ function SideColumn({ title, team, spec, setSpec, pactLabel, T }) {
           {spec.pact && (
             <input
               type="number" min={PACT_MIN_TURNS} max={PACT_MAX_TURNS} value={spec.pactTurns}
-              onChange={(e) => setSpec((s) => ({ ...s, pactTurns: Math.max(PACT_MIN_TURNS, Math.min(PACT_MAX_TURNS, Math.trunc(+e.target.value || PACT_DEFAULT_TURNS))) }))}
+              onChange={(e) => setSpec((s) => ({ ...s, pactTurns: bornerTours(e.target.value) }))}
               style={{ width: 54, padding: '2px 4px', borderRadius: 6, border: '1px solid rgba(122,94,58,0.4)' }}
             />
           )}
@@ -120,47 +116,14 @@ function specText(spec, T) {
   return parts.length ? parts.join(' · ') : '—';
 }
 
-export default function OnlineTradeModal({ open, onClose, teamIdx, trades = [] }) {
+function Classique(props) {
   const T = useT();
-  const teams = useGameStore((s) => s.teams);
-  const code = useGameStore((s) => s._onlineCode);
-  const token = useGameStore((s) => s._onlineToken);
-  const hasDiplo = useGameStore((s) => extOn(s.extensions, 'diplomacy'));
-  const [target, setTarget] = useState(null);
-  const [give, setGive] = useState(EMPTY());
-  const [want, setWant] = useState(EMPTY());
-  const [sent, setSent] = useState(false);
-
-  if (!open) return null;
-  const me = teams[teamIdx];
-  if (!me) return null;
-
-  const received = trades.filter((t) => t.to_idx === teamIdx && t.status === 'pending');
-  const mine = trades.filter((t) => t.from_idx === teamIdx && t.status === 'pending');
+  const { ouvert, me, teams, teamIdx, hasDiplo, fermer, received, mine, target, setTarget, give, setGive, want, setWant, sent, canSend, envoyer, repondre } = useTroc(props);
+  if (!ouvert) return null;
   const nameOf = (i) => teams[i] ? `${teams[i].emoji} ${teams[i].name}` : '?';
 
-  const build = (s) => {
-    const out = {};
-    if (s.gold > 0) out.gold = s.gold;
-    if (s.bag.length) out.bag = s.bag;
-    if (s.equip.length) out.equip = s.equip;
-    if (hasDiplo && s.pact) out.pact = { turns: s.pactTurns };
-    return out;
-  };
-  const hasContent = (o) => !!(o.gold || o.bag?.length || o.equip?.length || o.pact);
-  const builtGive = build(give);
-  const builtWant = build(want);
-  const canSend = target != null && (hasContent(builtGive) || hasContent(builtWant));
-
-  const doSend = () => {
-    soundClick();
-    createTrade(code, token, teamIdx, target, builtGive, builtWant).catch(() => {});
-    setGive(EMPTY()); setWant(EMPTY()); setTarget(null);
-    setSent(true); setTimeout(() => setSent(false), 2500);
-  };
-
   return (
-    <TemplePanel title={T('modal.trade.title')} team={me} onClose={onClose} medallion={<span style={{ fontSize: 22 }}>🤝</span>} className="shop">
+    <TemplePanel title={T('modal.trade.title')} team={me} onClose={fermer} medallion={<span style={{ fontSize: 22 }}>🤝</span>} className="shop">
       <div className="inv-wood">
         <div className="shop-scroll" style={{ display: 'flex', flexDirection: 'column', gap: 14, padding: 12 }}>
 
@@ -175,11 +138,11 @@ export default function OnlineTradeModal({ open, onClose, teamIdx, trades = [] }
                 <div style={{ fontSize: 13 }}><b>{T('mobile.youGiveLine')}</b> {specText(tr.want, T)}</div>
                 <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
                   <button className="shop-buy" style={{ width: 'auto', padding: '6px 14px' }}
-                    onClick={() => { soundClick(); setTradeStatus(tr.id, 'accepted').catch(() => {}); }}>
+                    onClick={() => { soundClick(); repondre(tr.id, 'accepted'); }}>
                     ✓ {T('mobile.accept')}
                   </button>
                   <button className="shop-buy" style={{ width: 'auto', padding: '6px 14px', filter: 'saturate(0.4)' }}
-                    onClick={() => { soundClick(); setTradeStatus(tr.id, 'declined').catch(() => {}); }}>
+                    onClick={() => { soundClick(); repondre(tr.id, 'declined'); }}>
                     ✕ {T('mobile.decline')}
                   </button>
                 </div>
@@ -197,7 +160,7 @@ export default function OnlineTradeModal({ open, onClose, teamIdx, trades = [] }
                     <b>{nameOf(tr.to_idx)}</b> — {T('mobile.youGiveLine')} {specText(tr.give, T)} · {T('mobile.youWantLine')} {specText(tr.want, T)}
                   </div>
                   <button className="shop-buy" style={{ width: 'auto', padding: '6px 12px', filter: 'saturate(0.4)' }}
-                    onClick={() => { soundClick(); setTradeStatus(tr.id, 'cancelled').catch(() => {}); }}>
+                    onClick={() => { soundClick(); repondre(tr.id, 'cancelled'); }}>
                     ✕ {T('modal.trade.cancel')}
                   </button>
                 </div>
@@ -230,7 +193,7 @@ export default function OnlineTradeModal({ open, onClose, teamIdx, trades = [] }
                   <SideColumn title={T('mobile.iWantFrom', { who: teams[target].emoji })} team={teams[target]} spec={want} setSpec={setWant}
                     pactLabel={hasDiplo ? T('modal.trade.peaceWant', { who: teams[target].name }) : null} T={T} />
                 </div>
-                <button className="shop-buy" disabled={!canSend} style={{ marginTop: 10 }} onClick={doSend}>
+                <button className="shop-buy" disabled={!canSend} style={{ marginTop: 10 }} onClick={() => { soundClick(); envoyer(); }}>
                   🤝 {T('mobile.send')}
                 </button>
               </>
@@ -243,3 +206,6 @@ export default function OnlineTradeModal({ open, onClose, teamIdx, trades = [] }
     </TemplePanel>
   );
 }
+
+// Habillage classique, ou le ponton du troc en 3D quand le Monde 3D est ouvert.
+export default aiguiller(Classique, () => import('../../monde3d/menus/Troc3D'));

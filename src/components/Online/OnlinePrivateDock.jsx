@@ -23,6 +23,44 @@ import AlchemyModal from '../Modals/AlchemyModal';
 import SpellTableModal from '../Modals/SpellTableModal';
 import ForgeModal from '../Modals/ForgeWorkshop';
 import OnlineTradeModal from './OnlineTradeModal';
+import { aiguiller } from '../Modals/aiguiller';
+
+// Rangée de boutons — même emplacement que la rangée TBI hors ligne.
+// Monté à la racine (pas dans la zone plateau) : on réserve donc
+// nous-mêmes la hauteur du bandeau d'équipes (148 px) et on se centre
+// sur la zone plateau (largeur totale moins la colonne droite 320 px),
+// sinon la rangée finit SOUS les HUD d'équipes.
+function RangeeClassique({ boutons, ouvrir }) {
+  return (
+    <div
+      className="rg-dock-ligne"
+      style={{
+        position: 'absolute',
+        bottom: 162,
+        left: 'calc((100% - 320px) / 2)',
+        transform: 'translateX(-50%)',
+        zIndex: 56,
+        display: 'flex', alignItems: 'center', gap: 16,
+        pointerEvents: 'auto',
+      }}
+    >
+      {boutons.map((b) => (
+        <button
+          key={b.key}
+          onClick={() => ouvrir(b.key)}
+          aria-label={b.label}
+          className="rg-btn"
+          style={b.border ? { borderColor: b.border } : undefined}
+        >
+          <span className="rg-btn__emoji">{b.emoji}</span>{b.label}
+          {b.badge != null && <span className="rg-btn__badge">{b.badge}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+// La même rangée en pièces sculptées quand le Monde 3D est ouvert
+const Rangee = aiguiller(RangeeClassique, () => import('../../monde3d/hud/Dock3D'));
 
 export default function OnlinePrivateDock() {
   const T = useT();
@@ -70,46 +108,18 @@ export default function OnlinePrivateDock() {
   });
 
   const buttons = [
-    itemsOn && { key: 'shop', emoji: '\u{1F6D2}', label: T('game.shopBtn'), badge: <>{team.money ?? 0} <span className="coin" style={{ filter: 'brightness(1.3)' }} /></> },
-    itemsOn && { key: 'inventory', emoji: '\u{1F392}', label: T('game.invBtn'), badge: bagUnitCount(team.bag) > 0 ? bagUnitCount(team.bag) : null },
+    itemsOn && { key: 'shop', emoji: '\u{1F6D2}', label: T('game.shopBtn'), or: team.money ?? 0, badge: <>{team.money ?? 0} <span className="coin" style={{ filter: 'brightness(1.3)' }} /></> },
+    itemsOn && { key: 'inventory', emoji: '\u{1F392}', label: T('game.invBtn'), nombre: bagUnitCount(team.bag), badge: bagUnitCount(team.bag) > 0 ? bagUnitCount(team.bag) : null },
     itemsOn && scribeOn && { key: 'scribe', emoji: '\u{2712}\u{FE0F}', label: T('game.scribeBtn'), border: '#5a2f8e' },
     itemsOn && alchemyOn && { key: 'alchemy', emoji: '\u{2697}\u{FE0F}', label: T('game.alchBtn'), border: '#2c7a4f' },
     magicOn && { key: 'spellTable', emoji: '\u{2728}', label: T('game.magicBtn'), border: '#6a2fd4' },
     forgeOn && { key: 'forge', emoji: '\u{1F528}', label: T('game.forgeBtn'), border: '#8a4a1f' },
-    tradeOn && { key: 'trade', emoji: '\u{1F91D}', label: T('game.tradeBtn'), border: '#1f6a8a', badge: tradeAlert > 0 ? tradeAlert : null },
+    tradeOn && { key: 'trade', emoji: '\u{1F91D}', label: T('game.tradeBtn'), border: '#1f6a8a', nombre: tradeAlert, badge: tradeAlert > 0 ? tradeAlert : null },
   ].filter(Boolean);
 
   return (
     <>
-      {/* Rangée de boutons — même emplacement que la rangée TBI hors ligne.
-          Monté à la racine (pas dans la zone plateau) : on réserve donc
-          nous-mêmes la hauteur du bandeau d'équipes (148 px) et on se centre
-          sur la zone plateau (largeur totale moins la colonne droite 320 px),
-          sinon la rangée finit SOUS les HUD d'équipes. */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 162,
-          left: 'calc((100% - 320px) / 2)',
-          transform: 'translateX(-50%)',
-          zIndex: 56,
-          display: 'flex', alignItems: 'center', gap: 16,
-          pointerEvents: 'auto',
-        }}
-      >
-        {buttons.map((b) => (
-          <button
-            key={b.key}
-            onClick={() => openDock(b.key)}
-            aria-label={b.label}
-            className="rg-btn"
-            style={b.border ? { borderColor: b.border } : undefined}
-          >
-            <span className="rg-btn__emoji">{b.emoji}</span>{b.label}
-            {b.badge != null && <span className="rg-btn__badge">{b.badge}</span>}
-          </button>
-        ))}
-      </div>
+      <Rangee boutons={buttons} ouvrir={openDock} />
 
       {/* Modales privées (état local, mutations par intents) */}
       <div style={{ pointerEvents: 'auto' }}>

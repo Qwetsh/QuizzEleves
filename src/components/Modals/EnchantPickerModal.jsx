@@ -6,10 +6,11 @@ import { ITEMS, SLOTS } from '../../data/items';
 import { itemKeyOf } from '../../logic/itemEffects';
 import { cellKey } from '../../store/itemHandlers';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Sélecteur de pièce à enchanter (parchemin). On choisit l'emplacement équipé
 // qui recevra l'effet du parchemin (extension « enchant »).
-export default function EnchantPickerModal() {
+function EnchantPickerModalClassique() {
   const T = useT();
   const picker = useGameStore((s) => s.showEnchantPicker);
   const teams = useGameStore((s) => s.teams);
@@ -60,3 +61,5 @@ export default function EnchantPickerModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(EnchantPickerModalClassique, () => import('../../monde3d/tour/Enchant3D'));

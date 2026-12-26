@@ -1,0 +1,31 @@
+/* LE JARDIN DE L'ŒIL : coupe horizontale d'un œil (12 mm de rayon → 1,9), cornée tournée vers la gauche. De dehors en dedans : sclère blanche, choroïde brune, rétine dorée ;
+   la cornée, plus bombée, prolonge la sclère devant ; corps ciliaire, iris turquoise percé de la pupille ; cristallin biconvexe tenu par ses fines fibres ;
+   fovéa au fond de l'axe ; nerf optique à côté, du côté du nez. Des rayons parallèles, déviés surtout par la cornée puis par le cristallin, se rejoignent sur la fovéa. */
+import { Kit, C, vif, tore, anneau, barre, buis, haie, THREE, PI, sin, cos } from './communs.js';
+import { nappe, poser, tuyau, sculpter, ell } from './sculpt.js';
+const S = 1.9 / 12; // unités par millimètre
+/* Muret courbe : arc de rayon r autour de (cx, 0), angles depuis -x, épaisseur e */
+function mur(k, m, c, r, e, h, a0, a1, cx = 0, y = 0, n = 48) { const p = (a, q) => [cx - q * cos(a), q * sin(a)]; k.add(m, nappe((u, v) => { const a = a0 + (a1 - a0) * u, j = Math.round(v * 5), [x, z] = p(a, [r, r, r + e * .15, r + e * .85, r + e, r + e][j]); return [x, y + [0, h - e * .15, h, h, h - e * .15, 0][j], z]; }, n, 5, { inverse: true }), c); for (const a of [a0, a1]) { const [x, z] = p(a, r + e / 2); k.boite(m, c, e, h - .01, .02, x, y, z, a); } }
+export function oeil(k, G, x, y, z) {
+  const R = 12 * S, co = Math.asin(5.85 / 12), rc = 7.8 * S, cx = -(Math.cos(co) * R - Math.cos(Math.asin(5.85 / 7.8)) * rc), ac = Math.asin(5.85 / 7.8), nerf = PI + .29; // le nerf est à 15-17° de la fovéa
+  k.dans(x, y, z, 0, 1, () => {
+    vif(k, 'pierre', C.soub, [[2.62, -.6], [2.6, .06]], 56); vif(k, 'lisse', C.clair, [[2.6, .06], [2.66, .08], [2.66, .14], [0, .14]], 56);
+    const fente = .1; for (const [m, c, r, e, h] of [['lisse', '#f6efe0', R, .15, .52], ['lisse', '#7c3f37', R - .075, .075, .46], ['lisse', '#eda640', R - .15, .075, .4]]) { const a = m && r === R ? co : r > R - .1 ? co + .1 : co + .3; mur(k, m, c, r, e, h, a, nerf - fente, 0, .14); mur(k, m, c, r, e, h, nerf + fente, 2 * PI - a, 0, .14, 24); }
+    for (const s of [-1, 1]) { const a = s * (co + .12), X = -cos(a) * (R - .16), Z = sin(a) * (R - .16); k.boule('lisse', '#9c5a48', .15, X, .34, Z, { sy: 1.3, sx: 1.25 }); const xi = -Math.cos(co) * R + .12, zi = s * .3; // corps ciliaire, iris, fibres du cristallin
+      barreMur(k, '#3bb0ae', [X - .02, Z - s * .1], [xi, zi], .1, .42, .14); barreMur(k, '#1f7f86', [xi + .06, zi + s * .1], [xi, zi - s * .015], .12, .44, .14); for (let i = 0; i < 5; i++) barre(k, 'lisse', '#fff3da', [X, .22 + i * .06, Z - s * .1], [-1.28 + .02 * (i % 2), .22 + i * .06, s * .66], .014); }
+    k.boule('metal', C.or, .09, R - .17, .5, 0, { n: 12 }); k.cyl('lisse', '#c8752c', .13, .13, .02, 16, R - .2, .52, 0, {}); // fovéa
+    const N = [[-cos(nerf) * (R - .1), .3, sin(nerf) * (R - .1)], [-cos(nerf) * (R + .5), .3, sin(nerf) * (R + .5) - .06], [-cos(nerf) * (R + 1.05), .26, sin(nerf) * (R + 1) - .3]]; poser(k, 'lisse', tuyau(N, .19, { n: 20, rad: 12 }), {}, '#f0dcae'); for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * PI; poser(k, 'lisse', tuyau(N.map(p => [p[0], p[1] + .16 * cos(a), p[2] + .16 * sin(a)]), .045, { n: 14, rad: 6 }), {}, '#eab54e'); }
+  });
+  /* transparents : cornée, humeur aqueuse, corps vitré (eau peu profonde), cristallin d'ambre */
+  const v = new Kit(4); v.varie = 0; const arc = (r, c0, a, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const t = -a + 2 * a * i / n; return [c0 - r * cos(t), r * sin(t)]; });
+  k.dans(x, y, z, 0, 1, () => { k.cyl('lisse', '#8ed4cf', R - .02, R - .02, .02, 56, 0, .14, 0); mur(k, 'lisse', '#b9ece6', 0, rc - .06, .06, -ac, ac, cx, .13, 20); for (const s of [-1, 1]) { const P = [.95, 1.25, 1.6, 2, 2.3].map((a, i) => [-cos(a) * (R + .2 + .03 * i), .36, s * sin(a) * (R + .2 + .03 * i)]); poser(k, 'vernis', tuyau(P, u => .05 + .1 * sin(PI * u) ** .7, { n: 26, rad: 9 }), {}, '#cf5f50'); } }); // corps vitré, humeur aqueuse, et deux des muscles qui tournent l'œil { const P = arc(rc - .03, cx, ac), s = new THREE.Shape(P.map(p => new THREE.Vector2(p[0], -p[1]))); v.add('verre', new THREE.ShapeGeometry(s).rotateX(-PI / 2), '#e2fbf8', { y: .42 }); }
+  mur(v, 'verre', '#dffcff', rc - .05, .11, .5, -ac, ac, cx, .14, 28); for (const [c, e, h, b] of [['#ee9f36', 1, .4, .04], ['#ffcf73', .62, .45, .02]]) { const P = [], xl = -Math.cos(co) * R + .4; for (let i = 0; i <= 14; i++) { const q = -1 + i / 7; P.push([xl - .26 * e * (1 - q * q) ** .8, -.72 * e * q]); } for (let i = 1; i < 14; i++) { const q = 1 - i / 7; P.push([xl + .37 * e * (1 - q * q) ** .8, -.72 * e * q]); } k.dans(x, y, z, 0, 1, () => k.plaque('vernis', c, P.reverse(), h, 0, .14 + h / 2, 0, { rx: -PI / 2, bord: b })); } // cristallin, plus bombé derrière que devant
+  const g = v.groupe({ ombre: false }); g.position.set(x, y, z); G.add(eauDe(g));
+  /* rayons */
+  const kl = new Kit(6); kl.eclat = .95; const L = [-.27, 0, .27].map(q => { const xc = cx - Math.sqrt(rc * rc - q * q), xl = -Math.cos(co) * R + .42; return [[-3.9, q], [xc, q], [xl, q * .74], [R - .2, 0]]; }); for (const P of L) for (let i = 0; i < 3; i++) barre(kl, 'lumineux', '#ffc21f', [P[i][0], .64, P[i][1]], [P[i + 1][0], .64, P[i + 1][1]], .026); const gl = kl.groupe({ ombre: false }); gl.position.set(x, y, z); G.add(gl);
+  const kp = new Kit(7); kp.eclat = 1.7; kp.boule('lumineux', '#fff6d8', .055, 0, 0, 0, { n: 8 }); const m = kp.groupe({ ombre: false }).children[0], O = L.flatMap((P, i) => [0, 1].map(j => { const o = m.clone(); G.add(o); return { o, P, d: j / 2 }; })); // grains de lumière
+  return t => O.forEach(({ o, P, d }) => { let s = ((t * .22 + d) % 1) * (P[3][0] - P[0][0]) + P[0][0], i = s < P[1][0] ? 0 : s < P[2][0] ? 1 : 2, f = (s - P[i][0]) / (P[i + 1][0] - P[i][0]); o.position.set(x + s, y + .64, z + P[i][1] + (P[i + 1][1] - P[i][1]) * f); });
+}
+const barreMur = (k, c, a, b, e, h, y) => { const dx = b[0] - a[0], dz = b[1] - a[1]; k.boite('lisse', c, Math.hypot(dx, dz), h, e, (a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, Math.atan2(-dz, dx)); };
+import { matBassin } from './communs.js';
+const eauDe = g => { g.traverse(m => { if (m.name === 'bassin') { m.material = matBassin(); m.renderOrder = 2; } else if (m.name === 'verre') m.renderOrder = 3; }); return g; };

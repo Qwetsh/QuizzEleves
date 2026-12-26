@@ -22,7 +22,7 @@ const fmtRate = (r) => String(Math.round(r * 10) / 10);
 
 // Valeur ENTIÈRE animée localement : setState no-op tant que le plancher ne
 // change pas (React bail-out) → pas de re-render inutile à barre pleine.
-function useMagicValue(team) {
+export function useMagicValue(team) {
   const [val, setVal] = useState(() => Math.floor(magicNow(team)));
   useEffect(() => {
     if (!team?.magic) return undefined;

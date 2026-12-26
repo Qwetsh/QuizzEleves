@@ -1,0 +1,20 @@
+/* Choix de l'affichage du plateau et avis de repli. Chargé même en classique, quand la partie 3D ne l'est pas. */
+.rg-vue-plateau { position: relative; z-index: 2; flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 4px; font: 700 14px/1 var(--font-ui); color: #f3e3c3; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+.rg-vue-plateau select { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 2px solid #3a2616; border-radius: 9px; background: linear-gradient(#efe3c6, #d3bd8f); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); color: #3a2410; font: 400 14px/1 'Archivo Black', system-ui, sans-serif; cursor: pointer; }
+.rg-vue-plateau select:focus-visible { outline: 3px solid #ffc861; outline-offset: 2px; }
+.m3d-consigne, .m3d-avis { position: absolute; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 12px; white-space: nowrap; border-radius: 999px; padding: 10px 20px; font: 400 16px/1.2 var(--font-display); color: #7a2218; background: linear-gradient(180deg, #fff3d4, #f0d99a); border: 2px solid #c9472f; box-shadow: 0 6px 16px rgba(0, 0, 0, .3); }
+.m3d-consigne button, .m3d-avis button { font: 700 15px/1 var(--font-ui); color: inherit; padding: 6px 10px; border-radius: 10px; border: 0; background: rgba(122, 34, 24, .12); cursor: pointer; }
+.m3d-avis { bottom: 84px; border-color: #c9812a; color: #4a2a10; }
+/* Monde 3D plein cadre : la télévision du classique s'efface, le plateau prend tout l'écran. */
+.rg-root--3d { background: #170b30; }
+.rg-root--3d::before { display: none; }
+.rg-root--3d > div > .rg-tv, .rg-root--3d > div > .rg-tv > .rg-tv-screen, .rg-root--3d > div > .rg-tv > .rg-tv-screen > .rg-tv-screen-inner { inset: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+.rg-root--3d .m3d-avis { bottom: 170px; }
+.rg-root--3d .m3d-consigne { top: 168px; }
+.rg-root--3d .wx-banner { top: 146px; }
+/* En ligne, les boutons personnels du joueur prennent la place des objets, en bas à gauche */
+body:has(.rg-root--3d) .rg-dock-ligne { left: 10px !important; bottom: 10px !important; transform: none !important; flex-wrap: wrap; gap: 8px !important; max-width: 300px; z-index: 59 !important; }
+/* Pendant une question en 3D, les avis passent à gauche du parchemin ; un grand parchemin (image, long texte) prend la place de la ceinture */
+.rg-root--3d:has(.q3 .feuille) .fx-toasts, body:has(.q3 .feuille) .fx-toasts { left: 32% !important; }
+.rg-root--3d:has(.q3 .large) .hud3 .ceinture { opacity: 0; visibility: hidden; }
+@media (max-width: 1420px) { .rg-root--3d:has(.q3 .feuille) .hud3 .ceinture { opacity: 0; visibility: hidden; } }

@@ -150,7 +150,7 @@ export default function OnlineClient({ code }) {
     <>
       <App />
       <OnlineController code={code} ctrl={ctrl} lastSync={lastSync} />
-      <div style={{
+      <div className="rg-en-direct" style={{
         position: 'fixed', top: 8, left: '50%', transform: 'translateX(-50%)', zIndex: 300,
         display: 'flex', alignItems: 'center', gap: 10,
         padding: '4px 12px', borderRadius: 999, background: 'rgba(10,14,18,0.9)',

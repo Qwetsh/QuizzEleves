@@ -1,0 +1,57 @@
+/* L'AUTEL DU SCRIBE : l'effet s'écrit en lettres de lumière sur le parchemin. --u : échelle de l'écran (1 pour 1500 x 844). */
+.menus3 .ecran[data-id=autel] :is(h2,p){margin:0}
+.menus3:not(.sourd) .ecran[data-id=autel] .ligne{pointer-events:auto!important}
+.menus3 .ecran[data-id=autel] .ligne{display:grid;place-items:center;border:0;background:none;padding:0 4px;cursor:pointer;font:400 calc(25px*var(--u))/1.14 var(--lilita);text-align:center;color:#ffeeb4;text-shadow:0 0 12px #ffb93e,0 0 3px #ffb93e;text-wrap:balance}
+.menus3 .ecran[data-id=autel] .ligne:disabled{cursor:default}
+.menus3 .ecran[data-id=autel] .ligne span{clip-path:inset(-10px calc((1 - var(--k,1))*(100% + 10px) - var(--k,1)*10px) -10px -10px)}
+.menus3 .ecran[data-id=autel] .ligne.vide{color:#9fe9e4;text-shadow:0 0 10px #17b8b0;font-size:calc(23px*var(--u))}
+.menus3 .ecran[data-id=autel] .ligne.long{font-size:calc(22px*var(--u))}
+.menus3 .ecran[data-id=autel] .ligne.actif span{color:#fff;text-shadow:0 0 14px #3ff0dc,0 0 4px #3ff0dc}
+.menus3 .ecran[data-id=autel] .ligne.ecrit span{animation:m3-ecrit .6s .12s both}@keyframes m3-ecrit{from{clip-path:inset(-10px 100% -10px -10px);filter:brightness(2.4)}to{clip-path:inset(-10px -10px -10px -10px);filter:none}}
+.menus3 .ecran[data-id=autel] .ligne.parti{opacity:0}
+.menus3 .ecran[data-id=autel] .ligne:focus-visible{outline:3px solid #fff3b8;outline-offset:-4px}
+.menus3 .ecran[data-id=autel] .nom{font:600 calc(17px*var(--u))/1.05 var(--fredoka);color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 6px #0d0626,0 0 2px #0d0626;text-align:center;width:max-content;max-width:calc(150px*var(--u));margin-top:10px;translate:0 50%}
+.menus3 .ecran[data-id=autel] .titre{position:absolute;translate:-50% -50%;white-space:nowrap;font:400 calc(25px*var(--u))/1 var(--lilita);color:#ffdf96;text-shadow:0 2px 0 #1a0c33,0 0 9px #1a0c33,0 0 3px #1a0c33;pointer-events:none}
+.menus3 .ecran[data-id=autel] .titre.petit{font-size:calc(23px*var(--u))}
+.menus3 .ecran[data-id=autel] .titre.consigne{font-size:calc(36px*var(--u))}
+.menus3 .ecran[data-id=autel] :is(.puissance,.cout,.manque){position:absolute;translate:0 -50%;font:600 calc(18px*var(--u))/1.15 var(--fredoka);color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 7px #0d0626,0 0 2px #0d0626;pointer-events:none;white-space:nowrap}
+.menus3 .ecran[data-id=autel] .puissance{white-space:pre-line}
+.menus3 .ecran[data-id=autel] .puissance b{font:400 calc(28px*var(--u))/1 var(--lilita);color:#8ffbec}
+.menus3 .ecran[data-id=autel] :is(.puissance.trop,.puissance.trop b){color:#ff9d8a}
+.menus3 .ecran[data-id=autel] .cout{display:grid;justify-items:start;gap:3px}
+.menus3 .ecran[data-id=autel] .cout .prix{font-size:calc(28px*var(--u))}
+.menus3 .ecran[data-id=autel] .cout.cher .prix{color:#ff9d8a}
+.menus3 .ecran[data-id=autel] .manque{translate:-50% -50%;color:#ffd2a8;font-size:calc(19px*var(--u));padding:4px 34px 5px;background:linear-gradient(90deg,#1a0c3300,#1a0c33e0 14% 86%,#1a0c3300)}
+.menus3 .ecran[data-id=autel] :is(.graver,.tiroir,.garder,.autre,.graves){position:absolute;translate:-50% -50%;min-height:52px;white-space:nowrap}
+.menus3 .ecran[data-id=autel] .graver.eteint{--sous:#a98562;border-image-source:var(--h-or4);color:#efe7d8;text-shadow:0 1px 0 #221d18,0 0 4px #221d18}
+.menus3 .ecran[data-id=autel] .valeur{position:absolute;translate:-50% -50%;text-align:center;pointer-events:none;color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 8px #0d0626;font:600 calc(18px*var(--u))/1.05 var(--fredoka);white-space:pre-line}
+.menus3 .ecran[data-id=autel] .valeur b{display:block;font:400 calc(46px*var(--u))/.95 var(--lilita);color:#ffe08a}
+.menus3 .ecran[data-id=autel] .valeur b.pc{font-size:calc(36px*var(--u))}
+.menus3 .ecran[data-id=autel] .nb{font:400 calc(22px*var(--u))/1 var(--lilita);color:#ffe7ae;-webkit-text-stroke:6px #1a0c33;paint-order:stroke fill}
+.menus3 .ecran[data-id=autel] .nb.zero{color:#ff9d8a}
+.menus3 .ecran[data-id=autel] .dits{position:absolute;translate:-50% 0;display:grid;gap:6px;width:min(94vw,820px);text-align:center;font:400 calc(27px*var(--u))/1.15 var(--lilita);color:#aefcf0;text-shadow:0 2px 0 #0d0626,0 0 4px #0d0626,0 0 9px #0d0626,0 0 14px #0b5a68;pointer-events:none}
+.menus3 .ecran[data-id=autel] .piece{width:max-content;max-width:calc(290px*var(--u));height:0;text-align:center;font:600 calc(18px*var(--u))/1.15 var(--fredoka);color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 3px #0d0626,0 0 6px #0d0626,0 0 12px #0d0626}
+.menus3 .ecran[data-id=autel] .piece>*{display:block;margin-bottom:3px}
+.menus3 .ecran[data-id=autel] .piece b{font:400 calc(25px*var(--u))/1.05 var(--lilita);color:#ffdf96}
+.menus3 .ecran[data-id=autel] .piece.sans b{color:#b9b2d8;font-size:calc(21px*var(--u))}
+.menus3 .ecran[data-id=autel] .piece.pleine span{color:#ffb8a8}
+.menus3 .ecran[data-id=autel] .piece.fete span{color:#8ffbec}
+.menus3 .ecran[data-id=autel] .piece i{font-style:normal;font-size:max(15px,calc(15px*var(--u)));line-height:1.2;color:#aefcf0}
+.menus3 .ecran[data-id=autel] .piece em{display:block;font-style:normal;text-wrap:balance}
+.menus3 .ecran[data-id=autel]:not([data-mode=composer]) :is(.titre:not(.consigne),.puissance,.cout,.manque,.graver,.valeur,.tiroir,.graves,.nb,.z-anneau){display:none}
+.menus3 .ecran[data-id=autel]:not([data-mode=poser]) :is(.garder,.autre,.consigne,.dits,.piece){display:none}
+.menus3 .ecran[data-id=autel][data-haut="1"] .ligne{font-size:calc(20px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .ligne.long{font-size:calc(17.5px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .nom{font-size:calc(15.5px*var(--u));max-width:calc(94px*var(--u));margin-top:6px}
+.menus3 .ecran[data-id=autel][data-haut="1"] .cout{translate:-100% -50%;justify-items:end}
+.menus3 .ecran[data-id=autel][data-haut="1"] :is(.puissance,.cout){font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] :is(.puissance b,.cout .prix){font-size:calc(23px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .manque{font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .valeur b{font-size:calc(36px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .valeur b.pc{font-size:calc(27px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .graver{padding-inline:28px}
+.menus3 .ecran[data-id=autel][data-haut="1"] .titre.consigne{font-size:calc(24px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .dits{font-size:calc(20px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .piece{max-width:31vw;font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .piece b{font-size:calc(18px*var(--u))}
+.menus3 .ecran[data-id=autel][data-etroit="1"] .piece i{display:none}

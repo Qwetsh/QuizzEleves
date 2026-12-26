@@ -1,9 +1,10 @@
 import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import Dice3D from './Dice3D';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Petit overlay : lancer de d6 « d'objet » (table de résultats d'un consommable).
-export default function ActionDiceOverlay() {
+function ActionDiceClassique() {
   const T = useT();
   const showActionDice = useGameStore((s) => s.showActionDice);
   if (!showActionDice) return null;
@@ -31,3 +32,5 @@ export default function ActionDiceOverlay() {
     </div>
   );
 }
+
+export default aiguiller(ActionDiceClassique, () => import('../../monde3d/tour/DeObjet3D'));

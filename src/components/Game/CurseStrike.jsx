@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import '../../styles/curse-vfx.css';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Overlay d'aura (malediction/bonus) qui frappe la carte d'une equipe dans la
 // bande du bas (HUD). Pilote par le canal store `curseVfx` (liste MULTI-cibles :
@@ -99,7 +100,7 @@ function CurseInstance({ inst, onDone }) {
   );
 }
 
-export default function CurseStrike() {
+function CurseStrikeClassique() {
   const curseVfx = useGameStore((s) => s.curseVfx) || [];
   const clearCurseVfx = useGameStore((s) => s.clearCurseVfx);
   if (!curseVfx.length) return null;
@@ -111,3 +112,5 @@ export default function CurseStrike() {
     </div>
   );
 }
+
+export default aiguiller(CurseStrikeClassique, () => import('../../monde3d/effets/Malefices3D'));

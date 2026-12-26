@@ -1,0 +1,32 @@
+/* DRONE : grosse coque ronde qui vole, visière noire aux yeux bleus, oreilles rondes, antenne et réacteur bleu */
+import { corne, melange } from './communs.js';
+import { coque, poser, piece, jonc, couture, ancre, rond, oreillette, yeuxLumineux, reflets, decale, cligne } from './_espace.js';
+const CREME = '#f4ecdc', CLAIR = '#fff9ec', OMBRE = '#cfc3a9', FER = '#5d6a7c', NOIR = '#2f3846', BLEU = '#1f8dff', Y = .69, R = [.248, .236, .24], NOEUD = [.178, .612, -.15];
+export default {
+  graine: 32, col: .567, cou: .238, haut: 1.15,
+  os: { antenne: ['torse', 0, .925, 0], yeux: ['torse', 0, Y + .045, 0], flamme: ['torse', 0, .425, 0], petales: ['torse', 0, .425, 0] },
+  construire(A, couleur) {
+    const { k, sur } = A;
+    sur('torse', () => { const C = coque(R, [0, Y, 0], 2.08, (v, q) => { const w = 1 - .09 * Math.max(0, Math.min(1, (-q - .2) / .3)); v.x *= w; v.z *= w; }), B = [0, .2, .66, .285], f = (x, y) => [x * (1 + .06 * y), y + .05 * x * x]; poser(k, 'lisse', CREME, C, 17);
+      /* visière et son cadre */ jonc(k, 'lisse', CLAIR, C.az, [0, .2, .72, .335], .016, { e: 3.6, f, h: .001, n: 40, rad: 9 }); piece(k, 'cristal', '#0b0f18', C.az, B, { e: 3.6, h: .016, n: 44, f }); reflets(k, decale(C.az, .0155), -.42, .365, .7, '#46608a');
+      /* bas de la coque : cuirasse sombre, bourrelets, tuyère */ const D = coque([.224, .165, .217], [0, .597, 0], 2.15); poser(k, 'lisse', FER, D, 12); k.tore('tissu', melange(couleur, '#1a1030', .3), .228, .03, 0, .586, .002, { rx: Math.PI / 2, n: 40 }); /* pli entre les deux tours de l'écharpe */ k.tour('lisse', NOIR, [[.09, .435], [.13, .452], [.135, .468], [.12, .476]], 34); for (let i = 0; i < 8; i++) piece(k, 'lisse', i % 2 ? '#74839a' : '#6b7a90', D.az, [i * .7854 + .39, -.72, .3, .2], { e: 3.4, h: .01, n: 24, f: (x, y) => [x * (1 + .04 * y), y] });
+      k.tour('lisse', '#8b98ab', [[.05, .4], [.086, .4], [.094, .408], [.096, .424], [.084, .44], [.07, .45]], 32); k.tour('lisse', NOIR, [[.001, .42], [.05, .418], [.076, .399], [.086, .401]], 32, 0, 0, 0, { rx: 0 }); k.eclat = 1.2; k.tore('lumineux', BLEU, .072, .008, 0, .401, 0, { rx: Math.PI / 2, n: 30 });
+      /* dessus : embase d'antenne, rivets, coutures */ k.tour('lisse', NOIR, [[.108, .885], [.11, .9], [.1, .912], [.08, .918]], 36); k.tour('lisse', FER, [[.08, .905], [.079, .924], [.066, .933], [.034, .937], [.001, .938]], 32); for (let i = 0; i < 6; i++) k.boule('metal', '#aeb9ca', .0062, Math.sin(i * 1.047 + .5) * .092, .913, Math.cos(i * 1.047 + .5) * .092, { n: 8 });
+      for (const a of [.56, 2.5]) for (const s of [-1, 1]) ancre(k, C.az, s * a, .76, 0, () => { rond(k, 'lisse', FER, [[.019, -.004], [.0185, .004], [.012, .007], [.001, .006]], 16); k.boite('lisse', NOIR, .017, .0035, .003, 0, -.0017, .0065); });
+      for (const s of [-1, 1]) { couture(k, 'lisse', OMBRE, C.az, [[s * .3, 1.04], [s * .34, .8], [s * .38, .6]], .0032); couture(k, 'lisse', OMBRE, C.az, [[s * .98, 1.04], [s * 1, .7], [s * 1.02, .3], [s * 1, -.1]], .0032, .0012, 30); couture(k, 'lisse', OMBRE, C.az, [[s * 2.2, 1.04], [s * 2.14, .6], [s * 2.12, .1], [s * 2.2, -.25]], .0032, .0012, 30); }
+      /* oreilles */ for (const s of [-1, 1]) { oreillette(k, s, .226, Y + .02, 0, [['lisse', NOIR, [[.092, -.03], [.094, .016], [.084, .03]]], ['lisse', CREME, [[.082, .01], [.081, .046], [.072, .058], [.05, .062]]], ['lisse', NOIR, [[.053, .056], [.051, .066], [.04, .069], [.03, .064]]]], 34); k.eclat = 1.15; k.boule('lumineux', BLEU, .034, s * .289, Y + .02, 0, { n: 22, sx: .3 }); k.eclat = 1.5; k.boule('lumineux', '#9fd0ff', .013, s * .2975, Y + .028, .006, { n: 10, sx: .4 }); }
+      /* dos : trappe, grille et petit écran */ piece(k, 'lisse', CLAIR, C.az, [Math.PI, .3, .5, .32], { e: 3.8, h: .01, n: 36 }); piece(k, 'lisse', NOIR, C.az, [Math.PI, .4, .3, .13], { e: 3.6, h: .0135, n: 28 }); k.eclat = 1.15; for (let i = 0; i < 3; i++) piece(k, 'lumineux', i === 1 ? '#9fd0ff' : BLEU, C.az, [Math.PI + (i - 1) * .16, .4, .045, .065], { e: 2.6, h: .017, n: 16 }); for (let i = 0; i < 3; i++) piece(k, 'lisse', FER, C.az, [Math.PI, .2 - i * .062, .3, .018], { e: 3, h: .0145, n: 20 });
+    });
+    sur('yeux', () => { const C = coque(R, [0, Y, 0], 2.08); yeuxLumineux(k, decale(C.az, .0145), .27, .2, .072, .14); });
+    sur('antenne', () => { k.tour('metal', '#8f9cb0', [[.026, .93], [.025, .955], [.017, .962], [.016, .985], [.009, .992]], 18); k.cyl('metal', '#aeb9ca', .0075, .0085, .1, 12, 0, .985, 0); k.tore('lisse', NOIR, .0095, .004, 0, 1.04, 0, { rx: Math.PI / 2, n: 14 }); k.eclat = 1.2; k.boule('lumineux', BLEU, .031, 0, 1.105, 0, { n: 20 }); k.eclat = 1.6; k.boule('lumineux', '#bff0ff', .011, -.012, 1.119, .021, { n: 10 }); });
+    /* flamme : blanche au départ, bleu profond à la pointe ; pétales plus sombres autour */
+    sur('flamme', () => { const N = 24, r = u => .062 * Math.sqrt(Math.max(0, 1 - u)) * (1 + .55 * u * (1 - u) * 2), y = u => .42 - .27 * u; for (let i = 0; i < N; i++) { const a = i / N, b = (i + 1) / N; k.eclat = 1.75 - .6 * a; k.tour('lumineux', a < .3 ? melange('#eef4ff', '#8fc8ff', a / .3) : melange('#8fc8ff', '#0a55ff', (a - .3) / .5), [[Math.max(.0005, r(b)), y(b)], [r(a), y(a)]], 18); } });
+    sur('petales', () => { k.eclat = 1.15; for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, x = Math.sin(a), z = Math.cos(a), l = i % 2 ? .125 : .16; corne(k, 'lumineux', i % 2 ? '#1a7dff' : '#0f62f5', [[x * .058, .415, z * .058], [x * .075, .415 - l * .4, z * .075], [x * .052, .415 - l, z * .052]], .02, .002, 8, 8); } });
+  },
+  anime(os, t, dt, { m, p, d, s, r }) { // il vole : le corps d'une pièce flotte, penche en avant quand il file ; la flamme palpite
+    const F = Math.sin(t * 2.1 + d), b = os.bassin; os.racine.position.y = 0; os.racine.scale.set(1, 1, 1);
+    b.position.set(.008 * Math.sin(t * 1.3 + d), b.userData.y + .018 * F + m * (.02 + .012 * Math.sin(p * 1.4)), 0); b.rotation.set(r * .03 * Math.sin(t * 1.7 + d) + m * .3, r * .16 * Math.sin(t * .55 + d) + m * .06 * s, .035 * Math.sin(t * 1.3 + d + .6) + m * .07 * s); os.torse.rotation.set(0, 0, 0);
+    os.e0.position.set(NOEUD[0], NOEUD[1] - .4, NOEUD[2]); os.antenne.rotation.set(.06 * Math.sin(t * 3.3 + d) - m * (.2 + .05 * Math.sin(p * 2)), 0, .09 * Math.sin(t * 2.6 + d)); os.yeux.scale.y = cligne(t, d);
+    const v = .1 * Math.sin(t * 23) + .07 * Math.sin(t * 37 + 1) + .05 * F, w = 1 + .06 * Math.sin(t * 29 + 2); os.flamme.scale.set(w, 1 + v + .28 * m, w); os.petales.scale.set(2 - w, .95 - 1.3 * v + .2 * m, 2 - w); os.petales.rotation.y = t * 1.5;
+  },
+};

@@ -1,8 +1,10 @@
-import { useState, useCallback } from 'react';
+import { lazy, Suspense, useState, useCallback } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import TeamAvatar from '../TeamAvatar';
 import { useT } from '../../i18n';
-import BoardSVG from './BoardSVG';
+import Plateau from './Plateau';
+import Filet from './Filet';
+import { useUiStore } from '../../store/uiStore';
 import Dice from './Dice';
 import PowerButtons from './Sidebar/PowerButtons';
 import ConsumableBar from './Sidebar/ConsumableBar';
@@ -65,6 +67,10 @@ import EffectToast from './EffectToast';
 import '@fontsource/vt323/400.css';
 import '@fontsource/archivo-black/400.css';
 import '../../styles/retro-game.css';
+
+// Tableau de bord et questions du Monde 3D : téléchargés seulement avec lui.
+const Hud3D = lazy(() => import('../../monde3d/hud/Hud3D'));
+const Question3D = lazy(() => import('../../monde3d/hud/Question3D'));
 
 function useFullscreen() {
   const [isFs, setIsFs] = useState(false);
@@ -136,13 +142,19 @@ export default function GameLayout() {
   // Pur habillage — aucun effet sur le plateau ni le gameplay.
   const [pixelChannel, setPixelChannel] = useState(false);
   const turnCount = useGameStore((s) => s.turnCount);
+  // Plateau classique ou Monde 3D : choix propre à cet appareil.
+  const affichage = useUiStore((s) => s.affichage);
+  const setAffichage = useUiStore((s) => s.setAffichage);
+  const setPanne3d = useUiStore((s) => s.setPanne3d);
+  // Monde 3D : plein cadre, avec son propre tableau de bord. En classique, rien ne change.
+  const monde3d = affichage !== 'classique';
 
   const team = teams[currentTeam];
 
   return (
-    <div className="flex absolute inset-0 rg-root" style={boardInert ? { pointerEvents: 'none' } : undefined}>
+    <div className={`flex absolute inset-0 rg-root${monde3d ? ' rg-root--3d' : ''}`} style={boardInert ? { pointerEvents: 'none' } : undefined}>
       {/* Board area — leaves space for right HUD and bottom bar */}
-      <div className="flex-1 relative" style={{ marginRight: 320, marginBottom: 148 }}>
+      <div className="flex-1 relative" style={monde3d ? undefined : { marginRight: 320, marginBottom: 148 }}>
         {/* Le plateau vit dans une TV CRT : coque grise, écran bombé, effets
             scanlines/8-bit en overlays non interactifs, bandeau de commandes. */}
         <section className="rg-tv">
@@ -150,20 +162,23 @@ export default function GameLayout() {
             {/* En ligne : le plateau (jonctions, checkpoint, pose de piège) se
                 clique UNIQUEMENT pendant son propre tour. */}
             <div className="rg-tv-screen-inner" style={turnUi}>
-              <BoardSVG />
-              <div className="rg-tv-fx rg-tv-fx--vignette" />
-              <div className="rg-tv-fx rg-tv-fx--glare" />
-              <div className="rg-tv-fx rg-tv-fx--flicker" />
-              <div className="rg-tv-fx rg-tv-fx--scan" />
-              {pixelChannel && (<>
+              <Plateau />
+              {/* Le Monde 3D a son propre rendu : pas de lignes ni de scintillement par-dessus. */}
+              {!monde3d && (<>
+                <div className="rg-tv-fx rg-tv-fx--vignette" />
+                <div className="rg-tv-fx rg-tv-fx--glare" />
+                <div className="rg-tv-fx rg-tv-fx--flicker" />
+                <div className="rg-tv-fx rg-tv-fx--scan" />
+              </>)}
+              {!monde3d && pixelChannel && (<>
                 <div className="rg-tv-fx rg-tv-fx--pixel" />
                 <div className="rg-tv-fx rg-tv-fx--pixel2" />
                 <div className="rg-tv-fx rg-tv-fx--pixel3" />
               </>)}
-              <div className="rg-tv-badge">CH·{pixelChannel ? 2 : 1} {pixelChannel ? T('game.tvPixel') : T('game.tvColor')}</div>
+              {!monde3d && <div className="rg-tv-badge">CH·{pixelChannel ? 2 : 1} {pixelChannel ? T('game.tvPixel') : T('game.tvColor')}</div>}
             </div>
           </div>
-          <div className="rg-tv-strip" style={sharedUi}>
+          {!monde3d && <div className="rg-tv-strip" style={sharedUi}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
               <span className="rg-tv-brand">SONOVISION</span>
               <span className="rg-tv-sub">TRINI-VISION™</span>
@@ -178,7 +193,7 @@ export default function GameLayout() {
             <div className="rg-tv-dial" />
             <div className="rg-tv-dial" style={{ transform: 'rotate(120deg)' }} />
             <div className="rg-tv-pwr"><span className="rg-tv-pwr-led" /><span className="rg-tv-pwr-txt">PWR</span></div>
-          </div>
+          </div>}
         </section>
 
         {/* Bandeau météo (préavis / météo ambiante en cours) — pilule centrée */}
@@ -187,7 +202,7 @@ export default function GameLayout() {
         {/* Top bar overlay — current team. En ligne, le badge s'adresse à UN
             joueur : « C'est ton tour ! » seulement si l'équipe active est la
             sienne, sinon « "équipe" est en train de jouer… ». */}
-        {team && (
+        {team && !monde3d && (
           <div className="absolute top-4 left-5 z-50 rg-team-badge">
             <div className="rg-team-badge__tile" style={{ background: team.color, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><TeamAvatar team={team} size={40} /></div>
             <div>
@@ -203,7 +218,7 @@ export default function GameLayout() {
         {/* Boutons Boutique + Inventaire flottants — juste au-dessus du HUD des equipes.
             EN LIGNE : masqués — l'écran est un affichage partagé (plateau inerte),
             chaque joueur a SA boutique / SON inventaire dans son dock personnel. */}
-        {team && !onlineMode && (
+        {team && !onlineMode && !monde3d && (
           <div
             style={{
               position: 'absolute',
@@ -278,12 +293,20 @@ export default function GameLayout() {
       </div>
 
       {/* Bottom bar — team cards (fiches d'info consultables par tous en ligne) */}
-      <div style={sharedUi}>
+      {!monde3d && <div style={sharedUi}>
         <BottomBar />
-      </div>
+      </div>}
+
+      {monde3d && (
+        <Filet surPanne={() => setPanne3d(true)}>
+          <Suspense fallback={null}>
+            <Hud3D turnUi={turnUi} onlineMode={onlineMode} aMoi={!onlineMode || selfIdx === currentTeam} isFs={isFs} toggleFs={toggleFs} />
+          </Suspense>
+        </Filet>
+      )}
 
       {/* HUD — right rail (colonne bois façon meuble hi-fi) */}
-      <div
+      {!monde3d && <div
         className="absolute top-0 right-0 flex flex-col z-[60] rg-rail"
         style={{ width: 320, height: '100%', padding: '12px 12px 10px', gap: 11 }}
       >
@@ -324,6 +347,17 @@ export default function GameLayout() {
           </div>
         </div>
 
+        {/* Affichage du plateau : hors de la bande de la télé, que les boutons Boutique,
+            Inventaire, etc. recouvrent. Choix propre à chaque appareil, même en ligne. */}
+        <label className="rg-vue-plateau">
+          <span>{T('game.viewLabel')}</span>
+          <select value={affichage} onChange={(e) => setAffichage(e.target.value)}>
+            <option value="classique">{T('game.viewClassic')}</option>
+            <option value="beau">{T('game.viewBeau')}</option>
+            <option value="allege">{T('game.viewLight')}</option>
+          </select>
+        </label>
+
         {/* Bottom actions \u2014 en ligne : plein \u00E9cran pour tous ; \u00AB quitter \u00BB passe
             par le bandeau online (l'h\u00F4te y cl\u00F4t proprement la session). */}
         <div className="rg-rail-actions" style={{ position: 'relative', zIndex: 2, flex: '0 0 auto', display: 'flex', gap: 8, ...sharedUi }}>
@@ -337,7 +371,7 @@ export default function GameLayout() {
             </button>
           )}
         </div>
-      </div>
+      </div>}
 
       {/* Logique : applique les commandes d'équipement venues des téléphones.
           Hors ligne : pas de Realtime → composants non montés. */}
@@ -368,7 +402,9 @@ export default function GameLayout() {
       <div style={turnUi}>
         <SubjectPickerModal />
         <DiceRollModal />
-        <QuestionModal />
+        {monde3d
+          ? <Filet surPanne={() => setPanne3d(true)}><Suspense fallback={null}><Question3D sourd={turnUi?.pointerEvents === 'none'} /></Suspense></Filet>
+          : <QuestionModal />}
         <EventModal />
         <ChargePickerModal />
         <SpecPickerModal />

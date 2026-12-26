@@ -11,7 +11,7 @@ const TILE_TYPES = {
 };
 
 // Position lisible d'une equipe sur le plateau (biome ou type de case)
-function locationLabel(board, pos) {
+export function locationLabel(board, pos) {
   const node = board?.[pos];
   if (!node) return null;
   if (node.type === 'subject' && node.subject !== 'multi') {

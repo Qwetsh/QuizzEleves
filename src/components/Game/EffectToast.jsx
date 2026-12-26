@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useGameStore } from '../../store/gameStore';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Toast animé affiché quand un effet d'objet s'active (impact visuel).
 function Toast({ toast, onDone }) {
@@ -48,12 +49,12 @@ function Toast({ toast, onDone }) {
   );
 }
 
-export default function EffectToast() {
+function EffectToastClassique() {
   const effectToasts = useGameStore((s) => s.effectToasts);
   const dismissFx = useGameStore((s) => s.dismissFx);
 
   return (
-    <div style={{
+    <div className="fx-toasts" style={{
       position: 'fixed', top: '18%', left: '50%', transform: 'translateX(-50%)',
       zIndex: 260, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
       pointerEvents: 'none',
@@ -66,3 +67,5 @@ export default function EffectToast() {
     </div>
   );
 }
+
+export default aiguiller(EffectToastClassique, () => import('../../monde3d/effets/Annonces3D'));

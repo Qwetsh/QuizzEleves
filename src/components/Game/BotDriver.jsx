@@ -4,6 +4,7 @@
 import { useEffect } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { createBotDriver } from '../../logic/botDriver';
+import { useUiStore } from '../../store/uiStore';
 
 export default function BotDriver() {
   const active = useGameStore(
@@ -12,12 +13,15 @@ export default function BotDriver() {
       && Array.isArray(s.teams) && s.teams.some((t) => t?.isBot),
   );
 
+  // Le Monde 3D met quelques secondes à s'ouvrir : on ne joue pas derrière l'écran d'attente.
+  const attente = useUiStore((s) => s.plateauEnAttente);
+
   useEffect(() => {
-    if (!active) return undefined;
+    if (!active || attente) return undefined;
     const driver = createBotDriver(useGameStore);
     driver.start();
     return () => driver.stop();
-  }, [active]);
+  }, [active, attente]);
 
   return null;
 }

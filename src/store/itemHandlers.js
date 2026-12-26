@@ -64,6 +64,15 @@ export function normalizeBag(bag) {
 }
 
 // Nombre de CASES occupées (pour « sac plein »).
+// Case du sac visée par un message d'équipe. `i` (écrans d'ordinateur, qui voient le
+// sac exact) ne vaut que si la case contient bien l'objet annoncé : sinon, comme pour
+// le téléphone dont le sac est compacté, première case de cette clé. -1 si absent.
+export function bagIndexFor(team, { key, i } = {}) {
+  const bag = normalizeBag(team?.bag);
+  if (Number.isInteger(i) && bag[i] && cellKey(bag[i]) === key) return i;
+  return bag.findIndex((c) => c && cellKey(c) === key);
+}
+
 export function bagCount(bag) {
   return (bag || []).filter(Boolean).length;
 }

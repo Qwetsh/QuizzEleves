@@ -95,27 +95,32 @@ export function specOptionsFor(key, slot) {
 }
 
 // Résumé court et lisible de l'effet de CŒUR d'un niveau (pour la boutique).
-export function describePowerScale(key, level, masteryOn = false) {
+export function describePowerScale(key, level, masteryOn = false, en = false) {
   const eff = resolvePowerEffect({ powers: { [key]: { level } } }, key, masteryOn);
   const dl = (a) => (typeof a === 'string' ? '1' + a.toUpperCase() : String(a));
+  const s = (n) => (n > 1 ? 's' : '');
   switch (eff.type) {
-    case 'reduceRecul': return `Recul −${eff.amount} case${eff.amount > 1 ? 's' : ''}${eff.bonusMoney ? ` +${eff.bonusMoney} or` : ''}`;
-    case 'hideAnswers': return `${eff.count} réponse${eff.count > 1 ? 's' : ''} éliminée${eff.count > 1 ? 's' : ''}${eff.bonusTime ? ` +${eff.bonusTime}s` : ''}`;
+    case 'reduceRecul': return en
+      ? `Setback −${eff.amount} space${s(eff.amount)}${eff.bonusMoney ? ` +${eff.bonusMoney} gold` : ''}`
+      : `Recul −${eff.amount} case${s(eff.amount)}${eff.bonusMoney ? ` +${eff.bonusMoney} or` : ''}`;
+    case 'hideAnswers': return en
+      ? `${eff.count} answer${s(eff.count)} removed${eff.bonusTime ? ` +${eff.bonusTime}s` : ''}`
+      : `${eff.count} réponse${s(eff.count)} éliminée${s(eff.count)}${eff.bonusTime ? ` +${eff.bonusTime}s` : ''}`;
     case 'reroll': {
-      const baseTxt = eff.mode === 'sum' ? 'Somme de 2 dés' : eff.mode === 'best' ? 'Garde le meilleur' : 'Relance le dé';
+      const baseTxt = eff.mode === 'sum' ? (en ? 'Sum of 2 dice' : 'Somme de 2 dés') : eff.mode === 'best' ? (en ? 'Keep the best' : 'Garde le meilleur') : (en ? 'Reroll the die' : 'Relance le dé');
       const parts = [baseTxt];
       if (eff.dieSides > 6) parts.push('D10');
-      if (eff.refundChance) parts.push(`remb. ${Math.round(eff.refundChance * 100)}%`);
+      if (eff.refundChance) parts.push(`${en ? 'refund' : 'remb.'} ${Math.round(eff.refundChance * 100)}%`);
       // Niveaux dont le CŒUR ne change pas : on précise ce qui se passe vraiment
       // (embranchement, renfort de la voie choisie, ou ultime) pour les distinguer.
-      if (level === 5) parts.push('embranchement');
-      else if (level === 10) parts.push('ultime');
-      else if (tierLevelsFor(key).includes(level)) parts.push('renfort de voie');
+      if (level === 5) parts.push(en ? 'path choice' : 'embranchement');
+      else if (level === 10) parts.push(en ? 'ultimate' : 'ultime');
+      else if (tierLevelsFor(key).includes(level)) parts.push(en ? 'path boost' : 'renfort de voie');
       return parts.join(' · ');
     }
-    case 'reculTarget': return `Recul ${dl(eff.amount)}${eff.flat ? ` +${eff.flat}` : ''}`;
+    case 'reculTarget': return `${en ? 'Setback' : 'Recul'} ${dl(eff.amount)}${eff.flat ? ` +${eff.flat}` : ''}`;
     case 'timerReduce': return `Timer ÷${eff.divisor}`;
-    case 'multiQuestion': return `+${eff.add} question${eff.add > 1 ? 's' : ''}${eff.timerDivisor ? ` · timer ÷${eff.timerDivisor}` : ''}`;
+    case 'multiQuestion': return `+${eff.add} question${s(eff.add)}${eff.timerDivisor ? ` · timer ÷${eff.timerDivisor}` : ''}`;
     default: return '';
   }
 }

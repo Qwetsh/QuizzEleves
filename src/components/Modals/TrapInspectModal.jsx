@@ -3,11 +3,12 @@ import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import { describeAction } from '../../logic/effectText';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Fiche d'inspection d'un piège (clic sur son icône sur le plateau). Un piège
 // pouvant cumuler plusieurs effets, on liste chaque action en clair via
 // describeAction (même source que les descriptions d'objets).
-export default function TrapInspectModal() {
+function TrapInspectModalClassique() {
   const T = useT();
   const inspectTrap = useGameStore((s) => s.inspectTrap);
   const close = useGameStore((s) => s.closeInspectTrap);
@@ -54,3 +55,5 @@ export default function TrapInspectModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(TrapInspectModalClassique, () => import('../../monde3d/tour/Piege3D'));

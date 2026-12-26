@@ -1,0 +1,31 @@
+/* LA FORGE : la feuille, les prix, la bourse. `debout` : écran en hauteur ; `ouvrage` : une coulée est en cours. */
+.menus3 .ecran[data-id=forge] .zone{touch-action:none;cursor:grab}
+.menus3 .ecran[data-id=forge] .zone:active{cursor:grabbing}
+.menus3 .ecran[data-id=forge] .bourse{font-size:29px}
+.menus3 .ecran[data-id=forge] .prix{font-size:23px;margin:0}
+.menus3 .ecran[data-id=forge] .bourse.prix{font-size:30px}
+.menus3 .ecran[data-id=forge] .prix.trop{color:#ff9c86}
+.menus3 .ecran[data-id=forge] .feuille{width:min(420px,28.5vw);min-width:330px;padding:36px 40px 34px;border-image-width:40px 44px;text-align:center;font:600 19px/1.28 var(--fredoka);color:#3a2110;transition:opacity .25s;z-index:5;pointer-events:auto}
+.menus3 .ecran[data-id=forge] .feuille.vide{pointer-events:none}
+.menus3 .ecran[data-id=forge] .feuille h3{font:400 28px/1 var(--lilita);color:#5a1f08;margin:0 0 5px}
+.menus3 .ecran[data-id=forge] .feuille p{margin:0 0 3px;text-wrap:balance}
+.menus3 .ecran[data-id=forge] .effet{font-size:21px}
+.menus3 .ecran[data-id=forge] .effet::before{content:"";display:inline-block;width:15px;height:15px;margin-right:9px;rotate:45deg;background:var(--c);box-shadow:inset 0 0 0 2px #0005,0 0 8px var(--c)}
+.menus3 .ecran[data-id=forge] .vieille{font-size:17px;color:#6d4526}
+.menus3 .ecran[data-id=forge] .feuille .bouton{margin-top:5px;font-size:21px;min-height:50px;padding:.7em 1.9em .74em;pointer-events:auto}
+.menus3 .ecran[data-id=forge] .feuille .bouton .prix{font-size:22px;margin:0}
+.menus3 .ecran[data-id=forge] .feuille.pose>*{animation:forge-encre .28s both}
+@keyframes forge-encre{from{opacity:0;translate:0 8px}}
+.menus3 .ecran[data-id=forge] .range,.menus3 .ecran[data-id=forge].ouvrage .sortie{opacity:0;pointer-events:none}
+.menus3 .ecran[data-id=forge].ouvrage .zone{pointer-events:none}
+.menus3 .ecran.debout[data-id=forge] .feuille{width:calc(100vw - 20px);min-width:0;padding:34px 34px 32px;font-size:18px}
+.menus3 .ecran.debout[data-id=forge] .feuille.vide{display:none}
+.menus3 .ecran.debout[data-id=forge] .bourse.prix{font-size:23px}
+.menus3 .ecran.debout[data-id=forge] .prix{font-size:19px}
+/* Le vrai jeu : jusqu'à trois effets par face, six prix, une réserve comptée */
+.menus3 .ecran[data-id=forge] .effet{font-size:18px;line-height:1.2;margin-bottom:6px}.menus3 .ecran[data-id=forge] .effet b{display:block;font:400 17px/1.15 var(--lilita);color:#7a4a1c}.menus3 .ecran[data-id=forge] .effet::before{display:none}.menus3 .ecran[data-id=forge] .effet b::before{content:"";display:inline-block;width:12px;height:12px;margin-right:9px;rotate:45deg;background:var(--c);box-shadow:inset 0 0 0 2px #0005,0 0 8px var(--c)}
+.menus3 .ecran[data-id=forge] .dense .effet{font-size:16.5px;margin-bottom:4px}.menus3 .ecran[data-id=forge] .dense .effet b{font-size:16px}
+.menus3 .ecran[data-id=forge] .compte{margin:0;font:400 21px/1 var(--lilita);color:#ffe9b0;text-shadow:0 2px 0 #1d0b03,0 0 6px #1d0b03;white-space:nowrap;transition:opacity .2s}.menus3 .ecran[data-id=forge] .compte.cache{opacity:0}
+.menus3 .ecran[data-id=forge] .feuille .prix.trop{color:#a8260c}
+/* petit écran : la feuille se tasse pour laisser voir la réserve et son compte */
+@media(min-aspect-ratio:4/5) and (max-width:1400px){.menus3 .ecran[data-id=forge] .feuille{padding:30px 28px 27px;font-size:17px;line-height:1.22}.menus3 .ecran[data-id=forge] .feuille h3{font-size:24px}.menus3 .ecran[data-id=forge] .feuille .effet,.menus3 .ecran[data-id=forge] .feuille .effet b{font-size:16px;margin-bottom:3px}.menus3 .ecran[data-id=forge] .feuille .vieille{font-size:15.5px}.menus3 .ecran[data-id=forge] .feuille .bouton{min-height:46px;margin-top:3px;font-size:19px}}

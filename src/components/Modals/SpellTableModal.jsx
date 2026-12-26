@@ -5,59 +5,25 @@
 // aboutie (cast/découverte/fizzle) pour laisser la cérémonie plein écran
 // (SpellCeremony, zIndex 80 < modale 120) se jouer au tableau.
 import { useState } from 'react';
-import { useGameStore } from '../../store/gameStore';
-import { magicRegenPerMin, magicMaxOf } from '../../logic/magic';
 import { tFor } from '../../i18n';
 import SpellTableView from '../Mobile/SpellTableView';
 import CodexView from '../Mobile/CodexView';
+import { aiguiller } from './aiguiller';
+import { partie, useTableSorts } from './useTableSorts';
 
 // `dock` (jeu en ligne) : table PRIVÉE de MON équipe, incantation via l'intent
 // `castSpell` (dock.dispatch) — la cérémonie joue via le snapshot diffusé.
-export default function SpellTableModal({ dock = null }) {
-  const showSpellTable = useGameStore((s) => s.showSpellTable);
-  const closeSpellTable = useGameStore((s) => s.closeSpellTable);
-  const teams = useGameStore((s) => s.teams);
-  const currentTeam = useGameStore((s) => s.currentTeam);
-  const en = useGameStore((s) => s.englishMode);
-  const castSpellFor = useGameStore((s) => s.castSpellFor);
-  // Même verrou d'ambiance que le payload mobile (session.locked) : incanter est
-  // grisé pendant une résolution — l'hôte refuse de toute façon (double filet).
-  const resolving = useGameStore((s) => !!(s.showQuestion || s.showEvent || s.showFight || s.showDuelChoice
-    || s.rolling || s.showDiceModal || s.awaitingChoice || s.pendingActions || s.pendingLanding));
+function SpellTableClassique({ dock = null }) {
+  const { show, close, team, teamIdx, en, magic, equipes: teamList, locked, incanter } = useTableSorts(dock);
   const [sub, setSub] = useState('table');
 
-  const show = dock ? dock.open : showSpellTable;
-  const close = dock ? dock.onClose : closeSpellTable;
-  const teamIdx = dock ? dock.teamIdx : currentTeam;
-
-  if (!show) return null;
-  const team = teams[teamIdx];
-  if (!team) return null;
+  if (!show || !team) return null;
   const T = tFor(en);
 
-  // Même contrat de données que le payload mobile : barre + taux/plafond résolus.
-  const magic = {
-    stored: team.magic?.stored ?? 0,
-    lastTs: team.magic?.lastTs ?? Date.now(),
-    regenPerMin: magicRegenPerMin(team),
-    max: magicMaxOf(team),
-    lastCastAt: team.lastCastAt || 0,
-  };
-  const teamList = teams.map((t, idx) => ({ idx, name: t.name, emoji: t.emoji, color: t.color }));
-
-  const onCast = (payload) => {
-    if (dock) {
-      // À distance : l'issue (réussite/fizzle) n'est connue que par l'hôte —
-      // on ferme pour laisser la cérémonie diffusée se jouer à l'écran.
-      dock.dispatch('castSpell', payload);
-      close();
-      return;
-    }
-    const r = castSpellFor(currentTeam, payload);
-    // Incantation partie au moteur (réussie, découverte OU fizzle) : place à la
-    // cérémonie. Refus silencieux (noMana/cooldown/busy) : la table reste ouverte.
-    if (r?.ok || r?.reason === 'fizzle') close();
-  };
+  // Incantation partie au moteur (réussie, découverte OU fizzle) : place à la
+  // cérémonie. Refus silencieux (noMana/cooldown/busy) : la table reste ouverte.
+  // À distance, l'issue n'est connue que par l'hôte : on ferme dans tous les cas.
+  const onCast = (payload) => { if (partie(incanter(payload))) close(); };
 
   return (
     <div onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(20,12,30,0.62)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
@@ -78,7 +44,7 @@ export default function SpellTableModal({ dock = null }) {
               knownSpells={team.knownSpells || []}
               teams={teamList}
               myIdx={teamIdx}
-              locked={dock ? resolving : false}
+              locked={locked}
               en={en}
               onCast={onCast}
               bottomInset={8}
@@ -91,3 +57,5 @@ export default function SpellTableModal({ dock = null }) {
     </div>
   );
 }
+
+export default aiguiller(SpellTableClassique, () => import('../../monde3d/menus/Sorts3D'));

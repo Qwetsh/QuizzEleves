@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { useGameStore } from '../../store/gameStore';
+import { useMise } from './useMise';
 import { useT } from '../../i18n';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Bourse galactique : à l'activation de l'effet « investir », l'équipe choisit sa
 // mise (1 → tout son or) ou refuse. Le taux (en %) est fixé par l'effet. Ambiance
@@ -14,34 +14,12 @@ const SPACE_PANEL = {
   color: '#eaf0ff',
 };
 
-export default function InvestPickerModal() {
+function InvestPickerModalClassique() {
   const T = useT();
-  const picker = useGameStore((s) => s.showInvestPicker);
-  const teams = useGameStore((s) => s.teams);
-  const confirmInvest = useGameStore((s) => s.confirmInvest);
-  const cancelInvest = useGameStore((s) => s.cancelInvest);
-
-  const gold = picker?.gold ?? 0;
-  const rate = picker?.rate ?? 200;
-  const team = picker ? teams[picker.teamIndex] : null;
-  // Mise par défaut : la moitié du capital (au moins 1). Réinitialisée à chaque
-  // ouverture — le composant reste monté, seul `picker` change.
-  const [amount, setAmount] = useState(1);
-  useEffect(() => {
-    if (picker) setAmount(Math.max(1, Math.round((picker.gold ?? 0) / 2)));
-  }, [picker]);
+  const { picker, gold, rate, team, setAmount, stake, payout, net, quick, confirmInvest, cancelInvest } = useMise();
 
   if (!picker) return null;
-  const stake = Math.max(1, Math.min(Math.round(amount) || 1, gold));
-  const payout = Math.max(0, Math.round((stake * rate) / 100));
-  const net = payout - stake;
   const netColor = net > 0 ? '#7dffa8' : net < 0 ? '#ff9c9c' : '#eaf0ff';
-
-  const quick = [
-    { label: '¼', v: Math.max(1, Math.round(gold / 4)) },
-    { label: '½', v: Math.max(1, Math.round(gold / 2)) },
-    { label: 'Max', v: gold },
-  ];
 
   return (
     <AnimatePresence>
@@ -139,3 +117,5 @@ function Row({ label, value, color = '#eaf0ff', bold }) {
     </div>
   );
 }
+
+export default aiguiller(InvestPickerModalClassique, () => import('../../monde3d/tour/Mise3D'));

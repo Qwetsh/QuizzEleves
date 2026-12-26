@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useGameStore } from '../../store/gameStore';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Overlay transitoire centré sur le pion d'une équipe :
 //  - vfx.type 'lightning' : éclair + flash blanc/bleu (Foudre)
@@ -9,7 +10,7 @@ import { useGameStore } from '../../store/gameStore';
 //  - vfx.type 'warp'      : portail cosmique cyan/violet (téléportation point de contrôle)
 // Déclenché par le champ store `vfx = { type, teamIndex, id }`, puis nettoyé.
 const VFX_TYPES = ['lightning', 'shield', 'trap', 'reflect', 'warp'];
-export default function LightningStrike() {
+function LightningStrikeClassique() {
   const vfx = useGameStore((s) => s.vfx);
   const clearVfx = useGameStore((s) => s.clearVfx);
   const [strike, setStrike] = useState(null);
@@ -290,3 +291,5 @@ export default function LightningStrike() {
     </div>
   );
 }
+
+export default aiguiller(LightningStrikeClassique, () => import('../../monde3d/effets/Foudre3D'));

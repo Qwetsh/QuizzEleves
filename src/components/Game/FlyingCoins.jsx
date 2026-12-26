@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { soundMoney, soundCoinLoss } from '../../logic/sounds';
+import { aiguiller } from '../Modals/aiguiller';
 
 const COIN_COUNT = 8;
 const ANIMATION_DURATION = 900;
@@ -8,6 +9,7 @@ const ANIMATION_DURATION = 900;
 function CoinSprite({ startX, startY, endX, endY, delay, loss }) {
   return (
     <div
+      className="piece-volante"
       style={{
         position: 'fixed',
         left: startX,
@@ -29,7 +31,7 @@ function CoinSprite({ startX, startY, endX, endY, delay, loss }) {
   );
 }
 
-export default function FlyingCoins() {
+function FlyingCoinsClassique() {
   const teams = useGameStore((s) => s.teams);
   const [animations, setAnimations] = useState([]);
   const prevMoneyRef = useRef(null);
@@ -131,3 +133,5 @@ export default function FlyingCoins() {
     </>
   );
 }
+
+export default aiguiller(FlyingCoinsClassique, () => import('../../monde3d/effets/Pieces3D'));

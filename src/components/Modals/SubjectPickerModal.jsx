@@ -4,9 +4,10 @@ import { useT } from '../../i18n';
 import { SUBJECTS, SUBJECT_KEYS } from '../../data/subjects';
 import { locName } from '../../i18n/content';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Sélecteur de thème : choix de la matière pour une relance de question « au choix ».
-export default function SubjectPickerModal() {
+function SubjectPickerModalClassique() {
   const T = useT();
   const showSubjectPicker = useGameStore((s) => s.showSubjectPicker);
   const selectSubject = useGameStore((s) => s.selectSubject);
@@ -51,3 +52,5 @@ export default function SubjectPickerModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(SubjectPickerModalClassique, () => import('../../monde3d/tour/Theme3D'));

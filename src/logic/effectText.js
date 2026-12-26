@@ -113,8 +113,19 @@ export function describeAction(a, lang = getLang()) {
     case 'placeTrap': {
       const inner = (a.trap?.do || []).map((x) => describeAction(x, lang)).join(', ');
       return en
-        ? `place a trap${a.trap?.label ? ` « ${a.trap.label} »` : ''}${inner ? ` : ${inner}` : ''}`
+        ? `place a trap${a.trap?.label ? ` “${a.trap.label_en || a.trap.label}”` : ''}${inner ? `: ${inner}` : ''}`
         : `pose un piège${a.trap?.label ? ` « ${a.trap.label} »` : ''}${inner ? ` : ${inner}` : ''}`;
+    }
+    case 'curseTimer': {
+      const d = a.divisor || 2;
+      const part = d === 2 ? (en ? 'half the time' : 'deux fois moins de temps') : (en ? `${d} times less time` : `${d} fois moins de temps`);
+      if (self) return en ? `you get ${part} on your next question` : `tu as ${part} à ta prochaine question`;
+      return en ? `gives ${who} ${part} on the next question` : `laisse ${part} à ${who} pour la prochaine question`;
+    }
+    case 'curseExtraQuestion': {
+      const n = a.n ?? 1; const q = n === 1 ? (en ? 'extra question' : 'question de plus') : (en ? 'extra questions' : 'questions de plus');
+      if (self) return en ? `answer ${amountLabel(n, lang)} ${q} next turn` : `réponds à ${amountLabel(n, lang)} ${q} au prochain tour`;
+      return en ? `gives ${who} ${amountLabel(n, lang)} ${q} next turn` : `donne ${amountLabel(n, lang)} ${q} à ${who} au prochain tour`;
     }
     case 'gainCharge': return en ? 'recharge a power' : 'recharge un pouvoir';
     case 'loot': {
@@ -171,7 +182,7 @@ export function describeAction(a, lang = getLang()) {
         interest: `+${amountLabel(b.n ?? 0, lang)}% de ton or par tour`,
         tithe: `prélève ${amountLabel(b.n ?? 0, lang)}% de l'or gagné par les adversaires`,
       };
-      return `${dur}, ${tgt} : ${D[b.type] || b.type}`;
+      return `${dur}, ${tgt}${en ? ':' : ' :'} ${D[b.type] || b.type}`;
     }
     case 'blockPowers': return en ? `blocks ${who}'s powers for ${amountLabel(a.turns ?? 2, lang)} ${turnW(a.turns ?? 2, lang)}` : `bloque les pouvoirs de ${who} pendant ${amountLabel(a.turns ?? 2, lang)} ${turnW(a.turns ?? 2, lang)}`;
     case 'blockConsumables': return en ? `blocks ${who}'s consumables for ${amountLabel(a.turns ?? 2, lang)} ${turnW(a.turns ?? 2, lang)}` : `bloque les consommables de ${who} pendant ${amountLabel(a.turns ?? 2, lang)} ${turnW(a.turns ?? 2, lang)}`;
@@ -262,6 +273,8 @@ function describeLegacy(fx, lang) {
     case 'moveForward': txt = en ? `move forward ${v} ${spaceW(fx.value, lang)}` : `avance de ${v} ${spaceW(fx.value, lang)}`; break;
     case 'extraTime': txt = en ? `+${v}s on the next question` : `+${v}s à la prochaine question`; break;
     case 'shieldNext': txt = en ? `cancels ${v} ${spaceW(fx.value, lang)} of setback` : `annule ${v} ${spaceW(fx.value, lang)} de recul`; break;
+    case 'magicRegen': txt = en ? `+${v} magic per minute` : `+${v} de magie par minute`; break;
+    case 'magicMax': txt = en ? `+${v} to the magic gauge` : `+${v} à la jauge de magie`; break;
     case 'gainCharge': txt = en ? 'recharge a power' : `recharge un pouvoir`; break;
     case 'fumigene': txt = en ? 'cancels the next offensive power against you' : `annule le prochain pouvoir offensif subi`; break;
     default: txt = fx.type || '';
@@ -322,9 +335,8 @@ function describeTrigger(fx, lang) {
 // Un effet (legacy ou trigger) → texte.
 export function describeEffect(fx, lang = getLang()) {
   if (!fx) return '';
-  if (fx.kind === 'trigger') return describeTrigger(fx, lang);
-  if (fx.type) return describeLegacy(fx, lang);
-  return '';
+  const txt = fx.kind === 'trigger' ? describeTrigger(fx, lang) : fx.type ? describeLegacy(fx, lang) : '';
+  return lang === 'en' ? txt : txt.replace(/\bde (une? )/g, "d'$1"); // « l'erreur d'une cible », jamais « de une cible »
 }
 
 // Liste des descriptions d'effets d'un objet, AUTO-générée depuis ses effets.

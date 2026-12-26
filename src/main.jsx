@@ -29,6 +29,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/vt323/400.css'; // « journal de bord » (modale d'événement)
 import './styles/index.css';
 import './styles/animations.css';
+import { chargerPolicesDecoratives } from './logic/polices';
 import { applyCachedBalance, refreshBalance } from './logic/balanceConfig';
 import { applyCachedItems, refreshItems } from './logic/itemsConfig';
 import { applyCachedEvents, refreshEvents } from './logic/eventsConfig';
@@ -141,7 +142,11 @@ if (import.meta.env.VITE_OFFLINE === '1') {
   refreshSpots().catch(() => {});
 }
 
+// Panneau d'essai du Monde 3D (?essai) : serveur de développement seulement.
+const PanneauEssai = import.meta.env.DEV && params.has('essai') ? lazy(() => import('./monde3d/essai/PanneauEssai')) : null;
+
 function Root() {
+  if (PanneauEssai) return <><App /><Suspense fallback={null}><PanneauEssai /></Suspense></>;
   if (import.meta.env.VITE_OFFLINE === '1') return <App />;
   if (calibrateMode) return <Suspense fallback={null}><MapCalibrator /></Suspense>;
   if (cassettesMode) return <Suspense fallback={null}><CassettesPreview demo /></Suspense>;
@@ -156,3 +161,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <Root />
   </React.StrictMode>
 );
+
+// Après le premier affichage, et sans rien retenir (cf. logic/polices.js).
+chargerPolicesDecoratives();

@@ -13,6 +13,18 @@ import { useT } from '../../../i18n';
 import { locName } from '../../../i18n/content';
 import ItemActionCard from '../../Modals/ItemActionCard';
 
+// Piles de consommables du sac : { i (place dans le sac), key, item, n }
+export function consommables(team) {
+  const bag = team?.bag || [];
+  const liste = [];
+  for (let i = 0; i < bag.length; i++) {
+    const key = cellKey(bag[i]);
+    const item = key ? ITEMS[key] : null;
+    if (item && item.slot === 'consumable') liste.push({ i, key, item, n: cellN(bag[i]) });
+  }
+  return liste;
+}
+
 export default function ConsumableBar() {
   const T = useT();
   const team = useGameStore((s) => s.teams[s.currentTeam]);
@@ -22,13 +34,7 @@ export default function ConsumableBar() {
   const [pop, setPop] = useState(null);
 
   if (!itemsOn || !team) return null;
-  const bag = team.bag || [];
-  const consumables = [];
-  for (let i = 0; i < bag.length; i++) {
-    const key = cellKey(bag[i]);
-    const item = key ? ITEMS[key] : null;
-    if (item && item.slot === 'consumable') consumables.push({ i, key, item, n: cellN(bag[i]) });
-  }
+  const consumables = consommables(team);
   if (consumables.length === 0) return null;
   // Blocage des consommables : on grise et on signale (l'usage reste verrouillé
   // côté store ; la revente via la carte de détail reste possible).

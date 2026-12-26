@@ -14,6 +14,7 @@ import { itemImg } from '../../logic/itemAssets';
 import { itemEffectLines } from '../../logic/effectText';
 import { soundClick } from '../../logic/sounds';
 import '../../styles/loot-reveal.css';
+import { aiguiller } from './aiguiller';
 
 // Rayons : conic-gradient alterné dans la teinte de rareté (12 secteurs)
 function raysGradient(hex) {
@@ -74,7 +75,7 @@ export function LootCard({ item, subtitle, compact = false }) {
 }
 
 /* Modale globale pilotée par le store */
-export default function LootReveal() {
+function LootRevealClassique() {
   const T = useT();
   const lootReveal = useGameStore((s) => s.lootReveal);
   const dismissLoot = useGameStore((s) => s.dismissLoot);
@@ -129,3 +130,5 @@ export default function LootReveal() {
     document.body
   );
 }
+
+export default aiguiller(LootRevealClassique, () => import('../../monde3d/tour/Butin3D'));

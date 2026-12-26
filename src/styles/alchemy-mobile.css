@@ -1,7 +1,7 @@
 /* Onglet Alchimie (mobile) — visuel « marmite & grimoire » (design Claude Design).
    Keyframes + polices + utilitaires. Le composant reste en styles inline pour
    coller au design ; ce fichier ne porte que l'animation et la typo. */
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;600;700;800&display=swap');
+/* polices : src/logic/polices.js (jamais en @import, une police refusée bloquerait la page) */
 
 .alc-scr::-webkit-scrollbar { display: none; }
 .alc-scr { scrollbar-width: none; }

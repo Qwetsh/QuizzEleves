@@ -3,19 +3,20 @@
 // ÉQUIPEMENT en bois sombre (3 slots + légendes VT323) et SAC en parchemin
 // crème (grille 4×3). Tout est CSS (section rgi- de retro-game.css) — l'ancien
 // décor peint (panel.png) est supprimé.
-// La mécanique de drag & drop est inchangée (rects des cases figés au grab).
+// Les règles (cases, gestes, mode en ligne) sont dans useInventaire, partagé avec le Monde 3D ;
+// ici restent le rendu et le drag & drop (rects des cases figés au grab).
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { createPortal, flushSync } from 'react-dom';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import TeamAvatar from '../TeamAvatar';
 import { locName, locDesc } from '../../i18n/content';
 import { ITEMS, RARITIES, SLOTS } from '../../data/items';
-import { isValidMove, normalizeBag, cellKey, cellN, cellEnchants } from '../../store/itemHandlers';
 import { soundClick } from '../../logic/sounds';
 import { itemImg } from '../../logic/itemAssets';
 import ItemActionCard from './ItemActionCard';
+import { useInventaire } from './useInventaire';
+import { aiguiller } from './aiguiller';
 import '../../styles/inventory.css';
 
 // Silhouettes gravées des slots d'équipement vides (viewBox 0 0 64 64)
@@ -24,8 +25,6 @@ const SLOT_GLYPHS = {
   body: '<rect x="11" y="4" width="6" height="56" rx="3"/><path d="M17 8 C29 4 41 12 55 8 L55 26 C41 30 29 22 17 26 Z"/>',
   feet: '<path fill-rule="evenodd" d="M32 6 C16 6 8 20 8 34 C8 44 12 52 18 58 L26 51 C21 46 17 40 17 34 C17 24 23 14 32 14 C41 14 47 24 47 34 C47 40 43 46 38 51 L46 58 C52 52 56 44 56 34 C56 20 48 6 32 6 Z"/>',
 };
-
-const EQUIP_SLOT_KEYS = ['head', 'body', 'feet'];
 
 /* ---------- Case (équipement ou sac), habillage rétro ---------- */
 function Slot({ k, variant, glyph, itemKey, count = 1, enchanted = 0, refCb, onGrab, state, popStamp, away }) {
@@ -78,33 +77,18 @@ const FOCUSABLE =
 // ouvert localement ; les gestes partent en intents d'équipe (dock.dispatch) —
 // le drag & drop reste POSITIONNEL (le miroir est fidèle au sac de l'hôte,
 // contrairement au sac compacté du téléphone). Sans `dock` : TBI historique.
-export default function InventoryModal({ dock = null }) {
+function InventaireClassique({ dock = null }) {
   const T = useT();
-  const showInventoryState = useGameStore((s) => s.showInventory);
-  const closeInventory = useGameStore((s) => s.closeInventory);
-  const moveInventoryItemStore = useGameStore((s) => s.moveInventoryItem);
-  const useConsumable = useGameStore((s) => s.useConsumable);
-  const sellBagItem = useGameStore((s) => s.sellBagItem);
-  const sellEquipment = useGameStore((s) => s.sellEquipment);
-  const teams = useGameStore((s) => s.teams);
-  const currentTeam = useGameStore((s) => s.currentTeam);
-  // En dock, « utiliser » un consommable n'a de sens que pendant MON tour
-  // (intent turnUseConsumable, gardé côté hôte).
-  const myTurnDock = !!dock && dock.teamIdx === currentTeam;
-
-  const showInventory = dock ? dock.open : showInventoryState;
-  const teamIdx = dock ? dock.teamIdx : currentTeam;
-  const onClose = dock ? dock.onClose : closeInventory;
-  const moveInventoryItem = dock
-    ? (from, to) => dock.dispatch('moveItem', { from, to })
-    : moveInventoryItemStore;
+  const {
+    ouvert, fermer, team, portes, sac, lireCase, peutDeplacer, deplacer,
+    fiche, ouvrirFiche, fermerFiche, utiliserFiche, vendreFiche,
+  } = useInventaire(dock);
 
   const [drag, setDrag] = useState(null);
   const dragRef = useRef(null);
   dragRef.current = drag;
   const [hoverKey, setHoverKey] = useState(null);
   const [pops, setPops] = useState({});
-  const [popover, setPopover] = useState(null);
   const slotEls = useRef({});
   // Rects des cases figés au début du drag : les cases ne bougent pas pendant
   // un glisser, inutile de forcer un layout (getBoundingClientRect x15) à
@@ -113,13 +97,13 @@ export default function InventoryModal({ dock = null }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
-    if (!showInventory) { setDrag(null); setHoverKey(null); setPopover(null); }
-  }, [showInventory]);
+    if (!ouvert) { setDrag(null); setHoverKey(null); }
+  }, [ouvert]);
 
   // Focus initial dans le panneau + restauration à la fermeture (parité a11y
   // avec TemplePanel, qui sert la Boutique).
   useEffect(() => {
-    if (!showInventory) return;
+    if (!ouvert) return;
     const prev = document.activeElement;
     const raf = requestAnimationFrame(() => {
       dialogRef.current?.querySelector(FOCUSABLE)?.focus();
@@ -128,11 +112,11 @@ export default function InventoryModal({ dock = null }) {
       cancelAnimationFrame(raf);
       if (typeof prev?.focus === 'function') prev.focus();
     };
-  }, [showInventory]);
+  }, [ouvert]);
 
   // Échap ferme ; Tab reste piégé dans le panneau.
   const onKeyDown = useCallback((e) => {
-    if (e.key === 'Escape') { onClose(); return; }
+    if (e.key === 'Escape') { fermer(); return; }
     if (e.key !== 'Tab') return;
     const focusable = Array.from(dialogRef.current?.querySelectorAll(FOCUSABLE) || []);
     if (!focusable.length) { e.preventDefault(); return; }
@@ -140,15 +124,7 @@ export default function InventoryModal({ dock = null }) {
     const last = focusable[focusable.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }, [onClose]);
-
-  const team = showInventory ? teams[teamIdx] : null;
-  const equipment = team?.equipment || { head: null, body: null, feet: null };
-  const bag = normalizeBag(team?.bag);
-
-  // Valeur BRUTE d'une case (peut être une instance enchantée { key, enchants }).
-  const cellRaw = (key) =>
-    key.startsWith('equip:') ? equipment[key.slice(6)] : bag[+key.slice(4)];
+  }, [fermer]);
 
   const hitTest = (x, y) => {
     for (const [k, b] of Object.entries(slotRects.current)) {
@@ -157,21 +133,14 @@ export default function InventoryModal({ dock = null }) {
     return null;
   };
 
-  const liveTeam = () => {
-    const st = useGameStore.getState();
-    return st.teams[dock ? dock.teamIdx : st.currentTeam];
-  };
-
   const onGrab = (e, key) => {
     if (dragRef.current) return;
     e.preventDefault();
     e.stopPropagation();
-    const raw = cellRaw(key);
-    const itemKey = cellKey(raw); // normalise les instances enchantées → clé string
-    const item = ITEMS[itemKey];
+    const item = lireCase(key)?.item;
     const el = slotEls.current[key];
     if (!item || !el) return;
-    setPopover(null);
+    fermerFiche();
     // Fige les rects de toutes les cases pour la durée du drag
     slotRects.current = {};
     for (const [k, sEl] of Object.entries(slotEls.current)) {
@@ -185,7 +154,7 @@ export default function InventoryModal({ dock = null }) {
       if (!started && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) < 5) return;
       started = true;
       const hk = hitTest(ev.clientX, ev.clientY);
-      setHoverKey(hk && isValidMove(liveTeam(), key, hk) ? hk : null);
+      setHoverKey(hk && peutDeplacer(key, hk) ? hk : null);
       setDrag({ key, item, x: ev.clientX, y: ev.clientY, w: r.width, h: r.height, flyback: null });
     };
     const up = (ev) => {
@@ -196,12 +165,11 @@ export default function InventoryModal({ dock = null }) {
       if (!started) {
         // Clic simple : popover d'actions au-dessus de la case
         setDrag(null);
-        setPopover({ cellKey: key, itemKey, enchants: cellEnchants(raw), x: r.left + r.width / 2, y: r.top });
+        ouvrirFiche(key, { x: r.left + r.width / 2, y: r.top });
         return;
       }
       const hk = hitTest(ev.clientX, ev.clientY);
-      if (hk && isValidMove(liveTeam(), key, hk)) {
-        moveInventoryItem(key, hk);
+      if (hk && deplacer(key, hk)) {
         const stamp = Date.now();
         setPops((p) => ({ ...p, [hk]: stamp, [key]: stamp + 1 }));
         setDrag(null);
@@ -219,35 +187,13 @@ export default function InventoryModal({ dock = null }) {
   const slotState = (k) => {
     if (!drag || drag.flyback) return null;
     if (hoverKey === k) return 'over';
-    if (isValidMove(team, drag.key, k)) return 'valid';
+    if (peutDeplacer(drag.key, k)) return 'valid';
     return null;
-  };
-
-  const onUse = (pop) => {
-    // Fermer la carte d'info AVANT d'ouvrir l'éventuel sélecteur de cible :
-    // useConsumable peut ouvrir showTargetPicker de façon synchrone (moteur
-    // d'effets), et la modale de ciblage (abonnée au store via
-    // useSyncExternalStore) se rendrait sinon avant que ce setState local ne
-    // soit appliqué — d'où une superposition visible. flushSync garantit
-    // l'ordre : carte fermée, puis picker.
-    flushSync(() => setPopover(null));
-    if (dock) dock.dispatch('turnUseConsumable', { key: pop.itemKey });
-    else useConsumable(+pop.cellKey.slice(4));
-  };
-  const onSell = (pop) => {
-    setPopover(null);
-    if (dock) {
-      if (pop.cellKey.startsWith('bag:')) dock.dispatch('sellBag', { key: pop.itemKey });
-      else dock.dispatch('sellEquip', { slot: pop.cellKey.slice(6) });
-      return;
-    }
-    if (pop.cellKey.startsWith('bag:')) sellBagItem(+pop.cellKey.slice(4));
-    else sellEquipment(pop.cellKey.slice(6));
   };
 
   return (
     <AnimatePresence>
-      {showInventory && team && (
+      {ouvert && team && (
         <motion.div
           className="inv-overlay"
           initial={{ opacity: 0 }}
@@ -258,8 +204,8 @@ export default function InventoryModal({ dock = null }) {
           aria-label={T('modal.inv.title')}
           onKeyDown={onKeyDown}
           onPointerDown={(e) => {
-            if (e.target === e.currentTarget) onClose();
-            else setPopover(null);
+            if (e.target === e.currentTarget) fermer();
+            else fermerFiche();
           }}
         >
           <motion.div
@@ -284,7 +230,7 @@ export default function InventoryModal({ dock = null }) {
                 </div>
                 <button
                   className="rgi-close"
-                  onClick={() => { soundClick(); onClose(); }}
+                  onClick={() => { soundClick(); fermer(); }}
                   aria-label={T('common.close')}
                 >
                   ✕
@@ -295,17 +241,15 @@ export default function InventoryModal({ dock = null }) {
                 {/* Colonne ÉQUIPEMENT (bois sombre) */}
                 <div className="rgi-equip">
                   <div className="rgi-equip__title">{T('modal.inv.equipTitle')}</div>
-                  {EQUIP_SLOT_KEYS.map((sk) => {
-                    const k = 'equip:' + sk;
-                    const equipped = ITEMS[cellKey(equipment[sk])];
+                  {portes.map(({ k, slot: sk, itemKey, item: equipped, enchants }) => {
                     return (
                       <div key={sk} className="rgi-eqcell">
                         <Slot
                           k={k}
                           variant="equip"
                           glyph={SLOT_GLYPHS[sk]}
-                          itemKey={cellKey(equipment[sk])}
-                          enchanted={cellEnchants(equipment[sk]).length}
+                          itemKey={itemKey}
+                          enchanted={enchants.length}
                           refCb={(el) => { slotEls.current[k] = el; }}
                           onGrab={onGrab}
                           state={slotState(k)}
@@ -323,19 +267,18 @@ export default function InventoryModal({ dock = null }) {
                 <div className="rgi-bag">
                   <div className="rgi-bag__title">
                     <span>👝</span>
-                    <span>{T('modal.inv.bagTitle', { n: bag.length })}</span>
+                    <span>{T('modal.inv.bagTitle', { n: sac.length })}</span>
                   </div>
                   <div className="rgi-bag__grid">
-                    {bag.map((cell, i) => {
-                      const k = 'bag:' + i;
+                    {sac.map(({ i, k, itemKey, n, enchants }) => {
                       return (
                         <Slot
                           key={i}
                           k={k}
                           variant="bag"
-                          itemKey={cellKey(cell)}
-                          count={cellN(cell)}
-                          enchanted={cellEnchants(cell).length}
+                          itemKey={itemKey}
+                          count={n}
+                          enchanted={enchants.length}
                           refCb={(el) => { slotEls.current[k] = el; }}
                           onGrab={onGrab}
                           state={slotState(k)}
@@ -369,13 +312,15 @@ export default function InventoryModal({ dock = null }) {
           )}
 
           {/* Popover d'actions */}
-          {popover && (
-            <ItemActionCard pop={popover} team={team}
-              onUse={!dock || myTurnDock ? onUse : null}
-              onSell={onSell} onClose={() => setPopover(null)} />
+          {fiche && (
+            <ItemActionCard pop={fiche} team={team}
+              onUse={utiliserFiche}
+              onSell={vendreFiche} onClose={fermerFiche} />
           )}
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
+
+export default aiguiller(InventaireClassique, () => import('../../monde3d/menus/Inventaire3D'));

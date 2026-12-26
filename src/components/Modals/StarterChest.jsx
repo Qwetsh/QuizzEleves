@@ -2,17 +2,16 @@
 // chaque équipe ouvre un coffre spatial : il gigote, on le touche → charge lumineuse
 // → éclat → coffre OUVERT + butin (20 pièces + consommable(s) au choix). Piloté par
 // le store (showStarterChest + lastStarterReward) ; le butin est accordé à la fermeture.
-import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import { useGameStore } from '../../store/gameStore';
-import { canDriveTurn } from '../../logic/onlineSelf';
 import { useT } from '../../i18n';
 import { locName, locDesc } from '../../i18n/content';
 import { ITEMS, RARITIES } from '../../data/items';
 import { itemImg } from '../../logic/itemAssets';
 import { itemEffectLines } from '../../logic/effectText';
-import { soundClick, soundMoney, soundEvent } from '../../logic/sounds';
+import { useCoffre } from './useCoffre';
+import { aiguiller } from './aiguiller';
 import chestClosed from '../../assets/space/chest-closed.png';
 import chestOpen from '../../assets/space/chest-open.png';
 import '../../styles/starter-chest.css';
@@ -50,46 +49,10 @@ function SciCard({ itemKey, index, onPick, selected }) {
 
 function ChestInner({ team }) {
   const T = useT();
-  const reward = useGameStore((s) => s.lastStarterReward);
-  const close = useGameStore((s) => s.closeStarterChest);
-  const [phase, setPhase] = useState('idle'); // idle | charging | open
-  const [picked, setPicked] = useState([]);
-
-  const choices = (reward?.choices || []).filter((k) => ITEMS[k]);
-  const gold = reward?.gold ?? 20;
-  const keep = Math.max(1, Math.min(reward?.keep ?? 1, choices.length || 1));
-  const target = Math.min(keep, choices.length);
-  const single = target <= 1;
-  const opened = phase === 'open';
+  const { phase, picked, choices, gold, target, single, opened, openChest, done, onPick, validate, online, drive } = useCoffre();
 
   const cols = Math.min(choices.length || 1, 4);
   const modalWidth = choices.length > 2 ? Math.min(600, 120 + cols * 130) : 380;
-
-  const openChest = () => {
-    if (phase !== 'idle') return;
-    soundEvent();
-    setPhase('charging');
-    setTimeout(() => { soundMoney(); setPhase('open'); }, 1050);
-  };
-  const done = () => { soundClick(); close(null); };
-  const onPick = (key) => {
-    soundClick();
-    if (single) { close(key); return; }
-    setPicked((cur) => {
-      if (cur.includes(key)) return cur.filter((k) => k !== key);
-      if (cur.length >= target) return cur;
-      return [...cur, key];
-    });
-  };
-  const validate = () => { soundClick(); close(picked); };
-
-  // En LIGNE, le coffre se clique DIRECTEMENT — mais uniquement sur l'écran du
-  // joueur dont c'est le tour (portail hors plateau : le gating de GameLayout
-  // ne s'applique pas ici). Sur le miroir, ses clics partent en intents
-  // (closeStarterChest → turnStarterChest via onlineMirror) ; les autres
-  // écrans regardent le spectacle.
-  const online = useGameStore((s) => s.connectionMode === 'online' || !!s._mirror);
-  const drive = useGameStore(canDriveTurn);
 
   return (
     <motion.div className="sc-overlay" style={!drive ? { pointerEvents: 'none' } : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -195,7 +158,7 @@ function ChestInner({ team }) {
   );
 }
 
-export default function StarterChest() {
+function StarterChestClassique() {
   const show = useGameStore((s) => s.showStarterChest);
   const currentTeam = useGameStore((s) => s.currentTeam);
   const teams = useGameStore((s) => s.teams);
@@ -207,3 +170,5 @@ export default function StarterChest() {
     document.body,
   );
 }
+
+export default aiguiller(StarterChestClassique, () => import('../../monde3d/tour/Coffre3D'));

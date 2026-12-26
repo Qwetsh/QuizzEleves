@@ -2,6 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Bilan d'investissement affiché APRÈS une bonne réponse (post-loot, avant la main
 // suivante) : mise, taux, remboursement et bénéfice, ambiance « bourse spatiale ».
@@ -12,7 +13,7 @@ const SPACE_PANEL = {
   color: '#eafff8',
 };
 
-export default function InvestResultModal() {
+function InvestResultModalClassique() {
   const T = useT();
   const res = useGameStore((s) => s.investResult);
   const teams = useGameStore((s) => s.teams);
@@ -71,3 +72,5 @@ function Row({ label, value, color = '#eafff8', bold }) {
     </div>
   );
 }
+
+export default aiguiller(InvestResultModalClassique, () => import('../../monde3d/tour/Bilan3D'));

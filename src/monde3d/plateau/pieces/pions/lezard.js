@@ -1,0 +1,55 @@
+/* LÉZARD : homme-lézard costaud, crête courte, mâchoire large à deux petits crocs, tunique orange à sangles croisées, épaulières et plastron de cuir, pantalon bouffant rouille, bottes sombres. */
+import { THREE, corne, galet, melange, lisse, pli, etoile } from './communs.js';
+import { tete, poser, regard, bouche, narines, ecailles, lame, coussin, sangle, anneau, epauliere, brasReptile, membre } from './_reptiles.js';
+/* Buste large : [hauteur, rayon] ; aplati en profondeur */
+const P = [[.33, .15], [.36, .156], [.42, .152], [.48, .154], [.54, .158], [.585, .146], [.625, .112], [.66, .066], [.67, .001]], SZ = .84;
+const R = y => { let i = 0; while (i < P.length - 2 && P[i + 1][0] < y) i++; const [a, r] = P[i], [b, q] = P[i + 1], u = Math.min(1, Math.max(0, (y - a) / (b - a))); return r + (q - r) * (.7 * u + .3 * lisse(0, 1, u)); };
+export default {
+  graine: 63, col: .676, cou: .106, haut: 1.13, os: { oreilleG: ['tete', .17, .85, -.03], oreilleD: ['tete', -.17, .85, -.03], pocheG: ['bassin', .066, .36, 0], pocheD: ['bassin', -.066, .36, 0] },
+  anime(os) { for (const L of ['G', 'D']) os['poche' + L].rotation.x = Math.min(0, os['jambe' + L].rotation.x) * .72; }, // la cuisse qui monte soulève la sacoche
+  construire(A, couleur) {
+    const { k, sur } = A, vert = '#4f8f3e', clair = '#8fc25c', sombre = '#2c5f33', orange = '#f07a1c', orange2 = '#c9540f', rouille = '#a8431a', or = '#ffc040', cuir = '#6d5a48', cuir2 = '#8a7258', brun = '#6a3d22', brun2 = '#8f5a32', ardoise = '#3c4048', botte = '#2f323a', argent = '#c9ccd2', y = .855;
+    const Z = (a, h, e = .006) => { const r = R(h) + e; return [Math.sin(a) * r, h, Math.cos(a) * r * SZ]; };
+    const arc = (a, h, b, H, e, n = 10) => Array.from({ length: n + 1 }, (_, i) => Z(a + (b - a) * i / n, h + (H - h) * i / n, e));
+    /* jambes : pantalon bouffant serré dans les bottes */
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) { const x = s * .088;
+      sur((_x, h) => h > .24 ? ['bassin', 'jambe' + L, lisse(.4, .24, h)] : ['jambe' + L, 'pied' + L, lisse(.235, .155, h)], () => { membre(k, rouille, [[s * .066, .39, 0], [s * .084, .32, .002], [x * 1.03, .25, .003], [x * 1.05, .195, .006], [x * 1.05, .165, 0]], [.086, .097, .099, .088, .062], 14, 18); for (const [a, r] of [[.5, .006], [2.2, .006], [-1.1, .006]]) corne(k, 'lisse', melange(rouille, '#3a1408', .35), [.3, .255, .215, .185].map((h, i) => [x * 1.02 + Math.sin(a + i * .08) * [.097, .1, .094, .076][i], h, .008 + Math.cos(a + i * .08) * [.097, .1, .094, .076][i]]), r * .3, r, 8, 5); });
+      sur('pied' + L, () => { const X = x * 1.06; k.tour('lisse', botte, [[.06, .035], [.073, .06], [.069, .1], [.074, .14]], 20, X, 0, -.004); k.tour('lisse', ardoise, [[.074, .122], [.086, .126], [.09, .15], [.087, .176], [.072, .18]], 22, X, 0, -.004); k.boite('metal', '#c9a25a', .034, .03, .012, X, .136, .083); k.boite('lisse', botte, .018, .015, .014, X, .1435, .084);
+        galet(k, 'lisse', botte, d => { d.set(d.x * .072 * (1 + .12 * d.z), d.y > 0 ? d.y * (.075 - .018 * d.z) : d.y * .035, d.z * .104); }, X, .044, .03, 5); galet(k, 'lisse', '#17181d', d => { d.set(d.x * .078 * (1 + .12 * d.z), Math.max(-.5, Math.min(.5, d.y)) * .04, d.z * .112); }, X, .02, .03, 4); for (const [h, z] of [[.106, .077], [.095, .098]]) corne(k, 'lisse', '#c2b48c', [[X - .033, h - .01, z], [X, h + .001, z], [X + .033, h - .01, z]], .0055, .0055, 8, 5); }); }
+    /* bras nus écailleux */
+    brasReptile(A, { manche: vert, main: vert, griffes: '#efe6cc', R: [.07, .074, .06, .068, .05], taille: 1.14, ecarte: .022, tourne: .5, doigts: .85,
+      dessus: (s, x) => { for (const [h, a, r] of [[.52, .75, .0125], [.518, 1.35, .011], [.5, .4, .01], [.497, 1.05, .0135], [.493, 1.7, .011], [.474, .75, .0125], [.47, 1.4, .012], [.45, .5, .011], [.446, 1.08, .0135], [.44, 1.75, .011]]) { const u = lisse(.52, .43, h), q = .0605 + .007 * u; k.boule('lisse', clair, r, x(.182 + .024 * u) + s * Math.sin(a) * q, h, -.004 + .024 * u + Math.cos(a) * q, { n: 8, sz: .4, ry: a * s }); } } });
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) sur('main' + L, () => { k.pousse(s * .235, .383, .046, 0, 1, -.3, s * .1); k.tour('lisse', brun, [[.048, -.004], [.063, 0], [.066, .02], [.063, .044], [.052, .048]], 22); for (const h of [.006, .038]) anneau(k, 'lisse', brun2, .0645, .0045, 0, h, 0); k.pousse(s * .062, .021, .014, s * 1.3); coussin(k, 'metal', argent, .05, .044, .018); coussin(k, 'cristal', s > 0 ? '#138f86' : '#138f86', .033, .028, .012, 0, 0, .005, {}, 6, 3); k.tire(); k.tire(); });
+    /* tunique, plastron de cuir ouvert, sangles croisées */
+    sur('torse', () => {
+      k.tour('lisse', orange, P.slice().map(([h, r]) => [r, h]), 32, 0, 0, 0, { sz: SZ });
+      for (const s of [-1, 1]) { const g = new THREE.LatheGeometry([.375, .39, .44, .49, .54, .585, .62, .645].map((h, i) => new THREE.Vector2(R(h) + (i ? .011 : .004), h)), 18, .5, Math.PI - .5); k.add('tissu', g, cuir, { sx: s, sz: SZ }); corne(k, 'lisse', cuir2, [.38, .43, .49, .55, .6, .635].map(h => Z(s * .5, h, .009)), .0075, .0075, 14, 6);
+        coussin(k, 'lisse', cuir2, .066, .056, .02, ...Z(s * .9, .43, .016), { ry: s * .9 }); coussin(k, 'lisse', melange(cuir2, '#ffffff', .18), .07, .02, .024, ...Z(s * .9, .452, .017), { ry: s * .9 }); }
+      sangle(k, ardoise, arc(-1.05, .628, .6, .374, .026), .034, .013); sangle(k, '#b0905f', arc(-.62, .376, .1, .484, .025), .032, .012);
+      k.pousse(...Z(-.02, .486, .034), 0, 1, 0, -.65); k.tore('metal', argent, .024, .006, 0, 0, 0, { n: 20 }); k.boule('lisse', brun, .02, 0, 0, -.004, { n: 14, sz: .4 }); k.tire();
+      k.pousse(...Z(.62, .55, .024), .62); k.boule('metal', or, .024, 0, 0, 0, { n: 18, sz: .35 }); k.plaque('lisse', couleur, etoile(.017, .0075), .006, 0, 0, .01); k.tire();
+      /* sac à dos haut, couverture roulée */
+      coussin(k, 'lisse', brun, .25, .25, .12, 0, .5, -.178, {}, 4, 4); coussin(k, 'lisse', brun2, .26, .1, .135, 0, .59, -.18, {}, 4, 4); coussin(k, 'lisse', brun2, .14, .1, .045, 0, .45, -.243); coussin(k, 'lisse', melange(brun2, '#ffffff', .15), .146, .036, .052, 0, .488, -.243); for (const s of [-1, 1]) { coussin(k, 'lisse', brun2, .055, .12, .09, s * .142, .45, -.175); k.boite('lisse', '#40251a', .02, .13, .01, s * .07, .5, -.247); k.boite('metal', or, .028, .024, .01, s * .07, .535, -.252); } k.boule('metal', or, .008, 0, .478, -.27, { n: 9, sz: .6 }); });
+    /* ceinture à grosse boucle, sacoches, pan de tunique bordé de jaune */
+    sur('bassin', () => { k.tour('lisse', brun, [[.148, .335], [.166, .339], [.168, .358], [.166, .377], [.15, .381]], 32, 0, 0, 0, { sz: SZ }); k.pousse(0, .358, .166 * SZ); coussin(k, 'metal', argent, .078, .058, .016, 0, 0, 0, {}, 7, 4); coussin(k, 'lisse', '#33201a', .05, .033, .014, 0, 0, .004, {}, 7, 3); k.boite('metal', argent, .008, .04, .009, .005, -.02, .01); k.tire();
+      galet(k, 'lisse', orange2, d => { d.set(d.x * .16, d.y * .07, d.z * .135); }, 0, .345, 0, 4); });
+    for (const [a, c, o] of [[.74, cuir2, 'pocheG'], [-.74, brun2, 'pocheD'], [2.2, brun2, 'bassin']]) sur(o, () => { k.pousse(Math.sin(a) * .182, .318, Math.cos(a) * .182 * SZ, a); coussin(k, 'lisse', c, .078, .088, .05); coussin(k, 'lisse', melange(c, '#ffffff', .16), .084, .036, .056, 0, .028, .001); k.boule('metal', or, .0075, 0, .016, .03, { n: 9, sz: .6 }); k.tire(); });
+    const pan = (l, h0, h1, e, c, z) => { const g = new THREE.PlaneGeometry(l, h1 - h0, 10, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), h = p.getY(i) + (h0 + h1) / 2; p.setXYZ(i, X * (1 + .25 * lisse(h1, h0, h)), h, z + .022 * lisse(.35, .2, h) - X * X * 2.2 + e); } g.computeVertexNormals(); k.add('tissu', g, c); };
+    sur('bassin', () => { pan(.128, .192, .35, 0, or, .128); pan(.104, .206, .35, .0035, orange, .128); });
+    /* épaulières de cuir clouté */
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) sur('bras' + L, () => { k.pousse(s * .158, .574, -.003, 0, s > 0 ? 1.04 : .96, 0, -s * .66); epauliere(k, 'lisse', [cuir, cuir2], '#4a3a30', .098, .09); for (let i = 0; i < 7; i++) { const a = s * (i / 6 * 2.6 + .1); k.boule('metal', or, .0075, Math.sin(a) * .0835, .046, Math.cos(a) * .0835, { n: 8 }); } k.tire(); });
+    /* --- tête --- mâchoire plus large que le crâne */
+    const M = a => y - .088 + .036 * lisse(.45, 1.15, Math.abs(a)) - .008 * lisse(0, .5, Math.abs(a));
+    sur('tete', () => {
+      const T = tete(k, vert, { centre: [0, y - .01, .015], n: 17, formes: [[0, y + .02, -.012, .166, .15, .16], [0, y - .066, .062, .165, .076, .135, .07], [.052, y - .03, .165, .036, .03, .032, .035], [.12, y - .062, .05, .072, .062, .08, .05], [.07, y + .058, .118, .066, .03, .04, .035], [0, y - .108, .1, .1, .034, .085, .04]],
+        teinte: (() => { const H = melange(clair, clair, 0), S = melange(sombre, sombre, 0); return (x, h, z, o) => { const a = Math.atan2(Math.abs(x), z - .015); o.lerp(S, .6 * lisse(.03, -.13, z) + .3 * lisse(y + .08, y + .16, h)); o.lerp(H, .6 * lisse(M(a) + .004, M(a) - .012, h) * lisse(2, 1.2, a) + .4 * lisse(.12, .2, z)); }; })() });
+      bouche(k, T, { c: '#1f3a1c', y: M, A: 1.15, r: .0056 }); narines(k, T, { x: .046, y: y - .024, r: .012, c: '#1c3a1e', rz: .8 });
+      for (const s of [-1, 1]) { poser(k, T.flanc(s * .82, M(.82) - .006), () => galet(k, 'lisse', '#fff4dc', d => { const u = .5 + .5 * d.y; d.set(d.x * .0135 * (1 - .7 * u * u), u * .042 - .008, d.z * .012 * (1 - .6 * u)); }, 0, 0, .004, 4), { devant: .1 }); }
+      regard(k, T, { x: .08, y: y + .022, r: .04, sx: .96, iris: '#f2a413', pupille: '#1a1008', pup: .5, c: vert, bord: sombre, haut: .56, arc: .14, penche: .13, devant: .4 });
+      for (const s of [-1, 1]) { const Q = [[.026, y + .066], [.066, y + .078], [.112, y + .076], [.137, y + .05]].map(([X, h]) => { const q = T.face(s * X, h); return q.p.map((v, i) => v + q.n.getComponent(i) * .003); }); corne(k, 'lisse', melange(vert, clair, .55), Q, .019, .013, 12, 10, { bouts: true }); }
+      for (const [a, l, w] of [[.52, .055, .034], [.14, .085, .046], [-.26, .08, .044], [-.66, .066, .038], [-1.04, .054, .033], [-1.42, .042, .028]]) { const q = T.vers(0, Math.cos(a), Math.sin(a)); lame(k, clair, 0, q.p[1] - .01 * Math.cos(a), q.p[2] - .01 * Math.sin(a), { l, w, e: w * .55, courbe: .4, rx: a * .85, n: 4 }); }
+      for (const s of [-1, 1]) { ecailles(k, clair, [[1.18, .03, .012], [1.36, .05, .01], [1.3, .012, .009], [1.02, -.05, .011], [1.16, -.034, .009], [1.2, -.062, .008]].map(([a, h, r]) => [T.flanc(s * a, y + h), r])); ecailles(k, sombre, [[.35, .78, .013], [.5, .62, .011], [.55, .8, .01], [.42, .7, .008]].map(([dx, dy, r], i) => [T.vers(s * dx * 1.3, dy, -.1 - i * .12), r])); } });
+    /* oreilles rondes */
+    for (const [s, L] of [[1, 'G'], [-1, 'D']]) sur('oreille' + L, () => { k.pousse(s * .168, y - .002, -.03, s * 1.05, 1, 0, -s * .25); galet(k, 'lisse', vert, d => { d.set(d.x * .044, d.y * .05, d.z * .018); }, s * .012, 0, 0, 4); galet(k, 'lisse', sombre, d => { d.set(d.x * .027, d.y * .033, d.z * .01); }, s * .012, 0, .0125, 4); k.tire(); });
+  },
+};

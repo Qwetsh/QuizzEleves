@@ -5,16 +5,16 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence } from 'framer-motion';
-import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import { locName, locDesc, loc } from '../../i18n/content';
 import { POWERS, MAX_CHARGES } from '../../data/powers';
 import { maxPowerLevel, powerUpgradeCost, describePowerScale, specSlotForLevel } from '../../logic/powerEffects';
-import { extOn } from '../../extensions/registry';
 import { ITEMS, SLOTS, RARITIES } from '../../data/items';
 import { BAG_SIZE } from '../../store/itemHandlers';
 import { soundClick } from '../../logic/sounds';
 import { TemplePanel, CoinRune } from './TempleDecor';
+import { aiguiller } from './aiguiller';
+import { prixObjet, useBoutique } from './useBoutique';
 import { itemImg } from '../../logic/itemAssets';
 import { itemEffectLines } from '../../logic/effectText';
 import '../../styles/inventory.css';
@@ -94,7 +94,7 @@ function ItemCard({ item, itemKey, knownIngredients, bag, equipment, money, disc
   const slotTaken = !isConsumable && !!equipment[item.slot];
   const needsBagRoom = isConsumable || slotTaken;
   const bagFull = needsBagRoom && bag.filter(Boolean).length >= BAG_SIZE;
-  const price = discount < 1 ? Math.max(1, Math.round(item.price * discount)) : item.price;
+  const price = prixObjet(item, discount);
   const canBuy = money >= price && !bagFull;
   // Ingrédient d'alchimie : effet caché (???) tant que l'équipe ne l'a pas découvert.
   const fx = itemEffectLines(item, { key: itemKey, knownIngredients });
@@ -299,59 +299,28 @@ function UnlockStall({ unownedPowers, money, onBuyNew }) {
 // localement pour MON équipe (dock.teamIdx), et chaque achat part en intent
 // d'équipe (dock.dispatch) au lieu de muter l'équipe active du TBI.
 // Sans `dock` : comportement TBI historique (store showShop + équipe active).
-export default function ShopModal({ dock = null }) {
+function ShopClassique({ dock = null }) {
   const T = useT();
-  const showShopState = useGameStore((s) => s.showShop);
-  const closeShop = useGameStore((s) => s.closeShop);
-  const buyPowerCharge = useGameStore((s) => s.buyPowerCharge);
-  const upgradePowerLevel = useGameStore((s) => s.upgradePowerLevel);
-  const buyNewPower = useGameStore((s) => s.buyNewPower);
-  const buyItem = useGameStore((s) => s.buyItem);
-  const shopStock = useGameStore((s) => s.shopStock);
-  const teams = useGameStore((s) => s.teams);
-  const currentTeam = useGameStore((s) => s.currentTeam);
-  const masteryOn = useGameStore((s) => extOn(s.extensions, 'mastery'));
-
   const [tab, setTab] = useState('objets'); // 'objets' | 'pouvoirs'
-
-  const showShop = dock ? dock.open : showShopState;
-  const teamIdx = dock ? dock.teamIdx : currentTeam;
-  const onClose = dock ? dock.onClose : closeShop;
-  const doBuyItem = dock ? (key) => dock.dispatch('buyItem', { key }) : buyItem;
-  const doBuyCharge = dock ? (key) => dock.dispatch('buyPowerCharge', { key }) : buyPowerCharge;
-  const doUpgrade = dock ? (key) => dock.dispatch('upgradePower', { key }) : upgradePowerLevel;
-  const doBuyNew = dock ? (key) => dock.dispatch('buyPower', { key }) : buyNewPower;
-
-  const team = showShop ? teams[teamIdx] : null;
-
-  const ownedPowers = team
-    ? Object.entries(team.powers || {}).filter(([key]) => POWERS[key])
-    : [];
-
-  const unownedPowers = team
-    ? Object.entries(POWERS).filter(([key]) => !team.powers?.[key])
-    : [];
-
-  const marcheNoir = !dock && typeof showShop === 'object' && showShop?.marcheNoir;
-
-  // Vitrine normale : on sépare consommables et équipements.
-  const consoStock = (shopStock || []).filter((k) => ITEMS[k]?.slot === 'consumable');
-  const equipStock = (shopStock || []).filter((k) => ITEMS[k] && ITEMS[k].slot !== 'consumable');
+  const {
+    ouvert, team, marcheNoir, remise, stock, consoStock, equipStock, ownedPowers, unownedPowers, masteryOn,
+    fermer: onClose, acheter: doBuyItem, charger: doBuyCharge, ameliorer: doUpgrade, debloquer: doBuyNew,
+  } = useBoutique(dock);
 
   return (
     <AnimatePresence>
-      {showShop && team && (
+      {ouvert && (
         marcheNoir ? (
           <TemplePanel title={T('modal.shop.marcheNoir.title')} team={team} onClose={onClose} medallion={<span style={{ fontSize: 22 }}>🕯️</span>} className="shop shop--marche-noir">
             <div className="inv-wood">
               <div className="shop-scroll">
                 <ItemStall
                   team={team}
-                  items={showShop.stock}
+                  items={stock}
                   onBuyItem={doBuyItem}
-                  discount={showShop.discount ?? 1}
+                  discount={remise}
                   banner={T('modal.shop.marcheNoir.banner')}
-                  note={T('modal.shop.marcheNoir.note', { pct: Math.round((1 - (showShop.discount ?? 1)) * 100) })}
+                  note={T('modal.shop.marcheNoir.note', { pct: Math.round((1 - remise) * 100) })}
                 />
               </div>
             </div>
@@ -417,3 +386,5 @@ export default function ShopModal({ dock = null }) {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(ShopClassique, () => import('../../monde3d/menus/Boutique3D'));

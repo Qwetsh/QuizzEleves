@@ -12,6 +12,7 @@ import MagicGauge from './MagicGauge';
 import { useInfoTrigger } from './useInfoTrigger';
 import { useT } from '../../i18n';
 import HackCinematic from './HackCinematic';
+import { useTourPirate } from './useTourPirate';
 import '../../styles/team-strip-hud.css';
 
 // Descripteur de fiche pour un effet : délègue à une entité si l'effet la cible
@@ -365,8 +366,7 @@ export default function BottomBar() {
   // « Hacking » : la cinématique tourne en boucle sur la cellule du groupe piraté
   // dès le déclenchement (team.hackedTurns > 0). Quand c'est SON tour (résolution,
   // hackOverlay posé), on laisse un « beat » puis on passe le tour (tour perdu).
-  const hackOverlay = useGameStore((s) => s.hackOverlay);
-  const endHackedTurn = useGameStore((s) => s.endHackedTurn);
+  useTourPirate();
   const [openIdx, setOpenIdx] = useState(null);
 
   // Fermer le popover au clic en dehors d'une carte
@@ -376,13 +376,6 @@ export default function BottomBar() {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [openIdx]);
-
-  // Résolution du tour piraté : ~4,5 s de « tour perdu » puis on enchaîne.
-  useEffect(() => {
-    if (!hackOverlay) return undefined;
-    const id = setTimeout(() => endHackedTurn(), 4500);
-    return () => clearTimeout(id);
-  }, [hackOverlay, endHackedTurn]);
 
   return (
     <div className="team-strip">

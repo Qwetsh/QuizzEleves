@@ -733,7 +733,7 @@ const DEMOS = {
   pkmn: DemoPkmn,
 };
 
-function DemoScreen({ type }) {
+export function DemoScreen({ type }) {
   const T = useT();
   const Demo = DEMOS[type];
   return (

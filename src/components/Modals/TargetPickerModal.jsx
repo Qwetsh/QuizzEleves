@@ -7,9 +7,10 @@ import { POWERS } from '../../data/powers';
 import { hasActivePromise } from '../../logic/pacts';
 import ModalOverlay from './ModalOverlay';
 import TeamTargetButton from './TeamTargetButton';
+import { aiguiller } from './aiguiller';
 
 // Décrit l'entête du picker selon la source (pouvoir legacy ou moteur d'effets).
-function pickerInfo(stp, T) {
+export function pickerInfo(stp, T) {
   if (!stp) return null;
   if (stp.source === 'engine') {
     const a = stp.action || {};
@@ -29,7 +30,7 @@ function pickerInfo(stp, T) {
   return p ? { icon: p.icon, color: p.color, name: locName(p), desc: locDesc(p) } : null;
 }
 
-export default function TargetPickerModal() {
+function TargetPickerClassique() {
   const T = useT();
   const showTargetPicker = useGameStore((s) => s.showTargetPicker);
   const teams = useGameStore((s) => s.teams);
@@ -147,3 +148,5 @@ export default function TargetPickerModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(TargetPickerClassique, () => import('../../monde3d/tour/Cible3D'));

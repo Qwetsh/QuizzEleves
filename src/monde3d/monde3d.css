@@ -1,0 +1,26 @@
+/* MONDE 3D : ce qui est posé sur la scène (écriteaux, choix de voie, pièges, chargement). Le tableau de bord est dans hud/. */
+.m3d { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 40%, #3a2170, #170b30 70%); }
+.m3d-calque { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.m3d-calque > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.m3d-calque > button { pointer-events: auto; cursor: pointer; }
+.rg-tv-screen-inner[style*="none"] .m3d-calque > button { pointer-events: none; }
+.m3d-piege { width: 38px; height: 38px; font-size: 20px; line-height: 1; display: grid; place-items: center; border-radius: 50%; border: 3px solid #ff6a3a; background: rgba(43, 16, 20, .9); box-shadow: 0 3px 12px rgba(0, 0, 0, .5); }
+.m3d-cristal { font: 700 15px/1 var(--font-ui); color: #eef6ff; white-space: nowrap; padding: 9px 15px; border-radius: 999px; border: 2px solid var(--c); background: rgba(12, 18, 28, .92); }
+.m3d-cristal:hover { background: rgba(38, 52, 78, .95); }
+.m3d button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.m3d-pion { pointer-events: none; border-radius: 50%; }
+.m3d-pion.est-maudit::after { content: ''; position: absolute; left: 50%; top: 50%; height: 118%; aspect-ratio: 1; margin: 0; transform: translate(-50%, -50%); border: 3px dashed #ff5a3a; border-radius: 50%; animation: m3d-malus 9s linear infinite; }
+@keyframes m3d-malus { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.m3d-consigne { top: 12px; }
+.m3d-dessous { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .m3d-pion.est-maudit::after { animation: none; } .m3d-ile, .m3d-barre i { transition: none; } }
+.m3d-ile { position: absolute; font: 400 21px/1 var(--lilita); color: #fff0c4; white-space: nowrap; text-shadow: 0 2px 0 #1d0b03, 0 0 6px #1d0b03; padding: 26px 34px 15px 40px; background: linear-gradient(#ae5c23 0 0) center 24px/calc(100% - 36px) calc(100% - 38px) no-repeat; border: 1px solid transparent; border-image: var(--i-ecriteau) 58 72 48 72 fill/29px 36px 24px 36px stretch; transition: opacity .3s; }
+.m3d-ile::before { content: ''; position: absolute; left: 17px; top: calc(50% + 5px); width: 15px; height: 15px; margin-top: -7px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff 0 12%, #fff0 40%), var(--c); box-shadow: 0 0 0 2px #d99a34, 0 0 0 3px #3a1a06, 0 0 9px var(--c); }
+.habit .m3d-choix.bouton { position: absolute; white-space: nowrap; transition: filter .15s; }
+.m3d-attente { position: absolute; inset: 0; z-index: 6; display: grid; align-content: center; justify-items: center; gap: 14px; text-align: center; background: radial-gradient(ellipse at 50% 34%, #5a3196 0, #2c1560 34%, #120829 74%); }
+.m3d-navire { width: min(400px, 60vw, 46vh); aspect-ratio: 300/260; background: var(--i-navire) center/100% 100%; animation: m3d-vogue 5s ease-in-out infinite; }
+@keyframes m3d-vogue { 50% { transform: translateY(-12px) rotate(1.2deg); } }
+.m3d-attente strong { font: 400 34px/1.1 var(--lilita); color: #ffdc82; text-shadow: 0 4px 0 #1d0b03, 0 0 14px #1d0b03; }
+.m3d-barre { position: relative; width: min(420px, 84vw); height: 50px; background: var(--i-tube) center/100% 100%; padding: 0 46px; }
+.m3d-barre i { display: block; position: relative; top: 18px; height: 15px; border-radius: 8px; background: linear-gradient(#fff8, #fff0 45%), linear-gradient(90deg, #ff8a1c, #ffd35a); box-shadow: 0 0 14px #ffb23e; transition: width .3s; }
+@media (prefers-reduced-motion: reduce) { .m3d-navire { animation: none; } }

@@ -1,41 +1,37 @@
 import { AnimatePresence } from 'framer-motion';
-import { useGameStore } from '../../store/gameStore';
-import { useT } from '../../i18n';
-import { METIERS, metierName, metierTagline, metierDesc } from '../../logic/metier';
+import { useMetier } from './useMetier';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Choix du métier au 1er tour (extension « Métiers »), juste après le coffre de
 // bienvenue. NON refusable et DÉFINITIF : l'équipe choisit forgeron / alchimiste
 // / enchanteur et ne pratiquera plus que cet artisanat. Choix possible ici (TBI)
 // ou depuis le téléphone du propriétaire (la modale se ferme alors d'elle-même).
-export default function MetierPickerModal() {
-  const T = useT();
-  const lang = T.lang;
-  const show = useGameStore((s) => s.showMetierPicker);
-  const team = useGameStore((s) => s.teams[s.currentTeam]);
-  const chooseMetier = useGameStore((s) => s.chooseMetier);
+// La logique est dans useMetier, partagée avec l'affichage « Monde 3D ».
+function MetierClassique() {
+  const { ouvert, metiers, titre, consigne, verrou, choisir } = useMetier();
 
-  if (!show || !team) return null;
+  if (!ouvert) return null;
 
   return (
     <AnimatePresence>
-      {show && (
+      {ouvert && (
         <ModalOverlay className="max-w-2xl">
           <div style={{ padding: '24px 24px 6px', textAlign: 'center' }}>
             <div style={{ fontSize: 40, lineHeight: 1 }}>⚒️</div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 24, color: 'var(--ink-900)', marginTop: 8 }}>
-              {T('modal.metier.title', { emoji: team.emoji, name: team.name })}
+              {titre}
             </h2>
             <p style={{ fontSize: 14, color: 'var(--ink-600)', marginTop: 4 }}>
-              {T('modal.metier.choose')}
+              {consigne}
             </p>
           </div>
 
           <div style={{ padding: '12px 22px 24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-            {METIERS.map((m) => (
+            {metiers.map((m) => (
               <button
                 key={m.id}
-                onClick={() => chooseMetier(m.id)}
+                onClick={() => choisir(m.id)}
                 style={{
                   display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 6,
                   padding: '18px 14px', borderRadius: 18,
@@ -52,18 +48,20 @@ export default function MetierPickerModal() {
                 }}>
                   {m.icon}
                 </span>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, color: 'var(--ink-900)' }}>{metierName(m, lang)}</div>
-                <div style={{ fontSize: 12.5, fontWeight: 600, color: m.color }}>{metierTagline(m, lang)}</div>
-                <div style={{ fontSize: 12.5, color: 'var(--ink-600)', lineHeight: 1.35 }}>{metierDesc(m, lang)}</div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 19, color: 'var(--ink-900)' }}>{m.nom}</div>
+                <div style={{ fontSize: 12.5, fontWeight: 600, color: m.color }}>{m.accroche}</div>
+                <div style={{ fontSize: 12.5, color: 'var(--ink-600)', lineHeight: 1.35 }}>{m.desc}</div>
               </button>
             ))}
           </div>
 
           <p style={{ fontSize: 12, color: 'var(--ink-400)', textAlign: 'center', padding: '0 24px 18px' }}>
-            {T('modal.metier.locked')}
+            {verrou}
           </p>
         </ModalOverlay>
       )}
     </AnimatePresence>
   );
 }
+
+export default aiguiller(MetierClassique, () => import('../../monde3d/menus/Metiers3D'));

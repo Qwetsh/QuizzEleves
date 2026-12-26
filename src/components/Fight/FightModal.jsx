@@ -19,18 +19,22 @@ import { RewardCard } from './RewardChoices';
 import DuelRaceView from '../Online/DuelRaceView';
 import { onlineToken } from '../../logic/sessionConfig';
 import { useT } from '../../i18n';
+import { aiguiller } from '../Modals/aiguiller';
 
 // Le simulateur dev peut forcer le duel generique via fight.forceDefault.
 // `fight.round` est la graine du moteur « mix » (nature_g) : le mini-jeu tiré
 // change d'une manche à l'autre mais reste STABLE au sein d'une manche.
-function resolveMinigame(fight) {
+export function resolveMinigame(fight) {
   return fight.forceDefault ? getDefaultMinigame() : getMinigame(fight.subject, fight.round);
 }
 import { soundEvent } from '../../logic/sounds';
 
 const DICE_FACES = [null, '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
-export default function FightModal() {
+// En affichage 3D, le duel se tient dans une arène (monde3d/duel) ; les mini-jeux sont les mêmes.
+export default aiguiller(FightModalClassique, () => import('../../monde3d/duel/Duel3D'));
+
+export function FightModalClassique() {
   const showFight = useGameStore((s) => s.showFight);
   const teams = useGameStore((s) => s.teams);
   const connectionMode = useGameStore((s) => s.connectionMode);
@@ -72,63 +76,75 @@ export default function FightModal() {
         {showFight.phase === 'briefing' && (
           <FightBriefing fight={showFight} attacker={attacker} defender={defender} />
         )}
-        {/* Duel silhouette (« Qui est ce Pokémon ?! ») en mode « écran +
-            téléphones » : l'écran partagé n'affiche QUE le plateau TV, les
-            duellistes répondent au téléphone. En ligne, chacun joue sur son
-            navigateur → vue course classique (enrichie silhouette). */}
-        {showFight.phase === 'minigame' && showFight.race && showFight.wtp && connectionMode !== 'online' && (
-          <WtpDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {showFight.phase === 'minigame' && showFight.race && !(showFight.wtp && connectionMode !== 'online') && (
-          <HostDuelRace fight={showFight} teams={teams} />
-        )}
-        {/* Duel Curioscope piloté par le store (téléphones / en ligne) : photo
-            partagée + placement sur les écrans des duellistes. */}
-        {showFight.phase === 'minigame' && showFight.curio && (
-          <CurioDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Duel Memory piloté par le store (téléphones) : plateau TV en lecture
-            seule, les duellistes retournent les cartes sur leur appareil. */}
-        {showFight.phase === 'minigame' && showFight.memory && (
-          <MemoryDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Combat Pokémon piloté par le store (téléphones) : la TV n'affiche que
-            la scène — draft et choix se font sur les « Game Boy ». */}
-        {showFight.phase === 'minigame' && showFight.pkmn && (
-          <PkmnDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Duel d'échecs piloté par le store (téléphones / en ligne) : les deux
-            échiquiers sur l'écran partagé en lecture seule, chaque duelliste
-            joue sur son appareil. */}
-        {showFight.phase === 'minigame' && showFight.chess && (
-          <ChessDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Cyber-duel (hacking) piloté par le store (téléphones / en ligne) :
-            les deux terminaux sur l'écran partagé en lecture seule, chaque
-            duelliste complète l'exploit sur son appareil. */}
-        {showFight.phase === 'minigame' && showFight.hack && (
-          <HackDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Duel de sorciers (« Priori Incantatem ») piloté par le store
-            (téléphones / en ligne) : le rai partagé sur l'écran partagé, chaque
-            duelliste répond sur son appareil. */}
-        {showFight.phase === 'minigame' && showFight.wizard && (
-          <WizardDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {/* Duel « Chroniques de la Terre du Milieu » (lieu → événement) piloté par
-            le store (téléphones / en ligne) : la carte partagée sur l'écran
-            partagé, chaque duelliste répond sur son appareil. */}
-        {showFight.phase === 'minigame' && showFight.mapevent && (
-          <MapeventDuelStage fight={showFight} attacker={attacker} defender={defender} />
-        )}
-        {showFight.phase === 'minigame' && !showFight.race && !showFight.curio && !showFight.memory && !showFight.pkmn && !showFight.chess && !showFight.hack && !showFight.wizard && !showFight.mapevent && (
-          <MinigameStage fight={showFight} attacker={attacker} defender={defender} />
+        {showFight.phase === 'minigame' && (
+          <SceneDuel fight={showFight} attacker={attacker} defender={defender} teams={teams} connectionMode={connectionMode} />
         )}
         {(showFight.phase === 'reward' || showFight.phase === 'result') && (
           <RewardScreen fight={showFight} attacker={attacker} defender={defender} />
         )}
       </motion.div>
     </AnimatePresence>
+  );
+}
+
+// La scène du duel en cours, selon la surface et la matière. Partagée par les deux habillages :
+// `Stage` encadre le mini-jeu de l'écran partagé, `Course` montre la course à la question.
+export function SceneDuel({ fight, attacker, defender, teams, connectionMode, Stage = MinigameStage, Course = HostDuelRace }) {
+  return (
+    <>
+      {/* Duel silhouette (« Qui est ce Pokémon ?! ») en mode « écran +
+          téléphones » : l'écran partagé n'affiche QUE le plateau TV, les
+          duellistes répondent au téléphone. En ligne, chacun joue sur son
+          navigateur → vue course classique (enrichie silhouette). */}
+      {fight.race && fight.wtp && connectionMode !== 'online' && (
+        <WtpDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {fight.race && !(fight.wtp && connectionMode !== 'online') && (
+        <Course fight={fight} teams={teams} />
+      )}
+      {/* Duel Curioscope piloté par le store (téléphones / en ligne) : photo
+          partagée + placement sur les écrans des duellistes. */}
+      {fight.curio && (
+        <CurioDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Duel Memory piloté par le store (téléphones) : plateau TV en lecture
+          seule, les duellistes retournent les cartes sur leur appareil. */}
+      {fight.memory && (
+        <MemoryDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Combat Pokémon piloté par le store (téléphones) : la TV n'affiche que
+          la scène — draft et choix se font sur les « Game Boy ». */}
+      {fight.pkmn && (
+        <PkmnDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Duel d'échecs piloté par le store (téléphones / en ligne) : les deux
+          échiquiers sur l'écran partagé en lecture seule, chaque duelliste
+          joue sur son appareil. */}
+      {fight.chess && (
+        <ChessDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Cyber-duel (hacking) piloté par le store (téléphones / en ligne) :
+          les deux terminaux sur l'écran partagé en lecture seule, chaque
+          duelliste complète l'exploit sur son appareil. */}
+      {fight.hack && (
+        <HackDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Duel de sorciers (« Priori Incantatem ») piloté par le store
+          (téléphones / en ligne) : le rai partagé sur l'écran partagé, chaque
+          duelliste répond sur son appareil. */}
+      {fight.wizard && (
+        <WizardDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {/* Duel « Chroniques de la Terre du Milieu » (lieu → événement) piloté par
+          le store (téléphones / en ligne) : la carte partagée sur l'écran
+          partagé, chaque duelliste répond sur son appareil. */}
+      {fight.mapevent && (
+        <MapeventDuelStage fight={fight} attacker={attacker} defender={defender} />
+      )}
+      {!fight.race && !fight.curio && !fight.memory && !fight.pkmn && !fight.chess && !fight.hack && !fight.wizard && !fight.mapevent && (
+        <Stage fight={fight} attacker={attacker} defender={defender} />
+      )}
+    </>
   );
 }
 
@@ -260,11 +276,28 @@ function WinStars({ count }) {
   );
 }
 
-function MinigameStage({ fight, attacker, defender }) {
-  const T = useT();
+// Le mini-jeu seul, sans son bandeau : le même composant dans les deux habillages.
+export function MiniJeu({ fight, attacker, defender }) {
   const fightRoundWin = useGameStore((s) => s.fightRoundWin);
   const minigame = resolveMinigame(fight);
   const { Component, persistent, content } = minigame;
+  return (
+    <Component
+      key={persistent ? 'persistent' : `round-${fight.round}`}
+      attacker={attacker}
+      defender={defender}
+      subject={fight.subject}
+      round={fight.round}
+      onRoundWin={fightRoundWin}
+      content={content}
+      {...(minigame.props || {})}
+    />
+  );
+}
+
+function MinigameStage({ fight, attacker, defender }) {
+  const T = useT();
+  const minigame = resolveMinigame(fight);
 
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: 14, gap: 10, minHeight: 0 }}>
@@ -301,16 +334,7 @@ function MinigameStage({ fight, attacker, defender }) {
 
       {/* Mini-jeu (remonte a chaque manche sauf si persistant) */}
       <div style={{ flex: 1, minHeight: 0 }}>
-        <Component
-          key={persistent ? 'persistent' : `round-${fight.round}`}
-          attacker={attacker}
-          defender={defender}
-          subject={fight.subject}
-          round={fight.round}
-          onRoundWin={fightRoundWin}
-          content={content}
-          {...(minigame.props || {})}
-        />
+        <MiniJeu fight={fight} attacker={attacker} defender={defender} />
       </div>
     </div>
   );
@@ -470,7 +494,7 @@ function RewardScreen({ fight, attacker, defender }) {
 // porte son jeton local (l'hôte est un joueur comme les autres depuis le lobby
 // dédié) ou, héritage, une équipe sans jeton. Les équipes distantes répondent
 // depuis leur propre écran.
-function HostDuelRace({ fight, teams }) {
+export function HostDuelRace({ fight, teams, Vue = DuelRaceView }) {
   const fightBegin = useGameStore((s) => s.fightBegin);
   const submitFightAnswer = useGameStore((s) => s.submitFightAnswer);
   const fightChooseReward = useGameStore((s) => s.fightChooseReward);
@@ -508,7 +532,7 @@ function HostDuelRace({ fight, teams }) {
   if (mirror) {
     const noop = () => {};
     return (
-      <DuelRaceView
+      <Vue
         fight={norm} teams={teams} myTeamIdx={-1}
         onBegin={noop} onAnswer={noop} onReward={noop} onClose={noop}
       />
@@ -524,7 +548,7 @@ function HostDuelRace({ fight, teams }) {
   const myTeamIdx = localIdx == null ? -1 : localIdx;
 
   return (
-    <DuelRaceView
+    <Vue
       fight={norm} teams={teams} myTeamIdx={myTeamIdx}
       onBegin={fightBegin}
       onAnswer={(i) => submitFightAnswer(myTeamIdx, i)}

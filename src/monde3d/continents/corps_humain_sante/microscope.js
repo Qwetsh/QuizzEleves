@@ -1,0 +1,20 @@
+/* LE MICROSCOPE GÉANT et son bassin de cellules animales : membrane, cytoplasme, noyau (et son nucléole), petits organites ; l'une d'elles se divise. */
+import { Kit, C, vif, tore, barre, THREE, PI, sin, cos } from './communs.js';
+import { nappe, poser } from './sculpt.js';
+import { hasard } from '../../socle/index.js';
+export function microscope(k, x, y, z, ry = 0, s = 1) {
+  k.dans(x, y, z, ry, s, () => { vif(k, 'pierre', C.soub, [[1.2, -.6], [1.17, .1]], 40); vif(k, 'lisse', C.clair, [[1.17, .1], [1.24, .12], [1.24, .2], [0, .2]], 40); k.pousse(0, .2, 0);
+    const B = '#e9d3ab', N = '#2f7f88'; k.plaque('vernis', N, [[-.62, -.75], [.62, -.75], [.62, .1], [.4, .75], [-.4, .75], [-.62, .1]], .2, 0, .16, -.05, { rx: -PI / 2, bord: .03 }); // pied
+    k.plaque('vernis', B, [[-.85, .2], [-.38, .2], [-.36, .7], [-.52, 1.1], [-.5, 1.7], [-.25, 2.2], [.12, 2.5], [-.05, 2.78], [-.5, 2.5], [-.85, 1.95], [-.95, 1.2]], .34, 0, 0, 0, { ry: -PI / 2, bord: .04 }); // potence : de profil, derrière la platine
+    k.boite('vernis', C.corail, 1.05, .1, .95, 0, 1.02, .16); k.boite('lisse', '#1d3a42', .3, .012, .3, 0, 1.12, .22); k.boite('verre', '#dff8f6', .72, .035, .24, 0, 1.13, .22); k.cyl('vernis', '#e58fa0', .08, .08, .02, 14, 0, 1.165, .22); for (const q of [-1, 1]) k.boite('metal', '#cfc8ba', .06, .03, .34, q * .3, 1.16, .1); k.cyl('metal', '#8d8a90', .16, .2, .22, 16, 0, .78, .22); k.eclat = 1.6; k.cyl('lumineux', '#ffe9b0', .15, .15, .02, 16, 0, .4, .22); k.eclat = 2.5; k.cyl('metal', '#8d8a90', .2, .26, .2, 18, 0, .2, .22);
+    k.cyl('metal', C.or, .3, .26, .1, 20, 0, 1.88, .22); [[0, .1, .34], [2.1, .085, .26], [4.2, .085, .2]].forEach(([a, r, l]) => k.dans(sin(a) * .13, 1.9, .22 + cos(a) * .13 - .04, a, 1, () => { const t = a ? .5 : .12; k.pousse(0, 0, 0, 0, 1, PI - t); k.cyl('metal', '#d8d2c6', r * .8, r, l, 14); k.cyl('metal', a ? C.turq : C.corail, r * 1.03, r * 1.03, .04, 14, 0, .06, 0); k.cyl('metal', '#6d6a72', r * .45, r * .75, .07, 14, 0, l, 0); k.tire(); }));
+    k.pousse(0, 1.96, .22, 0, 1, -.42); k.cyl('vernis', B, .24, .27, .5, 22); k.cyl('metal', C.or, .255, .255, .05, 22, 0, .48, 0); k.cyl('vernis', N, .19, .2, .62, 22, 0, .52, 0); k.cyl('metal', '#3a3d48', .23, .2, .16, 22, 0, 1.12, 0); k.cyl('verre', '#bff3f0', .15, .15, .02, 18, 0, 1.27, 0); k.tire();
+    for (const q of [-1, 1]) { k.cyl('vernis', N, .2, .2, .12, 20, q * .17, .92, -.62, { rz: -q * PI / 2 }); k.cyl('metal', C.or, .11, .11, .1, 16, q * .28, .92, -.62, { rz: -q * PI / 2 }); } k.tire(); });
+}
+/* Une cellule à plat (vue au microscope), rayon 1 */
+function cellule(g, { noyau = 1, c = '#f4b8a8', m = '#d9705f' } = {}) { const k = new Kit(g), r = hasard(g * 3), f = a => 1 + .07 * sin(a * 3 + g) + .05 * sin(a * 5 + g * 2); k.varie = 0; k.add('vernis', nappe((u, v) => { const a = v * 2 * PI, q = f(a) * u; return [cos(a) * q, .13 * (1 - u ** 4), sin(a) * q]; }, 6, 34, { inverse: true }), c); poser(k, 'vernis', nappe((u, v) => { const a = u * 2 * PI, b = v * 2 * PI, q = f(a) + .045 * cos(b); return [cos(a) * q, .05 + .06 * sin(b), sin(a) * q]; }, 40, 7), {}, m);
+  if (noyau) { k.boule('vernis', '#8a63b8', .32, .12, .13, -.05, { n: 18, sy: .5 }); k.boule('vernis', '#5d3f8c', .1, .17, .28, -.02, { n: 10, sy: .5 }); } for (let i = 0; i < 9; i++) { const a = i * 2.4, q = r(.52, .8); k.boule('lisse', i % 3 ? '#e8894f' : '#7fc9b8', .055, cos(a) * q, .11, sin(a) * q, { n: 7, sx: i % 3 ? 1.8 : 1, ry: a, sy: .6 }); } return k; }
+export function cellules(G, lac, finir) {
+  const r = hasard(4), S = [[-.55, -.1, .5, 1], [.3, .38, .42, 2], [.45, -.42, .46, 3], [-.12, .55, .3, 4], [-.2, -.6, .33, 5]], O = S.map(([u, v, s, g]) => { const o = finir(cellule(g, { c: ['#f4b8a8', '#f3c9a6', '#efb0b8'][g % 3] }), { ombre: false }); o.scale.setScalar(s); G.add(o); return { o, x: lac.x + u * lac.rx * .92, z: lac.z + v * lac.rz * .92, d: r(0, 6) }; });
+  return t => O.forEach(q => { q.o.position.set(q.x + .07 * sin(t * .4 + q.d), (lac.y ?? 0) - .1 + .02 * sin(t * 1.1 + q.d), q.z + .05 * cos(t * .33 + q.d)); q.o.rotation.y = .5 * sin(t * .13 + q.d); });
+}

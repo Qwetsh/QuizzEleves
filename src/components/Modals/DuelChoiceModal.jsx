@@ -10,8 +10,9 @@ import TeamAvatar from '../TeamAvatar';
 import { locName } from '../../i18n/content';
 import ModalOverlay from './ModalOverlay';
 import { soundClick } from '../../logic/sounds';
+import { aiguiller } from './aiguiller';
 
-export default function DuelChoiceModal() {
+function DuelChoiceModalClassique() {
   const T = useT();
   const dc = useGameStore((s) => s.showDuelChoice);
   const teams = useGameStore((s) => s.teams);
@@ -115,3 +116,5 @@ export default function DuelChoiceModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(DuelChoiceModalClassique, () => import('../../monde3d/tour/Defi3D'));

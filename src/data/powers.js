@@ -121,7 +121,7 @@ export const POWERS = {
     upgradeCosts: [20, 30],
     levels: [
       { desc: 'Élimine 1 mauvaise réponse', desc_en: 'Removes 1 wrong answer', effect: { type: 'hideAnswers', count: 1, bonusTime: 0 } },
-      { desc: 'Élimine 1 réponse + 5s de bonus', desc_en: 'Removes 1 answer + 5s bonus time', effect: { type: 'hideAnswers', count: 1, bonusTime: 5 } },
+      { desc: 'Élimine 1 réponse + 5 s de bonus', desc_en: 'Removes 1 answer + 5s bonus time', effect: { type: 'hideAnswers', count: 1, bonusTime: 5 } },
       { desc: 'Élimine 2 mauvaises réponses', desc_en: 'Removes 2 wrong answers', effect: { type: 'hideAnswers', count: 2, bonusTime: 0 } },
     ],
     tree: {
@@ -384,7 +384,7 @@ export const POWERS = {
     name: 'Sablier',
     name_en: 'Hourglass',
     icon: '⏱️',
-    desc: 'Réduit le timer de la cible.',
+    desc: 'Réduit le temps de réponse de la cible.',
     desc_en: 'Shortens the target’s timer.',
     type: 'target',
     category: 'off',
@@ -393,9 +393,9 @@ export const POWERS = {
     activationCost: 8,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: 'Timer divisé par 2 (15s)', desc_en: 'Timer halved (15s)', effect: { type: 'timerReduce', divisor: 2 } },
-      { desc: 'Timer divisé par 3 (10s)', desc_en: 'Timer divided by 3 (10s)', effect: { type: 'timerReduce', divisor: 3 } },
-      { desc: 'Timer divisé par 4 (7s)', desc_en: 'Timer divided by 4 (7s)', effect: { type: 'timerReduce', divisor: 4 } },
+      { desc: 'Temps divisé par 2 (15 s)', desc_en: 'Timer halved (15s)', effect: { type: 'timerReduce', divisor: 2 } },
+      { desc: 'Temps divisé par 3 (10 s)', desc_en: 'Timer divided by 3 (10s)', effect: { type: 'timerReduce', divisor: 3 } },
+      { desc: 'Temps divisé par 4 (7 s)', desc_en: 'Timer divided by 4 (7s)', effect: { type: 'timerReduce', divisor: 4 } },
     ],
     tree: {
       // Cœur : diviseur du timer (÷2 → ÷2,5 → ÷3 → ÷4). L4 ajoute l'auto-ciblage
@@ -478,9 +478,9 @@ export const POWERS = {
     activationCost: 10,
     upgradeCosts: [20, 30],
     levels: [
-      { desc: '+1 question au prochain tour (cumulable, sans bonus pièces)', desc_en: '+1 question next turn (stackable, no coin bonus)', effect: { type: 'multiQuestion', add: 1, noBonus: true } },
+      { desc: '+1 question au prochain tour (cumulable, sans bonus de pièces)', desc_en: '+1 question next turn (stackable, no coin bonus)', effect: { type: 'multiQuestion', add: 1, noBonus: true } },
       { desc: '+2 questions au prochain tour (cumulable, sans bonus)', desc_en: '+2 questions next turn (stackable, no bonus)', effect: { type: 'multiQuestion', add: 2, noBonus: true } },
-      { desc: '+2 questions (cumulable) + timer divisé par 2', desc_en: '+2 questions (stackable) + timer halved', effect: { type: 'multiQuestion', add: 2, noBonus: true, timerDivisor: 2 } },
+      { desc: '+2 questions (cumulable) + temps divisé par 2', desc_en: '+2 questions (stackable) + timer halved', effect: { type: 'multiQuestion', add: 2, noBonus: true, timerDivisor: 2 } },
     ],
     tree: {
       // Cœur : questions imposées garanties (1→2→3, plafond ~5 au runtime) +

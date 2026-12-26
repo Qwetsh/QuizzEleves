@@ -5,10 +5,11 @@ import { locName, locDesc } from '../../i18n/content';
 import { POWERS } from '../../data/powers';
 import { specOptionsFor } from '../../logic/powerEffects';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
 // Choix de voie au passage L5/L10 (extension « Maîtrise »). NON refusable :
 // l'équipe DOIT choisir une des 3 spécialisations (le choix est définitif).
-export default function SpecPickerModal() {
+function VoieClassique() {
   const T = useT();
   const picker = useGameStore((s) => s.showSpecPicker);
   const chooseSpec = useGameStore((s) => s.chooseSpec);
@@ -68,3 +69,5 @@ export default function SpecPickerModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(VoieClassique, () => import('../../monde3d/menus/Voie3D'));

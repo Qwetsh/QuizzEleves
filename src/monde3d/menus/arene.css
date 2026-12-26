@@ -1,0 +1,12 @@
+/* L'ARÈNE : les étiquettes des récompenses, sous leur socle. */
+.menus3 .ecran[data-id=arene] .lot { margin: 0; width: max-content; max-width: min(250px, 31vw); display: grid; gap: 2px; justify-items: center; text-align: center; padding: 6px 26px 10px; background: radial-gradient(closest-side, #1a0a24d8, #1a0a2499 60%, #0000); }
+.menus3 .ecran[data-id=arene] .lot b { font: 400 clamp(20px, 1.9vw, 30px)/1.05 var(--lilita); color: #ffe08a; text-shadow: var(--texte); }
+.menus3 .ecran[data-id=arene] .lot span { font: 600 clamp(15px, 1.15vw, 19px)/1.15 var(--fredoka); color: #fff1d2; text-shadow: var(--texte); text-wrap: balance; }
+/* le nom de chaque champion, sur l'affiche */
+.menus3 .ecran[data-id=arene] .nom-camp { display: inline-grid; place-items: center; height: 52px; padding: 0 46px 0 36px; font-size: clamp(20px, 1.9vw, 30px); max-width: 46vw; box-sizing: border-box; filter: drop-shadow(0 6px 7px #0a031ca0); }
+.menus3 .ecran[data-id=arene] .nom-camp i, .menus3 .ecran[data-id=arene] .nom-camp b { opacity: 0; }
+.menus3 .ecran[data-id=arene] .nom-camp.la > * { opacity: 1; animation: m3-nom .4s both cubic-bezier(.2, 1.6, .4, 1); }
+.menus3 .ecran[data-id=arene] .nom-camp i { position: absolute; inset: 0; background: var(--i-ruban) center/100% 100%, var(--c); background-blend-mode: hard-light; -webkit-mask: var(--i-ruban) center/100% 100%; mask: var(--i-ruban) center/100% 100%; }
+.menus3 .ecran[data-id=arene] .nom-camp b { position: relative; font: 400 1em/1.15 var(--lilita); color: #fff8e2; text-shadow: 0 2px 0 #0008, 0 0 6px #0009; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@keyframes m3-nom { from { opacity: 0; transform: scale(.2, .6); } }
+@media (prefers-reduced-motion: reduce) { .menus3 .ecran[data-id=arene] .nom-camp > * { animation: none !important; } }

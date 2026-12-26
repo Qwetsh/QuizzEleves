@@ -160,6 +160,14 @@ function scanTraversedTraps(board, touched, immune = false) {
 // fetch de rattrapage + realtime peuvent livrer la même ligne, et certains
 // handlers ne sont pas idempotents). Module-level : jamais publié ni persisté.
 const turnIntentSeen = new Set();
+function dejaVu(uid) {
+  if (uid == null) return false;
+  if (turnIntentSeen.has(uid)) return true;
+  turnIntentSeen.add(uid);
+  // Plafond FIFO : on ne garde que les ~100 derniers uid (Set ordonné par insertion).
+  if (turnIntentSeen.size > 100) turnIntentSeen.delete(turnIntentSeen.values().next().value);
+  return false;
+}
 
 // UI state reset shared by nextTurn, resumeGame, reset.
 // NB: movePath n'est PAS reset ici — les animations de deplacement doivent
@@ -3359,7 +3367,7 @@ export const useGameStore = create((set, get) => ({
     } else if (type === 'sellEquip') {
       itemH.sellEquipment(set, get, payload.slot, idx);
     } else if (type === 'sellBag') {
-      const i = itemH.normalizeBag(team.bag).findIndex((c) => itemH.cellKey(c) === payload.key);
+      const i = itemH.bagIndexFor(team, payload);
       if (i >= 0) itemH.sellBagItem(set, get, i, idx);
     } else if (type === 'moveItem') {
       // Dock PC « jeu en ligne » : déplacement POSITIONNEL ('bag:N'/'equip:slot').
@@ -3384,11 +3392,13 @@ export const useGameStore = create((set, get) => ({
       itemH.craftPotion(set, get, idx, indices);
     } else if (type === 'enchant') {
       // Enchantement : applique le parchemin (payload.key) sur la pièce du slot.
-      const i = itemH.normalizeBag(team.bag).findIndex((c) => itemH.cellKey(c) === payload.key);
+      const i = itemH.bagIndexFor(team, payload);
       if (i >= 0) itemH.enchantWith(set, get, idx, i, payload.slot);
     } else if (type === 'craftParchment') {
       // Autel du Scribe : grave un parchemin custom (payload.parts) en consommant
       // un parchemin vierge + l'or. Résout le vierge vers une case du sac du TBI.
+      // Renvoyé après un silence du réseau, il garde son `uid` : gravé et payé une seule fois.
+      if (dejaVu(payload.uid)) return;
       const i = itemH.normalizeBag(team.bag).findIndex((c) => { const it = ITEMS[itemH.cellKey(c)]; return it && it.family === 'parchment' && it.blank; });
       if (i >= 0) itemH.craftParchment(set, get, idx, i, payload.parts || []);
     } else if (type === 'buyItem') {
@@ -3444,13 +3454,7 @@ export const useGameStore = create((set, get) => ({
   applyTurnIntent: (idx, type, payload = {}) => {
     const st = get();
     if (!st.phoneController || st.finished || idx !== st.currentTeam) return;
-    const uid = payload.uid;
-    if (uid != null) {
-      if (turnIntentSeen.has(uid)) return;
-      turnIntentSeen.add(uid);
-      // Plafond FIFO : on ne garde que les ~100 derniers uid (Set ordonné par insertion).
-      if (turnIntentSeen.size > 100) turnIntentSeen.delete(turnIntentSeen.values().next().value);
-    }
+    if (dejaVu(payload.uid)) return;
     const team = st.teams[idx];
     if (!team) return;
     switch (type) {
@@ -3482,7 +3486,7 @@ export const useGameStore = create((set, get) => ({
         return;
       case 'turnUseConsumable': {
         // Par CLÉ (le sac mobile est compacté, le sac TBI est positionnel).
-        const i = itemH.normalizeBag(team.bag).findIndex((c) => itemH.cellKey(c) === payload.key);
+        const i = itemH.bagIndexFor(team, payload);
         if (i >= 0) get().useConsumable(i);
         return;
       }
@@ -4336,7 +4340,7 @@ export const useGameStore = create((set, get) => ({
       }
     }
 
-    set({ currentTeam: newCurrent, teams: nt, ...TURN_RESET, showShopPrompt: hackOverlay ? false : showShopPrompt, hackOverlay, turnCount: (get().turnCount || 0) + 1 });
+    set({ currentTeam: newCurrent, teams: nt, ...TURN_RESET, showForge: false, showShopPrompt: hackOverlay ? false : showShopPrompt, hackOverlay, turnCount: (get().turnCount || 0) + 1 });
     if (!hackOverlay) {
       get().triggerStarterChest(); // coffre de départ au 1er tour de cette équipe
       // Choix de métier au 1er tour : si pas de coffre, on l'enchaîne directement

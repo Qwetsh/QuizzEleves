@@ -1,14 +1,9 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useGameStore } from '../../store/gameStore';
+import { useMemo } from 'react';
 import { useT } from '../../i18n';
 import Dice3D from '../Game/Dice3D';
 import TeamAvatar from '../TeamAvatar';
-import { extOn } from '../../extensions/registry';
-import { metierActive } from '../../logic/metier';
-import { getDieFaces, faceEffects, clampFaceValue } from '../../logic/forge';
-import { FORGE_EFFECTS } from '../../logic/forgeEffects';
-import { buffValue, getEffectValue } from '../../logic/itemEffects';
-import { soundDice } from '../../logic/sounds';
+import { useLancer } from './useLancer';
+import { aiguiller } from './aiguiller';
 import '../../styles/dice-roll-modal.css';
 
 function DustParticles({ active, count = 26 }) {
@@ -83,51 +78,12 @@ function BurstParticles({ count = 42 }) {
   );
 }
 
-export default function DiceRollModal() {
+function DiceRollClassique() {
   const T = useT();
-  const showDiceModal = useGameStore((s) => s.showDiceModal);
-  const diceValue = useGameStore((s) => s.diceValue);
-  const teams = useGameStore((s) => s.teams);
-  const currentTeam = useGameStore((s) => s.currentTeam);
-  // Visuel forgeable pour TOUT le monde dès que Forge OU Métiers est active (un
-  // non-forgeron peut avoir un dé forgé par un autre via la prestation de forgeage).
-  const dieVisualOn = useGameStore((s) => extOn(s.extensions, 'forge') || metierActive(s.extensions));
-  const magicOn = useGameStore((s) => extOn(s.extensions, 'magic'));
-  const completeDiceRoll = useGameStore((s) => s.completeDiceRoll);
-
-  const [phase, setPhase] = useState('intro');
-
-  const team = teams[currentTeam];
+  const { ouvert, team, diceValue, faces, faceMods, moveVal, landedIcons, phase } = useLancer();
   const accent = team?.color || '#888';
-  // Forge : le dé montre les faces forgées ; la face tirée (slot = diceValue)
-  // donne la VALEUR de déplacement et l'effet à révéler (≠ adresse du slot).
-  const faces = dieVisualOn && team ? getDieFaces(team) : null;
-  // Faces bénies/maudites (Magie) : badges ✨/☠️ visibles pendant la cérémonie.
-  const faceMods = magicOn && team ? team.faceMods : null;
-  const landed = faces && diceValue ? faces[((diceValue - 1) % 6 + 6) % 6] : null;
-  // Cases réellement parcourues = valeur de face (bornée) + bonus de dé − malus de
-  // dé, plancher 0 — IDENTIQUE à handleDiceResult, pour ne pas annoncer un nombre
-  // de cases différent du déplacement effectif quand un buff/passif est actif.
-  const faceVal = landed ? clampFaceValue(landed.value) : diceValue;
-  const moveVal = team
-    ? Math.max(0, faceVal + buffValue(team, 'diceBonus') - getEffectValue(team, 'diceMalus'))
-    : faceVal;
-  const landedIcons = faceEffects(landed).map((e) => FORGE_EFFECTS[e.type]?.icon).filter(Boolean);
 
-  useEffect(() => {
-    if (!showDiceModal) return;
-    setPhase('intro');
-    const timers = [];
-    timers.push(setTimeout(() => { setPhase('rolling'); soundDice(); }, 350));
-    timers.push(setTimeout(() => setPhase('reveal'), 350 + 1200));
-    timers.push(setTimeout(() => setPhase('outro'), 350 + 1200 + 1100));
-    timers.push(setTimeout(() => completeDiceRoll(), 350 + 1200 + 1100 + 280));
-    return () => timers.forEach(clearTimeout);
-    // `diceValue` dans les deps : une Relance (face Forge) change la valeur en
-    // gardant la modale ouverte → la timeline d'animation redémarre (re-spin).
-  }, [showDiceModal, diceValue]);
-
-  if (!showDiceModal || !team || !diceValue) return null;
+  if (!ouvert) return null;
 
   return (
     <div className="dice-modal" data-phase={phase} style={{ '--team-accent': accent }}>
@@ -202,3 +158,5 @@ export default function DiceRollModal() {
     </div>
   );
 }
+
+export default aiguiller(DiceRollClassique, () => import('../../monde3d/tour/De3D'));

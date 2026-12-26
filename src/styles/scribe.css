@@ -1,6 +1,6 @@
 /* Polices « parchemin » (Cinzel = capitales gravées pour les titres, Cormorant
    Garamond = corps de manuscrit). Repli serif si hors ligne. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap');
+/* polices : src/logic/polices.js (jamais en @import, une police refusée bloquerait la page) */
 
 /* Cérémonie d'inscription de l'Autel du Scribe (animation). Importé par ScribeView
    → présent au mobile ET sur le TBI (où alchemy-mobile.css n'est pas chargé). */

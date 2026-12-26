@@ -1,0 +1,43 @@
+/* LA TOUR DES SORTS. --u : échelle de l'écran (1 pour 1500 x 844, ou pour un téléphone de 390 x 844). */
+.menus3 .ecran[data-id=sorts] :is(h2,p){margin:0}
+.menus3 .ecran[data-id=sorts] .z-puits{border-radius:50%;cursor:crosshair;touch-action:none!important;-webkit-user-select:none;user-select:none}
+.menus3 .ecran[data-id=sorts][data-occupe] .z-table{cursor:default}
+.menus3 .ecran[data-id=sorts] :is(.consigne,.magie,.fiche,.motif,.aide){position:absolute;pointer-events:none;color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 7px #0d0626,0 0 2px #0d0626;text-align:center}
+.menus3 .ecran[data-id=sorts] :is(.consigne,.aide){translate:-50% -50%;font:400 calc(26px*var(--u))/1.1 var(--lilita);color:#ffdf96;white-space:nowrap}
+.menus3 .ecran[data-id=sorts] .magie{translate:-50% 0;font:400 calc(23px*var(--u))/1.1 var(--lilita);color:#d9c6ff;white-space:nowrap}
+.menus3 .ecran[data-id=sorts] .magie b{font:400 calc(44px*var(--u))/1 var(--lilita);color:#fff}
+.menus3 .ecran[data-id=sorts] .magie span{display:block;margin-top:3px;font:600 calc(18px*var(--u))/1.1 var(--fredoka);color:#cdb8ff}
+.menus3 .ecran[data-id=sorts] .fiche{translate:-50% 0;display:grid;justify-items:center;gap:calc(5px*var(--u))}
+.menus3 .ecran[data-id=sorts] .fiche.neuve{animation:m3-sort .35s both}@keyframes m3-sort{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.menus3 .ecran[data-id=sorts] .nomSort{display:flex;align-items:center;justify-content:center;gap:.35em;font:400 calc(29px*var(--u))/1.05 var(--lilita);color:#ffe9b0;text-wrap:balance}
+.menus3 .ecran[data-id=sorts] .icone{font:normal calc(33px*var(--u))/1 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;filter:drop-shadow(0 0 9px var(--sc))}
+.menus3 .ecran[data-id=sorts] .depense{font:400 calc(21px*var(--u))/1 var(--lilita);color:#cdb8ff}
+.menus3 .ecran[data-id=sorts] .effet{font:600 calc(19px*var(--u))/1.2 var(--fredoka);text-wrap:balance}
+.menus3 .ecran[data-id=sorts] .motif{translate:-50% -50%;font:600 calc(19px*var(--u))/1.15 var(--fredoka);color:#ffd2a8;white-space:nowrap}
+.menus3 .ecran[data-id=sorts] :is(.incanter,.page){position:absolute;translate:-50% -50%;white-space:nowrap}
+.menus3 .ecran[data-id=sorts] .incanter{font-size:calc(25px*max(1,var(--u)))}
+.menus3 .ecran[data-id=sorts] .incanter.eteint{--sous:#a98562;border-image-source:var(--h-or4);color:#efe7d8;text-shadow:0 1px 0 #221d18,0 0 4px #221d18}
+.menus3 .ecran[data-id=sorts] .incanter.pret{animation:m3-pret 1.6s infinite}@keyframes m3-pret{50%{filter:brightness(1.14) drop-shadow(0 0 14px #ffcf5a)}}
+.menus3 .ecran[data-id=sorts] .incanter.non{animation:m3-non .35s}@keyframes m3-non{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.menus3 .ecran[data-id=sorts] .page:is(.avant,.apres){min-width:60px;padding-inline:1.1em;font-size:calc(34px*max(1,var(--u)));line-height:.8}
+.menus3 .ecran[data-id=sorts] .nom{font:600 calc(16px*var(--u))/1.05 var(--fredoka);color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 6px #0d0626,0 0 2px #0d0626;text-align:center;width:max-content}
+.menus3 .ecran[data-id=sorts] .nom:not(.livre){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menus3 .ecran[data-id=sorts] .nom.pris{color:#ffdf6a}
+.menus3 .ecran[data-id=sorts] .nom.livre{font:400 calc(23px*var(--u))/1 var(--lilita);color:#ffdf96}
+.menus3 .ecran[data-id=sorts]:not([data-mode=table]) :is(.z-table,.consigne,.magie,.fiche,.motif,.incanter,.nom){display:none}
+.menus3 .ecran[data-id=sorts]:not([data-mode=livre]) :is(.page,.aide,.z-page){display:none}
+.menus3 .ecran[data-id=sorts] .z-page:is(:hover,:focus-visible){background:#7a45d624;box-shadow:inset 0 0 0 3px #7a45d680}
+.menus3 .ecran[data-id=sorts][data-haut="1"] :is(.consigne,.aide){font-size:calc(18px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .magie{translate:0 -50%;text-align:left;font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .magie b{font-size:calc(23px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .magie span{font-size:calc(14px*var(--u));margin:0}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .nomSort{font-size:calc(21px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .icone{font-size:calc(23px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .depense{font-size:calc(16px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .fiche{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:calc(3px*var(--u)) calc(12px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .effet{width:100%}
+.menus3 .ecran[data-id=sorts][data-haut="1"][data-fiche="1"] .consigne,.menus3 .ecran[data-id=sorts][data-haut="1"][data-fiche="0"] .fiche{display:none}
+.menus3 .ecran[data-id=sorts][data-haut="1"] :is(.effet,.motif){font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .nom{font-size:calc(14px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] .nom.livre{font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=sorts][data-haut="1"] :is(.incanter,.page.fin){font-size:calc(19px*max(1,var(--u)*.85));min-height:48px;padding-block:.6em}

@@ -6,6 +6,7 @@
 //   — client miroir : envoie l'intent à l'hôte via Supabase (sendIntent) ;
 //   — fenêtre hôte  : applique DIRECTEMENT (applyTeamIntent local, l'hôte est
 //     l'autorité — pas d'aller-retour réseau pour son propre joueur).
+// (un geste renvoyé après un silence peut porter SON `uid` : l'hôte ne le compte qu'une fois)
 import { create } from 'zustand';
 import { useGameStore } from '../store/gameStore';
 import { sendIntent, randomToken } from './sessionConfig';
@@ -15,7 +16,7 @@ export function teamDispatch(type, payload = {}) {
   const token = s._onlineToken;
   if (!token) return;
   if (s._mirror) {
-    if (s._onlineCode) sendIntent(s._onlineCode, token, type, { ...payload, uid: randomToken() }).catch(() => {});
+    if (s._onlineCode) sendIntent(s._onlineCode, token, type, { uid: randomToken(), ...payload }).catch(() => {});
   } else {
     s.applyTeamIntent(token, type, payload);
   }

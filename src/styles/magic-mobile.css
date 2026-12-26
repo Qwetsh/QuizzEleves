@@ -4,7 +4,7 @@
    AlchemyView) ; ce fichier porte le thème, les keyframes et les classes
    animées. Le fond vit sur .mgc-root (posé par le conteneur : onglet mobile
    MagicView ou future modale TBI). */
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito:wght@400;600;700;800&display=swap');
+/* polices : src/logic/polices.js (jamais en @import, une police refusée bloquerait la page) */
 
 /* ---- Racine : nuit violette + poussière d'étoiles (dégradés tuilés) ---- */
 .mgc-root {

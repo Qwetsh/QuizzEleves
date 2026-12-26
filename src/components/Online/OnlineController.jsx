@@ -7,7 +7,8 @@
 import { useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { sendIntent, onlineToken } from '../../logic/sessionConfig';
-import DuelRaceView from './DuelRaceView';
+import DuelRaceClassique from './DuelRaceView';
+import { aiguiller } from '../Modals/aiguiller';
 import CurioPlaceView from '../Fight/CurioPlaceView';
 import ChessDuelView from '../Fight/ChessDuelView';
 import HackDuelView from '../Fight/HackDuelView';
@@ -17,6 +18,9 @@ import MapeventDuelView from '../Fight/MapeventDuelView';
 // `host` : monté dans la FENÊTRE DE L'HÔTE (qui est un joueur comme les autres).
 // La vue de duel y est sautée : FightModal (plein écran hôte) la rend déjà via
 // HostDuelRace.
+// En affichage 3D, l'arène (monde3d/duel) porte elle-même les boutons du duelliste.
+const DuelRaceView = aiguiller(DuelRaceClassique, () => import('../../monde3d/duel/Relais3D'));
+
 export default function OnlineController({ code, ctrl, host = false }) {
   const teams = useGameStore((s) => s.teams);
   // MÊME résolution de jeton qu'OnlineClient : un lien de test (?token=…&claim=…)

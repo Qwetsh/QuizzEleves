@@ -7,6 +7,7 @@ import Setup from './components/Setup/Setup';
 import GameLayout from './components/Game/GameLayout';
 import OnlineHost from './components/Online/OnlineHost';
 import BotDriver from './components/Game/BotDriver';
+import AvancePlateau from './components/Game/AvancePlateau';
 
 // Console de setup « CURIOSCOPE » (écran principal) : paresseuse. Repli vers
 // l'ancien Setup via ?classic (filet de sécurité pendant la transition).
@@ -79,6 +80,8 @@ export default function App() {
       {/* Bots du mode SOLO : monté hors AnimatePresence pour couvrir la
           sélection des pouvoirs ET la partie (inactif sans équipe bot). */}
       <BotDriver />
+      {/* Affichage 3D : le plateau se prépare pendant le choix des pouvoirs. */}
+      <AvancePlateau />
     </div>
   );
 }

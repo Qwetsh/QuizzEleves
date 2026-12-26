@@ -1,33 +1,20 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useGameStore } from '../../store/gameStore';
 import TeamAvatar from '../TeamAvatar';
 import { useT } from '../../i18n';
-import { getDieFaces, faceEffects, clampFaceValue } from '../../logic/forge';
+import { faceEffects, clampFaceValue } from '../../logic/forge';
 import { FORGE_EFFECTS, FORGE_FAMILY_COLOR, faceColor } from '../../logic/forgeEffects';
+import { aiguiller } from '../Modals/aiguiller';
+import { useForgeService } from './useForgeService';
 
 // Overlay TBI (lecture seule + override prof) d'une PRESTATION DE FORGEAGE en cours :
 // la classe voit le forgeron travailler sur le dé du client et l'état des deux
 // validations. L'interaction se fait sur les téléphones ; le bouton « Annuler »
 // permet au prof de débloquer une session restée en suspens.
-export default function ForgeServiceOverlay() {
+function ForgeServiceClassique() {
   const T = useT();
-  const fs = useGameStore((s) => s.forgeService);
-  const teams = useGameStore((s) => s.teams);
-  const cancel = useGameStore((s) => s.forgeServiceCancel);
-
-  if (!fs) return null;
-  const provider = teams[fs.providerIdx];
-  const customer = teams[fs.customerIdx];
-  if (!provider || !customer) return null;
-
-  const placements = fs.placements || {};
-  const baseFaces = getDieFaces(customer);
-  const draft = baseFaces.map((f, i) => {
-    const si = placements[i];
-    if (si == null) return { face: f, drafted: false };
-    const sf = fs.providerStock[si];
-    return { face: { base: i + 1, value: clampFaceValue(sf.value), effects: faceEffects(sf) }, drafted: true };
-  });
+  const service = useForgeService();
+  if (!service) return null;
+  const { fs, provider, customer, draft, impaye, annuler } = service;
 
   return (
     <AnimatePresence>
@@ -58,7 +45,7 @@ export default function ForgeServiceOverlay() {
             );
           })}
         </div>
-        {fs.error === 'payment' && (
+        {impaye && (
           <div style={{ marginTop: 10, padding: '7px 10px', borderRadius: 8, background: 'rgba(210,59,47,0.2)', border: '1px solid rgba(210,59,47,0.5)', color: '#ffd9d4', fontSize: 12, textAlign: 'center' }}>
             {T('game.forgeSvcPayFail')}
           </div>
@@ -67,7 +54,7 @@ export default function ForgeServiceOverlay() {
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><TeamAvatar team={provider} size={22} /> {fs.providerOk ? '✅' : '⏳'}</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><TeamAvatar team={customer} size={22} /> {fs.customerOk ? '✅' : '⏳'}</span>
         </div>
-        <button onClick={() => cancel(null)}
+        <button onClick={annuler}
           style={{ marginTop: 12, width: '100%', padding: '8px 0', borderRadius: 10, cursor: 'pointer',
             border: '1px solid rgba(255,255,255,0.25)', background: 'rgba(255,255,255,0.06)', color: '#f3e9d3', fontSize: 13 }}>
           {T('game.forgeSvcCancel')}
@@ -76,3 +63,5 @@ export default function ForgeServiceOverlay() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(ForgeServiceClassique, () => import('../../monde3d/tour/Service3D'));

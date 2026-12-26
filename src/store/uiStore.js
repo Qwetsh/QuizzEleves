@@ -3,13 +3,28 @@
 // (mots-clés cliquables). Garder ça hors de gameStore évite de polluer la
 // sauvegarde et les re-rendus du jeu.
 import { create } from 'zustand';
+import { lireAffichage, retenirAffichage, AFFICHAGES } from '../logic/affichage.js';
 
 // info = { anchorId, descriptor, rect, pinned } | null
 //   descriptor : soit { type:'item'|'power'|'set'|'subject'|'term', key }
 //                soit { type:'effect', name, desc, icon, color, lines? } (effet HUD ad hoc)
 //   pinned : ouverte au clic (reste jusqu'au clic extérieur) vs survol (suit la souris)
-export const useUiStore = create((set) => ({
+export const useUiStore = create((set, get) => ({
   info: null,
   openInfo: (info) => set({ info }),
   closeInfo: () => set({ info: null }),
+
+  // Affichage du plateau sur cet appareil ('classique' | 'beau' | 'allege').
+  affichage: lireAffichage(),
+  setAffichage: (v) => {
+    if (!AFFICHAGES.includes(v)) return;
+    retenirAffichage(v);
+    set({ affichage: v });
+  },
+  // Le Monde 3D ou son tableau de bord a échoué : on est revenu au classique, un avis le dit.
+  panne3d: false,
+  setPanne3d: (v) => { if (v) get().setAffichage('classique'); set({ panne3d: !!v }); },
+  // Vrai pendant que le Monde 3D se fabrique : les bots attendent que l'on voie le plateau.
+  plateauEnAttente: false,
+  setPlateauEnAttente: (v) => set({ plateauEnAttente: !!v }),
 }));

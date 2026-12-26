@@ -1,0 +1,28 @@
+/* CE QUI BOUGE : bulles qui s'échappent de la tour, globe doré, lettres en papier plié, aiguilles de l'horloge. */
+import { THREE, Kit, hasard, lisse } from '../../socle/index.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import * as P from './pieces.js';
+const { PI, sin, cos, OR, bx } = P;
+/* Une bulle lumineuse, lisible de face comme de dos */
+export function bulle(pl, nom, l, h, c, cote = 1) {
+  const C = P.contourBulle(l, h, cote, h * .42), e = .05, B = P.agrandi(C, l, h, e).map(([x, y], i) => [x, C[i][1] < 0 ? y - .07 : C[i][1] < .001 ? y - e : y]);
+  const cadre = new THREE.ExtrudeGeometry(new THREE.Shape(B.map(p => new THREE.Vector2(...p))), { depth: .09, bevelEnabled: false }).translate(0, 0, -.045), F = [1, -1].map(s => { const f = pl.face(s > 0 ? C : C.map(([x, y]) => [-x, y]).reverse(), nom, l, h, .055).toNonIndexed(); return s > 0 ? f : f.rotateY(PI); });
+  return new THREE.Mesh(mergeGeometries([pl.teinte(cadre.index ? cadre.toNonIndexed() : cadre, c), ...F]), pl.lumiere());
+}
+/* Bulles autour de la tour : elles naissent aux fenêtres, montent en s'éloignant, puis s'effacent en rapetissant */
+export function bulles(pl, ile, cx, cz, y0) {
+  const N = [['fr', '#d64a72'], ['zh', '#2f9a78'], ['es', '#f0a92e'], ['ar', '#1d97a4'], ['en', '#3f7fd0'], ['hi', '#d64a72'], ['de', '#2f9a78'], ['ru', '#8a5bd0'], ['ja', '#d9563f'], ['pt', '#1d97a4'], ['ko', '#3f7fd0'], ['el', '#8a5bd0'], ['mi', '#f0a92e'], ['vi', '#d9563f']], r = hasard(12), G = new THREE.Group(); G.userData.vif = true;
+  const L = N.map(([n, c], i) => { const l = 1.62 + .3 * ((i * .37) % 1), g = bulle(pl, n, l, l * .42, c, i % 2 ? 1 : -1); G.add(g); const cote = i % 2 ? 1 : -1; return { g, i, a: cote * (.62 + .85 * ((i * .618) % 1)), h: 1.6 + 7.4 * ((i * .382 + .1) % 1), ph: r(0, 6), v: .021 + .004 * r() }; }); ile.groupe.add(G);
+  return t => { for (const b of L) { const q = ((t + 40) * b.v + b.i / L.length) % 1, s = lisse(0, .1, q) * (1 - lisse(.9, 1, q)), base = 3.5 - (b.h / 10) * 1.9, d = base + .5 + 2.6 * q ** .75; b.g.visible = s > .01; b.g.position.set(cx + sin(b.a) * d * 1.02, y0 + b.h + 2.2 * q + .1 * sin(t * .9 + b.ph), cz + cos(b.a) * d * .8); b.g.rotation.set(-.22, .18 * sin(t * .5 + b.ph) + b.a * .18, .04 * sin(t * .7 + b.ph)); b.g.scale.setScalar(Math.max(.01, s)); } };
+}
+/* Bulle fixe au-dessus d'un personnage : elle flotte doucement */
+export function causeries(pl, ile, L) { const G = new THREE.Group(); G.userData.vif = true; const B = L.map(([n, x, y, z, c, l = .8, cote = 1]) => { const g = bulle(pl, n, l, ['q', 'ex'].includes(n) ? l * .84 : l * .42, c, cote); g.position.set(x, y, z); g.rotation.x = -.25; G.add(g); return [g, y, x]; }); ile.groupe.add(G); return t => { for (const [g, y, x] of B) { g.position.y = y + .05 * sin(t * 1.3 + x); g.rotation.y = .12 * sin(t * .6 + x * 2); } }; }
+export function globe(x, y, z) { // sphère armillaire : globe bleu et or dans ses cercles
+  const g = new THREE.Group(), k = new Kit(8), a = new Kit(9); k.boule('lisse', '#3f8fd0', .27, 0, 0, 0, { n: 20 }); for (const [la, lo, r, sx] of [[.5, .2, .13, 1.3], [-.2, .6, .12, .8], [.55, 1.7, .16, 1.5], [.0, 1.5, .1, .9], [-.45, 2.5, .09, 1.2], [.6, 3.6, .14, 1], [-.2, 4.2, .12, .8], [.35, 5.0, .09, 1.2]]) { const R = .195, X = cos(la) * sin(lo), Y = sin(la), Z = cos(la) * cos(lo); k.boule('lisse', '#7cc25a', r, X * R, Y * R, Z * R, { n: 9, sx: .8 * sx, sy: .8, sz: .8 }); } a.tore('metal', OR, .37, .02, 0, 0, 0, { n: 32 }); a.tore('metal', OR, .37, .02, 0, 0, 0, { n: 32, rx: PI / 2 }); a.tore('metal', OR, .37, .02, 0, 0, 0, { n: 32, ry: PI / 2 }); for (const s of [-1, 1]) a.cyl('metal', OR, .015, .015, .12, 6, 0, s > 0 ? .26 : -.38, 0);
+  const n = k.groupe({ ombre: false }), c = a.groupe({ ombre: false }); n.rotation.z = .41; c.rotation.z = .41; g.add(n, c); g.position.set(x, y, z); return { groupe: g, maj: t => { n.rotation.y = t * .35; } }; }
+export function lettresVolantes(ile, cx, cz, y0) { // messages en papier plié qui tournent autour de la tour
+  const G = new THREE.Group(), k = new Kit(6), T = (a, b, c, co) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c], 3)); g.computeVertexNormals(); k.add('tissu', g, co); }; const N = [0, 0, .34], Q = [0, -.09, -.2], M = [0, .01, -.2]; for (const s of [-1, 1]) { T(N, [s * .2, .04, -.22], M, '#fffaf0'); T(N, M, Q, '#e6d8f5'); } const m = k.groupe({ ombre: false }).children[0], I = new THREE.InstancedMesh(m.geometry, m.material, 7), o = new THREE.Object3D(), L = []; I.frustumCulled = false; o.scale.setScalar(1.15); G.add(I); for (let i = 0; i < 7; i++) { L.push([i, i * 1.05 + .4 * sin(i * 3), 4.6 + (i * 1.7 % 2.2), 4.4 + (i * 2.3 % 6), .13 + .03 * (i % 3), i % 2 ? 1 : -1]); } G.userData.vif = true; ile.groupe.add(G);
+  return t => { for (const [i, a, R, h, v, s] of L) { const q = a + s * t * v, y = h + .5 * sin(t * .5 + a * 3); o.position.set(cx + sin(q) * R * 1.15, y0 + y, cz + cos(q) * R * .8); o.rotation.set(-.15 * cos(t * .5 + a * 3), q + s * PI / 2, -s * .35, 'YXZ'); o.updateMatrix(); I.setMatrixAt(i, o.matrix); } I.instanceMatrix.needsUpdate = true; }; }
+export function aiguilles(A) { // l'heure passe : une heure de cadran dure deux minutes
+  const L = A.map(g => { const k = new Kit(3); bx(k, 'lisse', '#2a2440', .04, .26, .014, 0, -.05, 0); bx(k, 'lisse', '#2a2440', .09, .06, .014, 0, .13, 0); const h = k.groupe({ ombre: false }), q = new Kit(4); bx(q, 'lisse', '#2a2440', .026, .37, .014, 0, -.06, .016); const m = q.groupe({ ombre: false }); g.add(h, m); return [h, m]; });
+  return t => { const m = t / 120; for (const [h, n] of L) { n.rotation.z = -m * 2 * PI; h.rotation.z = -(10.17 + m) / 12 * 2 * PI; } }; }

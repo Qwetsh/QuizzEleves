@@ -4,8 +4,9 @@ import { useT } from '../../i18n';
 import { locName, locDesc } from '../../i18n/content';
 import { POWERS } from '../../data/powers';
 import ModalOverlay from './ModalOverlay';
+import { aiguiller } from './aiguiller';
 
-export default function ChargePickerModal() {
+function ChargePickerModalClassique() {
   const T = useT();
   const showChargePicker = useGameStore((s) => s.showChargePicker);
   const teams = useGameStore((s) => s.teams);
@@ -116,3 +117,5 @@ export default function ChargePickerModal() {
     </AnimatePresence>
   );
 }
+
+export default aiguiller(ChargePickerModalClassique, () => import('../../monde3d/tour/Charge3D'));

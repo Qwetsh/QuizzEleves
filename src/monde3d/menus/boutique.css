@@ -1,0 +1,46 @@
+/* LA BOUTIQUE : étiquettes de carton, nombre de la bourse, feuille du marchand. */
+.menus3 .ecran[data-id=boutique] .zone[hidden],.menus3 .ecran[data-id=boutique] [hidden]{display:none}
+.menus3 .ecran[data-id=boutique] .fond{position:absolute;inset:0;touch-action:pan-y}
+.menus3 .ecran[data-id=boutique] .zone{touch-action:pan-y}
+/* étiquette : carton découpé, œillet, ficelle */
+.menus3 .ecran[data-id=boutique] .etiquette{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:7px 12px 6px;font:400 19px/1.05 var(--lilita);color:#4a2710;white-space:nowrap;transition:opacity .25s;filter:drop-shadow(0 3px 2px #1a0a0499)}
+.menus3 .ecran[data-id=boutique] .etiquette::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 6px,#4a2710 0 2.6px,#c08d4c 2.8px 4.4px,#0000 4.8px),repeating-linear-gradient(93deg,#0000 0 5px,#a8763a14 5px 6px),linear-gradient(170deg,#fbeac0,#e6c684);clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,calc(100% - 1px) 97%,55% 100%,1px 98%,0 11px)}
+.menus3 .ecran[data-id=boutique] .etiquette::after{content:"";position:absolute;left:50%;top:-11px;width:2.5px;height:17px;background:#e2bd78;transform:rotate(7deg);transform-origin:bottom}
+.menus3 .ecran[data-id=boutique] .etiquette .prix{font:400 21px/1 var(--lilita);font-style:normal;color:#4a2710;text-shadow:none;margin-top:3px}
+.menus3 .ecran[data-id=boutique] .etiquette b{display:none;font-weight:400}
+.menus3 .ecran[data-id=boutique] .etiquette.vise{z-index:3}.menus3 .ecran[data-id=boutique] .etiquette.vise b{display:block}
+.menus3 .ecran[data-id=boutique] .etiquette.pouvoir b,.menus3 .ecran[data-id=boutique] .etiquette.face b{display:block}
+.menus3 .ecran[data-id=boutique] .etiquette.loin{opacity:0}
+.menus3 .ecran[data-id=boutique] .etiquette.vendu{color:#f7e3b4;padding:8px 14px}.menus3 .ecran[data-id=boutique] .etiquette.vendu::before{background:repeating-linear-gradient(91deg,#0000 0 7px,#2a130833 7px 8px),linear-gradient(#8b5630,#64391d)}
+/* la bourse */
+.menus3 .ecran[data-id=boutique] .or-equipe{font:400 34px/1 var(--lilita);font-style:normal;color:#ffe9a8;text-shadow:0 0 5px #2a1206,0 2px 0 #2a1206,2px 0 0 #2a1206,-2px 0 0 #2a1206,0 -2px 0 #2a1206;z-index:2}
+/* la feuille */
+.menus3 .ecran[data-id=boutique] .fiche{position:absolute;right:3.2vw;top:50%;width:min(430px,32vw);translate:0 -52%;z-index:4;font:500 20px/1.32 var(--fredoka);box-sizing:border-box}
+.menus3 .ecran[data-id=boutique] .fiche.entre{animation:m3-feuille .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes m3-feuille{from{opacity:0;transform:translateX(70px) rotate(5deg)}to{opacity:1;transform:rotate(.6deg)}}
+.menus3 .ecran[data-id=boutique] .fiche h2{font:400 33px/1.04 var(--lilita);margin:0 0 6px;color:#5a230f;text-wrap:balance}
+.menus3 .ecran[data-id=boutique] .fiche p{margin:0 0 12px}
+.menus3 .ecran[data-id=boutique] .fiche .rang{font:600 18px/1.2 var(--fredoka);color:#6b4a2a}.menus3 .ecran[data-id=boutique] .fiche .rang::before{content:"";display:inline-block;width:13px;height:13px;margin-right:9px;rotate:45deg;background:#9c8f78;border:2px solid #5a3a1c}
+.menus3 .ecran[data-id=boutique] .fiche .rare{color:#1d4fa8}.menus3 .ecran[data-id=boutique] .fiche .rare::before{background:#4f97ff;border-color:#1d4fa8}.menus3 .ecran[data-id=boutique] .fiche .legendaire{color:#a04c00}.menus3 .ecran[data-id=boutique] .fiche .legendaire::before{background:#ffb02e;border-color:#a04c00}
+.menus3 .ecran[data-id=boutique] .fiche .detail{font-size:18px;line-height:1.25}.menus3 .ecran[data-id=boutique] .fiche .detail span{display:block;padding:5px 0;border-top:2px dotted #a8712c88}.menus3 .ecran[data-id=boutique] .fiche .detail span::first-letter{text-transform:uppercase}
+.menus3 .ecran[data-id=boutique] .fiche .niveau{font-size:19px;line-height:1.25}.menus3 .ecran[data-id=boutique] .fiche .niveau b{display:block;font:400 21px/1.2 var(--lilita);color:#5a230f}.menus3 .ecran[data-id=boutique] .fiche .suivant{color:#6e4d2e}.menus3 .ecran[data-id=boutique] .fiche .suivant b{color:#8a4f1c}
+.menus3 .ecran[data-id=boutique] .feux{display:flex;gap:9px;margin:0 0 12px;height:34px;align-items:end}.menus3 .ecran[data-id=boutique] .feux i{width:23px;height:12px;border-radius:2px 2px 12px 12px;background:linear-gradient(#c9943a,#8a5a1c);position:relative}
+.menus3 .ecran[data-id=boutique] .feux .vif::before{content:"";position:absolute;left:2px;bottom:9px;width:19px;height:19px;border-radius:2px 55% 55% 55%;rotate:45deg;background:radial-gradient(circle at 66% 66%,#fff 8%,var(--c) 62%)}
+.menus3 .ecran[data-id=boutique] .fiche .bouton{display:flex;width:100%;min-height:58px;align-items:center;justify-content:center;gap:12px;cursor:pointer;font-size:21px;white-space:nowrap;padding-left:1em;padding-right:1em;box-sizing:border-box}.menus3 .ecran[data-id=boutique] .fiche .bouton .prix{font-style:normal;color:inherit;text-shadow:none}
+.menus3 .ecran[data-id=boutique] .fiche .deux{display:grid;gap:10px}
+.menus3 .ecran[data-id=boutique] .fiche .reposer{display:block;margin:6px auto -8px;min-height:48px;padding:0 22px;background:none;border:0;font:600 19px/1 var(--fredoka);color:#6b3a1c;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer}
+.menus3 .ecran[data-id=boutique] .fiche button:focus-visible{outline:4px solid #fff6c9;outline-offset:-3px;border-radius:26px;box-shadow:0 0 0 5px #b8741c}
+@media (max-width:1300px){.menus3 .ecran[data-id=boutique] .fiche .deux .bouton{font-size:18.5px;gap:8px}}
+@media (max-aspect-ratio:9/10){
+.menus3 .ecran[data-id=boutique] .fiche{right:12px;left:12px;top:auto;bottom:12px;width:auto;translate:none;font-size:17px;line-height:1.25;padding:42px 30px 38px}.menus3 .ecran[data-id=boutique][data-choisi="1"] .or-equipe{transform:none!important;left:auto;right:16px;top:88px}.menus3 .ecran[data-id=boutique] .fiche .bouton{min-height:52px}.menus3 .ecran[data-id=boutique] .fiche .detail,.menus3 .ecran[data-id=boutique] .fiche .niveau{font-size:17px}.menus3 .ecran[data-id=boutique] .fiche .detail span{padding:3px 0}.menus3 .ecran[data-id=boutique] .fiche h2{font-size:28px}.menus3 .ecran[data-id=boutique] .fiche p{margin-bottom:9px}
+.menus3 .ecran[data-id=boutique] .etiquette{font-size:17px;padding:7px 9px 5px}.menus3 .ecran[data-id=boutique] .etiquette .prix{font-size:18px}.menus3 .ecran[data-id=boutique] .etiquette .prix::before{width:17px;height:17px}
+.menus3 .ecran[data-id=boutique] .annonce{bottom:auto;top:84px;width:max-content;max-width:calc(100vw - 40px);box-sizing:border-box;text-align:center}}
+
+/* propre au jeu : trop cher, prix barré, avertissements, faces plus petites */
+.menus3 .ecran[data-id=boutique] .etiquette.cher .prix{color:#b3261e}
+.menus3 .ecran[data-id=boutique] .etiquette.face{font-size:16px;padding:5px 9px 4px;white-space:nowrap}.menus3 .ecran[data-id=boutique] .etiquette.face .prix{font-size:18px;margin-top:1px}
+.menus3 .ecran[data-id=boutique] .fiche{max-height:calc(100% - 40px)}
+.menus3 .ecran[data-id=boutique] .fiche s{opacity:.65;font-size:.85em}
+.menus3 .ecran[data-id=boutique] .fiche .note{font-weight:600;font-size:18px;color:#5b3a16}.menus3 .ecran[data-id=boutique] .fiche .note.alerte{color:#a3211a}
+.menus3 .ecran[data-id=boutique] .fiche .ensemble{font-size:18px;line-height:1.25}.menus3 .ecran[data-id=boutique] .fiche .ensemble b{display:block;font:400 20px/1.2 var(--lilita);color:#5a230f}.menus3 .ecran[data-id=boutique] .fiche .ensemble span{display:block}.menus3 .ecran[data-id=boutique] .fiche .ensemble .eteint{color:#86684a}
+.menus3 .ecran[data-id=boutique] .etiquette.face{padding-top:11px}
+@media (max-height:800px) and (min-aspect-ratio:9/10){.menus3 .ecran[data-id=boutique] .fiche{top:54.5%;font-size:18px;padding-top:50px;padding-bottom:46px}.menus3 .ecran[data-id=boutique] .fiche p{margin-bottom:9px}}

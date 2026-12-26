@@ -207,6 +207,12 @@ export default {
 
   // --- BoardParams.jsx ---
   'setup.boardTitle': { fr: 'Plateau', en: 'Board' },
+  'setup.boardView': { fr: 'Affichage du plateau (sur cet appareil)', en: 'Board display (on this device)' },
+  'setup.boardViewClassic': { fr: 'Classique', en: 'Classic' },
+  'setup.boardViewBeau': { fr: 'Monde 3D, beau', en: '3D world, high quality' },
+  'setup.boardViewLight': { fr: 'Monde 3D, allégé', en: '3D world, light' },
+  'setup.boardViewBeauHint': { fr: 'Toute la qualité, pour un ordinateur puissant. Le plateau met quelques secondes à s\'ouvrir.', en: 'Full quality, for a powerful computer. The board takes a few seconds to open.' },
+  'setup.boardViewLightHint': { fr: 'Le même monde, plus rapide, pour les autres machines. Le plateau met quelques secondes à s\'ouvrir.', en: 'The same world, faster, for other machines. The board takes a few seconds to open.' },
   'setup.boardSpacesPerLane': { fr: 'Cases par voie : ', en: 'Spaces per lane: ' },
   'setup.boardParallelLanes': { fr: 'Voies parallèles', en: 'Parallel lanes' },
   'setup.boardLanes': { fr: '{n} voies', en: '{n} lanes' },

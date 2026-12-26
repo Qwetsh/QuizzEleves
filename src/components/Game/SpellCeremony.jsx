@@ -10,6 +10,7 @@ import { useGameStore } from '../../store/gameStore';
 import { RUNES } from '../../data/runes';
 import { getLang } from '../../i18n/lang';
 import { soundSpell, soundFizzle, soundSpellDiscover, soundClick, soundCharge } from '../../logic/sounds';
+import { aiguiller } from '../Modals/aiguiller';
 import '../../styles/magic-ceremony.css';
 
 // Chronologie partagée JS/CSS (les délais CSS de magic-ceremony.css y font écho).
@@ -25,7 +26,7 @@ const arcPath = (cx, cy, r, a0, a1) => {
   return `M ${px(a0)} A ${r} ${r} 0 0 1 ${px(a1)}`;
 };
 
-export default function SpellCeremony() {
+function SpellCeremonyClassique() {
   const cer = useGameStore((s) => s.spellCeremony);
   const clear = useGameStore((s) => s.clearSpellCeremony);
 
@@ -187,3 +188,5 @@ export default function SpellCeremony() {
     </div>
   );
 }
+
+export default aiguiller(SpellCeremonyClassique, () => import('../../monde3d/effets/Incantation3D'));

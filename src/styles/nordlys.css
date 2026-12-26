@@ -1,7 +1,7 @@
 /* Nordlys — mini-jeu easter egg (chunk lazy : chargé au clic sur la cassette). */
 
 /* typos de l'inscription finale (fjord) — chargées avec le chunk seulement */
-@import url('https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Noto+Sans+Runic&display=swap');
+/* polices : src/logic/polices.js (jamais en @import, une police refusée bloquerait la page) */
 
 @keyframes nl-aurora {
   0%   { transform: translateX(-6%) skewX(-8deg); opacity: .45; }
