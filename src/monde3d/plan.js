@@ -22,40 +22,38 @@ export const MODELES = [
   'geographie_physique', 'litterature_auteurs', 'jeux_video',
   'politique_institutions', 'maths_logique', 'langues_expressions',
   'peinture_sculpture', 'athletisme_jo', 'corps_humain_sante',
+  'animaux', 'cinema', 'prehistoire_antiquite',
+  'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement',
 ];
 const [P, M, A, G, L, J] = MODELES;
 const [C, X, K, S, O, T] = ['corps_humain_sante', 'maths_logique', 'langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
+const [N, F, Z, V, R, E] = ['animaux', 'cinema', 'prehistoire_antiquite', 'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement'];
 
 // Pour un thème sans île 3D : les îles qui lui ressemblent, de la plus proche à la
 // plus lointaine. Les clés sont celles des continents peints (cont-<thème>).
 const PROCHES = {
-  // les six dernières îles : ce qui les remplace tant qu'elles ne sont pas dans MODELES
-  corps_humain_sante: [P, A], maths_logique: [A, J], langues_expressions: [L, G],
-  athletisme_jo: [G, J], politique_institutions: [M, L], peinture_sculpture: [L, M],
   // nature et corps
-  animaux: [P, G], ecologie_environnement: [P, G],
-  gastronomie_cuisine: [K, P], geologie_mineraux: [G, A],
+  gastronomie_cuisine: [K, E, P],
   // sciences
-  physique: [A, X], chimie: [A, C],
-  informatique_numerique: [J, X], inventions_technologies: [A, X],
+  physique: [A, X], chimie: [R, A],
+  informatique_numerique: [J, V], inventions_technologies: [V, A],
   // histoire
-  prehistoire_antiquite: [M, G], epoque_moderne: [M, L], revolutions_xixe: [O, M],
-  xxe_siecle: [O, L], monde_contemporain: [O, K],
+  epoque_moderne: [M, L], revolutions_xixe: [O, M], monde_contemporain: [V, O],
   // géographie
   villes_monuments: [K, O], pays_capitales: [K, G], drapeaux_symboles: [K, G],
-  mers_deserts_reperes: [G, P],
+  mers_deserts_reperes: [G, N],
   // arts et lettres
-  photographie_arts_visuels: [T, L], musique_classique_opera: [T, L],
-  architecture_design: [T, O], harrypotter: [L, M],
+  photographie_arts_visuels: [T, F], musique_classique_opera: [T, L],
+  architecture_design: [T, V], harrypotter: [L, M],
   // divertissement
-  cinema: [J, T], film_horreur: [M, L], series_tv: [J, L], tele_celebrites: [J, T],
-  bd_comics_manga: [L, T], musique_populaire: [J, T], jeux_de_societe: [J, X],
+  film_horreur: [F, M], series_tv: [F, V], tele_celebrites: [F, V],
+  bd_comics_manga: [L, T], musique_populaire: [V, T], jeux_de_societe: [J, X],
   skyrim: [M, G],
   // sport
-  cyclisme: [S, G], sports_mecaniques: [S, J], tennis_raquettes: [S, J], sports_collectifs: [S, J],
+  cyclisme: [S, E], sports_mecaniques: [S, V], tennis_raquettes: [S, J], sports_collectifs: [S, J],
   // société
-  economie_marques_logos: [O, J],
-  religions_mythologies: [M, O], fetes_traditions_symboles: [O, K],
+  economie_marques_logos: [O, V],
+  religions_mythologies: [Z, M], fetes_traditions_symboles: [O, K],
 };
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours ; les

@@ -1,0 +1,29 @@
+/* GEYSER ET SOURCES CHAUDES, du côté du volcan : l'eau de pluie chauffée en profondeur jaillit par moments, dépose de la silice et bâtit des bassins en gradins. */
+import { lisse, mix, hasard, enrichir, fumee } from '../../socle/index.js';
+import { memoire } from '../../socle/memoire.js';
+import { L, TER, terrasse } from './plan.js';
+import { matTerrasse, maille } from './matieres.js';
+import { THREE, roc, corde, perso, PEUPLE, PI, TAU, sin, cos, hypot, min, max, allege } from './communs.js';
+import { respire } from '../../socle/respire.js';
+const [GX, GZ] = L.geyser;
+/* gradins : fond plat, rebord qui dépasse un peu, mur au-dessous */
+export function hautTerrasse(x, z, f = 1) { const [q, b0] = terrasse(x, z), b = b0 * f, u = b / TER.marche, l = Math.floor(u), f1 = u - l, d = hypot(x - GX, (z - GZ) * .9); let y = (l + lisse(.8, 1, f1)) * TER.marche + .055 * (1 - lisse(.0, .16, f1)) * (1 - lisse(.8, .84, f1)), eau = lisse(.1, .2, f1) * (1 - lisse(.74, .8, f1)); const co = 1 - lisse(.5, .95, d); y = mix(y, 1.72 - .5 * d * d - .5 * (1 - lisse(.12, .3, d)), co); eau *= 1 - lisse(.25, .6, co); return { q, y: max(y, -.05), eau, f: f1, chaud: 1 - lisse(.9, 3.3, d) }; }
+export async function terrasses(ile, k, H) {
+  await respire(); const pas = allege() ? .11 : .055, x0 = TER.x - TER.rx * 1.12, x1 = TER.x + TER.rx * 1.12, z0 = TER.z - TER.rz * 1.05, z1 = TER.z + TER.rz * 1.1, nx = Math.ceil((x1 - x0) / pas), nz = Math.ceil((z1 - z0) / pas), P = [], A = [], I = [], V = [], L1 = nx + 1;
+  await respire(); for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = mix(x0, x1, i / nx), z = mix(z0, z1, j / nz), e = ile.dedans(x, z), t = hautTerrasse(x, z, lisse(-.01, .11, e)), g = ile.route.dist(x, z), v = t.q > 0 && e > -.012 && g > 1.5; const y = mix(H(x, z) - .08, t.y + .12, lisse(.0, .2, t.q) * lisse(1.5, 1.9, g) * lisse(.0, .022, e)) - .3 * lisse(.012, -.012, e); P.push(x, y, z); A.push(t.f, t.eau * lisse(.12, .22, t.q) * lisse(.03, .05, e), t.chaud); V.push(v); }
+  await respire(); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * L1 + i, b = a + L1; if (V[a] && V[b] && V[a + 1] && V[b + 1]) I.push(a, b, b + 1, a, b + 1, a + 1); }
+  await respire(); ile.groupe.add(maille(P, I, { aT: [A, 3] }, matTerrasse(), 'terrasses')); const r = hasard(5); await respire(); for (let a = 0; a < TAU; a += .125) { await respire(); let R = .5; const ca = cos(a), sa = sin(a), ok = q => { const x = TER.x + ca * q, z = TER.z + sa * q; return hautTerrasse(x, z).q > .06 && ile.dedans(x, z) > .02 && ile.route.dist(x, z) > 1.75; }; while (R < 5 && ok(R)) R += .06; const x = TER.x + ca * R, z = TER.z + sa * R; if (x < TER.x - 1.3 && z > 1.2 && z < 5 && r() < .6) continue; roc(k, r() < .45 ? '#c9a878' : r() < .5 ? '#d9c6a4' : '#a88f86', r(.15, .3), x, H(x, z) + .06, z, a * 9 | 0, { m: 'platre', mousse: .25, sy: .7 }); } // éboulis de silice au pied
+  await respire(); for (const z of [1.4, 3, 4.6, 6.2]) for (const x of [17, 18.5, 20]) ile.reserver(x, z, 1.2);
+  await respire(); corde(k, H, [[15.55, 1.6], [15.35, 3], [15.45, 4.4], [15.8, 5.8]]); await respire(); perso(k, 15.05, H(15.05, 5.2), 5.2, 1.9, { ...PEUPLE[0], bras: [.2, 2.6], chapeau: '#8a5f3b' });
+}
+const M = memoire({});
+const matJet = () => M.j ||= enrichir(new THREE.MeshStandardMaterial({ color: '#e8f8ff', roughness: .2, transparent: true, depthWrite: false, side: THREE.DoubleSide }), { cle: 'gm-jet', teteV: 'attribute vec2 aJ;varying vec2 vJ;', sommet: 'vJ=aJ;', tete: 'varying vec2 vJ;', couleur: '{float a=vn3(vec3(vJ.x*9.,vJ.y*4.-uT*5.,1.)),b=vn3(vec3(vJ.x*23.,vJ.y*9.-uT*9.,4.)),e=.6*a+.4*b;diffuseColor.rgb=mix(vec3(.24,.55,.72),vec3(.62,.80,.86),smoothstep(.3,.65,e));diffuseColor.a=smoothstep(.3,.68,e+.22*(1.-vJ.y))*(1.-smoothstep(.72,1.,vJ.y))*.62;}', emission: 'totalEmissiveRadiance+=diffuseColor.rgb*.1;' });
+/* Jet haut de 1, étiré par l'animation : une colonne, puis des filets d'eau qui montent et retombent en cloche */
+export function geyser(ile, G) {
+  const P = [], A = [], I = [], N = [], na = allege() ? 9 : 14, nt = allege() ? 9 : 16, r = hasard(8); for (const [R, H, s] of [[.07, 1, 0], [.13, .7, 3]]) for (let i = 0; i <= nt; i++) for (let j = 0; j <= na; j++) { const b = P.length / 3, t = i / nt, a = j / na * TAU + s, q = R * (.4 + 1.1 * t ** 1.3) * (1 + .18 * sin(a * 3 + t * 5)); P.push(cos(a) * q, H * t, sin(a) * q); N.push(cos(a), .3, sin(a)); A.push(j / na + s, t); if (i < nt && j < na) I.push(b, b + 1, b + na + 1, b + 1, b + na + 2, b + na + 1); }
+  const nf = allege() ? 28 : 72; for (let f = 0; f < nf; f++) { const a = f * 2.4 + r(-.2, .2), R = f % 2 ? r(.12, .5) : r(.45, 1.25), H = f % 2 ? r(.75, 1.02) : r(.45, .85), w = r(.035, .075), s = r(0, 9), ca = cos(a), sa = sin(a); for (let i = 0; i <= nt; i++) { const t = i / nt, b = P.length / 3, d = .05 + R * t, y = H * 4 * t * (1 - t) * (1 - .12 * t) - .3 * t ** 3, e = w * (.35 + 1.2 * sin(PI * min(1, t * 1.1 + .05))); for (const q of [-1, 1]) { P.push(ca * d - sa * q * e, y, sa * d + ca * q * e); N.push(ca * .5, .8, sa * .5); A.push(s + q * .12, t * .92); } if (i < nt) I.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); } }
+  const o = maille(P, I, { aJ: [A, 2] }, matJet(), 'jet', N), g = new THREE.Group(); o.castShadow = false; o.renderOrder = 3; g.add(o); g.position.set(GX, 1.35, GZ); g.userData.vif = true; G.add(g);
+  fumee(G, GX, 2.2, GZ, { couleur: '#eef6fa', taille: 1.5, monte: 3.4, n: 12, opacite: .2, vent: .6 }); for (const [x, z] of [[19.4, 4.5], [17.6, 4.8], [19.9, 2.6]]) fumee(G, x, H1(x, z), z, { couleur: '#eef6fa', taille: .6, monte: 1.4, n: 5, opacite: .13 });
+  return t => { const c = t % 12, h = c < 5.5 ? lisse(0, .9, c) * (1 - lisse(4.2, 5.5, c)) * (3.1 + .25 * sin(t * 9) + .15 * sin(t * 17)) : 0, b = .12 + .06 * sin(t * 6); const s = max(h, b); g.scale.set(.5 + .22 * s, s, .5 + .22 * s); };
+}
+const H1 = (x, z) => hautTerrasse(x, z).y + .2;

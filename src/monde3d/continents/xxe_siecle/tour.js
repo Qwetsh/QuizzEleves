@@ -1,0 +1,59 @@
+/* LE PHARE : la tour de radio-télévision (années 1950), treillis rouge et blanc sur le toit de son studio. 10,9 de haut. */
+import { THREE, U, enrichir, coul } from '../../socle/index.js';
+import { C, Kit, rev, bloc, cordon, planRond, elargir, barre, tourne, disque, cadre, coque, PI, sin, cos, ovale } from './communs.js';
+const TOIT = 1.25, W = y => .34 + 1.3 * Math.exp(-y / 2.25), Y = [0, 1.25, 2.3, 3.2, 3.98, 4.66, 5.26, 5.8], RB = i => i % 2 ? C.blanc : C.rouge;
+const R1 = TOIT + 5.8; // plancher de la cabine
+/* Un étage de treillis carré : demi-largeurs a (bas) et b (haut) */
+function etage(k, y0, y1, a, b, c, e, { ceinture = true, arc = false } = {}) {
+  for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) barre(k, 'lisse', c, [x * a, y0, z * a], [x * b, y1, z * b], e * 1.75);
+  for (let f = 0; f < 4; f++) k.dans(0, 0, 0, f * PI / 2, 1, () => {
+    if (arc) { const h = y1 - y0; k.tube('lisse', c, Array.from({ length: 9 }, (_, i) => { const q = i / 8 * PI, X = cos(q) * (a - .16); return [X, y0 + .1 + sin(q) * h * .72, a + (b - a) * (.1 + sin(q) * .72)]; }), e * .55, 16, 6); for (const s of [-1, 1]) for (const [u, v] of [[.93, .42], [.62, .86], [.2, 1]]) barre(k, 'lisse', c, [s * (a - .1) * u, y0 + h * (u > .9 ? .3 : u > .5 ? .56 : .7), a + (b - a) * (u > .9 ? .3 : u > .5 ? .56 : .7)], [s * b * v, y1, b], e * .62); }
+    else { barre(k, 'lisse', c, [-a, y0, a], [b, y1, b], e * .72); barre(k, 'lisse', c, [a, y0, a], [-b, y1, b], e * .72); }
+    if (ceinture) { k.boite('lisse', c, 2 * b + e, e * 1.25, e, 0, y1 - e * .6, b); if (b > .5) k.boite('lisse', c, 2 * b, e * .6, e * .7, 0, y1 - e * 3.4, b + (a - b) * e * 3.4 / (y1 - y0)); }
+  });
+}
+export function tour(k, A) {
+  k.varie = .02; k.eclat = 1.7;
+  /* --- le studio : façade courbe, bandeau de fenêtres, auvent --- */
+  const P = planRond(4.9, 4, [1.5, 1.5, .3, .3], 9), h = TOIT;
+  bloc(k, 'pierre', C.bitumeC, elargir(P, .1), .5, 0, -.3); bloc(k, 'lisse', '#2a9f97', P, h); cordon(k, 'lisse', C.moutarde, P, .035, .13, 0, .22, 0); cordon(k, 'galet', C.vitreF, P, .02, .4, 0, .52, 0); cordon(k, 'lisse', C.creme, P, .06, .05, 0, .47, 0); cordon(k, 'lisse', C.creme, P, .06, .05, 0, .91, 0); cordon(k, 'lisse', C.corail, P, .09, .09, 0, 1.06, 0); cordon(k, 'lisse', C.blanc, P, .13, .11, 0, 1.17, 0);
+  bloc(k, 'lisse', '#51648a', elargir(P, -.1), .02, 0, 1.27); { const Q = elargir(P, .015), n = Q.length; let i = 0; for (let j = 0; j < n; j++) { const a = Q[j], b = Q[(j + 1) % n], L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.round(L / .27)); for (let q = 0; q < m; q++) { const t = (q + .5) / m, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, ry = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); if (L / m > .12 || q === 0) { k.boite('lisse', C.creme, .035, .4, .05, a[0] + (b[0] - a[0]) * q / m, .52, a[1] + (b[1] - a[1]) * q / m, ry); if ((i++ * 7) % 5 < 3) k.boite('lumineux', i % 3 ? '#ffcf86' : '#fff0c8', L / m - .05, .32, .012, x, .56, z, ry); } } } }
+  /* entrée */
+  k.dans(0, 0, 2, 0, 1, () => { k.boite('lisse', C.creme, 1.36, 1.04, .16, 0, 0, .02); for (const s of [-1, 1]) { k.boite('galet', '#57b7b0', .34, .74, .03, s * .19, .1, .11); k.boite('metal', C.chrome, .025, .3, .04, s * .05, .32, .14); k.boite('lisse', C.corail, .1, .98, .1, s * .6, 0, .1); } k.boite('lumineux', '#ffe2a0', .8, .13, .03, 0, .88, .11);
+    k.boite('pierre', '#c9cfd0', 1.7, .1, .7, 0, -.04, .35); k.boite('pierre', '#d8dcdb', 1.5, .1, .45, 0, .03, .25); bloc(k, 'lisse', C.mentheF, planRond(1.7, .85, [.4, .4, .02, .02]), .07, 0, 1.04, .42); bloc(k, 'lisse', C.blanc, planRond(1.76, .9, [.42, .42, .02, .02]), .035, 0, 1.11, .42); for (const s of [-1, 1]) k.cyl('metal', C.chrome, .025, .025, 1.0, 8, s * .66, .05, .66); A.ligne(k, [[-.8, 1.075, .5], [-.52, 1.075, .84], [.52, 1.075, .84], [.8, 1.075, .5]], .13, .024, '#ffd890', { v: .8 }); });
+  /* le signe des ondes : une antenne et ses arcs, au bord du toit */
+  k.dans(0, TOIT, 1.72, 0, 1, () => { k.boite('lisse', C.chromeF, 1.1, .05, .12, 0, .02); k.boite('lisse', C.corail, .06, .62, .06, 0, .05); k.boule('lumineux', '#ff7a5c', .085, 0, .72, 0); k.eclat = 1.5; for (const s of [-1, 1]) for (let i = 0; i < 3; i++) k.tore('lumineux', ['#ff9a6a', '#ffd27a', '#8ff0d4'][i], .2 + i * .15, .024, 0, .72, 0, { arc: 1.5, rz: s > 0 ? -.75 : PI - .75, n: 14 }); for (const s of [-1, 1]) barre(k, 'lisse', C.chromeF, [s * .4, .04, 0], [0, .5, 0], .025); k.eclat = 1.7; });
+  /* toit : verrière technique, paraboles, conduits, garde-corps */
+  k.boite('lisse', C.mentheC, .8, .34, .5, -1.55, TOIT, -1.2); k.boite('lisse', C.blanc, .88, .05, .58, -1.55, TOIT + .33, -1.2); for (let i = 0; i < 4; i++) k.boite('lisse', C.mentheF, .6, .025, .02, -1.55, TOIT + .08 + i * .06, -.94);
+  parabole(k, 1.95, TOIT, .75, .42, .5, -.5); parabole(k, -1.95, TOIT, .55, .32, -.55, -.35);
+  for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) { const w = W(0); k.boite('pierre', '#c3cbcc', .46, .2, .46, x * w, TOIT, z * w); k.boite('metal', C.chrome, .34, .06, .34, x * w, TOIT + .19, z * w); }
+  /* --- le treillis --- */
+  k.varie = .012; k.pousse(0, TOIT + .22, 0); for (let i = 0; i < 7; i++) etage(k, Y[i] * .965, Y[i + 1] * .965, W(Y[i]), W(Y[i + 1]), RB(i), .092 - i * .0065, { arc: i === 0 }); k.tire();
+  for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) k.boite('lisse', C.blanc, .035, 5.4, .035, x * .19, TOIT + .2, z * .19); for (let i = 1; i < 12; i++) for (let f = 0; f < 4; f++) k.dans(0, TOIT + .2 + i * .45, 0, f * PI / 2, 1, () => k.boite('lisse', C.blanc, .38, .022, .022, 0, 0, .19)); // cage de l'ascenseur
+  /* --- la cabine à deux ponts --- */
+  const y = R1; rev(k, 'lisse', C.blanc, [[.42, y - .34], [.62, y - .2], [1.05, y], [1.08, y + .05]], 32); rev(k, 'lisse', C.rouge, [[1.08, y + .05], [1.12, y + .07], [1.12, y + .16], [1.02, y + .18]], 32); rev(k, 'galet', C.vitreF, [[.98, y + .18], [1.03, y + .5]], 32); tourne(20, (a, i) => { k.boite('lisse', C.blanc, .03, .34, .04, sin(a) * 1.02, y + .17, cos(a) * 1.02, a, .15); if (i % 3 !== 1) k.boite('lumineux', '#ffd98c', .2, .2, .012, sin(a + PI / 20) * 1.005, y + .23, cos(a + PI / 20) * 1.005, a + PI / 20, .15); });
+  rev(k, 'lisse', C.rouge, [[1.0, y + .5], [1.14, y + .52], [1.14, y + .6], [.8, y + .68], [.62, y + .7]], 32); rev(k, 'lisse', C.blanc, [[.62, y + .68], [.62, y + .74], [.66, y + .74], [.66, y + .98], [.72, y + 1], [.72, y + 1.06], [.3, y + 1.12]], 28); rev(k, 'galet', C.vitre, [[.668, y + .8], [.668, y + .95]], 28); tourne(18, a => { k.cyl('metal', C.chrome, .01, .01, .17, 5, sin(a) * 1.0, y + .62, cos(a) * 1.0); }); k.tore('metal', C.chrome, 1.0, .014, 0, y + .8, 0, { rx: PI / 2, n: 36 }); tourne(8, a => A.poser(k, sin(a) * 1.13, y + .115, cos(a) * 1.13, .034, '#ffd27a', { ph: a / 6.28 * 2, v: .7 }));
+  /* tambours hertziens tout autour */
+  const tamb = (a, Y, r, R) => k.dans(sin(a) * R, Y, cos(a) * R, a, 1, () => { k.boite('metal', C.chromeF, .05, .05, .16, 0, -.02, -.06); k.cyl('lisse', C.blanc, r, r, .13, 18, 0, -.065 + .0, .08, { rx: PI / 2 }); k.cyl('lisse', C.corail, r * .82, r * .82, .02, 18, 0, 0, .145, { rx: PI / 2 }); k.cyl('lisse', C.blanc, r * .34, r * .34, .03, 12, 0, 0, .15, { rx: PI / 2 }); });
+  tamb(.55, y + 1.42, .2, .46); tamb(-.5, y + 1.62, .17, .44); tamb(1.75, y + 1.5, .16, .42); tamb(-1.8, y + 1.4, .19, .44); tamb(0, y + 1.95, .13, .36); tamb(2.9, y + 1.6, .18, .4);
+  /* --- treillis du haut et mât d'antenne --- */
+  k.pousse(0, y + 1.1, 0); for (let i = 0; i < 5; i++) etage(k, i * .37, (i + 1) * .37, .3 - i * .036, .3 - (i + 1) * .036, RB(i), .042 - i * .003); k.tire(); const m = y + 2.95; rev(k, 'lisse', C.blanc, [[.12, m - .02], [.26, m], [.26, m + .04], [.1, m + .06]], 20); for (let i = 0; i < 5; i++) k.cyl('lisse', RB(i), .055 - i * .008, .063 - i * .008, .24, 10, 0, m + .04 + i * .24, 0);
+  tourne(4, a => { for (let i = 0; i < 3; i++) k.boite('lisse', C.blanc, .07, .17, .03, sin(a) * .11, m + .12 + i * .23, cos(a) * .11, a); }); for (let i = 0; i < 4; i++) k.boite('metal', C.chrome, .34 - i * .05, .016, .016, 0, m + .8 + i * .1, 0, i % 2 * PI / 2 + .4); k.cyl('metal', C.chrome, .008, .016, .28, 6, 0, m + 1.22, 0);
+  A.poser(k, 0, m + 1.52, 0, .075, '#ff4a36', { mode: 1, v: 1, force: 4 }); for (const [x, z] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { A.poser(k, x * W(Y[3]), TOIT + .27 + Y[3] * .965, z * W(Y[3]), .05, '#ff4a36', { mode: 1, v: 1, ph: .5, force: 3.4 }); A.poser(k, x * W(Y[1]), TOIT + .27 + Y[1] * .965, z * W(Y[1]), .055, '#ff4a36', { mode: 1, v: 1, ph: 0, force: 3.4 }); }
+  return m + 1.52;
+}
+export function parabole(k, x, y, z, r, ry, rx) { k.dans(x, y, z, ry, 1, () => { k.cyl('lisse', C.chromeF, .05, .1, .34, 10, 0, 0); k.pousse(0, .42, .02, 0, 1, rx); const p = [[0, 0], [.35, .04], [.7, .16], [1, .34]].map(([a, b]) => [a * r, b * r]); rev(k, 'lisse', C.blanc, p, 22, 0, 0, 0, { rx: PI / 2 }); rev(k, 'lisse', '#dfe9ea', [...p].reverse().map(([a, b]) => [a, b + .012]), 22, 0, 0, 0, { rx: PI / 2 }); k.tore('lisse', C.corail, r, .014, 0, 0, r * .34, { n: 24 }); for (let i = 0; i < 3; i++) { const a = i * 2.09 + .5; barre(k, 'metal', C.chromeF, [cos(a) * r * .8, sin(a) * r * .8, r * .24], [0, 0, r * .8], .014); } k.boule('lisse', C.corail, .045, 0, 0, r * .8); k.tire(); }); }
+/* Ascenseur : une petite cabine éclairée qui monte et descend dans la cage */
+export function ascenseur() { const k = new Kit(3); k.eclat = 1.6; k.boite('lisse', C.menthe, .3, .36, .3); k.boite('lisse', C.corail, .32, .04, .32, 0, .34); for (let f = 0; f < 4; f++) k.dans(0, 0, 0, f * PI / 2, 1, () => k.boite('lumineux', '#ffe0a0', .2, .18, .01, 0, .12, .152)); const g = k.groupe(); return { g, maj(t) { const u = .5 - .5 * cos(t * .28); g.position.y = TOIT + .3 + 5.1 * u * u * (3 - 2 * u); } }; }
+/* Les ondes : arcs légers qui s'éloignent de l'antenne */
+export function ondes(y) {
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT: U.t, a: { value: coul('#7dffe0') }, b: { value: coul('#ffb27a') } }, vertexShader: 'varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uT;uniform vec3 a,b;varying vec2 vU;void main(){float r=length(vU),s=abs(vU.y)/max(r,1e-3),k=fract(r*2.6-uT*.32),l=smoothstep(.0,.06,k)*smoothstep(.24,.12,k),m=smoothstep(.62,.45,s)*smoothstep(1.,.45,r)*smoothstep(.1,.2,r);gl_FragColor=vec4(mix(b,a,smoothstep(.15,.7,r)),l*m*.55);}' });
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 6.4), m); o.position.y = y; o.name = 'ondes'; o.renderOrder = 6; return o;
+}
+/* Microphone de studio, grandeur statue */
+export function micro(k) {
+  k.varie = .02; rev(k, 'pierre', '#c3cbcc', [[.62, -.2], [.62, .12], [.55, .14], [.55, .26], [.5, .28], [0, .28]], 28); rev(k, 'lisse', C.corail, [[.5, .28], [.5, .32], [.2, .36], [.1, .42]], 28); k.cyl('metal', C.chrome, .045, .06, .34, 12, 0, .38, 0);
+  k.pousse(0, 1.16, 0, .3, 1, -.14); k.tore('metal', C.chrome, .36, .03, 0, -.06, 0, { arc: PI, rz: PI, n: 20 }); for (const s of [-1, 1]) k.cyl('metal', C.chrome, .05, .05, .1, 10, s * .33, -.05, 0, { rz: PI / 2 });
+  const S = [[-.44, -.02, .02, .02], [-.42, -.13, .13, .12], [-.3, -.2, .2, .2], [0, -.225, .225, .225], [.28, -.215, .215, .215], [.42, -.15, .15, .15], [.47, -.02, .02, .02]].map(([a, b, c, d]) => [a, b, c, d * .72]); k.pousse(0, 0, 0, 0, 1, 0, PI / 2); coque(k, 'lisse', C.nuit, S.map(([a, b, c, d]) => [a * .96, b * .95, c * .95, d * .95]), { n: 20, e: 2.6 }); k.tire();
+  for (let i = -4; i < 5; i++) { const q = i / 4.6, w = .225 * Math.sqrt(1 - q ** 4) + .012; k.tore('metal', C.chrome, w, .017, 0, i * .085 + .02, 0, { rx: PI / 2, sy: .72, n: 22 }); } for (const x of [-.1, 0, .1]) k.boite('metal', C.chrome, .026, .72, .03, x, -.34, .162 - Math.abs(x) * .14); k.boite('lisse', C.corail, .4, .09, .05, 0, -.03, .15); k.tire();
+}

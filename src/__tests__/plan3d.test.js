@@ -1,8 +1,10 @@
+import { existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { composeSpaceBoard } from '../logic/mapComposer';
 import { generateBoard } from '../logic/boardGenerator';
 import { CONTINENT_DIMS } from '../data/maps/continentsGen';
 import { planifier, choisirModeles, signature, voieDe, MODELES } from '../monde3d/plan';
+import { ILES } from '../monde3d/hud/images';
 
 const reglages = [];
 for (const casesParVoie of [3, 6, 12]) for (const nbSections of [2, 3, 4])
@@ -51,7 +53,13 @@ describe('plan du monde 3D', () => {
       expect(a.modele).not.toBe(b.modele);
       if (MODELES.includes(t)) expect(a.modele).toBe(t);
     }
-    expect(choisirModeles([{ theme: 'animaux', section: 0 }])[0].modele).toBe('plantes_botanique');
+    expect(choisirModeles([{ theme: 'animaux', section: 0 }])[0].modele).toBe('animaux');
+    expect(choisirModeles([{ theme: 'physique', section: 0 }])[0].modele).toBe('astronomie_espace');
+    expect(choisirModeles([{ theme: 'film_horreur', section: 0 }])[0].modele).toBe('cinema');
+  });
+  it('chaque île a son thème, son fichier et sa vignette', () => {
+    expect(new Set(MODELES).size).toBe(MODELES.length);
+    for (const m of MODELES) { expect(CONTINENT_DIMS[m], m).toBeTruthy(); expect(existsSync(`src/monde3d/continents/${m}.js`), m).toBe(true); expect(ILES[m], m).toBeTruthy(); }
   });
   it('poser un piège ne change pas la signature', () => {
     const { nodes } = composeSpaceBoard(reglages[0]); const avant = signature(nodes);

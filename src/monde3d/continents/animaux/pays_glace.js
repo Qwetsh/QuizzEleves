@@ -1,0 +1,26 @@
+/* LA BANQUISE ARCTIQUE : icebergs, plaques de glace, ours blancs, morses, phoque, narvals, et la baleine à bosse qui bondit. */
+import { THREE, coul, lisse, hasard, fbm, fumee, allege } from '../../socle/index.js';
+import { poser, tuyau, nappe, sin, cos, PI, abs, max, min, hypot } from './sculpt.js';
+import * as B from './betes.js'; import { Kit, bloc, vivant, matGerbe, anneauEcume, finir } from './communs.js';
+import { respire } from '../../socle/respire.js';
+/* Plaque de glace flottante : dessus neigeux, tranche bleue */
+export function plaque(k, x, y, z, r, g = 1, { e = .22, sx = 1.25 } = {}) { const q = hasard(g * 7 + 1), n = 9, P = Array.from({ length: n }, (_, i) => { const a = i / n * 2 * PI + q(-.18, .18), l = r * q(.8, 1.12); return [cos(a) * l * sx, sin(a) * l]; }); k.plaque('lisse', '#7fd0e4', P.map(([a, b]) => [a * 1.02, b * 1.02]), e * .7, x, y - e * .4, z, { rx: PI / 2 }); k.plaque('neige', '#f3f8ff', P.map(([a, b]) => [a * .97, b * .97]), e * .5, x, y + e * .18, z, { rx: PI / 2, bord: .035 }); }
+export async function icebergs(k, y) {
+  await respire(); bloc(k, [[1.95, -.8], [1.85, .25], [1.5, .9], [1.4, 1.9], [.85, 2.5], [.7, 3.6], [.25, 4.3]], { g: 3, x: -18.5, y, z: -7.2, sz: .9, penche: .08, n: 9 }); await respire(); bloc(k, [[1.1, -.8], [1.05, .3], [.8, .9], [.72, 1.7], [.3, 2.6]], { g: 21, x: -17.3, y, z: -6.9, penche: -.1, n: 8 }); await respire(); bloc(k, [[1.3, -.8], [1.25, .4], [1.02, .8], [.95, 1.5], [.55, 2.2]], { n: 9, g: 5, x: -16.6, y, z: -9, penche: -.08 }); await respire(); bloc(k, [[1.55, -.6], [1.5, .4], [1.2, .9], [1.12, 1.7], [.7, 2.2], [.6, 2.9]], { g: 8, x: -11.2, y, z: -10, n: 9, penche: .06 }); await respire(); bloc(k, [[1.1, -.6], [1.05, .4], [.8, .7], [.72, 1.2], [.4, 1.7]], { n: 8, g: 11, x: -10, y, z: -9.4 }); await respire(); bloc(k, [[.8, -.6], [.75, .3], [.5, .9], [.2, 1.3]], { g: 13, x: -20, y, z: -4.4 }); await respire(); bloc(k, [[.5, -.5], [.45, .15], [.3, .5]], { g: 15, x: -9.7, y, z: -6.6 }); await respire(); bloc(k, [[.42, -.5], [.4, .15], [.22, .42]], { g: 17, x: -18.6, y, z: -3.6 });
+}
+/* La baleine : elle jaillit de biais, ventre strié tourné vers nous, nageoires ouvertes. */
+export function baleine(G, x, y, z) {
+  const s = 1.06, g = vivant(G, k => { k.pousse(0, 0, 0, -.62); k.M.push(k.M.at(-1).clone().multiply(new THREE.Matrix4().makeBasis(new THREE.Vector3(.0, 1, 0), new THREE.Vector3(.28, 0, -.96).normalize(), new THREE.Vector3(-.96, 0, -.28).normalize()).setPosition(0, 5.7, 0))); B.baleine(k); k.tire(); k.tire(); }, { x, y, z, s }); g.rotation.order = 'ZXY'; g.userData.vif = true;
+  /* gerbes : arcs d'eau qui partent de la base du corps */
+  const k = new Kit(3), r = hasard(77); for (let i = 0; i < 58; i++) { const a = r(0, 2 * PI), R = r(.85, 1.3), l = r(.5, 1.9), h = r(.7, 2.1) * (i % 3 ? .65 : 1) * (1 - .35 * max(0, sin(a))), w = r(.07, .19), p = []; for (let j = 0; j <= 6; j++) { const u = j / 6; p.push([cos(a) * (R + l * u), h * (1.9 * u - 1.25 * u * u) * 1.35 - .05, sin(a) * (R + l * u) * .9]); } poser(k, 'gerbe', tuyau(p, u => w * (1 - u * .82) + .01, { n: 9, rad: 6, teinte: u => (u < .45 ? '#a9dcec' : '#ffffff') })); }
+  poser(k, 'gerbe', nappe((u, v) => { const a = v * 2 * PI, h = .55 + .5 * fbm(cos(a) * 3 + 4, sin(a) * 3, 3) + .25 * sin(a * 11), R = 1.02 + .75 * u * u; return [cos(a) * R, h * sin(u * 1.9) * 1.1, sin(a) * R * .9]; }, 7, 70, { soude: true, teinte: u => (u < .6 ? '#a9dcec' : '#ffffff') }));
+  for (let i = 0; i < 120; i++) { const a = r(0, 2 * PI), R = r(1.1, 3.2), h = r(.15, 3.2) * (1.35 - R * .33); k.boule('mouille', '#eefaff', r(.018, .058), cos(a) * R, max(.1, h), sin(a) * R * .9, { n: 5 }); }
+  const e = finir(k, { ombre: false }); e.position.set(x, y, z); e.traverse(m => { if (m.name === 'gerbe') { m.material = matGerbe(); m.renderOrder = 4; m.userData.vif = true; } }); G.add(e); const a = anneauEcume(.7, 4.1, { sz: .78 }); a.position.set(x, y + .035, z); G.add(a); const f = fumee(G, x, y + .5, z, { couleur: '#eefaff', taille: 1.5, monte: 1.3, n: 9, opacite: .22 });
+  return (t, dt) => { const u = t * .55; g.position.y = y + .1 + .28 * sin(u); g.rotation.z = -.3 + .035 * sin(u + .6); g.rotation.x = -.06 + .03 * sin(u * .8); };
+}
+export function betesGlace(k, G, H, y) {
+  const sol = (x, z, ry, s, f) => k.dans(x, H(x, z) - .02, z, ry, s, f); sol(-11.9, -2.05, .3, 1.18, () => B.ours(k)); sol(-14.2, -1.5, .25, .66, () => B.ours(k, true)); sol(-9.5, -7.9, -.75, 1.05, () => B.ours(k));
+  plaque(k, -11.6, y + .02, -4.3, 1.1, 4); k.dans(-11.7, y + .16, -4.3, .1, 1, () => B.phoque(k)); plaque(k, -9.9, y, -5.3, .5, 6); plaque(k, -14.4, y, -3.3, .6, 9); plaque(k, -19.2, y, -5.9, .55, 12);
+  const M = vivant(G, q => { plaque(q, 0, 0, 0, 1.5, 2, { e: .3 }); q.dans(-.1, .2, .1, -.35, 1.08, () => B.morse(q)); }, { x: -17.6, y, z: -4, un: 'cuir' }), N = [[-13.2, -7.6, .5, 0], [-11.9, -6.7, .3, 2]].map(([x, z, ry, p]) => [vivant(G, q => { q.pousse(0, 0, 0, 0, .85, 0, .42); B.grossier(1.35, () => B.narval(q)); q.tire(); }, { x, y: y - .1, z, ry }), p]);
+  return t => { M.rotation.z = .035 * sin(t * .9); M.rotation.x = .025 * sin(t * .7 + 1); M.position.y = y + .03 * sin(t * .9 + 2); for (const [g, p] of N) { g.position.y = y - .22 + .16 * sin(t * .8 + p); g.rotation.z = .07 * sin(t * .8 + p + 1); } };
+}
