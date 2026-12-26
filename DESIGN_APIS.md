@@ -94,10 +94,10 @@ Jeux vidéo › Pokémon → 🆕 📷✨ Qui est ce Pokémon ?   (LIVRÉ, cf. �
 1. **Rendu `silhouette-reveal`** ✅ **FAIT** : colonne `quete_questions.render`
    (`'silhouette'`). L'image est masquée en `brightness(0)` jusqu'à la révélation,
    puis fond en couleur + « pop » + jingle `soundReveal`. TBI (`QuestionModal`) +
-   mobile (`ControllerView`, masquage anti-spoiler) + payload (`sessionConfig`).
+   mobile (`components/Manette`, masquage anti-spoiler) + payload (`sessionConfig`).
    Réutilisable pour **Silhouettes de pays**.
 2. **Audio** ✅ **FAIT** : colonne `quete_questions.audio` + upload dans les seeds +
-   lecteur `<audio>` dans `QuestionModal` (TBI) et `ControllerView` (mobile) +
+   lecteur `<audio>` dans `QuestionModal` (TBI) et `components/Manette` (mobile) +
    inclusion dans le payload (`sessionConfig`). Nom de fichier opaque = anti-triche.
 
 ## 7. État & ordre de bataille

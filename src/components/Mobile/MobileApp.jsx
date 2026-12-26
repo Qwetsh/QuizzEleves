@@ -14,7 +14,7 @@ import { getTeamEffects } from '../../logic/teamStatus';
 import AlchemyView from './AlchemyView';
 import SpellTableView from './SpellTableView';
 import CodexView from './CodexView';
-import ControllerView from './ControllerView';
+import Manette from '../Manette/Manette';
 import CurioPlaceView from '../Fight/CurioPlaceView';
 import DuelRaceView from '../Online/DuelRaceView';
 import MemoryDuelView from '../Fight/MemoryDuelView';
@@ -2457,7 +2457,7 @@ export default function MobileApp() {
     // l'autre extension est active.
     const hasExchange = hasTrade || hasDiplo;
     // Manette active pour CETTE équipe (tour en cours) : son bandeau réduit
-    // (.mob-ctrl-banner, fixe ~66px du bas) recouvre la zone des boutons d'action
+    // (.mn-rappel, fixe ~66px du bas) recouvre la zone des boutons d'action
     // en pied des onglets Sorts/Scribe. On réserve alors sa hauteur pour que
     // « Incanter »/« Graver » restent au-dessus (sinon ils passent sous le HUD).
     const manetteUp = owned && !!token && session.controller && session.status === 'playing'
@@ -2493,7 +2493,8 @@ export default function MobileApp() {
             La cinématique de hack et le picker de métier gardent la priorité. */}
         {owned && !!token && session.controller && session.status === 'playing'
           && session.turn && session.turn.team === teamIdx && !team.hacked
-          && <ControllerView session={session} teamIdx={teamIdx} code={code} token={token} T={T} lastSync={lastSync} />}
+          && <Manette session={session} teamIdx={teamIdx} code={code} token={token} T={T} lastSync={lastSync}
+            onglets={{ shop: hasShop, forge: hasForge, alchemy: hasAlchemy, scribe: hasScribe, magic: hasMagic }} onOnglet={setTab} />}
         {/* Duel Curioscope (guessr) : les DEUX duellistes placent leur pin sur
             leur téléphone — y compris le défenseur, qui n'est pas l'équipe
             active (l'écran partagé n'affiche que la photo + la révélation). */}

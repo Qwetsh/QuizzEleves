@@ -1,0 +1,4 @@
+Images de la manette du téléphone (rendues par Blender, voir quizz-menu-maquette/manette/rendu).
+de-roule.webp : le dé qui roule, 24 images qui bouclent, 6 colonnes sur 4 lignes (260 px).
+coffre.webp : le coffre qui s'ouvre, 15 images, 5 colonnes sur 3 lignes (440 px).
+Le reste (bois, parchemin, coupe, pouvoirs) vient de monde3d/hud/images.

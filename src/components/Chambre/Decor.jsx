@@ -152,6 +152,7 @@ export default function Decor({ cible, fixe = false, children }) {
         imgSombre.current.style.opacity = lueur.toFixed(2);
       }
       const g = toileGresil.current;
+      if (!g) return;
       if (t < bruit.current) { neige(g); g.style.opacity = 0.9; } else if (g.style.opacity !== '0') g.style.opacity = 0;
     };
     image = requestAnimationFrame(vie);

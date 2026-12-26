@@ -370,7 +370,8 @@ export function buildTurnPayload(s) {
         : [],
     };
   } else if (phase === 'subjectPicker') {
-    turn.subjectPicker = true; // le mobile liste les thèmes localement (SUBJECT_KEYS)
+    // Le mobile liste les thèmes localement (SUBJECT_KEYS), sauf tirage limité.
+    turn.subjectPicker = { choices: s.showSubjectPicker?.choices || null };
   } else if (phase === 'chargePicker') {
     turn.chargePicker = { amount: s.showChargePicker?.amount ?? 1 };
   } else if (phase === 'tilePicker') {
