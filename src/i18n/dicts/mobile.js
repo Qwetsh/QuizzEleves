@@ -344,6 +344,7 @@ export default {
   'mobile.tabHistory': { fr: 'Historique', en: 'History' },
 
   // — Manette du téléphone (components/Manette) —
+  'mobile.fullScreen': { fr: 'Revenir en plein écran', en: 'Back to full screen' },
   'mobile.ctrlTitle': { fr: 'À toi de jouer !', en: 'Your move!' },
   'mobile.ctrlHide': { fr: 'Réduire', en: 'Hide' },
   'mobile.ctrlExpand': { fr: 'Ouvrir la manette', en: 'Open controller' },

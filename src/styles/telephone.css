@@ -96,3 +96,6 @@ body:has(.mn-rappel) .mn.tl{--barre:calc(136px + env(safe-area-inset-bottom))}
 .mn .tl-lecture{position:relative;margin:14px 20px;text-align:center;text-shadow:var(--ombre)}
 @media (orientation:landscape) and (max-height:480px){.mn.tl-barre{height:64px}.tl-barre img{width:44px;height:44px}.mn.tl{--barre:64px}}
 @media (min-width:560px){.tl-equipe .tl-lieu{inset:-40px;filter:blur(18px) brightness(.55)}.tl-equipe .tl-corps::before{-webkit-mask:linear-gradient(90deg,#0000,#000 70px calc(100% - 70px),#0000);mask:linear-gradient(90deg,#0000,#000 70px calc(100% - 70px),#0000)}}
+
+/* retour en plein écran (PleinEcran.jsx) : languette au bord droit, à mi-hauteur */
+.tl-plein{position:fixed;z-index:95;right:0;top:50%;width:40px;height:52px;margin-top:-26px;padding:0;display:grid;place-items:center;color:#ffe9b0;background:#2b1452eb;border:2px solid #d9a441;border-right:0;border-radius:14px 0 0 14px;box-shadow:0 3px 10px #0a031c80;cursor:pointer}

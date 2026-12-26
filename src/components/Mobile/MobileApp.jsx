@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from 'react';
 import { fetchSession, subscribeSession, fetchLobbyTeams, randomToken, sendIntent, fetchTrades, subscribeTrades } from '../../logic/sessionConfig';
 import { AlchimieView } from './onglets/Alchimie';
 import Manette from '../Manette/Manette';
+import PleinEcran from './PleinEcran';
 import CurioPlaceView from '../Fight/CurioPlaceView';
 import DuelRaceView from '../Online/DuelRaceView';
 import MemoryDuelView from '../Fight/MemoryDuelView';
@@ -478,6 +479,7 @@ export default function MobileApp() {
   return (
     <>
       {content}
+      <PleinEcran T={T} />
       {/* Zone discrète (coin haut-gauche) : triple-tap + code 54150 → admin. */}
       {code && code.length >= 4 && !admin && (
         <button onClick={onAdminTap} aria-label={T('mobile.adminAccess')}
