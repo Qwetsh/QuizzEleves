@@ -125,7 +125,7 @@
 .hud3 > .gestes, .hud3 > .reperes { display: contents; }
 .hud3 .ceinture, .hud3 .ultimes, .hud3 .sacoche, .hud3 .de-zone, .hud3 .objets { position: fixed; z-index: 1; pointer-events: none; }
 .hud3 .sourd button { pointer-events: none; }
-.hud3.attente { opacity: 0; }
+.hud3.attente { visibility: hidden; } .hud3.attente * { visibility: inherit !important; animation-play-state: paused !important; }
 .hud3.attente * { pointer-events: none !important; }
 .hud3 { transition: opacity .5s; }
 .hud3.nu > :not(.montrer, .boussole) { display: none; }

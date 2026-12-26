@@ -30,7 +30,10 @@ export const useUiStore = create((set, get) => ({
   // Le Monde 3D ou son tableau de bord a échoué : on est revenu au classique, un avis le dit.
   panne3d: false,
   setPanne3d: (v) => { if (v) get().setAffichage('classique'); set({ panne3d: !!v }); },
-  // Vrai pendant que le Monde 3D se fabrique : les bots attendent que l'on voie le plateau.
+  // Vrai tant que le Monde 3D n'est pas prêt : un écran de chargement couvre le jeu, ses fenêtres
+  // ne s'ouvrent pas et les bots attendent. `avancePlateau` va de 0 à 1.
   plateauEnAttente: false,
-  setPlateauEnAttente: (v) => set({ plateauEnAttente: !!v }),
+  avancePlateau: 0,
+  setPlateauEnAttente: (v) => set({ plateauEnAttente: !!v, avancePlateau: 0 }),
+  setAvancePlateau: (k) => set({ avancePlateau: k }),
 }));

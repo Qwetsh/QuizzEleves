@@ -38,7 +38,7 @@ export default function Monde3D({ leger, surPanne }) {
 
   const hote = useRef(null); const calque = useRef(null);
   const [scene, setScene] = useState(null);
-  const [avance, setAvance] = useState(0);
+  const setAvance = useUiStore((s) => s.setAvancePlateau);
   const [lent, setLent] = useState(false);
 
   // Le monde n'est refabriqué que si la STRUCTURE du plateau change (pas pour un piège posé).
@@ -50,8 +50,8 @@ export default function Monde3D({ leger, surPanne }) {
 
   /* --- ouverture et fermeture --- */
   useEffect(() => {
-    if (!plan) return undefined;
-    let vivant = true; let S = null; setAttente(true); setAvance(0);
+    if (!plan) { if (useGameStore.getState().board) vif.current.surPanne(); return undefined; } // plateau illisible en 3D
+    let vivant = true; let S = null; setAttente(true);
     // un petit délai : React monte deux fois en développement, inutile de fabriquer deux mondes
     const depart = setTimeout(async () => {
       try {
@@ -68,11 +68,11 @@ export default function Monde3D({ leger, surPanne }) {
         const st = useGameStore.getState(); S.equipes(st.teams.map(pourScene)); S.activer(st.currentTeam);
         if (!(await S.demarrer(st.teams[st.currentTeam]?.pos)) || !vivant) return;
         if (import.meta.env.DEV || import.meta.env.VITE_OFFLINE === '1') window.__monde3d = S;
-        setScene(S); setAvance(1); setAttente(false);
+        setScene(S); setAttente(false);
       } catch (e) { console.error('[monde3d]', e); if (vivant) vif.current.surPanne(); }
     }, 60);
-    return () => { vivant = false; clearTimeout(depart); setAttente(false); setScene(null); S?.fermer(); if (window.__monde3d === S) delete window.__monde3d; };
-  }, [plan, leger, setAttente]);
+    return () => { vivant = false; clearTimeout(depart); setScene(null); S?.fermer(); if (window.__monde3d === S) delete window.__monde3d; };
+  }, [plan, leger, setAttente, setAvance]);
 
   // Le tableau de bord agit sur les vues
   useEffect(() => { if (!scene) return undefined; poserScene(scene); return () => poserScene(null); }, [scene]);
@@ -162,15 +162,9 @@ export default function Monde3D({ leger, surPanne }) {
           <button onClick={() => setLent(false)}>{T('game.world3dKeep')}</button>
         </div>
       )}
-      {/* Tant que le monde se construit, le plateau classique vit dessous : aucun déplacement ne reste en suspens */}
+      {/* Tant que le monde se construit, le plateau classique vit caché sous l'écran de chargement
+          (AttentePlateau) : aucun déplacement ne reste en suspens */}
       {!scene && <div className="m3d-dessous"><BoardSVG /></div>}
-      {!scene && (
-        <div className="m3d-attente" role="status">
-          <i className="m3d-navire" aria-hidden="true" />
-          <strong>{T('game.world3dOpening')}</strong>
-          <div className="m3d-barre"><i style={{ width: `${6 + avance * 94}%` }} /></div>
-        </div>
-      )}
     </div>
   );
 }

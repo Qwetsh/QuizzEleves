@@ -9,6 +9,8 @@ import { loadGame } from '../../store/persistence';
 
 let module = null; // une fois demandé, il est commun à toute la page
 const charger = () => (module ||= import('../../monde3d/preparation').then(async (p) => { await p.echauffer(); return p; }).catch((e) => { module = null; throw e; }));
+// Le tableau de bord et les premières fenêtres d'une partie : là dès que le monde s'ouvre
+const habits = () => Promise.all([import('../../monde3d/Monde3D'), import('../../monde3d/hud/Hud3D'), import('../../monde3d/hud/Question3D'), import('../../monde3d/tour/Coffre3D'), import('../../monde3d/tour/De3D')]);
 const abandonner = () => module?.then((p) => p.abandonner()).catch(() => {});
 
 /** La partie que « Reprendre » ouvrirait, ou null. */
@@ -39,7 +41,7 @@ export default function AvancePlateau() {
 
   useEffect(() => {
     if (!voulu || phase === 'game') return undefined;
-    const t = setTimeout(() => { charger().catch(() => {}); import('../../monde3d/Monde3D').catch(() => {}); }, 2500);
+    const t = setTimeout(() => { charger().catch(() => {}); habits().catch(() => {}); }, 2500);
     return () => clearTimeout(t);
   }, [voulu, phase]);
 

@@ -15,13 +15,14 @@ import { fabriquer } from './page/atelier';
 import { preparerVolutes } from './socle/effets';
 
 export const couleurDe = (sujet) => (SUBJECTS[sujet]?.color ? eclaircir(SUBJECTS[sujet].color) : null);
-const CALME = 700; // rien touché depuis (ms) : la fabrication d'une île fige la page une fraction de seconde
+const CALME = 350; // ni clic ni glisser depuis (ms) : la fabrication d'une île fige la page une fraction de seconde
+const SOURIS = 32; // une souris qui se promène ne coûte que deux images entre deux morceaux : sinon rien n'avance, et l'attente passe au début de la partie
 
-let enCours = null; let geste = 0; // { cle (null : réserve), leger, atelier }
-const noter = () => { geste = performance.now(); };
+let enCours = null; let geste = 0; let bouge = 0; // { cle (null : réserve), leger, atelier }
+const noter = (e) => { if (e?.type === 'pointermove' && !e.buttons) bouge = performance.now(); else geste = performance.now(); };
 const dors = (ms) => new Promise((f) => setTimeout(f, ms));
 async function calme() {
-  await dors(16); while (performance.now() - geste < CALME) await dors(120); // 16 ms : l'écran affiché garde une image entre deux morceaux
+  await dors(performance.now() - bouge < CALME ? SOURIS : 16); while (performance.now() - geste < CALME) await dors(60); // 16 ms : l'écran affiché garde une image entre deux morceaux
 }
 const ecouter = (oui) => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) window[oui ? 'addEventListener' : 'removeEventListener'](e, noter, { passive: true, capture: true }); };
 window.addEventListener('pagehide', () => travail3d(false));

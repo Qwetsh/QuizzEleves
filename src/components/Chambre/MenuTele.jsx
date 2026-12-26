@@ -9,7 +9,7 @@
 //
 // L'écran choisit le mode (connectionMode + phoneController) puis ouvre la console
 // des cassettes via openConsole(intent) : c'est la caméra qui recule.
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { useUiStore } from '../../store/uiStore';
 import { loadGame } from '../../store/persistence';
@@ -29,9 +29,20 @@ const VITRINE = [
   [athletisme, 'Athlétisme & JO'], [jeuxVideo, 'Jeux vidéo'],
 ];
 
+// Une seule ligne jaune à la fois : la dernière visée (souris ou clavier), sinon celle marquée `sel`.
+// Elle le reste quand la souris traverse l'espace entre deux lignes ou quitte la liste.
+const Visee = createContext([null, () => {}]);
+
 function Ligne({ label, sub, sel, onClick }) {
+  const [visee, viser] = useContext(Visee);
+  // Le clavier suit la souris : Entrée lance toujours la ligne jaune.
+  const survol = (e) => {
+    if (e.pointerType === 'touch') return;
+    viser(label);
+    if (document.activeElement?.classList.contains('ch-it')) e.currentTarget.focus({ preventScroll: true });
+  };
   return (
-    <button type="button" className={`ch-it ${sel ? 'ch-it--sel' : ''}`} onClick={onClick}>
+    <button type="button" className={`ch-it ${(visee ? visee === label : sel) ? 'ch-it--sel' : ''}`} onClick={onClick} onPointerEnter={survol} onFocus={() => viser(label)}>
       <b>{label}</b>{sub && <small>{sub}</small>}
     </button>
   );
@@ -52,6 +63,9 @@ export default function MenuTele({ actif }) {
 
   // null = menu principal | 'solo' | 'local' | 'online' | 'credits'
   const [sub, setSub] = useState(null);
+  // Ligne visée, retenue avec son écran : un autre écran repart de sa ligne par défaut.
+  const [cible, setCible] = useState(null);
+  const visee = cible?.sub === sub ? cible.label : null;
   const [joinCode, setJoinCode] = useState('');
   const [botCount, setBotCount] = useState(2);
   // Partie sauvegardée reprenable ? (lecture unique au montage)
@@ -120,7 +134,8 @@ export default function MenuTele({ actif }) {
     const touche = (e) => {
       const pas = { ArrowDown: 1, ArrowUp: -1 }[e.key];
       if (pas && liste.current) {
-        const b = [...liste.current.querySelectorAll('button:not(:disabled)')], i = b.indexOf(document.activeElement);
+        const b = [...liste.current.querySelectorAll('button:not(:disabled)')], la = b.indexOf(document.activeElement);
+        const i = la < 0 && visee ? b.findIndex((x) => x.classList.contains('ch-it--sel')) : la;
         b[i < 0 ? (pas > 0 ? 0 : b.length - 1) : (i + pas + b.length) % b.length]?.focus();
         e.preventDefault();
       }
@@ -128,11 +143,12 @@ export default function MenuTele({ actif }) {
     };
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
-  }, [actif]);
+  }, [actif, visee]);
 
   const lobby = !OFFLINE && !hasSave && lobbyResume?.code;
   const dos = <Ligne label="Retour" onClick={() => aller(null)} />;
   const choix = (
+    <Visee.Provider value={[visee, (label) => setCible({ sub, label })]}>
     <div className="ch-liste" ref={liste} key={sub || 'menu'}>
       {sub === null && (<>
         {hasSave && <Ligne sel label="Reprendre" sub="Une partie sauvegardée t’attend" onClick={() => plonger(resumeGame)} />}
@@ -192,6 +208,7 @@ export default function MenuTele({ actif }) {
         <Ligne sel label="Retour" onClick={() => aller(null)} />
       </>)}
     </div>
+    </Visee.Provider>
   );
 
   // Pendant le retour des cassettes, l'écran montre encore les îles.

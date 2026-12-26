@@ -48,12 +48,9 @@
 .ch-it b { display: block; font: 400 4.7cqw/1.05 var(--titre); white-space: nowrap; }
 .ch-it small { display: block; font-size: 2.65cqw; line-height: 1.3; color: #d9ccff; white-space: nowrap; }
 .ch-it::before { content: ''; position: absolute; left: 1.7cqw; top: 2.6cqh; border: 1.35cqw solid transparent; border-left: 2cqw solid #2a1045; border-right: 0; opacity: 0; }
-.ch-it--sel, .ch-it:hover, .ch-it:focus-visible { background: #f4c93f; color: #2a1045; }
-.ch-it--sel small, .ch-it:hover small, .ch-it:focus-visible small { color: #4a2a60; }
-.ch-it--sel::before, .ch-it:hover::before, .ch-it:focus-visible::before { opacity: 1; }
-.ch-liste:has(.ch-it:hover) .ch-it--sel:not(:hover) { background: none; color: #efe6ff; }
-.ch-liste:has(.ch-it:hover) .ch-it--sel:not(:hover) small { color: #d9ccff; }
-.ch-liste:has(.ch-it:hover) .ch-it--sel:not(:hover)::before { opacity: 0; }
+.ch-it--sel { background: #f4c93f; color: #2a1045; }
+.ch-it--sel small { color: #4a2a60; }
+.ch-it--sel::before { opacity: 1; }
 .ch-trio { display: flex; gap: 3.4cqw; padding-left: 5cqw; margin-top: 1.4cqh; }
 .ch-trio button { font: 400 3.1cqw/1 var(--titre); padding: 1.6cqh 0; color: #efe6ff; }
 .ch-trio button:hover, .ch-trio button:focus-visible { color: #ffd84f; }

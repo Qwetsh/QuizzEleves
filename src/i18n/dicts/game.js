@@ -104,6 +104,8 @@ export default {
 
   // --- Monde 3D (affichage du plateau) ---
   'game.world3dOpening': { fr: 'Le monde se construit', en: 'Building the world' },
+  'game.world3dLongWait': { fr: 'C\'est plus long que prévu.', en: 'This is taking longer than expected.' },
+  'game.world3dUseClassic': { fr: 'Jouer sur le plateau classique', en: 'Play on the classic board' },
   'game.world3dFailed': { fr: 'La 3D s\'est arrêtée. La partie continue sur le plateau classique.', en: '3D has stopped. The game continues on the classic board.' },
   'game.world3dSlow': { fr: 'Le jeu semble lent sur cette machine.', en: 'The game seems slow on this machine.' },
   'game.world3dGoLight': { fr: 'Passer en allégé', en: 'Switch to light mode' },

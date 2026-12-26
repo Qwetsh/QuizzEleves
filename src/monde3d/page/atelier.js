@@ -25,7 +25,7 @@ export function fabriquer({ board, plan, couleurDe, leger, premiers = [], L = 12
   const surPerte = (e) => { e.preventDefault(); F.perdu = true; }; el.addEventListener('webglcontextlost', surPerte);
   /* Entre deux morceaux : on rend la main, le temps d'une image si la partie attend, jusqu'au prochain moment calme sinon */
   let tranche = performance.now();
-  const souffler = async () => { if (!presse && performance.now() - tranche < 30) return; if (ferme) throw new Error('fabrication abandonnée'); if (presse) { if (performance.now() - tranche < 90) return; await pause(4); } else await Promise.race([calme(), new Promise((f) => { reveiller = f; })]); tranche = performance.now(); };
+  const souffler = async () => { if (!presse && performance.now() - tranche < 45) return; if (ferme) throw new Error('fabrication abandonnée'); if (presse) { if (performance.now() - tranche < 90) return; await pause(4); } else await Promise.race([calme(), new Promise((f) => { reveiller = f; })]); tranche = performance.now(); };
   const four = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
   F.cuire = (f) => { const av = R.rendu.getRenderTarget(); R.rendu.setRenderTarget(four); const q = f(); R.rendu.setRenderTarget(av); return q; };
   F.instants = creerInstants(R, { hote: { getBoundingClientRect: () => cadre.getBoundingClientRect() }, L: () => cadre.clientWidth || L, H: () => cadre.clientHeight || H });
