@@ -19,6 +19,7 @@ import { useGameStore } from '../../store/gameStore';
 import { useAudioStore } from '../../store/audioStore';
 import { themesToCassetteModel, buildPerimeter, randomThemeSelection, eligibleThemesByDomain } from '../../logic/perimeter';
 import { getQuestions } from '../../data/questions';
+import { N_VOIES } from '../../logic/mapComposer';
 import {
   publishSession, subscribeIntents, fetchIntents,
   fetchLobbyTeams, assignLobbyIndices, clearLobbyResume,
@@ -463,11 +464,12 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     themeKey: v.themeId,
     excludedSubjectKeys: (v.subs || []).filter((s) => s.excluded).map((s) => s.subjectKey).filter(Boolean),
   }));
+  const nbVoies = useGameStore((s) => (s.boardParams?.nbSections || 3) * N_VOIES); // continents du plateau
   const perimeterFor = (levelIds, list = loaded) => {
     const level = levelArg(levelIds);
     const questions = getQuestions(level, { brevet: useBrevet });
     const hasContent = (k) => !!questions[k]?.length;
-    return buildPerimeter(selectionOf(list), { level, hasContent });
+    return buildPerimeter(selectionOf(list), { level, hasContent, nbVoies });
   };
 
   // Menu de lancement : nb de voies posables PAR niveau (marqueur « 0 question »,
@@ -524,7 +526,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
       const questions = getQuestions(level, { brevet: useBrevet });
       const hasContent = (k) => !!questions[k]?.length;
       const selection = randomThemeSelection({ count: surpriseCount, excluded: [...excluded], hasContent });
-      perimeter = buildPerimeter(selection, { level, hasContent });
+      perimeter = buildPerimeter(selection, { level, hasContent, nbVoies });
     } else {
       if (!loaded.length) return;
       perimeter = perimeterFor(levels);

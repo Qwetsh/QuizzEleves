@@ -47,7 +47,7 @@ const JIN_TO_CONT = 150;
 // Écart vertical des branches courte/longue de la voie finale
 const FINAL_GAP = 200;
 // Nombre de voies (continents parallèles) par section — figé en mode espace
-const N_VOIES = 2;
+export const N_VOIES = 2;
 // Échelle de rendu des continents (l'asset est calibré à taille pleine ;
 // ancres et dimensions sont multipliées ici — socles/pions non affectés)
 export const CONT_SCALE = 0.66;
@@ -104,6 +104,7 @@ export function composeSpaceBoard(params) {
     couloirsMix = 2,
     eventEveryX = 3,
     subjects = SUBJECT_KEYS,
+    voies = null, // tirage déjà fait (perimeter.js) : une clé par continent, section après section
   } = params;
   const subjectPool = (Array.isArray(subjects) && subjects.length) ? subjects : SUBJECT_KEYS;
   const nVoies = N_VOIES;
@@ -128,7 +129,7 @@ export function composeSpaceBoard(params) {
   // Tirage des thèmes de chaque section AVANT la géométrie : la hauteur du
   // plateau dépend du plus grand continent réellement posé (formats mixtes :
   // 1448×1086, carrés 1254², panneaux larges…).
-  let availablePool = shuffleArray(subjectPool);
+  let availablePool = voies?.length === nbSections * nVoies ? [...voies] : shuffleArray(subjectPool);
   const sectionSubjects = [];
   for (let s = 0; s < nbSections; s++) {
     while (availablePool.length < nVoies) {

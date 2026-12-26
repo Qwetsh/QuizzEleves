@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { setThemesData, resetThemesData, descendantLeaves, isPureLeaf } from '../data/themes';
-import { buildPerimeter, themesToCassetteModel, eligibleThemesByDomain, randomThemeSelection } from '../logic/perimeter';
+import { buildPerimeter, hasardDe, themesToCassetteModel, eligibleThemesByDomain, randomThemeSelection } from '../logic/perimeter';
 import { repathSubtree, slugifyKey } from '../logic/themesConfig';
 
 // Petit arbre de test : scolaire (2 matières), divertissement > cinema (1 film),
@@ -235,5 +235,47 @@ describe('themesToCassetteModel', () => {
     // Domaine vide : pas d'INTÉGRALE, pas d'enfants à contenu.
     const vide = GROUPS.find((g) => g.domain === 'vide');
     expect(vide.items).toEqual([]);
+  });
+});
+
+// --- Un continent par sous-thème ---
+describe('tirage des continents (nbVoies)', () => {
+  const f = (key, parentKey, ord, o = {}) => [key, { key, path: key, parentKey, kind: 'theme', name: key, subjectKey: key, ord, ...o }];
+  const large = (key, ord, parentKey = null) => f(key, parentKey, ord, { subjectKey: undefined, kind: 'domain' });
+  const ARBRE = Object.fromEntries([
+    large('scolaire', 0), ...['francais', 'maths', 'histoire', 'geographie', 'svt', 'anglais', 'allemand', 'espagnol'].map((k, i) => f(k, 'scolaire', i)),
+    large('pop', 1), f('cinema', 'pop', 0), f('horreur', 'cinema', 0), f('affiches', 'cinema', 1, { hard: true }), f('series', 'pop', 1), f('musique', 'pop', 2),
+  ]);
+  beforeEach(() => setThemesData({ themes: ARBRE, roots: ['scolaire', 'pop'] }));
+  afterEach(() => resetThemesData());
+  const faire = (cles, o = {}) => buildPerimeter(cles.map((c) => (typeof c === 'string' ? { themeKey: c } : c)), { nbVoies: 6, ...o });
+
+  it('Scolaire seul : six matières différentes, jamais « Scolaire », LV2 en dernier recours', () => {
+    for (let i = 0; i < 40; i++) {
+      const p = faire(['scolaire']);
+      expect([...p.voies].sort()).toEqual(['anglais', 'francais', 'geographie', 'histoire', 'maths', 'svt']);
+      expect([...p.boardSubjects].sort()).toEqual([...p.voies].sort()); expect(p.categoryPools.svt).toEqual(['svt']); expect(p.displayInject).toEqual({});
+    }
+    expect(faire(['scolaire'], { hasContent: (k) => k !== 'svt' }).voies.some((k) => ['allemand', 'espagnol'].includes(k))).toBe(true);
+  });
+  it('respecte les sous-thèmes retirés', () => {
+    const p = faire([{ themeKey: 'scolaire', excludedSubjectKeys: ['maths', 'anglais'] }]);
+    expect(p.voies).not.toContain('maths'); expect(p.voies).not.toContain('anglais'); expect(new Set(p.voies).size).toBe(6);
+  });
+  it('chaque cassette garde sa part ; pas deux fois le même thème à un carrefour', () => {
+    for (let i = 0; i < 40; i++) {
+      const p = faire(['scolaire', 'maths']); expect(p.voies.filter((k) => k === 'maths')).toHaveLength(3); expect(new Set(p.voies).size).toBe(4);
+      for (let s = 0; s < 6; s += 2) expect(p.voies[s]).not.toBe(p.voies[s + 1]);
+      expect(Object.keys(p.categoryPools).sort()).toEqual([...p.boardSubjects].sort());
+    }
+  });
+  it('un sous-thème large garde ses propres sous-thèmes, sans les cassettes difficiles', () => {
+    const p = faire(['pop']); expect(new Set(p.voies)).toEqual(new Set(['cinema', 'series', 'musique'])); expect(p.categoryPools.cinema).toEqual(['cinema', 'horreur']);
+  });
+  it('autant de cassettes que de continents : rien n’est découpé', () => {
+    const p = faire(['scolaire', 'cinema', 'series', 'musique', 'horreur', 'maths']); expect([...p.voies].sort()).toEqual([...p.boardSubjects].sort()); expect(p.voies).toContain('scolaire');
+  });
+  it('même graine, même tirage ; une cassette seule remplit le plateau', () => {
+    expect(faire(['pop'], { hasard: hasardDe(0.42) })).toEqual(faire(['pop'], { hasard: hasardDe(0.42) })); expect(faire(['musique']).voies).toEqual(Array(6).fill('musique'));
   });
 });

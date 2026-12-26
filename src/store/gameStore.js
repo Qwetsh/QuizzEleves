@@ -876,11 +876,11 @@ export const useGameStore = create((set, get) => ({
   // Contourne la rustine FINE_MIX / boardCategoriesFor : le périmètre fournit
   // directement boardSubjects/categoryPools/displayInject (cf. src/logic/perimeter.js).
   startGameFromPerimeter: (perimeter) => {
-    const { level = 'cycle4', boardSubjects, categoryPools, displayInject } = perimeter || {};
+    const { level = 'cycle4', boardSubjects, categoryPools, displayInject, voies } = perimeter || {};
     if (!boardSubjects || !boardSubjects.length) return;
     set({ level });
     const questions = getQuestions(level, { brevet: get().useBrevet });
-    get()._beginGameWithBoard({ boardSubjects, categoryPools, questions, displayInject, statsSubjects: boardSubjects, lv2On: false });
+    get()._beginGameWithBoard({ boardSubjects, categoryPools, questions, displayInject, statsSubjects: boardSubjects, lv2On: false, voies });
   },
 
   // Lancement « jeu en ligne » : les équipes viennent du LOBBY (créées par les
@@ -902,7 +902,7 @@ export const useGameStore = create((set, get) => ({
   // Queue commune de démarrage (partagée par startGame et startGameFromPerimeter) :
   // injecte les pseudo-catégories d'affichage, génère le plateau, construit les
   // équipes et passe en phase 'powerSelect'.
-  _beginGameWithBoard: ({ boardSubjects, categoryPools, questions, displayInject, statsSubjects, lv2On = false }) => {
+  _beginGameWithBoard: ({ boardSubjects, categoryPools, questions, displayInject, statsSubjects, lv2On = false, voies = null }) => {
     const { setupTeams, boardParams } = get();
     // Partie SOLO (équipes bots) : forcer OFF les extensions que l'IA ne sait
     // pas jouer (v1) — AVANT la construction des équipes (forge/magie lisent
@@ -917,7 +917,7 @@ export const useGameStore = create((set, get) => ({
     // Plateau : espace (continents flottants, défaut) ou procédural legacy
     const useSpace = get().mapStyle !== 'legacy';
     const { nodes, viewBox, space } = useSpace
-      ? composeSpaceBoard({ ...boardParams, subjects: boardSubjects })
+      ? composeSpaceBoard({ ...boardParams, subjects: boardSubjects, voies })
       : generateBoard({ ...boardParams, subjects: boardSubjects });
     const forgeOn = extOn(get().extensions, 'forge');
     const magicOn = extOn(get().extensions, 'magic');

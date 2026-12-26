@@ -9,6 +9,7 @@
 // Une FEUILLE → voie identité (categoryPools[sk] = [sk]). Un NŒUD LARGE
 // (INTÉGRALE/domaine) → voie dont le pool = ses feuilles descendantes à contenu.
 import { THEMES, THEME_ROOTS, childrenOf, isLeaf, isPureLeaf, descendantLeaves } from '../data/themes.js';
+import { LV2_SUBJECTS } from '../data/subjects.js';
 
 // Cycles scolaires → niveaux (réutilise le champ `level` existant du moteur).
 export const CYCLES = {
@@ -18,39 +19,88 @@ export const CYCLES = {
 };
 export const levelForCycle = (cycle) => CYCLES[cycle] || 'cycle4';
 
+/** Hasard répétable : le même plateau est annoncé à la préparation 3D puis tiré au lancement. */
+export function hasardDe(graine) {
+  let a = Math.floor(graine * 4294967296) >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const melanger = (l, hasard) => { const o = [...l]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(hasard() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
+
+// Voie d'un thème : { cle, pool, affiche }, ou null s'il n'a pas de question.
+function voieDe(themeKey, excluded, hasContent) {
+  const node = THEMES[themeKey];
+  if (!node) return null;
+  if (isPureLeaf(themeKey)) {
+    const sk = node.subjectKey;
+    return hasContent(sk) ? { cle: sk, pool: [sk] } : null; // singleton → resolveSubjectFor renvoie la feuille
+  }
+  const pool = descendantLeaves(themeKey).filter((sk) => !excluded.includes(sk) && hasContent(sk));
+  if (!pool.length) return null; // domaine/nœud sans contenu → pas de voie vide
+  return {
+    cle: themeKey, pool,
+    affiche: {
+      module: themeKey, name: node.name, name_en: node.nameEn, icon: node.icon,
+      color: node.color, colorSoft: node.colorSoft, colorDeep: node.colorDeep,
+      biome: node.biome, biome_en: node.biomeEn,
+    },
+  };
+}
+
+// Sous-thèmes directs d'un nœud large, un par voie (ses questions propres comptent pour un).
+function sousVoies(themeKey, excluded, hasContent) {
+  const propre = THEMES[themeKey]?.subjectKey;
+  const out = propre && !excluded.includes(propre) && hasContent(propre) ? [{ cle: propre, pool: [propre] }] : [];
+  for (const c of childrenOf(themeKey)) {
+    if (c.hard || (c.subjectKey && isPureLeaf(c.key) && excluded.includes(c.subjectKey))) continue;
+    const v = voieDe(c.key, excluded, hasContent); if (v) out.push(v);
+  }
+  return out;
+}
+
+// Tirage des continents : chaque cassette a la même part (à un près) ; un thème large qui
+// reviendrait plusieurs fois donne à la place autant de sous-thèmes différents.
+function tirer(voies, nb, hasContent, hasard) {
+  const ordre = melanger(voies, hasard); const pris = new Set(voies.filter((v) => !v.affiche).map((v) => v.cle));
+  const lots = ordre.slice(0, nb).map((v, i) => {
+    const part = Math.floor(nb / ordre.length) + (i < nb % ordre.length ? 1 : 0);
+    if (!v.affiche || part < 2) return Array(Math.max(1, part)).fill(v);
+    // Les deux langues LV2 ne viennent que s'il manque des matières : une classe n'en suit qu'une.
+    const s = melanger(sousVoies(v.themeKey, v.excluded, hasContent).filter((x) => !pris.has(x.cle)), hasard);
+    const choix = [...s.filter((x) => !LV2_SUBJECTS.includes(x.cle)), ...s.filter((x) => LV2_SUBJECTS.includes(x.cle))].slice(0, part);
+    if (!choix.length) return Array(part).fill(v);
+    choix.forEach((x) => pris.add(x.cle));
+    return Array.from({ length: part }, (_, k) => choix[k % choix.length]);
+  });
+  // Deux voies par section : les répétitions sont écartées, pour ne pas proposer deux fois le même thème au même carrefour
+  const parCle = new Map(); for (const v of lots.flat()) (parCle.get(v.cle) || parCle.set(v.cle, []).get(v.cle)).push(v);
+  const suite = [...parCle.values()].sort((a, b) => b.length - a.length).flat(); const moitie = Math.ceil(nb / 2);
+  const sections = Array.from({ length: moitie }, (_, i) => [suite[i], suite[i + moitie]].filter(Boolean));
+  return melanger(sections, hasard).flatMap((s) => melanger(s, hasard));
+}
+
 /**
  * @param {Array<{themeKey:string, excludedSubjectKeys?:string[]}>} selection
- * @param {{ level?:any, hasContent?:(subjectKey:string)=>boolean }} opts
+ * @param {{ level?:any, hasContent?:(subjectKey:string)=>boolean, nbVoies?:number, hasard?:()=>number }} opts
+ *   nbVoies : nombre de continents du plateau. Fourni, il fixe leur tirage (`voies`, dans l'ordre du plateau).
  */
-export function buildPerimeter(selection = [], { level = 'cycle4', hasContent = () => true } = {}) {
-  const boardSubjects = [];
-  const categoryPools = {};
-  const displayInject = {};
+export function buildPerimeter(selection = [], { level = 'cycle4', hasContent = () => true, nbVoies = 0, hasard = Math.random } = {}) {
+  let retenues = [];
   for (const sel of selection) {
-    const themeKey = sel && sel.themeKey;
-    const node = THEMES[themeKey];
-    if (!node) continue;
-    const excluded = sel.excludedSubjectKeys || [];
-
-    if (isPureLeaf(themeKey)) {
-      const sk = node.subjectKey;
-      if (!hasContent(sk) || categoryPools[sk]) continue;
-      boardSubjects.push(sk);
-      categoryPools[sk] = [sk]; // singleton → resolveSubjectFor renvoie la feuille
-    } else {
-      if (categoryPools[themeKey]) continue;
-      const leaves = descendantLeaves(themeKey).filter((sk) => !excluded.includes(sk) && hasContent(sk));
-      if (!leaves.length) continue; // domaine/nœud sans contenu → pas de voie vide
-      boardSubjects.push(themeKey);
-      categoryPools[themeKey] = leaves;
-      displayInject[themeKey] = {
-        module: themeKey, name: node.name, name_en: node.nameEn, icon: node.icon,
-        color: node.color, colorSoft: node.colorSoft, colorDeep: node.colorDeep,
-        biome: node.biome, biome_en: node.biomeEn,
-      };
-    }
+    const excluded = sel?.excludedSubjectKeys || [];
+    const v = sel && voieDe(sel.themeKey, excluded, hasContent);
+    if (v && !retenues.some((x) => x.cle === v.cle)) retenues.push({ ...v, themeKey: sel.themeKey, excluded });
   }
-  return { boardSubjects, categoryPools, displayInject, level };
+  let voies = null;
+  if (nbVoies && retenues.length) {
+    const tirage = tirer(retenues, nbVoies, hasContent, hasard);
+    voies = tirage.map((v) => v.cle);
+    // Moins de cassettes que de continents : le plateau joue exactement ce qui a été tiré
+    if (retenues.length < nbVoies) retenues = [...new Map(tirage.map((v) => [v.cle, v])).values()];
+  }
+  const boardSubjects = retenues.map((v) => v.cle);
+  const categoryPools = Object.fromEntries(retenues.map((v) => [v.cle, v.pool]));
+  const displayInject = Object.fromEntries(retenues.filter((v) => v.affiche).map((v) => [v.cle, v.affiche]));
+  return { boardSubjects, categoryPools, displayInject, level, ...(voies ? { voies } : {}) };
 }
 
 // --- Modèle pour l'écran cassette : THEMES → { DOMAINS, GROUPS } ---
