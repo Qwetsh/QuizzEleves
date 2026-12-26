@@ -43,6 +43,8 @@ export const cellKey = (c) => (c == null ? null : typeof c === 'string' ? c : c.
 export const cellN = (c) => (c == null ? 0 : typeof c === 'string' ? 1 : (Number(c.n) || 1));
 // Enchantements portés par une case (Enchantement) — vide si objet « nu ».
 export const cellEnchants = (c) => (c && typeof c === 'object' && Array.isArray(c.enchants) ? c.enchants : []);
+// UN exemplaire de la case, tel qu'il change de main : la clé seule, ou la pièce avec ses enchantements.
+export const cellUnit = (c) => (cellEnchants(c).length ? { key: cellKey(c), enchants: cellEnchants(c) } : cellKey(c));
 // Objets qu'on peut prendre à une équipe (Pillage) : portés puis rangés, pièces enchantées comprises.
 // `pick` est l'ordre attendu par eventPillageApply.
 export const objetsAPrendre = (team) => [
@@ -454,13 +456,13 @@ export function placeItem(team, itemOrInstance) {
 // Ajoute un objet looté en journalisant l'issue de la cascade.
 // Retourne l'issue { outcome, refund } pour que l'appelant puisse, par ex.,
 // déclencher (ou non) le visuel de gain d'objet selon l'outcome.
-export function grantItem(set, get, teamIndex, itemKey) {
+export function grantItem(set, get, teamIndex, itemOrInstance) {
   const { teams, addLog } = get();
   const team = teams[teamIndex];
-  const item = ITEMS[itemKey];
+  const item = ITEMS[itemKeyOf(itemOrInstance)];
   if (!team || !item) return null;
 
-  const r = placeItem(team, itemKey);
+  const r = placeItem(team, itemOrInstance);
   const newTeams = [...teams];
   newTeams[teamIndex] = r.team;
 

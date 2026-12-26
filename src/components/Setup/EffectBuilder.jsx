@@ -749,7 +749,8 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
       {a.action === 'setCheckpoint' && (
         <>
           <W>poser un point de contrôle (</W>
-          <AmountInput value={a.consumeChance ?? 100} onChange={(v) => upd({ consumeChance: Math.max(0, Math.min(100, v)) })} min={0} max={100} scale={false} />
+          {/* Un pourcentage, jamais un dé : le jeu ne sait pas tirer une chance « 1D6 ». */}
+          {numInput(Number.isFinite(a.consumeChance) ? a.consumeChance : 100, (v) => upd({ consumeChance: v }), { max: 100 })}
           <W>% de chance de le consommer)</W>
         </>
       )}

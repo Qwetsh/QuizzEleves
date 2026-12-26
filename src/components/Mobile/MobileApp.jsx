@@ -287,7 +287,7 @@ export default function MobileApp() {
     const hasExchange = hasTrade || hasDiplo;
     const view = tab === 'powers' ? <PowersView session={session} teamIdx={teamIdx} owned={owned} code={code} token={token} />
       : tab === 'shop' && hasShop ? <ShopView session={session} teamIdx={teamIdx} owned={owned} code={code} token={token} />
-      : tab === 'trade' && hasExchange ? <TradeView session={session} teamIdx={teamIdx} code={code} token={token} trades={trades} hasTrade={hasTrade} hasDiplo={hasDiplo} />
+      : tab === 'trade' && hasExchange ? <TradeView session={session} teamIdx={teamIdx} code={code} token={token} trades={trades} hasDiplo={hasDiplo} />
       : tab === 'alchemy' && hasAlchemy ? <AlchimieView session={session} teamIdx={teamIdx} code={code} token={token} />
       : tab === 'scribe' && hasScribe ? <AutelView session={session} teamIdx={teamIdx} code={code} token={token} />
       : tab === 'forge' && hasForge ? <ForgeView session={session} teamIdx={teamIdx} owned={owned} code={code} token={token} />

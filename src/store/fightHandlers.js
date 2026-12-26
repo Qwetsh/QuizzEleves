@@ -4,7 +4,7 @@ import { applyRecul } from '../logic/turnHelpers.js';
 import { extOn } from '../extensions/registry.js';
 import { ITEMS } from '../data/items.js';
 import { EVENTS } from '../data/events.js';
-import { pickLootItem, placeItem, normalizeBag, cellKey, cellN, mkCell } from './itemHandlers.js';
+import { pickLootItem, placeItem, normalizeBag, cellKey, cellN, cellUnit, mkCell } from './itemHandlers.js';
 import { equipTriggerActions, runEffects } from './effectEngine.js';
 import { LOOT } from '../logic/balanceConfig.js';
 import { saveGame } from './persistence.js';
@@ -405,8 +405,8 @@ function applyFightReward(set, get) {
     // Immunité au vol d'objet : pool vide → le vainqueur fouille le champ (le
     // perdant garde ses objets).
     const pool = isItemStealImmune(loser) ? [] : [
-      ...Object.entries(loser.equipment || {}).filter(([, k]) => ITEMS[cellKey(k)]).map(([slot, k]) => ({ kind: 'equipment', slot, key: cellKey(k) })),
-      ...(loser.bag || []).map((c, i) => ({ kind: 'bag', index: i, key: cellKey(c) })).filter((e) => e.key && ITEMS[e.key]),
+      ...Object.entries(loser.equipment || {}).filter(([, k]) => ITEMS[cellKey(k)]).map(([slot, k]) => ({ kind: 'equipment', slot, key: cellKey(k), objet: cellUnit(k) })),
+      ...(loser.bag || []).map((c, i) => ({ kind: 'bag', index: i, key: cellKey(c), objet: cellUnit(c) })).filter((e) => e.key && ITEMS[e.key]),
     ];
 
     if (pool.length === 0) {
@@ -434,7 +434,7 @@ function applyFightReward(set, get) {
         loserBag[picked.index] = cellN(cell) > 1 ? mkCell(cellKey(cell), cellN(cell) - 1) : null;
         newTeams[loserIdx] = { ...loser, bag: loserBag };
       }
-      const r = receiveItem(winner, picked.key);
+      const r = receiveItem(winner, picked.objet); // enchantements compris
       newTeams[winnerIdx] = r.team;
       message = tg('log.ft.loot.steal', { winner: `${winner.emoji} ${winner.name}`, icon: item.icon, item: locName(item), loser: `${loser.emoji} ${loser.name}`, note: r.note });
     }

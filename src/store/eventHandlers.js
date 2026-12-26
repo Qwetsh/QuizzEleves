@@ -5,7 +5,7 @@ import { applyRecul } from '../logic/turnHelpers.js';
 import { hasEffect, reducedSteal, reducedTax, equippedSetCounts, isItemStealImmune } from '../logic/itemEffects.js';
 import { ITEMS, SLOTS, RARITIES } from '../data/items.js';
 import { SETS } from '../data/sets.js';
-import { pickLootItem, grantItem, canReceiveItem, placeItem, pickWeightedItems, normalizeBag, bagCount, generateBlackMarketStock, cellKey, cellN, mkCell } from './itemHandlers.js';
+import { pickLootItem, grantItem, canReceiveItem, placeItem, pickWeightedItems, normalizeBag, bagCount, generateBlackMarketStock, cellKey, cellN, cellUnit, mkCell } from './itemHandlers.js';
 import { LOOT } from '../logic/balanceConfig.js';
 import { EVENTS } from '../data/events.js';
 import { extOn } from '../extensions/registry.js';
@@ -487,18 +487,21 @@ export function eventPillageApply(set, get, pick) {
   if (!target) return;
 
   let itemKey = null;
+  let pris = null; // l'objet tel quel, enchantements compris
   const newTeams = [...teams];
 
   if (pick.kind === 'equipment') {
-    itemKey = cellKey(target.equipment?.[pick.slot]);
+    pris = cellUnit(target.equipment?.[pick.slot]);
+    itemKey = cellKey(pris);
     // Clé absente du catalogue (objet retiré d'une version future) : ignorer
     if (!itemKey || !ITEMS[itemKey]) return;
     newTeams[targetIndex] = { ...target, equipment: { ...target.equipment, [pick.slot]: null } };
   } else {
     const bag = normalizeBag(target.bag);
     const cell = bag[pick.index];
-    itemKey = cellKey(cell);
-    if (!itemKey) return;
+    pris = cellUnit(cell);
+    itemKey = cellKey(pris);
+    if (!itemKey || !ITEMS[itemKey]) return;
     bag[pick.index] = cellN(cell) > 1 ? mkCell(itemKey, cellN(cell) - 1) : null; // vole 1 unité
     newTeams[targetIndex] = { ...target, bag };
   }
@@ -506,7 +509,7 @@ export function eventPillageApply(set, get, pick) {
   const item = ITEMS[itemKey];
   set({ teams: newTeams });
   addLog(tg('log.ev.pillageApply', { emoji: team.emoji, name: team.name, icon: item.icon, item: locName(item), vemoji: target.emoji, vname: target.name }));
-  const res = grantItem(set, get, currentTeam, itemKey);
+  const res = grantItem(set, get, currentTeam, pris);
   // Sac plein → objet revendu : pas de cérémonie de gain (cohérent avec le
   // coffre) ; on ferme l'événement et on enchaîne le tour.
   if (!res || res.outcome === 'refunded') {

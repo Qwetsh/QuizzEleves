@@ -894,7 +894,7 @@ describe('événements : marchand ambulant & pillage', () => {
     expect(choix).toEqual([{ key: 'pegase', pick: { kind: 'equipment', slot: 'feet' } }]);
     S().eventPillageApply(choix[0].pick);
     expect(team(1).equipment.feet).toBeNull();
-    expect(team(0).equipment.feet).toBe('pegase');
+    expect(team(0).equipment.feet).toEqual({ key: 'pegase', enchants: [{ type: 'loot' }] }); // elle garde ses enchantements
     expect(objetsAPrendre(team(1))).toEqual([]);
   });
 

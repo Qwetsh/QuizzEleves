@@ -107,17 +107,17 @@ function accords(session, teamIdx, hasDiplo) {
 const SECRETS = ['extort', 'gift', 'mutual', 'coalition'];
 const SIGNES = { free: () => image('troc'), extort: () => image('bourse'), gift: () => piece('pacte'), mutual: () => image('pouvoir-bouclier'), coalition: () => image('pouvoir-foudre'), forge: () => image('forge') };
 
-// Trocs ouverts (`hasTrade`) et complots secrets (`hasDiplo`) : deux faces du même flux d'offres (table quete_trades), chacune visible si son extension est active.
-export function TradeView({ session, teamIdx, code, token, trades = [], hasTrade = true, hasDiplo = false }) {
+// Trocs ouverts et complots secrets : un seul flux d'offres (table quete_trades). Toute offre reçue ou envoyée se voit, comme dans la fenêtre du
+// jeu en ligne : les complots permettent aussi l'échange simple, même Troc coupé. `hasDiplo` ne règle que ce qu'on peut proposer.
+export function TradeView({ session, teamIdx, code, token, trades = [], hasDiplo = false }) {
   const T = tFor(session?.englishMode);
   const [vers, setVers] = useState(null); // l'équipe avec qui je négocie
   const [accord, setAccord] = useState(null), [menu, setMenu] = useState(false);
   const [contre, setContre] = useState(null); // offre reçue qu'on contre (ou null)
   const [info, setInfo] = useState(null);
   const me = session.teams[teamIdx], nomDe = (i) => session.teams[i]?.name || `#${i}`;
-  const visible = (t) => (isDiploTrade(t) ? hasDiplo : hasTrade);
-  const recues = trades.filter((t) => t.to_idx === teamIdx && t.status === 'pending' && visible(t));
-  const envoyees = trades.filter((t) => t.from_idx === teamIdx && t.status === 'pending' && visible(t));
+  const recues = trades.filter((t) => t.to_idx === teamIdx && t.status === 'pending');
+  const envoyees = trades.filter((t) => t.from_idx === teamIdx && t.status === 'pending');
   const pactes = hasDiplo ? (me.promises || []).filter((p) => p && p.turns > 0) : [], ligues = hasDiplo ? (me.coalitions || []).filter((c) => c && c.turns > 0) : [];
   const choix = accords(session, teamIdx, hasDiplo);
   const cote = (spec, i) => contenu(spec, { de: session.teams[i], mien: i === teamIdx, T, nomDe });
@@ -189,7 +189,7 @@ export function TradeView({ session, teamIdx, code, token, trades = [], hasTrade
       </section>}
       <div className="tt-notes">
         {!recues.length && !envoyees.length && <p>{T('tel.troc.aucune')}</p>}
-        {hasTrade && <p>{T('tel.troc.automatique')}</p>}
+        <p>{T('tel.troc.automatique')}</p>
         {hasDiplo && <p>{T('tel.troc.secretDit')}</p>}
       </div>
       {feuilles}

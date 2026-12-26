@@ -1189,7 +1189,7 @@ function stepHead(set, get, action, ctx) {
       const src = ctx.sourceTeam ?? get().currentTeam;
       const nt = [...get().teams];
       const tm = nt[src];
-      const chance = action.consumeChance != null ? Math.max(0, Math.min(100, action.consumeChance)) : 100;
+      const chance = Number.isFinite(action.consumeChance) ? Math.max(0, Math.min(100, action.consumeChance)) : 100;
       nt[src] = { ...tm, checkpoint: tm.pos, checkpointConsumeChance: chance };
       set({ teams: nt });
       get().addLog(tg('log.fx.checkpoint', { emoji: tm.emoji, name: tm.name }));
