@@ -15,7 +15,7 @@
 /* la bourse */
 .menus3 .ecran[data-id=boutique] .or-equipe{font:400 34px/1 var(--lilita);font-style:normal;color:#ffe9a8;text-shadow:0 0 5px #2a1206,0 2px 0 #2a1206,2px 0 0 #2a1206,-2px 0 0 #2a1206,0 -2px 0 #2a1206;z-index:2}
 /* la feuille */
-.menus3 .ecran[data-id=boutique] .fiche{position:absolute;right:3.2vw;top:50%;width:min(430px,32vw);translate:0 -52%;z-index:4;font:500 20px/1.32 var(--fredoka);box-sizing:border-box}
+.menus3 .ecran[data-id=boutique] .fiche{position:absolute;right:calc(3.2 * var(--vw));top:50%;width:min(430px,calc(32 * var(--vw)));translate:0 -52%;z-index:4;font:500 20px/1.32 var(--fredoka);box-sizing:border-box}
 .menus3 .ecran[data-id=boutique] .fiche.entre{animation:m3-feuille .5s cubic-bezier(.2,1.2,.4,1) both}@keyframes m3-feuille{from{opacity:0;transform:translateX(70px) rotate(5deg)}to{opacity:1;transform:rotate(.6deg)}}
 .menus3 .ecran[data-id=boutique] .fiche h2{font:400 33px/1.04 var(--lilita);margin:0 0 6px;color:#5a230f;text-wrap:balance}
 .menus3 .ecran[data-id=boutique] .fiche p{margin:0 0 12px}
@@ -33,7 +33,7 @@
 @media (max-aspect-ratio:9/10){
 .menus3 .ecran[data-id=boutique] .fiche{right:12px;left:12px;top:auto;bottom:12px;width:auto;translate:none;font-size:17px;line-height:1.25;padding:42px 30px 38px}.menus3 .ecran[data-id=boutique][data-choisi="1"] .or-equipe{transform:none!important;left:auto;right:16px;top:88px}.menus3 .ecran[data-id=boutique] .fiche .bouton{min-height:52px}.menus3 .ecran[data-id=boutique] .fiche .detail,.menus3 .ecran[data-id=boutique] .fiche .niveau{font-size:17px}.menus3 .ecran[data-id=boutique] .fiche .detail span{padding:3px 0}.menus3 .ecran[data-id=boutique] .fiche h2{font-size:28px}.menus3 .ecran[data-id=boutique] .fiche p{margin-bottom:9px}
 .menus3 .ecran[data-id=boutique] .etiquette{font-size:17px;padding:7px 9px 5px}.menus3 .ecran[data-id=boutique] .etiquette .prix{font-size:18px}.menus3 .ecran[data-id=boutique] .etiquette .prix::before{width:17px;height:17px}
-.menus3 .ecran[data-id=boutique] .annonce{bottom:auto;top:84px;width:max-content;max-width:calc(100vw - 40px);box-sizing:border-box;text-align:center}}
+.menus3 .ecran[data-id=boutique] .annonce{bottom:auto;top:84px;width:max-content;max-width:calc(calc(100 * var(--vw)) - 40px);box-sizing:border-box;text-align:center}}
 
 /* propre au jeu : trop cher, prix barré, avertissements, faces plus petites */
 .menus3 .ecran[data-id=boutique] .etiquette.cher .prix{color:#b3261e}

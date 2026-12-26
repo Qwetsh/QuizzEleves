@@ -29,7 +29,7 @@
 .menus3 .ecran[data-id=autel] .valeur b.pc{font-size:calc(36px*var(--u))}
 .menus3 .ecran[data-id=autel] .nb{font:400 calc(22px*var(--u))/1 var(--lilita);color:#ffe7ae;-webkit-text-stroke:6px #1a0c33;paint-order:stroke fill}
 .menus3 .ecran[data-id=autel] .nb.zero{color:#ff9d8a}
-.menus3 .ecran[data-id=autel] .dits{position:absolute;translate:-50% 0;display:grid;gap:6px;width:min(94vw,820px);text-align:center;font:400 calc(27px*var(--u))/1.15 var(--lilita);color:#aefcf0;text-shadow:0 2px 0 #0d0626,0 0 4px #0d0626,0 0 9px #0d0626,0 0 14px #0b5a68;pointer-events:none}
+.menus3 .ecran[data-id=autel] .dits{position:absolute;translate:-50% 0;display:grid;gap:6px;width:min(calc(94 * var(--vw)),820px);text-align:center;font:400 calc(27px*var(--u))/1.15 var(--lilita);color:#aefcf0;text-shadow:0 2px 0 #0d0626,0 0 4px #0d0626,0 0 9px #0d0626,0 0 14px #0b5a68;pointer-events:none}
 .menus3 .ecran[data-id=autel] .piece{width:max-content;max-width:calc(290px*var(--u));height:0;text-align:center;font:600 calc(18px*var(--u))/1.15 var(--fredoka);color:#fff4d8;text-shadow:0 2px 0 #0d0626,0 0 3px #0d0626,0 0 6px #0d0626,0 0 12px #0d0626}
 .menus3 .ecran[data-id=autel] .piece>*{display:block;margin-bottom:3px}
 .menus3 .ecran[data-id=autel] .piece b{font:400 calc(25px*var(--u))/1.05 var(--lilita);color:#ffdf96}
@@ -52,6 +52,7 @@
 .menus3 .ecran[data-id=autel][data-haut="1"] .graver{padding-inline:28px}
 .menus3 .ecran[data-id=autel][data-haut="1"] .titre.consigne{font-size:calc(24px*var(--u))}
 .menus3 .ecran[data-id=autel][data-haut="1"] .dits{font-size:calc(20px*var(--u))}
-.menus3 .ecran[data-id=autel][data-haut="1"] .piece{max-width:31vw;font-size:calc(15px*var(--u))}
+.menus3 .ecran[data-id=autel][data-haut="1"] .piece{max-width:calc(31 * var(--vw));font-size:calc(15px*var(--u))}
 .menus3 .ecran[data-id=autel][data-haut="1"] .piece b{font-size:calc(18px*var(--u))}
 .menus3 .ecran[data-id=autel][data-etroit="1"] .piece i{display:none}
+@media(max-width:740px) and (max-height:500px){.menus3 .ecran[data-id=autel] .graver{font-size:18px;padding-inline:26px}}

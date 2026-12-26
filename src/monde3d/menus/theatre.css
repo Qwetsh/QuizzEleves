@@ -1,5 +1,5 @@
 /* Le théâtre des menus : calques HTML posés sur les lieux en 3D. Tout est rangé sous .menus3. */
-.menus3 { position: absolute; inset: 0; z-index: 90; pointer-events: none; font: 500 18px/1.3 var(--fredoka); }
+.menus3 { --vw: 1vw; --vh: 1vh; position: absolute; inset: 0; z-index: 90; pointer-events: none; font: 500 18px/1.3 var(--fredoka); }
 .menus3 .ecran { position: absolute; inset: 0; overflow: hidden; z-index: 3; pointer-events: none; outline: none; }
 .menus3 .ecran > * { pointer-events: auto; }
 .menus3.sourd .ecran > *, .menus3.sourd .ecran button { pointer-events: none; }
@@ -19,7 +19,7 @@
 /* Le tableau de bord et les écriteaux du plateau s'effacent : on est ailleurs */
 body.en-menu3d .piece-volante, body.en-menu3d .hud3, body.en-menu3d .hud3 *, body.en-menu3d .m3d-calque, body.en-menu3d .m3d-calque *, body.en-menu3d .m3d-consigne, body.en-menu3d .m3d-avis, body.en-menu3d .rg-dock-ligne { visibility: hidden !important; }
 /* L'équipe pour qui l'on agit */
-.menus3 .a-qui { position: absolute; right: 22px; top: 18px; margin: 0; z-index: 3; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 24px/1.2 var(--lilita); color: #ffe9b0; text-shadow: var(--texte); padding: 8px 18px 9px; border-radius: 14px; background: linear-gradient(90deg, var(--c), transparent 62%) left/9px 100% no-repeat, #2a1109d9; box-shadow: inset 0 0 0 2px #c98f35; pointer-events: none; }
+.menus3 .a-qui { position: absolute; right: 22px; top: 18px; margin: 0; z-index: 3; max-width: calc(34 * var(--vw)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 24px/1.2 var(--lilita); color: #ffe9b0; text-shadow: var(--texte); padding: 8px 18px 9px; border-radius: 14px; background: linear-gradient(90deg, var(--c), transparent 62%) left/9px 100% no-repeat, #2a1109d9; box-shadow: inset 0 0 0 2px #c98f35; pointer-events: none; }
 
 /* Pièces reprises de la maquette pour les menus : enseigne de sortie, prix, cases d’objet */
 .menus3 { --h-enseigne: url(images/enseigne.webp); --h-chaine: url(images/chaine.webp); --h-commun: url(images/case-commun.webp); --h-rare: url(images/case-rare.webp); --h-legendaire: url(images/case-legendaire.webp); --h-pierre: none; }
@@ -39,3 +39,9 @@ body.en-menu3d .piece-volante, body.en-menu3d .hud3, body.en-menu3d .hud3 *, bod
 .menus3 .sortie:active { transform:rotate(.8deg) translateY(2px) }
 @media (max-width: 600px) { .menus3 .sortie { left: 10px; top: 22px; font-size: 17px; padding: 17px 30px 18px 72px; min-height: 52px; border-image-width: 34px 25px 34px 67px } .menus3 .sortie::before { left: 74px } .menus3 .a-qui { font-size: 18px; right: 10px } }
 .menus3.sans-sortie .sortie { display: none; }
+/* téléphone couché : la page est réduite (theatre.js), l'enseigne et le nom de l'équipe se tassent dans les coins */
+.menus3.tasse { --vw: calc(1vw / .7); --vh: calc(1vh / .7); }
+.menus3.tasse .sortie { left: 8px; top: 16px; font-size: 20px; padding: 16px 30px 17px 74px; min-height: 58px; border-image-width: 34px 25px 34px 67px; }
+.menus3.tasse .sortie::before { left: 74px; }
+.menus3.tasse .a-qui { right: 10px; top: 8px; font-size: 21px; padding: 6px 14px 7px; }
+@media (max-width: 420px) { .menus3 .a-qui { font-size: 16px; max-width: 38vw; padding: 7px 10px 8px 14px; } }

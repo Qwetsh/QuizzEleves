@@ -1,6 +1,6 @@
 // La forge pour une autre équipe : un petit coin d'atelier au bord de l'écran. La classe voit l'enclume, le dé du client, les six faces
 // (les nouvelles rougeoient) et le sceau de chaque équipe. Tout se joue sur les téléphones ; seul geste ici : annuler, pour le professeur.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
 import { faceSig } from '../../logic/forge';
@@ -47,8 +47,12 @@ function Equipe({ team, role, ok, T }) {
   );
 }
 
+// Un téléphone n'a pas la place de l'encart : la barre se met en haut (couché, sur la carte du parcours). Couché, elle laisse l'écran aux questions
+const COUCHE = '(max-height: 500px) and (min-aspect-ratio: 1/1)', DEBOUT = '(max-width: 560px) and (max-aspect-ratio: 1/1)';
+const ecouter = (f) => { const M = [COUCHE, DEBOUT].map((q) => window.matchMedia(q)); M.forEach((m) => m.addEventListener('change', f)); return () => M.forEach((m) => m.removeEventListener('change', f)); };
+const useTelephone = () => useSyncExternalStore(ecouter, () => (window.matchMedia(COUCHE).matches ? 'couche' : window.matchMedia(DEBOUT).matches ? 'debout' : ''));
 export default function Service3D() {
-  const T = useT(); const en = T.lang === 'en'; const service = useForgeService(); const pris = useEcranPris(); const scene = useScene();
+  const T = useT(); const en = T.lang === 'en'; const service = useForgeService(); const tel = useTelephone(); const ecran = useEcranPris(); const scene = useScene();
   const question = useGameStore((s) => !!s.showQuestion); const possible = useGameStore((s) => extOn(s.extensions, 'forge') && extOn(s.extensions, 'trade'));
   // Tout est fabriqué pendant un moment calme : rien ne saccade quand un forgeron se met au travail
   useEffect(() => {
@@ -58,7 +62,7 @@ export default function Service3D() {
   }, [scene, possible]);
   const draft = service?.draft;
   const faces = useMemo(() => draft?.map((d, i) => ({ ...carte(d.face, i + 1, { en, posee: !d.drafted }), sig: faceSig(d.face), neuve: d.drafted })), [draft, en]);
-  const bande = question && !!service && !pris; const ref = useRef(null); useDecoupe(ref, !!service && !pris);
+  const pris = ecran || (tel === 'couche' && question); const bande = (question || !!tel) && !!service && !pris; const ref = useRef(null); useDecoupe(ref, !!service && !pris);
   // Le parchemin vient de changer de place : il réajuste la taille de son texte
   useEffect(() => { if (question) window.dispatchEvent(new Event('resize')); }, [bande]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!service || pris) return null;
@@ -67,7 +71,7 @@ export default function Service3D() {
   const nom = (t) => (t.name.length <= 16 ? t.name.replace(/ /g, '\u00a0') : t.name); const long = provider.name.length + customer.name.length > 34;
   const titre = T('m3d.service.titre', { p: nom(provider), c: nom(customer) });
   return (
-    <aside ref={ref} className={`srv3 habit${bande ? ' bande' : ''}`} aria-label={titre}>
+    <aside ref={ref} className={`srv3 habit${bande ? ' bande' : ''}${bande && !question ? ' haute' : ''}`} aria-label={titre}>
       <Volume genre="atelier" className="nuit" v={{ sec: true }} />
       {impaye ? <p className="titre alerte" role="alert">{net(T('game.forgeSvcPayFail'))}</p> : <h3 className={`titre${long ? ' long' : ''}`} title={long ? titre : undefined}><span>{titre}</span></h3>}
       <div className="scene">

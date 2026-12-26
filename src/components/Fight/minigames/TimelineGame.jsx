@@ -151,7 +151,10 @@ export default function TimelineGame({ attacker, defender, onRoundWin, content }
 
   const onCardPointerMove = (e) => {
     if (!drag) return;
-    setDrag({ ...drag, dx: e.clientX - drag.startX, dy: e.clientY - drag.startY });
+    // Dans l'arène 3D d'un téléphone couché, le jeu est réduit d'un bloc : la carte doit quand même rester sous le doigt (1 partout ailleurs)
+    const strip = stripRef.current;
+    const reduit = (strip?.offsetWidth && strip.getBoundingClientRect().width / strip.offsetWidth) || 1;
+    setDrag({ ...drag, dx: (e.clientX - drag.startX) / reduit, dy: (e.clientY - drag.startY) / reduit });
     setHoverSlot(computeHoverSlot(e.clientX, e.clientY));
   };
 

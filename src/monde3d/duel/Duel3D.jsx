@@ -1,6 +1,7 @@
 // LE DUEL DANS L'ARÈNE. Le lieu en 3D (menus/arene.js) montre les champions, la foule, les récompenses ; ici, les textes, les boutons et
 // le cadre du mini-jeu. Les règles, les mini-jeux et leurs scènes sont ceux de la fenêtre classique (components/Fight), sans copie.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useGameStore } from '../../store/gameStore';
 import { FIGHT_ROUNDS_TO_WIN } from '../../store/fightHandlers';
 import { SUBJECTS } from '../../data/subjects';
@@ -64,6 +65,8 @@ function Presentation({ fight, camps, prets, dire, go }) {
   );
 }
 
+// Sur un téléphone couché, duel.css réduit l'arène d'un bloc : ce qu'on fait glisser dans un mini-jeu doit rester sous le doigt
+const sousLeDoigt = (p) => { const e = document.querySelector('.cadre-jeu'); const z = (e?.offsetWidth && e.getBoundingClientRect().width / e.offsetWidth) || 1; return z === 1 ? p : { x: p.x / z, y: p.y / z }; };
 /* --- autour du mini-jeu : le bandeau des scores et le cadre --- */
 const Etoiles = ({ n, nom }) => { const T = useT(); return <span className="etoiles" role="img" aria-label={T('m3d.duel.manches', { nom, n })}>{Array.from({ length: FIGHT_ROUNDS_TO_WIN }, (_, i) => <i key={i} className={i < n ? 'gagnee' : ''} />)}</span>; };
 function Bandeau({ fight, attacker, defender }) {
@@ -71,7 +74,7 @@ function Bandeau({ fight, attacker, defender }) {
   return <header className="scores">{camp(attacker, 0, fight.wins.attacker)}<span className="plaque nue">{T('fight.round', { n: fight.round })}</span>{camp(defender, 1, fight.wins.defender)}</header>;
 }
 function Jeu({ fight, attacker, defender }) { // les jeux à points affichent eux-mêmes leur score
-  return <>{!resolveMinigame(fight).pointsBased && <Bandeau fight={fight} attacker={attacker} defender={defender} />}<div className="cadre-jeu"><MiniJeu fight={fight} attacker={attacker} defender={defender} /></div></>;
+  return <>{!resolveMinigame(fight).pointsBased && <Bandeau fight={fight} attacker={attacker} defender={defender} />}<div className="cadre-jeu"><MotionConfig transformPagePoint={sousLeDoigt}><MiniJeu fight={fight} attacker={attacker} defender={defender} /></MotionConfig></div></>;
 }
 
 /* --- la récompense --- */

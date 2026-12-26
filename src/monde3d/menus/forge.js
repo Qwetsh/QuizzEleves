@@ -29,7 +29,7 @@ export default { id: 'forge', nom: 'm3d.forge.nom', vue: LARGE, lumiere: { cle: 
       o.set(X, Y * Math.cos(k) + .04, Y * Math.sin(k) + .1); L.etabli.localToWorld(o); return [k, s];
     }
     /* --- tuiles --- */
-    const ici = e => { const r = E.dom.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const ici = e => { const r = E.dom.getBoundingClientRect(); return [(e.clientX - r.left) / E.z, (e.clientY - r.top) / E.z]; };
     function creer(cle, c) {
       const t = tuile(c.dessin), x = Object.assign(t, { cle, c, neuf: true, nait: 0, dessus: 0, sur: false }); S.add(t.groupe); t.groupe.updateMatrixWorld(true);
       const el = x.zone = E.zone(t.groupe, { nom: '', marge: 3, classe: 'face', survol: s => { x.sur = s; }, clic: e => { if (x.muet) { x.muet = false; return; } if (!occupe) { if (x.lieu === 'case' && choix?.lieu === 'reserve' && choix.c.numero - 1 === x.i) forger(choix); else { choisir(choix === x ? null : x); if (e?.detail === 0) feuille.querySelector('button')?.focus({ preventScroll: true }); } } } });

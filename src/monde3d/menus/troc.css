@@ -15,7 +15,7 @@
 .menus3 .ecran[data-id=troc] .fleche.droite::before { inset: 27% 24% 27% 32%; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 /* le quai */
 .menus3 .ecran[data-id=troc] :is(.invite, .vide-corde, .vide-etal) { margin: 0; width: max-content; text-align: center; text-wrap: balance; text-shadow: var(--texte); }
-.menus3 .ecran[data-id=troc] .invite { font: 400 clamp(22px, calc(var(--u) * .27), 40px)/1.1 var(--lilita); color: #ffe9b0; padding: .3em 1.6em .4em; max-width: 92vw; background: radial-gradient(closest-side, #1a0a24b8, #1a0a2470 60%, #0000); }
+.menus3 .ecran[data-id=troc] .invite { font: 400 clamp(22px, calc(var(--u) * .27), 40px)/1.1 var(--lilita); color: #ffe9b0; padding: .3em 1.6em .4em; max-width: calc(92 * var(--vw)); background: radial-gradient(closest-side, #1a0a24b8, #1a0a2470 60%, #0000); }
 .menus3 .ecran[data-id=troc] .vide-corde { max-width: calc(var(--u) * 4); font-size: clamp(17px, calc(var(--u) * .19), 28px); padding: .5em 1.6em; background: radial-gradient(closest-side, #1a0a24c8, #1a0a2480 62%, #0000); }
 .menus3 .ecran[data-id=troc] .compte { min-width: 1.75em; height: 1.75em; box-sizing: border-box; padding: 0 .4em; display: grid; place-items: center; border-radius: 1em; font: 400 clamp(17px, calc(var(--u) * .2), 28px)/1 var(--lilita); color: #fff8e2; text-shadow: 0 2px 0 #0008; background: radial-gradient(circle at 36% 28%, #f0705c, #c22f2a 55%, #7d1614); box-shadow: 0 0 0 3px #ffd070, 0 4px 6px #0a031ca0; }
 .menus3 .ecran[data-id=troc] .ruban { position: absolute; display: inline-grid; place-items: center; height: clamp(36px, calc(var(--u) * .42), 58px); min-width: calc(var(--u) * 1.3); max-width: calc(var(--u) * 2.02); padding: 0 calc(var(--u) * .24) 0 calc(var(--u) * .16); box-sizing: border-box; filter: drop-shadow(0 5px 6px #0a031ca0); transition: filter .18s; }
@@ -23,7 +23,7 @@
 .menus3 .ecran[data-id=troc] .ruban.long b, .menus3 .ecran[data-id=troc] .enseigne .long b { font-size: clamp(14px, calc(var(--u) * .145), 21px); line-height: 1; white-space: normal; text-align: center; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .menus3 .ecran[data-id=troc] :is(.ruban, .enseigne strong) i { position: absolute; inset: 0; background: var(--i-ruban) center/100% 100%, var(--c); background-blend-mode: hard-light; -webkit-mask: var(--i-ruban) center/100% 100%; mask: var(--i-ruban) center/100% 100%; }
 .menus3 .ecran[data-id=troc] :is(.ruban, .enseigne) b { position: relative; font: 400 clamp(17px, calc(var(--u) * .19), 28px)/1.15 var(--lilita); color: #fff8e2; text-shadow: 0 2px 0 #0008, 0 0 6px #0009; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.menus3 .ecran[data-id=troc] .pied { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; margin: 0; width: max-content; max-width: 94vw; box-sizing: border-box; text-align: center; text-wrap: balance; padding: .4em 2em .5em; text-shadow: var(--texte); background: radial-gradient(closest-side, #1a0a24c8, #1a0a2480 65%, #0000); pointer-events: none; }
+.menus3 .ecran[data-id=troc] .pied { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; margin: 0; width: max-content; max-width: calc(94 * var(--vw)); box-sizing: border-box; text-align: center; text-wrap: balance; padding: .4em 2em .5em; text-shadow: var(--texte); background: radial-gradient(closest-side, #1a0a24c8, #1a0a2480 65%, #0000); pointer-events: none; }
 /* le comptoir */
 .menus3 .ecran[data-id=troc] .retour { position: absolute; left: 50%; top: 22px; translate: -50% 0; font-size: clamp(18px, calc(var(--u) * .165), 24px); z-index: 2; white-space: nowrap; }
 .menus3 .ecran[data-id=troc][data-forme=haute] .retour { left: auto; right: 14px; top: 34px; translate: none; }
@@ -61,7 +61,7 @@
 .menus3 .ecran[data-id=troc] em { opacity: .7; font-style: normal; }
 .menus3 .ecran[data-id=troc] .envoyer { flex: none; margin-top: -18px; font-size: clamp(18px, calc(var(--u) * .185), 27px); white-space: nowrap; }
 /* la bulle d'un objet */
-.menus3 .ecran[data-id=troc] .bulle { z-index: 5; width: max-content; max-width: min(320px, 80vw); box-sizing: border-box; display: grid; gap: 2px; padding: 10px 16px 12px; text-align: center; border-radius: 12px; background: #230d2ff2; box-shadow: inset 0 0 0 2px #d9a441, 0 8px 14px #0a031cb0; font: 500 clamp(15px, calc(var(--u) * .13), 18px)/1.22 var(--fredoka); }
+.menus3 .ecran[data-id=troc] .bulle { z-index: 5; width: max-content; max-width: min(320px, calc(80 * var(--vw))); box-sizing: border-box; display: grid; gap: 2px; padding: 10px 16px 12px; text-align: center; border-radius: 12px; background: #230d2ff2; box-shadow: inset 0 0 0 2px #d9a441, 0 8px 14px #0a031cb0; font: 500 clamp(15px, calc(var(--u) * .13), 18px)/1.22 var(--fredoka); }
 .menus3 .ecran[data-id=troc] .bulle b { font: 400 1.25em/1.1 var(--lilita); color: #ffe9b0; }
 .menus3 .ecran[data-id=troc] .bulle i { font-style: normal; font-size: .9em; color: #e2c79a; }
 .menus3 .ecran[data-id=troc] .bulle i[data-rarete=rare] { color: #9cc3ff; }
@@ -69,7 +69,7 @@
 /* une lettre ouverte */
 .menus3 .ecran[data-id=troc] .fond { position: absolute; inset: 0; z-index: 3; background: radial-gradient(#10051ca8, #10051ce0); animation: m3-fond .3s both; }
 @keyframes m3-fond { from { opacity: 0; } }
-.menus3 .ecran[data-id=troc] .lettre-ouverte { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; box-sizing: border-box; width: min(860px, 94vw); max-height: min(92%, 760px); padding: 46px 58px 50px; display: flex; flex-direction: column; font: 600 clamp(17px, calc(var(--u) * .15), 21px)/1.2 var(--fredoka); }
+.menus3 .ecran[data-id=troc] .lettre-ouverte { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; box-sizing: border-box; width: min(860px, calc(94 * var(--vw))); max-height: min(92%, 760px); padding: 46px 58px 50px; display: flex; flex-direction: column; font: 600 clamp(17px, calc(var(--u) * .15), 21px)/1.2 var(--fredoka); }
 .menus3 .ecran[data-id=troc] .lettre-ouverte.entre { animation: m3-lettre .45s cubic-bezier(.25, 1.35, .5, 1) both; }
 @keyframes m3-lettre { from { opacity: 0; transform: translateY(-60px) scale(.5) rotate(-5deg); } }
 .menus3 .ecran[data-id=troc] .lettre-ouverte header { display: flex; align-items: center; justify-content: center; gap: .8em; padding: 0 40px; flex: none; }
@@ -108,3 +108,7 @@
   .menus3 .ecran[data-id=troc]:has(.annonce.passe) .invite { animation: troc-cede 2.6s; }
   .menus3 .ecran[data-id=troc][data-mode=comptoir] .annonce { top: 50%; }
 }
+/* téléphone couché : le titre de l'offre tient sur une ligne, pour laisser lire l'offre */
+.menus3.tasse .ecran[data-id=troc] .feuille { padding: 26px 38px 26px; }
+.menus3.tasse .ecran[data-id=troc] .feuille h2 { font-size: 1.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menus3.tasse .ecran[data-id=troc] .lignes { font-size: 17px; }

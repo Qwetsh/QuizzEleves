@@ -3,7 +3,7 @@
 .menus3 .ecran[data-id=metiers].pres .titre,.menus3 .ecran[data-id=metiers].scelle .titre{opacity:0;transform:translateY(-70px)}
 .menus3 .ecran[data-id=metiers].pres .ilot,.menus3 .ecran[data-id=metiers].scelle .ilot{pointer-events:none;visibility:hidden}
 .menus3 .ecran[data-id=metiers].scelle .sortie{opacity:0;pointer-events:none}
-.menus3 .ecran[data-id=metiers] .fiche{position:absolute;right:4.5vw;top:50%;width:min(430px,36vw);translate:0 -50%;text-align:center;font:600 20px/1.32 var(--fredoka);opacity:0;transform:translateX(60px) rotate(2deg);visibility:hidden;pointer-events:none;transition:opacity .2s,transform .3s,visibility 0s .3s}
+.menus3 .ecran[data-id=metiers] .fiche{position:absolute;right:calc(4.5 * var(--vw));top:50%;width:min(430px,calc(36 * var(--vw)));translate:0 -50%;text-align:center;font:600 20px/1.32 var(--fredoka);opacity:0;transform:translateX(60px) rotate(2deg);visibility:hidden;pointer-events:none;transition:opacity .2s,transform .3s,visibility 0s .3s}
 .menus3 .ecran[data-id=metiers] .fiche.ouverte{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .25s .22s,transform .45s .22s cubic-bezier(.2,1.3,.4,1)}
 .menus3 .ecran[data-id=metiers] .fiche h3{font:400 33px/1.05 var(--lilita);color:color-mix(in srgb,var(--c) 38%,#4a1605);margin:0 0 12px;text-wrap:balance}
 .menus3 .ecran[data-id=metiers] .fiche p{margin:0 0 10px;text-wrap:balance}
@@ -12,8 +12,9 @@
 .menus3 .ecran[data-id=metiers] .fiche .bouton{display:flex;margin:0 auto 8px;white-space:nowrap}
 .menus3 .ecran[data-id=metiers] .fiche .non{font-size:18px}
 .menus3 .ecran.debout[data-id=metiers] .titre{top:92px;font-size:20px}
-.menus3 .ecran.debout[data-id=metiers] .fiche{right:auto;left:50%;top:auto;bottom:10px;width:calc(100vw - 24px);translate:-50% 0;font-size:18px;padding:38px 32px 34px}
+.menus3 .ecran.debout[data-id=metiers] .fiche{right:auto;left:50%;top:auto;bottom:10px;width:calc(calc(100 * var(--vw)) - 24px);translate:-50% 0;font-size:18px;padding:38px 32px 34px}
 .menus3 .ecran.debout[data-id=metiers] .fiche h3{font-size:28px;margin-bottom:6px}
 .menus3 .ecran.debout[data-id=metiers] .fiche p{margin-bottom:6px}
 .menus3 .ecran.debout[data-id=metiers] .fiche .regle{margin-bottom:8px}
 .menus3 .ecran.debout[data-id=metiers] .fiche .bouton{margin-bottom:4px}
+.menus3.tasse .ecran[data-id=metiers] .titre{left:176px;top:30px;font-size:24px}

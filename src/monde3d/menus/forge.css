@@ -5,7 +5,7 @@
 .menus3 .ecran[data-id=forge] .prix{font-size:23px;margin:0}
 .menus3 .ecran[data-id=forge] .bourse.prix{font-size:30px}
 .menus3 .ecran[data-id=forge] .prix.trop{color:#ff9c86}
-.menus3 .ecran[data-id=forge] .feuille{width:min(420px,28.5vw);min-width:330px;padding:36px 40px 34px;border-image-width:40px 44px;text-align:center;font:600 19px/1.28 var(--fredoka);color:#3a2110;transition:opacity .25s;z-index:5;pointer-events:auto}
+.menus3 .ecran[data-id=forge] .feuille{width:min(420px,calc(28.5 * var(--vw)));min-width:330px;padding:36px 40px 34px;border-image-width:40px 44px;text-align:center;font:600 19px/1.28 var(--fredoka);color:#3a2110;transition:opacity .25s;z-index:5;pointer-events:auto}
 .menus3 .ecran[data-id=forge] .feuille.vide{pointer-events:none}
 .menus3 .ecran[data-id=forge] .feuille h3{font:400 28px/1 var(--lilita);color:#5a1f08;margin:0 0 5px}
 .menus3 .ecran[data-id=forge] .feuille p{margin:0 0 3px;text-wrap:balance}
@@ -18,7 +18,7 @@
 @keyframes forge-encre{from{opacity:0;translate:0 8px}}
 .menus3 .ecran[data-id=forge] .range,.menus3 .ecran[data-id=forge].ouvrage .sortie{opacity:0;pointer-events:none}
 .menus3 .ecran[data-id=forge].ouvrage .zone{pointer-events:none}
-.menus3 .ecran.debout[data-id=forge] .feuille{width:calc(100vw - 20px);min-width:0;padding:34px 34px 32px;font-size:18px}
+.menus3 .ecran.debout[data-id=forge] .feuille{width:calc(calc(100 * var(--vw)) - 20px);min-width:0;padding:34px 34px 32px;font-size:18px}
 .menus3 .ecran.debout[data-id=forge] .feuille.vide{display:none}
 .menus3 .ecran.debout[data-id=forge] .bourse.prix{font-size:23px}
 .menus3 .ecran.debout[data-id=forge] .prix{font-size:19px}

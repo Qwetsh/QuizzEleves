@@ -52,7 +52,7 @@ export default { id: 'autel', nom: 'm3d.autel.nom', vue: LARGE, lumiere: { cle: 
     const moins = pose(pierre('moins', 'galet'), T(K('moins')), () => pas(-1), null), plus = pose(pierre('plus', 'galet'), T(K('plus')), () => pas(1), null), retirer = pose(pierre('wrong', 'galet'), T(K('retirerEffet')), () => oter(actif), T(K('retirer')));
     const avant = pose(pierre('avant', 'galet'), T(K('matieresAvant')), () => tourner(-1), null), apres = pose(pierre('apres', 'galet'), T(K('matieresApres')), () => tourner(1), null);
     const za = E.zone(A.groupe, { nom: T(K('anneau')), marge: 0, classe: 'z-anneau' }); za.setAttribute('role', 'slider');
-    const viser = (x, y) => { const p = parts()[actif]; if (!p || A.n < 2) return; const b = dom.getBoundingClientRect(), e = EFFECT_BY_ID[p.id], [cx, cy] = A.px; x -= b.left; y -= b.top; if (Math.hypot(x - cx, y - cy) < A.rayon * .3) return; valeur(e.min + A.lire(x - cx, cy - y) * e.step); };
+    const viser = (x, y) => { const p = parts()[actif]; if (!p || A.n < 2) return; const b = dom.getBoundingClientRect(), e = EFFECT_BY_ID[p.id], [cx, cy] = A.px; x = (x - b.left) / E.z; y = (y - b.top) / E.z; if (Math.hypot(x - cx, y - cy) < A.rayon * .3) return; valeur(e.min + A.lire(x - cx, cy - y) * e.step); };
     glisser(za, { bouge: viser, fin: (x, y) => { if (x || y) viser(x, y); } });
     za.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); pas(d); } });
 

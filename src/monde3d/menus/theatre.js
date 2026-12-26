@@ -8,7 +8,7 @@
    construire() ne lit JAMAIS E.jeu (le lieu est fabriqué à l'avance) : tout ce qui dépend de la partie se pose dans ouvrir() et rafraichir().
    Ce que E apporte :
    E.jeu : données et actions du moment (jeu.team : son nom s'affiche en haut à droite), posées avant ouvrir() puis avant chaque rafraichir() ; E.T('cle', { vars }) : textes français ou anglais
-   E.scene, E.camera, E.dom (calque HTML de l'écran) ; E.l, E.h : taille du cadre (jamais innerWidth) ; E.haute : écran en hauteur ; E.calme : animations réduites
+   E.scene, E.camera, E.dom (calque HTML de l'écran) ; E.l, E.h : taille du cadre (jamais innerWidth) ; E.z : réduction du cadre, à diviser quand on part de clientX et clientY ; E.haute : écran en hauteur ; E.calme : animations réduites
    E.cle, E.contre, E.hemi, E.lampes[0..3] (déjà posées, on règle position, couleur, intensité, distance ; n'en jamais ajouter d'autres)
    E.vue({ cible, dist, az, el }, vitesse) : glisse vers une vue ; E.vue() revient à celle de départ. La souris donne un léger relief.
    E.zone(objet3D, { nom, clic, survol, marge, classe }) → vrai bouton invisible posé sur l'objet (souris, doigt, clavier). zone.retirer()
@@ -26,7 +26,9 @@ const dors = (ms) => new Promise((f) => setTimeout(f, ms));
 export const doux = k => k * k * (3 - 2 * k), rebond = k => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2, file = k => 1 - (1 - k) ** 3;
 
 /** @param R rendu du plateau ; hote : élément qui reçoit les calques ; L, H : taille du cadre ; apres : au retour sur le plateau */
-export function creerTheatre(R, { hote: parent, L, H, traduire: T, langue = () => 'fr', peindre = R.peindre, apres = () => {} }) {
+export function creerTheatre(R, { hote: parent, L: LARGE, H: HAUT, traduire: T, langue = () => 'fr', peindre = R.peindre, apres = () => {} }) {
+  // Téléphone couché : le lieu se dessine sur une page plus grande, réduite d'un bloc ; textes et boutons gardent leur place autour des objets
+  const reduit = () => (HAUT() <= 500 && LARGE() >= HAUT() ? 0.7 : 1); const L = () => LARGE() / reduit(), H = () => HAUT() / reduit(); let tasse = 1;
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const faits = {}; let actif = null; let voulu = null; let occupe = false; let ferme = false; let vite = false; let avant = null; const souris = [0, 0];
   const nettoyages = []; const ecoute = (o, n, f, op) => { o.addEventListener(n, f, op); nettoyages.push(() => o.removeEventListener(n, f, op)); };
@@ -43,7 +45,7 @@ export function creerTheatre(R, { hote: parent, L, H, traduire: T, langue = () =
     const lampes = [0, 1, 2, 3].map(i => { const [c = '#ffb060', f = 0, d = 12, x = 0, y = 2, z = 2] = l.lampes?.[i] || []; const p = new THREE.PointLight(c, f, d, 1.6); p.position.set(x, y, z); return p; }); scene.add(cle, cle.target, contre, contre.target, hemi, ...lampes); scene.fog = new THREE.Fog(l.brume?.[0] || '#1a0f38', l.brume?.[1] ?? 60, l.brume?.[2] ?? 200);
     const zones = new Set(), ancres = new Set(), anims = new Set(), v = new THREE.Vector3(), depart = { az: 0, el: 12, ...D.vue }, but = { c: new THREE.Vector3(...depart.cible), d: depart.dist, az: depart.az, el: depart.el, v: 4 }, cam = { c: but.c.clone(), d: but.d, az: but.az, el: but.el, x: 0, y: 0 }; let t = 0; let retard = 0;
     const projette = p => (v.copy(p).project(camera), [(v.x * .5 + .5) * L(), (.5 - v.y * .5) * H(), v.z]);
-    const E = { scene, camera, dom, cle, contre, hemi, lampes, THREE, T, jeu: {}, visuel, cadre, get t() { return t; }, get l() { return L(); }, get h() { return H(); }, get haute() { return L() / H() < .9; }, get calme() { return calme; },
+    const E = { scene, camera, dom, cle, contre, hemi, lampes, THREE, T, jeu: {}, visuel, cadre, get t() { return t; }, get l() { return L(); }, get h() { return H(); }, get z() { return reduit(); }, get haute() { return L() / H() < .9; }, get calme() { return calme; },
       vue(q = depart, vitesse = 4) { q = { ...depart, ...q }; but.c.set(...(q.cible.isVector3 ? q.cible.toArray() : q.cible)); but.d = q.dist; but.az = q.az; but.el = q.el; but.v = vitesse; },
       zone(o, { nom, clic, survol, marge = 6, classe = '' }) { o.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(o), coins = []; for (let i = 0; i < 8; i++) coins.push(o.worldToLocal(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z))); const el = document.createElement('button'); el.type = 'button'; el.className = 'zone ' + classe; el.setAttribute('aria-label', nom); el.title = ''; if (clic) el.onclick = clic; const s = q => survol?.(q); el.onpointerenter = () => s(true); el.onpointerleave = () => s(false); el.onfocus = () => el.matches(':focus-visible') && s(true); el.onblur = () => s(false); dom.append(el); const z = { o, coins, el, marge, retirer() { zones.delete(z); el.remove(); } }; zones.add(z); el.retirer = z.retirer; return el; },
       ancre(o, el, { dx = 0, dy = 0 } = {}) { el.classList.add('ancre'); if (!el.isConnected) dom.append(el); const a = { o, el, dx, dy, retirer() { ancres.delete(a); el.remove(); } }; ancres.add(a); return a; },
@@ -68,6 +70,8 @@ export function creerTheatre(R, { hote: parent, L, H, traduire: T, langue = () =
     return e;
   }
 
+  function accorderTaille() { const z = reduit(); if (z === tasse) return; tasse = z; hote.classList.toggle('tasse', z < 1); hote.style.cssText = z < 1 ? `inset:0 auto auto 0;width:${100 / z}%;height:${100 / z}%;transform:scale(${z});transform-origin:0 0` : ''; }
+  accorderTaille();
   const pause = (ms) => (calme || vite ? Promise.resolve() : dors(ms));
   async function preparer(e) { // la carte graphique prépare ses matières avant que l'on regarde
     if (e.pret) return; const t0 = performance.now(); await document.fonts.load("96px 'Lilita 3D'");
@@ -127,7 +131,7 @@ export function creerTheatre(R, { hote: parent, L, H, traduire: T, langue = () =
     sourd(q) { hote.classList.toggle('sourd', !!q); },
     /** Fabrique un lieu à l'avance, sans l'ouvrir. */
     async prechauffer(D, equipes = []) { if (ferme || faits[D.id]) return; await document.fonts.load("96px 'Lilita 3D'"); if (ferme || faits[D.id]) return; await preparerDoucement(lieu(D, equipes, true)); },
-    image(dt) { actif.image(dt); }, vite(q = true) { vite = q; },
+    image(dt) { accorderTaille(); actif.image(dt); }, vite(q = true) { vite = q; },
     fermer() { ferme = true; quitter(); document.body.classList.remove('en-menu3d'); for (const f of nettoyages) f(); hote.remove(); },
   };
 }

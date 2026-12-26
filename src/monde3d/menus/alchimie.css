@@ -1,12 +1,12 @@
 /* LE LABORATOIRE : consigne sur la poutre, noms des coupelles, parchemin du résultat, boutons du grimoire et son filtre. */
 .menus3 .ecran[data-id=alchimie] .glisse{touch-action:none;-webkit-touch-callout:none;user-select:none}
-.menus3 .ecran[data-id=alchimie] .guide{margin:0;width:max-content;max-width:min(92vw,760px);text-align:center;font:400 30px/1.15 var(--lilita);color:#ffe7ae;text-shadow:0 2px 0 #2a1206,0 0 14px #2a1206,0 0 3px #2a1206}
-.menus3 .ecran[data-id=alchimie] .guide.long{font-size:23px;max-width:min(88vw,520px);text-wrap:balance}
+.menus3 .ecran[data-id=alchimie] .guide{margin:0;width:max-content;max-width:min(calc(92 * var(--vw)),760px);text-align:center;font:400 30px/1.15 var(--lilita);color:#ffe7ae;text-shadow:0 2px 0 #2a1206,0 0 14px #2a1206,0 0 3px #2a1206}
+.menus3 .ecran[data-id=alchimie] .guide.long{font-size:23px;max-width:min(calc(88 * var(--vw)),520px);text-wrap:balance}
 .menus3 .ecran[data-id=alchimie] .etiq{font:600 18px/1.05 var(--fredoka);color:#fff0cd;text-shadow:0 2px 0 #1d0c05,0 0 6px #1d0c05,0 0 2px #1d0c05;text-align:center;width:max-content;max-width:142px}
 .menus3 .ecran[data-id=alchimie] .etiq.serre{font-size:16px;max-width:118px}
 .menus3 .ecran[data-id=alchimie] .nb{font:400 22px/1 var(--lilita);color:#ffe7ae;-webkit-text-stroke:6px #2a1206;paint-order:stroke fill}
 .menus3 .ecran[data-id=alchimie] .nb.vide{opacity:.55}
-.menus3 .ecran[data-id=alchimie] .nav{position:absolute;left:0;right:0;bottom:16px;display:none;justify-content:center;gap:clamp(8px,2.4vw,44px);padding:0 10px;pointer-events:none}
+.menus3 .ecran[data-id=alchimie] .nav{position:absolute;left:0;right:0;bottom:16px;display:none;justify-content:center;gap:clamp(8px,calc(2.4 * var(--vw)),44px);padding:0 10px;pointer-events:none}
 .menus3 .ecran[data-id=alchimie][data-mode=grimoire] .nav{display:flex}
 .menus3 .ecran[data-id=alchimie] .nav button{min-height:52px;pointer-events:auto;cursor:pointer}
 .menus3 .ecran[data-id=alchimie] .nav button:disabled{opacity:.45;cursor:default}
@@ -14,7 +14,7 @@
 .menus3 .ecran[data-id=alchimie] .bouton:focus-visible{outline:4px solid #fff3b8;outline-offset:2px}
 .menus3 .ecran[data-id=alchimie]:not([data-mode=marmite]) :is(.etiq,.nb){visibility:hidden}
 .menus3 .ecran[data-id=alchimie]:not([data-mode=marmite]) .zone:not(.z-recette){visibility:hidden}
-.menus3 .ecran[data-id=alchimie] .resultat{position:absolute;left:52%;top:47%;width:min(520px,42vw);box-sizing:border-box;translate:0 -50%;text-align:center;z-index:3;animation:m3-deroule .5s cubic-bezier(.2,1.2,.4,1) both}
+.menus3 .ecran[data-id=alchimie] .resultat{position:absolute;left:52%;top:47%;width:min(520px,calc(42 * var(--vw)));box-sizing:border-box;translate:0 -50%;text-align:center;z-index:3;animation:m3-deroule .5s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes m3-deroule{from{opacity:0;transform:perspective(900px) rotateX(-55deg) scaleY(.2)}to{opacity:1;transform:none}}
 .menus3 .ecran[data-id=alchimie] .resultat h2{font:400 38px/1.08 var(--lilita);margin:4px 0 12px;color:#5a1a18;text-wrap:balance}
 .menus3 .ecran[data-id=alchimie] .resultat p{margin:0}
@@ -30,11 +30,11 @@
 .menus3 .ecran[data-id=alchimie][data-mode=grimoire] .annonce{top:auto;bottom:92px}
 /* bulle d'explication */
 .menus3 .ecran[data-id=alchimie] .bulle{z-index:4;width:0;height:0}
-.menus3 .ecran[data-id=alchimie] .bulle .corps{position:absolute;left:0;bottom:12px;width:max-content;max-width:min(300px,80vw);box-sizing:border-box;translate:calc(-50% + var(--dx,0px)) var(--dy,0px);padding:12px 18px 13px;border-radius:12px;border:2px solid #8a5a2a;background:linear-gradient(#fbeac0,#ecd096);box-shadow:0 8px 16px #0a031cb0;color:#4a2710;text-align:center;font:500 18px/1.28 var(--fredoka)}
+.menus3 .ecran[data-id=alchimie] .bulle .corps{position:absolute;left:0;bottom:12px;width:max-content;max-width:min(300px,calc(80 * var(--vw)));box-sizing:border-box;translate:calc(-50% + var(--dx,0px)) var(--dy,0px);padding:12px 18px 13px;border-radius:12px;border:2px solid #8a5a2a;background:linear-gradient(#fbeac0,#ecd096);box-shadow:0 8px 16px #0a031cb0;color:#4a2710;text-align:center;font:500 18px/1.28 var(--fredoka)}
 .menus3 .ecran[data-id=alchimie] .bulle b{display:block;font:400 21px/1.15 var(--lilita);color:#5a1a18;margin-bottom:4px}
 .menus3 .ecran[data-id=alchimie] .bulle p{margin:0;text-wrap:pretty}
 /* filtre du grimoire */
-.menus3 .ecran[data-id=alchimie] .tiroir{--j:calc((14vw - 46px)/3);position:absolute;right:8px;top:50%;translate:0 -46%;z-index:3;width:14vw;box-sizing:border-box;padding:12px 9px;border-radius:16px;border:2px solid #8a5a2a;background:#2a1109f2;box-shadow:0 10px 22px #0a031cc0}
+.menus3 .ecran[data-id=alchimie] .tiroir{--j:calc((calc(14 * var(--vw)) - 46px)/3);position:absolute;right:8px;top:50%;translate:0 -46%;z-index:3;width:calc(14 * var(--vw));box-sizing:border-box;padding:12px 9px;border-radius:16px;border:2px solid #8a5a2a;background:#2a1109f2;box-shadow:0 10px 22px #0a031cc0}
 .menus3 .ecran[data-id=alchimie] .tiroir .modes{display:grid;gap:7px;margin-bottom:11px}
 .menus3 .ecran[data-id=alchimie] .tiroir .mot{min-height:44px;padding:0 6px;border-radius:12px;border:2px solid #8a5a2a;background:#4a2412;color:#ffe9b0;font:600 18px/1 var(--fredoka);cursor:pointer}
 .menus3 .ecran[data-id=alchimie] .tiroir .jetons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
@@ -47,12 +47,12 @@
 .menus3 .ecran[data-id=alchimie] .guide.long{font-size:19px}
 .menus3 .ecran[data-id=alchimie] .etiq{max-width:112px;font-size:17px}
 .menus3 .ecran[data-id=alchimie] .etiq.serre{font-size:15px;max-width:92px}
-.menus3 .ecran[data-id=alchimie] .resultat{left:50%;top:auto;bottom:24px;translate:-50% 0;width:min(430px,92vw)}
+.menus3 .ecran[data-id=alchimie] .resultat{left:50%;top:auto;bottom:24px;translate:-50% 0;width:min(430px,calc(92 * var(--vw)))}
 .menus3 .ecran[data-id=alchimie] .resultat h2{font-size:29px}
 .menus3 .ecran[data-id=alchimie] .resultat .effet{font-size:19px}
 .menus3 .ecran[data-id=alchimie] .annonce{top:176px}
 .menus3 .ecran[data-id=alchimie][data-mode=grimoire] .annonce{bottom:114px}
-.menus3 .ecran[data-id=alchimie] .tiroir{--j:50px;right:auto;left:50%;top:auto;bottom:114px;translate:-50% 0;width:max-content;max-width:94vw}
+.menus3 .ecran[data-id=alchimie] .tiroir{--j:50px;right:auto;left:50%;top:auto;bottom:114px;translate:-50% 0;width:max-content;max-width:calc(94 * var(--vw))}
 .menus3 .ecran[data-id=alchimie] .tiroir .modes{display:flex;justify-content:center}
 .menus3 .ecran[data-id=alchimie] .tiroir .mot{padding:0 14px}
 }
@@ -60,3 +60,4 @@
 .menus3 .ecran[data-id=alchimie] .nav{gap:4px;padding:0 4px}
 .menus3 .ecran[data-id=alchimie] .nav button{font-size:16px;padding:10px 12px}
 }
+.menus3.tasse .ecran[data-id=alchimie] .guide{font-size:24px;max-width:calc(100*var(--vw) - 530px)}

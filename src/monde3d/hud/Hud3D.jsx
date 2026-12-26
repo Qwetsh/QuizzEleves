@@ -21,6 +21,7 @@ import { Fil, Journal } from './Journal';
 import './habit.css';
 import './hud.css';
 import './de.css';
+import './telephone.css';
 
 // Ce que fait l'équipe, en deux mots au-dessus de son nom
 function useEtat(aMoi) {

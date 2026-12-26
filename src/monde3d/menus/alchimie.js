@@ -89,7 +89,7 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
     const pret = () => mel.length === 3 && mel.every(m => m.flotte), refuser = r => { if (r === 'deja' || r === 'plein') E.dire(T(`m3d.alchimie.${r}`), 'non'); return r; };
     const image = c => { const m = E.image(c.cle, 1.08); m.position.copy(c.g.position).add(V3(0, .6 * c.g.scale.x, 0)); m.scale.setScalar(c.g.scale.x); m.rotation.x = -.3; S.add(m); return m; };
     /* glisser jusqu'à la marmite (les positions du doigt sont ramenées au cadre de l'écran) */
-    const cadre = (x, y) => { const r = dom.getBoundingClientRect(); return [x - r.left, y - r.top]; }, ecran = p => { const v = p.clone().project(E.camera); return [(v.x * .5 + .5) * E.l, (.5 - v.y * .5) * E.h]; };
+    const cadre = (x, y) => { const r = dom.getBoundingClientRect(); return [(x - r.left) / E.z, (y - r.top) / E.z]; }, ecran = p => { const v = p.clone().project(E.camera); return [(v.x * .5 + .5) * E.l, (.5 - v.y * .5) * E.h]; };
     const dessus = (x, y) => { const a = ecran(V3(0, HAUT, -.3)), b = ecran(V3(RAY + .3, HAUT, -.3)), r = b[0] - a[0]; return Math.abs(x - a[0]) < r && y > a[1] - r * .9 && y < a[1] + r * .75; };
     function prendre(c) { if (occupe || mode !== 'marmite') return; info.cacher(); if (refuser(E.jeu.refus(c.pos))) return; c.tenu = image(c); compter(); }
     function suivre(c, x, y) { if (!c.tenu) return; c.tenu.position.lerp(R.point(...cadre(x, y), 6), .8); c.tenu.scale.setScalar(1.05); M.vise = dessus(...cadre(x, y)); }

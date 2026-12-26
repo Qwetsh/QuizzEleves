@@ -91,3 +91,31 @@
 @media (max-width: 1100px) { .q3 .feuille.large { width: min(760px, 64vw); } }
 @media (max-width: 700px) { .q3 .cote { grid-template-columns: 1fr; } .q3 .feuille, .q3 .feuille.large { right: 10px; width: calc(100vw - 20px); } .q3 .large .reponses-q { grid-template-columns: 1fr; } }
 @media (max-height: 760px) { .q3 .feuille { padding: 38px 42px 36px; top: calc(50% + 40px); max-height: calc(100vh - 112px); } .q3 .feuille.large { top: calc(50% + 52px); max-height: calc(100vh - 116px); } .q3 h3 { font-size: 23px; } .q3 .reponse { min-height: 54px; font-size: 18px; } }
+/* Téléphone couché : le parchemin prend toute la hauteur, les réponses vont par deux, tout se lit sans défiler */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .q3 { font-size: 16px; }
+  .q3 .feuille, .q3 .feuille.large { right: 6px; top: 50%; width: min(660px, calc(100vw - 196px)); max-height: calc(100vh - 4px); padding: 28px 38px 26px; }
+  .q3 header { margin-bottom: 2px; }
+  .q3 .ruban { font-size: 16px; padding: 6px 34px 8px 20px; }
+  .q3 .equipe-q { font-size: 15px; }
+  .q3 .equipe-q i { width: 28px; height: 28px; }
+  .q3 .sceau { font-size: 15px; padding: 4px 12px; margin-bottom: 4px; }
+  .q3 h3, .q3 .large h3 { font-size: 19px; margin: 2px 0 7px; }
+  .q3 .autre-langue { font-size: 15px; margin-bottom: 6px; }
+  .q3 .reponses-q, .q3 .large .reponses-q { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .q3 .reponse { min-height: 46px; padding: 6px 14px 8px 50px; font-size: 16px; }
+  .q3 .reponse .lettre { left: 5px; width: 40px; height: 40px; margin-top: -20px; font-size: 18px; }
+  .q3 .cote { grid-template-columns: 1fr 1.25fr; gap: 12px; }
+  .q3 .large .cote .reponses-q { grid-template-columns: 1fr; }
+  .q3 .cote figure img, .q3 figure img { max-height: 44vh; }
+  .q3 .reponse.imagee img { max-height: 22vh; }
+  .q3 .explication { font-size: 16px; margin-top: 8px; }
+  .q3 footer { margin-top: 4px; }
+  .q3 .tube { height: 32px; }
+  .q3 .tube i { top: 11px; height: 10px; }
+  .q3 .tube u { top: 8px; height: 16px; }
+  .q3 .minuteur b { font-size: 24px; }
+  .q3 .verdict { font-size: 20px; }
+  .q3 .aide { min-height: 40px; font-size: 16px; }
+  .q3 .aide .gemme { width: 32px; height: 32px; }
+}

@@ -1,0 +1,119 @@
+/* TABLEAU DE BORD SUR TÉLÉPHONE. Mêmes pièces, plus petites et rangées autrement ; les écrans plus grands ne lisent rien d'ici.
+   Couché : moins de 500 px de haut. Debout : moins de 560 px de large. Les questions et les menus ont leurs propres règles. */
+
+/* ----- Couché et debout ----- */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1), (max-width: 560px) and (max-aspect-ratio: 1/1) {
+  .hud3 .equipe { left: 4px; top: 4px; }
+  .hud3 .equipe > .ruban { font-size: 15px; max-width: min(210px, calc(100vw - var(--r) - 50px)); }
+  .hud3 .equipe > .ruban b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 3px 0; }
+  .hud3 .etat { font-size: 14px; }
+  .hud3 .biens { gap: 6px; }
+  .hud3 .nombre { font-size: 17px; }
+  .hud3 .reponses { left: 0; gap: 9px; font-size: 15px; }
+  .hud3 .reponses svg { width: 15px; height: 15px; }
+  .hud3 .reponses .effets { max-width: 130px; }
+  .hud3 .rosace .etiquette-pirate { left: 0; transform: none; max-width: 92px; padding: 3px 5px 4px; }
+  .hud3 .rosace .etiquette-pirate b { font-size: 13px; }
+  .hud3 .rosace .etiquette-pirate small { font-size: 12px; }
+  .hud3 .effet { width: 26px; height: 26px; font-size: 13px; }
+  .hud3 .rosace .jeton { width: 26px; height: 26px; font-size: 14px; }
+  .hud3 .magie { font-size: 13px; }
+  .hud3 .magie small { font-size: 11px; }
+
+  .hud3 .autres, .hud3 .autres:is(.n4, .n5) { --p: 46px; gap: 7px; }
+  .hud3 .petit .jeton { width: 22px; height: 22px; font-size: 12px; right: -5px; bottom: -4px; }
+  .hud3 .petit .ruban { height: 32px; margin-top: -16px; padding: 0 24px 0 20px; font-size: 15px; }
+
+  .hud3 .traversee { transform: scale(.64); transform-origin: 0 0; }
+  .hud3 .tour { font-size: 23px; }
+
+  .hud3 .boussole { width: 60px; right: 6px; }
+  .hud3 .rose { width: 60px; height: 66px; }
+  .hud3 .boussole .reglages { padding: 36px 38px 34px; }
+  .hud3 .fil { font-size: 13px; }
+  .hud3 .code { right: 64px; top: 18px; font-size: 16px; padding: 6px 11px; }
+  body:has(.hud3) .rg-en-direct { font-size: 12px !important; padding: 5px 9px !important; right: 8px; }
+
+  .hud3 .ceinture { padding: calc(var(--g) * .1) calc(var(--g) * .56); border-image-width: 0 calc(var(--g) * .7); gap: calc(var(--g) * .07); }
+  .hud3 .poche .jeton { width: 21px; height: 21px; font-size: 12px; }
+  .hud3 .ultime { font-size: 15px; min-height: 44px; }
+  .hud3 .ultime .gemme { width: 30px; height: 30px; }
+  .hud3 .sacoche { width: min(400px, calc(100vw - 20px)); padding: 38px 34px 30px; }
+
+  .hud3 .objet .nom { font-size: 13px; }
+  .hud3 .objet .jeton { width: 24px; height: 24px; font-size: 13px; }
+  .hud3 .or-a-moi { font-size: 14px; }
+  .hud3 .objets { left: 8px; bottom: 6px; }
+  .hud3 .eventail .bouton { font-size: 15px; min-height: 42px; }
+  .hud3 .eventail img { width: 32px; height: 32px; }
+
+  .hud3 .de-zone { right: 6px; bottom: 6px; }
+  .hud3 .de .bouton { font-size: 16px; min-height: 44px; }
+  .hud3 .relancer { font-size: 14px; min-height: 42px; }
+
+  .hud3 .bulle { max-width: 240px; padding: 10px 26px 12px; }
+  .hud3 .bulle b { font-size: 17px; }
+  .hud3 .bulle span { font-size: 14px; }
+
+  .hud3 .fiche, .hud3 .journal { font-size: 15px; padding: 36px 36px 34px; }
+}
+
+/* ----- Couché ----- */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hud3 { --r: 100px; --o: 60px; --d: 92px; --g: clamp(33px, calc((100vw - 340px) / 10.4), 46px); --leve: 0px; }
+  .hud3 .traversee { --w: min(620px, calc((100vw - 340px) / .64)); left: calc(50vw + 74px - var(--w) * .32); }
+  /* Les autres équipes : deux rangées sous le médaillon, pour laisser le bas aux objets */
+  .hud3 .autres { top: calc(var(--r) + 18px); left: 8px; grid-template-rows: repeat(2, var(--p)); grid-auto-flow: column; }
+  .hud3 .reperes i { left: calc(8px + round(down, var(--k) / 2, 1) * 53px); top: calc(var(--r) + 18px + mod(var(--k), 2) * 53px); width: 46px; height: 46px; }
+
+  .hud3 .ceinture { left: calc(50vw + 28px); bottom: 6px; }
+  .hud3 .ultimes { left: calc(50vw + 28px); bottom: calc(var(--g) * 1.24 + 12px); }
+  .hud3 .sacoche { left: calc(50vw + 28px); bottom: calc(var(--g) * 1.24 + 10px); }
+  .hud3 .sacoche > div { max-height: calc(100vh - 190px); }
+  .dock3 .objets:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, var(--o)); }
+  .dock3:has(.objets > :nth-child(4)) { --o: 52px; }
+  .dock3 .objets:has(> :nth-child(4)) > :nth-child(n) { grid-row: auto; grid-column: auto; }
+
+  .hud3 .boussole .reglages { right: 62px; top: 0; width: min(420px, calc(100vw - 90px)); }
+  .hud3 .boussole .reglages .corps { max-height: calc(100vh - 86px); }
+  .hud3 .fil { top: 70px; right: 8px; max-width: 170px; }
+  body:has(.hud3) .rg-en-direct { top: 70px !important; }
+  body:has(.rg-en-direct) .hud3 .fil { top: 98px; }
+  .hud3 .fiche { left: 112px; top: 4px; width: min(380px, calc(100vw - 200px)); }
+  .hud3 .fiche .corps { max-height: calc(100vh - 86px); }
+  .hud3 .journal { right: 70px; top: 4px; width: min(400px, calc(100vw - 180px)); height: calc(100vh - 10px); min-height: 0; }
+}
+
+/* ----- Debout ----- */
+@media (max-width: 560px) and (max-aspect-ratio: 1/1) {
+  .hud3 { --r: 98px; --o: 62px; --d: 96px; --g: min(46px, calc((100vw - 14px) / 10.5)); }
+  .hud3 .traversee { --w: min(660px, calc((100vw - 16px) / .64)); left: calc(50vw - var(--w) * .32); top: 122px; }
+  /* Les autres équipes : une rangée sous la carte du parcours */
+  .hud3 .autres { left: 8px; top: calc(136px + min(100vw - 16px, 422px) * .17); grid-auto-flow: column; justify-content: start; }
+  .hud3 .petit .ruban { display: none; }
+  .hud3 .reperes i { left: calc(8px + var(--k) * 53px); top: calc(136px + min(100vw - 16px, 422px) * .17); width: 46px; height: 46px; }
+
+  /* De bas en haut : les objets et le dé, puis la ceinture sur toute la largeur */
+  .hud3 .ceinture { left: 50%; bottom: 142px; }
+  .hud3 .ultimes { left: 50%; bottom: calc(var(--g) * 1.24 + 148px); }
+  .hud3 .sacoche { left: 50%; bottom: calc(var(--g) * 1.24 + 146px); }
+  .dock3:has(.objets > :nth-child(4)) { --o: min(62px, calc((100vw - 160px) / 4)); }
+  .dock3 .objets:has(> :nth-child(4)) .nom { font-size: 12px; }
+  .hud3 .eventail { left: auto; right: -20px; }
+
+  .hud3 .boussole .reglages { top: 68px; width: min(430px, calc(100vw - 12px)); padding: 36px 32px 34px; }
+  .hud3 .boussole .reglages .corps { grid-template-columns: minmax(0, 1fr); }
+  .hud3 .boussole .reglages .bouton { font-size: 15px; padding-inline: .3em; min-width: 0; }
+  .hud3 .vues { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px 46px; }
+  .hud3 .reste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud3 .choix-vue { font-size: 16px; }
+  .hud3 .son label { grid-template-columns: 70px minmax(0, 1fr); }
+  .hud3 .son input { min-width: 0; width: 100%; }
+  .hud3 .boussole .reglages .corps { max-height: calc(100vh - 170px); }
+  .hud3 .fil { top: 70px; right: 8px; max-width: 34vw; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  body:has(.hud3) .rg-en-direct { top: 70px !important; }
+  body:has(.rg-en-direct) .hud3 .fil { top: 98px; -webkit-line-clamp: 1; }
+  .hud3 .fiche { left: 8px; top: 106px; width: min(400px, calc(100vw - 16px)); }
+  .hud3 .fiche .corps { max-height: calc(100vh - 210px); }
+  .hud3 .journal { right: 8px; top: 72px; width: min(400px, calc(100vw - 16px)); height: calc(100vh - 230px); }
+}

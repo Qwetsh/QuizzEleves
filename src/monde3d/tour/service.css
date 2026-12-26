@@ -70,3 +70,7 @@ body:has(.srv3.bande) .q3 .feuille, body:has(.srv3.bande) .q3 .feuille.large { t
 @keyframes srv-entre { from { opacity: 0; transform: translateY(26px); } }
 @keyframes srv-refus { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
 @media (prefers-reduced-motion: reduce) { .srv3, .srv3 * { animation: none !important; transition: none !important; } }
+/* téléphone : la barre se met en haut. Couché, à la place de la carte du parcours ; debout, sous les autres équipes */
+.srv3.bande.haute { top: 6px; bottom: auto; right: auto; left: calc(50vw + 67px); translate: -50% 0; width: min(480px, calc(100vw - 280px)); }
+@media (max-aspect-ratio: 1/1) { .srv3.bande.haute { top: calc(192px + min(100vw - 16px, 422px) * .17); left: 50vw; width: min(480px, calc(100vw - 16px)); } }
+@media (min-aspect-ratio: 1/1) { body:has(.srv3.haute) .hud3 :is(.traversee, .tour) { visibility: hidden; } }
