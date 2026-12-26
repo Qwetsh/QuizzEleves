@@ -4,12 +4,14 @@
 //  2) JEU : une fois l'hôte lancé, hydrate le plateau depuis l'instantané diffusé
 //     et rend l'app complète ; le joueur possède son équipe (via son jeton) et
 //     joue son tour / gère son équipe depuis son écran.
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import App from '../../App';
 import { useGameStore } from '../../store/gameStore';
 import { fetchSession, subscribeSession, subscribePresence, onlineToken, sendIntent } from '../../logic/sessionConfig';
 import { hydrateSnapshot } from '../../logic/onlineSnapshot';
 import { bindMirrorTurnActions } from '../../logic/onlineMirror';
+import { buildPerimeter } from '../../logic/perimeter';
+import { useReserve } from '../Game/AvancePlateau';
 import OnlineController from './OnlineController';
 import OnlineLobby from './OnlineLobby';
 import PorteEnLigne from './PorteEnLigne';
@@ -76,6 +78,11 @@ export default function OnlineClient({ code }) {
     window.addEventListener('online', encore);
     return () => { clearInterval(t); window.removeEventListener('online', encore); };
   }, [sansReponse]);
+
+  // En attendant le lancement, les îles des thèmes que l'hôte pose se fabriquent d'avance (affichage 3D).
+  const voies = compose?.voies;
+  const sujets = useMemo(() => (voies?.length ? buildPerimeter(voies.filter((v) => v.themeId).map((v) => ({ themeKey: v.themeId })), { nbVoies: 6, hasard: () => 0.5 }).voies || [] : []), [voies]);
+  useReserve(!!data && !started && data.status !== 'ended', sujets);
 
   const ouvrirPlateau = useCallback(() => setStarted(true), []);
   useEffect(() => { chargeThemes().catch(() => {}); }, []); // prêt avant que l'hôte y passe

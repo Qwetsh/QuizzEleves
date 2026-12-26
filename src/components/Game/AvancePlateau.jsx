@@ -1,12 +1,15 @@
-// Prend de l'avance sur l'ouverture du plateau en 3D, quand cet affichage est choisi : on télécharge
-// son code dès le menu, puis on fabrique le monde pendant le choix des pouvoirs, ou devant le menu
-// si une partie sauvegardée attend. Rien en classique.
-import { useEffect, useRef } from 'react';
+// Prend de l'avance sur l'ouverture du plateau en 3D. Dans la chambre, on télécharge son code et on
+// fabrique le ciel, puis les îles des thèmes posés dans le Curioscope. Le plateau tiré, le choix des
+// pouvoirs sert à les assembler. Devant le menu, une partie sauvegardée est préparée en entier.
+// Rien en affichage classique.
+import { useEffect } from 'react';
 import { useGameStore } from '../../store/gameStore';
 import { useUiStore } from '../../store/uiStore';
 import { loadGame } from '../../store/persistence';
 
-const charger = () => import('../../monde3d/preparation');
+let module = null; // une fois demandé, il est commun à toute la page
+const charger = () => (module ||= import('../../monde3d/preparation').then(async (p) => { await p.echauffer(); return p; }).catch((e) => { module = null; throw e; }));
+const abandonner = () => module?.then((p) => p.abandonner()).catch(() => {});
 
 /** La partie que « Reprendre » ouvrirait, ou null. */
 function sauvegarde() {
@@ -14,12 +17,25 @@ function sauvegarde() {
   return s?.phase === 'game' && s.board && Array.isArray(s.teams) && s.teams.length ? { ...useGameStore.getState(), ...s } : null;
 }
 
+/** Fabrique d'avance ce que l'on connaît du monde avant le tirage du plateau. */
+export function useReserve(actif, sujets) {
+  const affichage = useUiStore((s) => s.affichage); const nbSections = useGameStore((s) => s.boardParams?.nbSections);
+  const voulu = actif && affichage !== 'classique'; const cle = (sujets || []).join('|');
+  useEffect(() => {
+    if (!voulu) return undefined; let vivant = true;
+    const t = setTimeout(() => { // l'écran s'installe d'abord, et l'on n'attrape pas chaque cassette au vol
+      charger().then((p) => vivant && p.reserver(cle ? cle.split('|') : [], affichage === 'allege', nbSections)).catch(() => {});
+    }, cle ? 900 : 2500);
+    return () => { vivant = false; clearTimeout(t); };
+  }, [voulu, cle, affichage, nbSections]);
+}
+
 export default function AvancePlateau() {
   const phase = useGameStore((s) => s.phase);
   const board = useGameStore((s) => s.board);
   const affichage = useUiStore((s) => s.affichage);
+  const sujets = useUiStore((s) => s.sujetsPoses);
   const voulu = affichage !== 'classique';
-  const faite = useRef(null); // le module, une fois demandé
 
   useEffect(() => {
     if (!voulu || phase === 'game') return undefined;
@@ -27,17 +43,20 @@ export default function AvancePlateau() {
     return () => clearTimeout(t);
   }, [voulu, phase]);
 
+  // Devant le menu, la partie à reprendre passe avant la réserve
+  const reprise = phase === 'home' && voulu && !!sauvegarde();
+  useReserve(phase !== 'game' && phase !== 'powerSelect' && !reprise, sujets);
+
+  useEffect(() => { if (!voulu) abandonner(); }, [voulu]);
   useEffect(() => {
-    if (voulu && phase === 'game') return undefined; // Monde3D prend le relais
-    const lire = phase === 'powerSelect' && board ? useGameStore.getState : phase === 'home' ? sauvegarde : null;
-    if (!voulu || !lire || phase === 'home') faite.current?.then((p) => p.abandonner()).catch(() => {}); // ce qui était en route ne servira pas
+    const lire = phase === 'powerSelect' && board ? useGameStore.getState : reprise ? sauvegarde : null;
     if (!voulu || !lire) return undefined;
     let vivant = true;
     const t = setTimeout(() => { // l'écran s'installe d'abord
       const s = lire(); if (!s) return;
-      faite.current = charger(); faite.current.then((p) => { if (vivant) p.preparer(s, affichage === 'allege'); }).catch(() => {});
+      charger().then((p) => { if (vivant) p.preparer(s, affichage === 'allege'); }).catch(() => {});
     }, phase === 'home' ? 3500 : 1200);
     return () => { vivant = false; clearTimeout(t); };
-  }, [voulu, phase, board, affichage]);
+  }, [voulu, phase, board, affichage, reprise]);
   return null;
 }

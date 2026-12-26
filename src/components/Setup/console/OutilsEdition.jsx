@@ -10,6 +10,13 @@ import { tg } from '../../../i18n';
 import QuestionsEditor from '../QuestionsEditor';
 import BalanceEditor from '../BalanceEditor';
 import EventsEditor from '../EventsEditor';
+import Pic from '../pictosEdition';
+import { imageFace } from '../../Chambre/images';
+import oQuestions from '../../../assets/editeurs/questions.webp';
+import oEquilibrage from '../../../assets/editeurs/equilibrage.webp';
+import oEvenements from '../../../assets/editeurs/evenements.webp';
+import oAnalyse from '../../../assets/editeurs/analyse.webp';
+import '../../../styles/outils-edition.css';
 
 // Choix de surface du testeur de mini-jeux : reproduit fidèlement le duel tel
 // qu'il se joue sur chaque surface (cf. fightBegin) — tactile pur, écran +
@@ -17,9 +24,9 @@ import EventsEditor from '../EventsEditor';
 // ligne (Curioscope sur les appareils, sinon duel éclair). Les surfaces
 // distantes affichent un QR d'accès une fois le duel lancé.
 const SURFACES = [
-  { id: 'board', label: 'Tactile (écran partagé)', desc: 'Tout se joue sur cet écran, comme en classe au tableau.' },
-  { id: 'phone', label: 'Écran + téléphones', desc: 'Cet écran affiche, les téléphones pilotent (QR de connexion en jeu). Curioscope se joue au téléphone, les autres mini-jeux restent à l’écran.' },
-  { id: 'online', label: 'Multi en ligne', desc: 'Chaque équipe sur son navigateur (QR ou lien), cet écran est l’hôte. Curioscope se joue sur les appareils, sinon duel éclair de questions.' },
+  { id: 'board', pic: 'ecran', label: 'Tactile (écran partagé)', desc: 'Tout se joue sur cet écran, comme en classe au tableau.' },
+  { id: 'phone', pic: 'telephone', label: 'Écran + téléphones', desc: 'Cet écran affiche, les téléphones pilotent (QR de connexion en jeu). Curioscope se joue au téléphone, les autres mini-jeux restent à l’écran.' },
+  { id: 'online', pic: 'monde', label: 'Multi en ligne', desc: 'Chaque équipe sur son navigateur (QR ou lien), cet écran est l’hôte. Curioscope se joue sur les appareils, sinon duel éclair de questions.' },
 ];
 
 function ChoixSurface({ test, onClose, onPick }) {
@@ -27,12 +34,12 @@ function ChoixSurface({ test, onClose, onPick }) {
   return createPortal(
     <div className="cu-root" style={{ zIndex: 260, background: 'none' }}>
       <div className="cu-voile" onClick={onClose}>
-        <div className="cu-boite" style={{ maxWidth: 560 }} onClick={(e) => e.stopPropagation()}>
-          <h3 style={{ fontSize: 26 }}>{nom}</h3>
-          <p style={{ fontSize: 19 }}>Tester sur quelle surface ?</p>
-          <div className="cu-outils" style={{ gridTemplateColumns: '1fr' }}>
+        <div className="cu-boite oe-boite" role="dialog" aria-modal="true" aria-label={nom} onClick={(e) => e.stopPropagation()}>
+          <h3>{nom}</h3>
+          <p>Tester sur quelle surface ?</p>
+          <div className="oe-surfaces">
             {SURFACES.map((sf) => (
-              <button key={sf.id} type="button" onClick={() => onPick(sf.id)}><span>{sf.label}<small>{sf.desc}</small></span></button>
+              <button key={sf.id} type="button" onClick={() => onPick(sf.id)}><Pic n={sf.pic} /><span>{sf.label}<small>{sf.desc}</small></span></button>
             ))}
           </div>
           <button type="button" className="cu-btn" onClick={onClose}>Annuler</button>
@@ -56,12 +63,12 @@ export default function OutilsEdition() {
   return (
     <>
       <h3>Outils d'édition</h3>
-      <p>Les modifications sont écrites dans la base. L'alchimie se règle dans l'équilibrage, onglet « Alchimie ».</p>
-      <div className="cu-outils">
-        <button type="button" onClick={() => setEditeur('questions')}>Éditer les questions</button>
-        <button type="button" onClick={() => setEditeur('equilibrage')}><span>Éditer l'équilibrage<small>objets, pouvoirs, butin, alchimie</small></span></button>
-        <button type="button" onClick={() => setEditeur('evenements')}>Éditer les événements</button>
-        <button type="button" onClick={ouvrirAnalyse}>Analyse des parties</button>
+      <p>Ce que tu enregistres change le jeu de tout le monde, tout de suite.</p>
+      <div className="oe-objets">
+        <button type="button" onClick={() => setEditeur('questions')}><img src={oQuestions} alt="" /><span>Éditer les questions<small>et les thèmes</small></span></button>
+        <button type="button" onClick={() => setEditeur('equilibrage')}><img src={oEquilibrage} alt="" /><span>Éditer l'équilibrage<small>objets, pouvoirs, butin, alchimie, sorts</small></span></button>
+        <button type="button" onClick={() => setEditeur('evenements')}><img src={oEvenements} alt="" /><span>Éditer les événements<small>cartes du plateau</small></span></button>
+        <button type="button" onClick={ouvrirAnalyse}><img src={oAnalyse} alt="" /><span>Analyse des parties<small>dans un nouvel onglet</small></span></button>
       </div>
 
       {/* Testeur de mini-jeux : lance un duel bac à sable (2 équipes de test,
@@ -71,17 +78,18 @@ export default function OutilsEdition() {
           jeu (SandboxSurfacePanel). */}
       <h3>Testeur de mini-jeux</h3>
       <p>Un duel d'essai entre deux équipes de test. La sauvegarde n'est pas touchée, on quitte avec ✕.</p>
-      <div className="cu-outils">
+      <div className="oe-cassettes">
         {MINIGAME_THEMES.map((key) => (
           // Libellé = nom du THÈME (distinct pour chaque entrée) ; le nom du MOTEUR
           // (partagé par plusieurs thèmes) passe en sous-titre.
           <button key={key} type="button" onClick={() => setTest({ key, forceDefault: false })}>
-            <span aria-hidden="true">{THEMES[key]?.icon || SUBJECTS[key]?.icon || '🎮'}</span>
+            <img src={imageFace(key)} alt="" loading="lazy" />
             <span>{THEMES[key]?.name || SUBJECTS[key]?.name || key.replace(/_/g, ' ')}<small>{tg(getMinigame(key).name)}</small></span>
           </button>
         ))}
         <button type="button" onClick={() => setTest({ key: MINIGAME_THEMES[0], forceDefault: true })}>
-          <span aria-hidden="true">⚡</span><span>{tg(getDefaultMinigame().name)}<small>générique</small></span>
+          <img src={imageFace(null)} alt="" loading="lazy" />
+          <span>{tg(getDefaultMinigame().name)}<small>générique</small></span>
         </button>
       </div>
       {test && (

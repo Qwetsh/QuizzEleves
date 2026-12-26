@@ -1,5 +1,6 @@
 /* LE GRAND MODÈLE D'ANATOMIE. Repère : y = 0 à la taille du socle, +z devant, +x = GAUCHE DU CORPS (donc à droite de l'image).
    Côté droit du corps : la peau, sculptée en ivoire. Côté gauche : les muscles superficiels. Devant : une fenêtre découpée sur les organes. */
+import { respire } from '../../socle/respire.js';
 import { THREE, Kit, lisse } from '../../socle/index.js';
 import { boule, ell, seg3, chaine, prisme, plan, contour, champ, projeter, sculpter, poser, finir, ombreur, devant, tuyau, nappe, sin, cos, PI, max, min, abs, sqrt } from './sculpt.js';
 import { coeur } from './coeur.js';
@@ -91,13 +92,13 @@ function intestins(k) {
 }
 function trachee(k) { const c = u => (u * 15 % 1) < .55 ? '#f4e6cb' : '#e2a48e'; poser(k, 'vernis', tuyau([[0, 4.75, .05], [0, 4.4, .06], [0, 4.02, .02]], u => .125 + .014 * ((u * 13 % 1) < .55 ? 1 : 0), { n: 60, rad: 12, teinte: c })); for (const q of [-1, 1]) poser(k, 'vernis', tuyau([[0, 4.06, .02], [q * .2, 3.86, -.02], [q * (q < 0 ? .4 : .46), 3.68, -.08]], .085, { n: 14, rad: 9 }), {}, '#eed3b8'); }
 /* ---------- l'ensemble : { groupe, maj(t) } ---------- */
-export function statue() {
+export async function statue() {
   const G = new THREE.Group(), fixe = new Kit(3), F1 = [...tronc(), ...flanc(), ouverture()];
-  poser(fixe, 'nacre', sculpter({ min: [-3, -.15, -1.35], max: [3, 5.25, 1.62], pas: .076, lisser: 1, F: [...F1, ...brasPeau(), ...muscles()], flou: .014 }));
-  poser(fixe, 'nacre', sculpter({ min: [-1.05, 5.15, -1.15], max: [1.05, 7.25, 1.1], pas: .042, F: [tronc()[6], tronc()[7], tronc()[10], ...muscles().slice(3, 8), ...tete()], flou: .014 }));
-  for (const q of [-1, 1]) poser(fixe, 'nacre', sculpter({ min: q < 0 ? [-3.2, 1.2, 1.45] : [1.9, 1.2, 1.45], max: q < 0 ? [-1.9, 2, 3.3] : [3.2, 2, 3.3], pas: .042, F: [...(q < 0 ? brasPeau().slice(5) : muscles().slice(2, 3)), ...main(q, q < 0 ? IV : MU2, q > 0 && TE)] }));
-  poser(fixe, 'nacre', tuyau([[.12, 4.58, .45], [.45, 4.63, .47], [.85, 4.73, .35], [1.2, 4.79, .08], [1.56, 4.72, -.2]], u => (.068 + .03 * (2 * u - 1) ** 4) * Math.min(1, .45 + 9 * u, .45 + 9 * (1 - u)), { n: 34, rad: 10 }), {}, TE); // clavicule, en S
-  yeux(fixe); lisere(fixe); trachee(fixe); intestins(fixe); G.add(finir(fixe, { ombre: false }), ombreur({ min: [-3.1, -.2, -1.4], max: [3.1, 7.3, 3.2], pas: .15, F: [...F1, ...brasPeau(), ...muscles().filter((_, i) => i < 12), ...visage()] }, .08));
+  await respire(); poser(fixe, 'nacre', sculpter({ min: [-3, -.15, -1.35], max: [3, 5.25, 1.62], pas: .076, lisser: 1, F: [...F1, ...brasPeau(), ...muscles()], flou: .014 }));
+  await respire(); poser(fixe, 'nacre', sculpter({ min: [-1.05, 5.15, -1.15], max: [1.05, 7.25, 1.1], pas: .042, F: [tronc()[6], tronc()[7], tronc()[10], ...muscles().slice(3, 8), ...tete()], flou: .014 }));
+  for (const q of [-1, 1]) { await respire(); poser(fixe, 'nacre', sculpter({ min: q < 0 ? [-3.2, 1.2, 1.45] : [1.9, 1.2, 1.45], max: q < 0 ? [-1.9, 2, 3.3] : [3.2, 2, 3.3], pas: .042, F: [...(q < 0 ? brasPeau().slice(5) : muscles().slice(2, 3)), ...main(q, q < 0 ? IV : MU2, q > 0 && TE)] })); }
+  await respire(); poser(fixe, 'nacre', tuyau([[.12, 4.58, .45], [.45, 4.63, .47], [.85, 4.73, .35], [1.2, 4.79, .08], [1.56, 4.72, -.2]], u => (.068 + .03 * (2 * u - 1) ** 4) * Math.min(1, .45 + 9 * u, .45 + 9 * (1 - u)), { n: 34, rad: 10 }), {}, TE); // clavicule, en S
+  await respire(); yeux(fixe); lisere(fixe); trachee(fixe); await respire(); intestins(fixe); await respire(); G.add(finir(fixe, { ombre: false }), ombreur({ min: [-3.1, -.2, -1.4], max: [3.1, 7.3, 3.2], pas: .15, F: [...F1, ...brasPeau(), ...muscles().filter((_, i) => i < 12), ...visage()] }, .08));
   const kp = new Kit(4), ka = new Kit(5); poumons(kp); abdomen(ka); diaphragme(ka); const P = finir(kp, { ombre: false }), A = finir(ka, { ombre: false }), C = coeur({ pas: .066, ombre: false }); C.groupe.scale.setScalar(.64); C.groupe.position.set(.12, 3.16, .4); G.add(P, A, C.groupe);
   const maj = t => { const r = .5 - .5 * cos(t * 2 * PI / 5.2), i = r * r * (3 - 2 * r); P.scale.set(1 + .012 * i, 1 + .05 * i, 1 + .05 * i); P.position.y = -4.6 * .05 * i; A.position.y = -.075 * i; C.groupe.position.y = 3.16 - .04 * i; C.maj(t); }; maj(0); return { groupe: G, maj };
 }

@@ -1,0 +1,6 @@
+Bureau des éditeurs de l'enseignant : plateau de bois avec ses objets, anneaux du classeur,
+papier, carton, et les quatre objets de la page « Outils et éditeurs ».
+
+Calculés par Blender avec les matières de la chambre (assets/chambre), sans image
+extérieure. Scripts hors du dépôt : quizz-eleve-3d/outils/editeurs-blender.py,
+puis editeurs-images.py.

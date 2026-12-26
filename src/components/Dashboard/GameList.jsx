@@ -1,35 +1,30 @@
-// Liste des parties archivées : une carte cliquable par partie → ouvre le rapport.
-import { SUBJECTS } from '../../data/subjects';
-import { RateBadge } from './parts';
-
-const subjIcon = (k) => SUBJECTS[k]?.icon || '•';
+// Les parties archivées, de la plus récente à la plus ancienne ; toucher l'une d'elles ouvre son rapport.
+import { Ile, Taux, nomMatiere, pluriel, quand } from './parts';
 
 export default function GameList({ rows, onOpen }) {
-  if (!rows.length) {
-    return <p className="dash-empty" style={{ margin: 24 }}>Aucune partie archivée pour ce filtre. Termine une partie pour la voir apparaître ici.</p>;
-  }
   return (
-    <div className="dash-list">
-      {rows.map((r) => {
-        const answers = r.data?.answers || [];
-        const correct = answers.filter((a) => a.correct).length;
-        const rate = answers.length ? Math.round((correct / answers.length) * 100) : 0;
-        const teams = r.data?.teams || [];
-        return (
-          <button key={r.id} className="dash-list-item" onClick={() => onOpen(r)}>
-            <div className="dash-list-main">
-              <div className="dash-list-when">
-                {r.class_label && <span className="dash-chip">{r.class_label}</span>}
-                {(r.ended_at || '').replace('T', ' ').slice(0, 16)}
-              </div>
-              <div className="dash-subtle">
-                {(r.subjects || []).map(subjIcon).join(' ')} · {teams.length} équipe{teams.length > 1 ? 's' : ''} · {answers.length} question{answers.length > 1 ? 's' : ''}
-              </div>
-            </div>
-            <RateBadge rate={rate} />
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <h1>Les parties jouées</h1>
+      <ul className="bil-parties">
+        {rows.map((r) => {
+          const reponses = (r.data?.answers || []).filter((a) => !a.abandoned); const justes = reponses.filter((a) => a.correct).length;
+          const sujets = r.subjects?.length ? r.subjects : r.data?.subjects || [];
+          return (
+            <li key={r.id}>
+              <button type="button" onClick={() => onOpen(r)}>
+                <Taux taux={reponses.length ? Math.round((justes / reponses.length) * 100) : 0} />
+                <span className="bil-texte">
+                  <b>{r.class_label || 'Sans classe'}</b>
+                  <small>{quand(r.ended_at || r.data?.endedAt)}</small>
+                  <small>{pluriel((r.data?.teams || []).length, 'équipe')}, {pluriel(reponses.length, 'question')}</small>
+                </span>
+                <span className="bil-iles" title={sujets.map(nomMatiere).join(', ')}>{sujets.slice(0, 3).map((s) => <Ile key={s} sujet={s} />)}{sujets.length > 3 && <em>+{sujets.length - 3}</em>}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }

@@ -1,0 +1,32 @@
+/* Onglet Boutique du téléphone : l'échoppe (préfixe `tb-`). Le meuble est photographié en trois morceaux
+   (assets/telephone/boutique) : le haut avec la première étagère, une étagère qui se répète, le bas avec la dernière.
+   `--l` : largeur du meuble. `--r` : nombre d'étagères. */
+.tb .tl-corps{--l:min(100cqw,540px);padding:0 0 var(--barre)}
+.tb-etal{--rang:calc(var(--l)*.3397);position:relative;min-height:calc(100cqh - var(--barre));padding:calc(var(--l)*.618) 0 calc(var(--l)*.46);
+  background:url(../assets/telephone/boutique/haut.webp) 0 0/100% auto no-repeat,url(../assets/telephone/boutique/bas.webp) 0 calc(var(--l)*.9574 + (var(--r) - 2)*var(--rang))/100% auto no-repeat,url(../assets/telephone/boutique/rang.webp) 0 calc(var(--l)*.9574)/100% auto repeat-y}
+.tb-rang{position:relative;height:var(--rang)}
+.tb-articles{position:absolute;inset:0 4.6%;display:grid;grid-template-columns:repeat(4,1fr)}
+.tb-articles>button{position:relative;display:grid;justify-items:center;align-content:end;padding-bottom:12%;animation:tb-pose .35s cubic-bezier(.2,1.3,.4,1) backwards}
+.tb-articles>button:nth-child(2){animation-delay:.04s}.tb-articles>button:nth-child(3){animation-delay:.08s}.tb-articles>button:nth-child(4){animation-delay:.12s}
+@keyframes tb-pose{from{opacity:0;transform:translateY(-14%)}}
+.tb-articles>button>:is(img,i,.tb-face){width:calc(var(--l)*.185);height:calc(var(--l)*.185);margin-bottom:calc(var(--l)*-.012);transition:transform .15s;filter:drop-shadow(0 5px 4px #000b)}
+.tb-articles>button>img{object-fit:contain}.tb-articles>button>i{display:grid;place-items:center;font-size:calc(var(--l)*.13);line-height:1}
+.tb-articles>.tb-rare>:is(img,i){filter:drop-shadow(0 0 9px #4f9dff) drop-shadow(0 5px 4px #000b)}.tb-articles>.tb-legendaire>:is(img,i){filter:drop-shadow(0 0 10px #ffb02e) drop-shadow(0 5px 4px #000b)}
+.tb-articles>button:active>:is(img,i,.tb-face){transform:translateY(-5%) scale(1.08)}
+.tb-prix{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:3px;width:calc(var(--l)*.19);min-width:66px;aspect-ratio:100/52;margin-bottom:calc(var(--l)*-.045);padding-bottom:2%;font:400 max(18px,calc(var(--l)*.049))/1 var(--lilita);color:#4a1f07;background:url(../assets/telephone/boutique/etiquette.webp) center/100% 100%}
+.tb-prix img{width:1.15em}.tb-cher{color:#b3200f}
+.tb-pancarte{position:absolute;left:50%;top:calc(var(--l)*.385);translate:-50%;width:max-content;max-width:86%;padding:calc(var(--l)*.075) 40px 14px;font-size:26px;line-height:1;white-space:nowrap;color:#ffe9b0;text-shadow:var(--ombre);background:url(../monde3d/hud/images/ecriteau.webp) center/100% 100%}
+.tb-etal>.tb-pancarte{left:67%;min-width:47%;padding-inline:20px;text-align:center}
+.tb-rang .tb-pancarte{top:auto;bottom:17%}
+.mn .tb-mot{position:absolute;left:50%;top:44%;translate:-50% -50%;width:84%;padding:14px 30px 16px;text-align:center;font-weight:600;color:#3a2110;background:url(../monde3d/hud/images/traversee.webp) center/100% 100%}
+.mn .tb-comptoir{position:absolute;left:0;right:0;bottom:calc(var(--l)*.085);padding:0 12%;text-align:center;font-weight:600;font-size:18px;text-shadow:var(--ombre)}
+
+/* une face de dé : la tuile, ses gemmes, son chiffre */
+.tb-face{--f:calc(var(--l,390px)*.185);position:relative;flex:none;display:grid;place-items:center;align-content:center;width:var(--f);height:var(--f);background:center/100% 100%}
+.tb-face b{font:400 calc(var(--f)*.58)/1 var(--lilita);color:#fff3d6;text-shadow:0 2px 0 #2c1208,0 0 5px #2c1208,0 0 2px #2c1208}
+.tb-face>span{display:flex;justify-content:center;margin-bottom:-3%}.tb-face>span :is(img,i){width:calc(var(--f)*.44);height:calc(var(--f)*.44)}.tb-face>span i{font-size:calc(var(--f)*.34)}
+.tb-face-1 b{font-size:calc(var(--f)*.36)}.tb-face-2 b,.tb-face-3 b{font-size:calc(var(--f)*.36)}.tb-face-2>span :is(img,i){width:calc(var(--f)*.38);height:calc(var(--f)*.38)}.tb-face-3>span :is(img,i){width:calc(var(--f)*.28);height:calc(var(--f)*.28)}
+.tb-fiche>header{grid-template-columns:auto 1fr!important;gap:2px 14px!important}.tb-fiche .tb-face{--f:98px;grid-row:1/3}.tb-fiche .mn-prix{justify-self:start}.tb-fiche small{display:block;font-size:16px;font-weight:500;line-height:1.3;color:#5d452c}
+
+@container (min-width:541px){.tb-etal{-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}}
+@media (prefers-reduced-motion:reduce){.tb-articles>button{animation:none}}

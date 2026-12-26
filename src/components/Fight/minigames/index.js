@@ -599,6 +599,9 @@ export function mapeventDuelFor(subject) {
 
 // Exposé pour les tests / le simulateur : liste des thèmes câblés.
 export const MINIGAME_THEMES = Object.keys(THEME_MINIGAMES);
+export const nomDuJeu = (key) => THEME_MINIGAMES[key]?.name;
+// Moteur propre au thème s'il est jouable maintenant (contenu chargé), sinon null.
+export const moteurDe = (key) => (THEME_MINIGAMES[key] && isPlayable(THEME_MINIGAMES[key]) ? THEME_MINIGAMES[key].engine : null);
 
 // Le thème `subject` résout-il (via la MÊME cascade que getMinigame) un duel
 // Curioscope JOUABLE (≥1 univers avec des spots chargés) ? Retourne la liste des

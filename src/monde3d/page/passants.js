@@ -1,5 +1,6 @@
 /* PASSANTS : quelques habitants par continent, habillés selon le thème. Ils longent la route, s'arrêtent, saluent, font demi-tour. */
 import { THREE, Kit, hasard, borne, allege } from '../socle/index.js';
+const calme = () => !!globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
 const PEAUX = ['#f1c9a3', '#d9a276', '#a86f47', '#74482d', '#eab98f'], POILS = ['#3a2418', '#7a4a26', '#1d1714', '#c98b3a', '#a8431f'];
 const TENUES = {
   plantes_botanique: { hauts: ['#5f9a4a', '#e7c15a', '#d9738f', '#6fa9c9'], bas: '#5a4632', chapeau: (k, c) => { k.cyl('tissu', '#e8cf8f', .2, .21, .02, 18, 0, .83, 0); k.cyl('tissu', '#e8cf8f', .1, .115, .08, 14, 0, .84, 0); k.cyl('tissu', c, .118, .12, .025, 14, 0, .845, 0); } },
@@ -28,7 +29,8 @@ function habitant(id, r) {
 export function passants(o, n = allege() ? 2 : 5) {
   const r = hasard(o.def.id.length * 31 + 7), R = o.ile.route, cases = o.cases || o.ile.cases, L = [], a = new THREE.Vector3(); let long = 0; { let q = R.point(0).clone(); for (let i = 1; i <= 40; i++) { const p = R.point(i / 40).clone(); long += p.distanceTo(q); q = p; } }
   for (let i = 0; i < n; i++) { const h = habitant(o.def.id, r); h.g.scale.setScalar(r(.98, 1.14)); h.g.userData.vif = true; if (allege()) h.g.traverse(q => { q.castShadow = false; }); o.groupe.add(h.g); L.push({ ...h, t: .1 + .8 * (i + r()) / n, sens: r() < .5 ? -1 : 1, v: r(.42, .62), cote: (i % 2 ? 1 : -1) * r(.66, .84), etat: 'va', reste: r(2, 9), pas: r(0, 6), cap: 0, y: null }); }
-  const maj = (temps, dt) => { for (const p of L) {
+  /* animations réduites : chacun prend sa place au bord de la route, puis n'en bouge plus */ const immobile = calme(); let poses = false; if (immobile) for (const p of L) { p.etat = 'pause'; p.reste = 1e9; }
+  const maj = (temps, dt) => { if (poses) return; poses = immobile; for (const p of L) {
     p.reste -= dt; if (p.reste < 0) { if (p.etat === 'va') { p.etat = r() < .45 ? 'salue' : 'pause'; p.reste = r(1.6, 3.6); } else { p.etat = 'va'; p.reste = r(5, 14); if (r() < .3) p.sens *= -1; } }
     const va = p.etat === 'va'; if (va) { p.t += p.sens * p.v * dt / long; if (p.t > .955) { p.t = .955; p.sens = -1; } if (p.t < .045) { p.t = .045; p.sens = 1; } p.pas += dt * p.v * 13; }
     const q = R.point(p.t), d = R.tangente(p.t); a.set(q.x - d.z * p.cote, q.y, q.z + d.x * p.cote); let haut = 0; for (const c of cases) haut = Math.max(haut, borne((1.08 - Math.hypot(c.x - a.x, c.z - a.z)) / .16)); a.y += .035 + haut * .16; p.y = p.y === null ? a.y : p.y + (a.y - p.y) * Math.min(1, dt * 12);

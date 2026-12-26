@@ -41,36 +41,18 @@ export default function BoardPreview() {
   }
 
   const fillFor = (n) => TYPE_FILL[n.type] || (n.subject && SUBJECTS[n.subject]?.color) || '#d9c8a0';
-  const radiusFor = (n) => (n.type === 'depart' || n.type === 'arrivee' ? 46 : 30);
+  const ys = entries.map((n) => n.y), haut = Math.min(...ys), bas = Math.max(...ys);
+  const bout = (n) => n.type === 'depart' || n.type === 'arrivee';
 
+  // Dans la télé, sur le ciel du jeu ; les dimensions s'incrustent comme sur un magnétoscope.
   return (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ fontSize: 12.5, color: 'var(--ink-500)', marginBottom: 6 }}>
-        {T('setup.boardPreviewDims', { voies: params.nbVoies, sections: params.nbSections, cases: params.casesParVoie })}
-      </div>
-      <div style={{
-        background: 'linear-gradient(180deg,#fbf3df,#f3e7c9)',
-        border: '1px solid rgba(122,94,58,0.22)', borderRadius: 12, padding: 8,
-      }}>
-        <svg
-          viewBox={`0 0 ${viewBox.w} ${viewBox.h}`}
-          preserveAspectRatio="xMidYMid meet"
-          style={{ width: '100%', height: 'auto', maxHeight: 200, display: 'block' }}
-          role="img"
-          aria-label={T('setup.boardPreviewAria')}
-        >
-          {edges.map((e, i) => (
-            <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="rgba(122,94,58,0.35)" strokeWidth={8} strokeLinecap="round" />
-          ))}
-          {entries.map((n, i) => (
-            <circle
-              key={i}
-              cx={n.x} cy={n.y} r={radiusFor(n)}
-              fill={fillFor(n)}
-              stroke="rgba(60,40,10,0.35)" strokeWidth={4}
-            />
-          ))}
+    <div className="rg-tele">
+      <div>
+        <svg viewBox={`-60 ${haut - 80} ${viewBox.w + 120} ${bas - haut + 160}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={T('setup.boardPreviewAria')}>
+          {edges.map((e, i) => <line key={i} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke="#d9ccff" strokeOpacity=".6" strokeWidth={9} strokeLinecap="round" />)}
+          {entries.map((n, i) => <circle key={i} cx={n.x} cy={n.y} r={bout(n) ? 58 : 40} fill={fillFor(n)} stroke={bout(n) ? '#ffd84f' : '#fff'} strokeWidth={bout(n) ? 14 : 8} />)}
         </svg>
+        <p>{T('setup.boardPreviewDims', { voies: params.nbVoies, sections: params.nbSections, cases: params.casesParVoie })}</p>
       </div>
     </div>
   );

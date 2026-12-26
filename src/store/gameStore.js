@@ -2765,13 +2765,18 @@ export const useGameStore = create((set, get) => ({
   // vrai mode (manette / hôte en ligne) — les réglages réels du prof sont
   // stashés dans _devRestore et restaurés à la sortie du bac à sable (reset ✕).
   devStartFight: (subject, forceDefault = false, surface = 'board') => {
-    const { setupTeams, boardParams, level, useBrevet, connectionMode, phoneController, sessionCode } = get();
+    // D'un duel d'essai au suivant, sur la même surface, le plateau reste en place : pas de nouvelle attente en 3D
+    const suite = get().devSandbox && get().phase === 'game' && get().connectionMode === surface;
+    if (get().devSandbox && !suite) get().reset();
+    const { setupTeams, boardParams, level, useBrevet, connectionMode, phoneController, sessionCode, _devRestore } = get();
     const useSpace = get().mapStyle !== 'legacy';
-    const { nodes, viewBox, space } = useSpace ? composeSpaceBoard(boardParams) : generateBoard(boardParams);
+    // Une seule section, sur le thème du duel : en 3D, deux îles s'ouvrent bien plus vite que six
+    const { nodes, viewBox, space } = suite ? { nodes: get().board, viewBox: get().viewBox, space: get().boardSpace }
+      : useSpace ? composeSpaceBoard({ ...boardParams, nbSections: 1, voies: [subject, subject] }) : generateBoard(boardParams);
     // Deux equipes de test, equipees pour rendre la recompense interessante
     const forgeOn = extOn(get().extensions, 'forge');
     const teams = setupTeams.slice(0, 2).map((t) => ({
-      ...t,
+      ...t, isBot: false,
       pos: 'depart',
       money: 25,
       powerDef: 'bouclier',
@@ -2784,14 +2789,14 @@ export const useGameStore = create((set, get) => ({
     const questions = getQuestions(level, { brevet: useBrevet });
     set({
       devSandbox: true,
-      _devRestore: { connectionMode, phoneController, sessionCode },
+      _devRestore: suite ? _devRestore : { connectionMode, phoneController, sessionCode },
       // 'online' → OnlineHost s'active (crée la session et publie le snapshot) ;
       // 'phone' → MobileSessionPanel publie, le panneau QR sandbox crée la session.
       connectionMode: surface === 'online' ? 'online' : surface === 'phone' ? 'phone' : 'board',
       phoneController: surface === 'phone',
-      sessionCode: null,
+      ...(suite ? {} : { sessionCode: null }),
       phase: 'game', teams, board: nodes, viewBox, questions,
-      boardDecor: useSpace ? null : generateDecor(nodes),
+      boardDecor: useSpace ? null : suite ? get().boardDecor : generateDecor(nodes),
       boardSpace: useSpace ? space : null,
       currentTeam: 0, finished: false, askedQuestions: {}, log: [],
       ...TURN_RESET, movePath: null,

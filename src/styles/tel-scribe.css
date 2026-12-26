@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Onglet Scribe du téléphone : l'autel. Préfixe `tsc-`. Le parchemin, les runes et l'anneau sont des
+   photos des pièces de la scène 3D (assets/telephone/scribe, par outils/images-ateliers-tel.mjs).
+   ========================================================================== */
+.tsc .tl-lieu::after{background:linear-gradient(#0a031cb0,#0a031c10 120px,#0a031c00 50%,#0a031c70)}
+.tsc .tl-fixe{padding:calc(88px + env(safe-area-inset-top)) 10px var(--barre);inset:0;gap:0}
+.tsc-parchemin{position:relative;flex:none;width:min(100%,42cqh);min-width:320px;margin:0 auto;aspect-ratio:860/489;background:url(../assets/telephone/scribe/parchemin.webp) center/100% 100%;filter:drop-shadow(0 10px 12px #0a031c90);animation:tsc-flotte 3.4s ease-in-out infinite alternate}
+@keyframes tsc-flotte{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.tsc-ligne{position:absolute;left:5%;width:86.6%;height:32.5%;display:grid;place-items:center;padding:0 9px 0 calc(19.4% + 4px)!important;touch-action:manipulation}.tsc-l0{top:13%}.tsc-l1{top:53.2%}
+.tsc-ligne>.tsc-rune{position:absolute;left:0;top:50%;width:18.6%;translate:0 -50%;animation:tsc-pose .45s cubic-bezier(.3,1.5,.5,1)}@keyframes tsc-pose{from{transform:translateY(140px) scale(1.3) rotate(-90deg);opacity:0}}
+.tsc .tsc-ligne span{font:600 17px/1.12 Fredoka,sans-serif;color:#ffe2a0;text-shadow:0 0 10px #ffb84a90,0 1px 2px #000;text-wrap:balance}.tsc .tsc-ligne .tsc-long{font-size:15px;line-height:1.08}
+.tsc .tsc-vide span{font:400 19px/1.1 var(--lilita);color:#7ff5e2;text-shadow:0 0 12px #35e6d0a0}
+.tsc-actif::after{content:"";position:absolute;inset:3px 4px 3px 17%;border-radius:4px;box-shadow:0 0 0 2px #ffd35a,0 0 14px 2px #ffb84ab0;pointer-events:none}
+.tsc-rune{display:block;aspect-ratio:1;background:url(../assets/telephone/scribe/runes.webp) 0 0/500% 500%}
+
+/* la puissance, la gravure, le prix : entre les bougies */
+.tsc-prix{flex:none;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;gap:0 4px;margin:4px 0 2px;text-align:center}
+.tsc-prix p{line-height:1.05;text-shadow:var(--ombre)}.tsc-prix p>b{display:block;font-size:26px;line-height:1;color:#8ffbe8}.tsc-prix b i{font-size:19px;font-style:normal;color:#fff3d6}.tsc-prix .mn-prix{justify-content:center;font-size:26px}.tsc-prix small{display:block;white-space:nowrap;margin-top:2px;font:600 16px/1.05 Fredoka,sans-serif}
+.tsc-prix .tsc-trop :is(b,small),.tsc-prix .tsc-trop .mn-prix{color:#ff9d86}
+.tsc .tsc-prix .mn-bouton{min-width:158px;min-height:58px;padding-inline:30px;font-size:23px}
+.tsc .tsc-raison{grid-column:1/4;min-height:22px;margin-top:3px;font:600 16px/1.2 Fredoka,sans-serif;color:#fff3d6;text-wrap:balance;text-shadow:0 0 4px #0a031c,0 1px 3px #0a031c,0 0 10px #0a031c}.tsc .tsc-manque{padding:5px 16px 6px;color:#ffe9b0;border-radius:12px;background:#7a1f12;box-shadow:0 0 0 2px #ffb27a}
+
+/* les runes sur la pierre */
+.tsc-autel{position:relative;flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;margin:0 -10px;padding:4px 8px 16px;display:flex;flex-direction:column;justify-content:safe center;-webkit-mask:linear-gradient(#0000,#000 8px calc(100% - 22px),#0000);mask:linear-gradient(#0000,#000 8px calc(100% - 22px),#0000);animation:tsc-vient .28s ease-out}
+@keyframes tsc-vient{from{opacity:0;transform:translateY(14px)}}
+.tsc-autel>*{flex:none}
+.tsc-autel h2,.tsc-autel h3{margin:0;text-align:center;font:400 20px/1.15 var(--lilita);color:#ffdf8a;text-shadow:var(--ombre)}.tsc-autel h2:not(:first-child),.tsc-autel h3{margin-top:4px}
+.tsc-rang{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}.tsc-rang .tsc-pierre{width:20%}
+.tsc-pierre{display:grid;justify-items:center;align-content:start}
+.tsc-pierre .tsc-rune{width:62px;filter:brightness(.82) drop-shadow(0 4px 3px #0a031c90);transition:transform .15s,filter .2s}
+.tsc-pierre:active:not(:disabled) .tsc-rune{transform:scale(.92)}
+.tsc-pierre[aria-pressed=true] .tsc-rune{filter:brightness(1.18) drop-shadow(0 0 5px #fff0b0) drop-shadow(0 0 12px #ffc84a);transform:scale(1.06)}
+.tsc .tsc-pierre b{margin-top:-3px;padding:0 1px;font:600 15px/1.02 Fredoka,sans-serif;text-shadow:var(--ombre);text-wrap:balance}
+.tsc-pierre:disabled .tsc-rune{filter:grayscale(.6) brightness(.6)}
+:is(.tsc-grave,.tsc-attend) .tsc-autel{opacity:.35;transition:opacity .4s}
+
+/* régler */
+.tsc-force{display:flex;justify-content:center;align-items:center;gap:10px;margin:2px 0}.tsc-force .tsc-rune{width:64px}
+.tsc-anneau{position:relative;width:138px;height:138px;touch-action:none;cursor:grab;background:url(../assets/telephone/scribe/anneau.webp) center/100%;filter:drop-shadow(0 6px 6px #0a031ca0)}
+.tsc .tsc-anneau:focus-visible{outline:3px solid #fff3b8;border-radius:50%}
+.tsc-anneau i{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;transform:rotate(var(--a)) translateY(-56px);background:url(../monde3d/hud/images/jeton.webp) center/130%}
+.tsc-anneau .tsc-lu{width:13px;height:13px;margin:-6.5px;background-image:url(../monde3d/hud/images/medaille-juste.webp);filter:brightness(1.6) drop-shadow(0 0 3px #6fffd8)}
+.tsc-anneau em{position:absolute;left:50%;top:50%;width:14px;height:21px;margin:-10.5px -7px;background:url(../assets/telephone/scribe/aiguille.webp) center/100% 100%;transform:rotate(var(--a)) translateY(-40px);transition:transform .15s;filter:drop-shadow(0 1px 2px #000)}
+.tsc-anneau span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;text-shadow:var(--ombre)}.tsc-anneau b{font-size:26px;line-height:.95;color:#ffe9b0}.tsc-anneau small{font:600 14px/1 Fredoka,sans-serif}
+.tsc-quand .tsc-pierre{width:25%}.tsc-quand .tsc-rune{width:54px}.tsc-des .tsc-pierre{width:16.6%}.tsc-des .tsc-rune{width:54px}
+.tsc .tsc-fixe{margin:8px 0;text-align:center;font-weight:600;text-shadow:var(--ombre)}
+.tsc .tsc-matiere{align-self:center;display:flex;align-items:center;gap:8px;max-width:100%;margin-top:6px;padding:4px 26px 7px 10px;text-align:left;background:url(../monde3d/hud/images/plaquette.webp) center/100% 100%;text-shadow:var(--ombre)}
+.tsc-matiere img{width:76px;aspect-ratio:760/568;object-fit:contain}.tsc-matiere small{display:block;font:600 15px/1.1 Fredoka,sans-serif}.tsc-matiere b{font-size:19px;line-height:1.05;color:#ffe9b0}.tsc-matiere u{margin-left:6px;font:600 16px/1 Fredoka,sans-serif;color:#8ffbe8}
+.tsc-suite{display:flex;justify-content:center;gap:8px;margin-top:8px}.tsc .tsc-suite .mn-bouton{flex:0 1 176px;min-width:0;min-height:50px;padding-inline:22px;font-size:18px}
+
+/* la gravure : la plume repasse les lignes, le sceau tombe */
+.tsc-grave .tsc-ligne span{animation:tsc-ecrit 1s calc(var(--i)*1s) linear both}@keyframes tsc-ecrit{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -5% -10% 0)}}
+.tsc-plume{position:absolute;z-index:2;left:22%;top:-9%;width:88px;animation:tsc-plume 1s linear both;filter:drop-shadow(0 6px 5px #0a031ca0)}.tsc-n2{animation:tsc-plume 1s linear,tsc-plume2 1s 1s linear forwards}
+@keyframes tsc-plume{0%{transform:translate(0,0)}20%{transform:translate(48px,12px)}40%{transform:translate(96px,-3px)}60%{transform:translate(144px,12px)}80%{transform:translate(192px,-3px)}100%{transform:translate(236px,4px)}}
+@keyframes tsc-plume2{0%{transform:translate(0,82px)}20%{transform:translate(48px,94px)}40%{transform:translate(96px,79px)}60%{transform:translate(144px,94px)}80%{transform:translate(192px,79px)}100%{transform:translate(236px,86px)}}
+.tsc-sceau{position:absolute;z-index:3;right:1%;bottom:-7%;width:76px;animation:tsc-tampon .4s calc(var(--n)*1s + .1s) cubic-bezier(.5,0,.9,.6) backwards}@keyframes tsc-tampon{from{transform:scale(2.6) rotate(60deg);opacity:0}}
+.tsc-attend .tsc-parchemin{filter:drop-shadow(0 0 22px #ffd98a)}
+
+/* les feuilles */
+.tsc-gagne .tl-lire{text-align:center}.tsc-cire{width:104px;margin:-6px auto 4px;animation:tsc-tampon .4s cubic-bezier(.5,0,.9,.6)}
+.tsc-gagne ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;text-align:left}.tsc-gagne li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;line-height:1.2}.tsc-gagne .tsc-rune{flex:none;width:58px}
+.tsc-matieres .tl-lire div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px}.tsc-matieres button:not(.mn-ferme){display:grid;justify-items:center;align-content:start;font-size:16px}.tsc-matieres .tl-lire img{width:100%;aspect-ratio:760/568;object-fit:contain;filter:drop-shadow(0 4px 3px #5a2a0860)}
+.mn.tsc-matieres button b{font:600 15px/1.08 Fredoka,sans-serif;overflow-wrap:anywhere;color:#3a2110}.tsc-matieres [aria-pressed=true]{background:url(../monde3d/hud/images/plaquette-juste.webp) center/100% 100%}.mn.tsc-matieres [aria-pressed=true] b{color:#fff3d6;padding-bottom:8px}
+
+/* petits téléphones, puis téléphone couché : le parchemin à gauche, la pierre à droite */
+@container (max-height:700px){.tsc-parchemin{aspect-ratio:320/158;width:320px}.tsc-prix{margin-top:0}.tsc-force~h3,.tsc-autel>h2:has(+.tsc-force){display:none}.tsc-pierre .tsc-rune,.tsc-force .tsc-rune{width:52px}.tsc-force{margin:0}.tsc-suite{margin-top:4px}.tsc .tsc-suite .mn-bouton{min-height:46px}.tsc .tsc-ligne span{font-size:16px}.tsc .tsc-ligne .tsc-long{font-size:14px}.tsc .tsc-prix .mn-bouton{min-height:50px;font-size:21px}.tsc-anneau{scale:.8;margin:-14px}.tsc .tsc-anneau small{font-size:17px}.tsc .tsc-pierre b{font-size:14px}body:has(.mn-rappel) .tsc-parchemin{aspect-ratio:320/137}}
+@media (orientation:landscape) and (max-height:480px){
+  .tsc .tl-fixe{max-width:none;display:grid;grid-template:auto 1fr/330px minmax(0,1fr);column-gap:12px;padding-top:10px}.tsc-parchemin{aspect-ratio:860/489!important;margin-top:70px;width:278px;min-width:0}.tsc-prix{grid-column:1}.tsc-autel{grid-area:1/2/3/3;margin-top:46px}body:has(.mn-rappel) .mn.tsc{--barre:118px}
+  .tsc .tsc-prix .mn-bouton{min-height:46px;min-width:120px}.tsc .tsc-ligne .tsc-long,.tsc .tsc-ligne span{font-size:14px}
+}

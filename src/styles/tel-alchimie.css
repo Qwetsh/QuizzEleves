@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Onglet Alchimie du téléphone : le laboratoire. Préfixe `tal-`. Le décor (assets/telephone/alchimie,
+   tiré de la scène 3D par outils/images-ateliers-tel.mjs) mesure 1650 × 1960 : tout ce qui s'y pose est
+   placé en pourcentage dans .tal-cadre. Deux cadres superposés : le décor sous l'établi, les objets
+   vivants au-dessus.
+   ========================================================================== */
+.tal .tl-lieu{filter:blur(12px) brightness(.55);inset:-20px;background-position:50% 50%}
+.tal .tl-lieu::after{display:none}
+.tal .tl-fixe{max-width:none;padding:calc(80px + env(safe-area-inset-top)) 0 var(--barre);inset:0;display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);--h:112px;--r:2;--l:min(100cqw,540px)}
+.tal-scene,.tal-vifs{grid-area:1/1;position:relative;container-type:size;min-height:0}
+.tal-vifs{z-index:3;pointer-events:none}
+.tal-cadre{position:absolute;left:50%;top:50cqh;width:min(141cqw,158cqh);aspect-ratio:1650/1960;transform:translate(-50%,-55%)}
+.tal-scene .tal-cadre{-webkit-mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9% 91%,#0000)}
+.tal-cadre>*{position:absolute}
+.tal-labo{inset:0;width:100%;height:100%}
+.tal::before{content:"";position:absolute;z-index:4;left:0;right:0;top:0;height:112px;background:linear-gradient(#0a031ce0,#0a031c80 60%,#0a031c00);pointer-events:none}
+
+/* le liquide : deux instants du même bouillon qui se fondent, une teinte, un remous */
+.tal-eau{left:26.67%;top:53.06%;width:46.67%;height:15.82%}
+.tal-vague{animation:tal-vague 3.6s ease-in-out infinite alternate}@keyframes tal-vague{from{opacity:0}to{opacity:1}}
+.tal-remue{opacity:0;animation:tal-remue .7s .42s ease-out}@keyframes tal-remue{25%{opacity:.85}}
+.tal-teinte{left:27.7%;top:53.9%;width:44.6%;height:14.2%;border-radius:50%;background:var(--liquide);mix-blend-mode:color;opacity:0;transition:opacity .5s .35s,background-color .6s .35s}.tal-teinte.tal-oui{opacity:.86}
+.tal:is(.tal-remous,.tal-monte) .tal-remue{animation:tal-tourne .5s ease-in-out infinite alternate;opacity:1}@keyframes tal-tourne{from{opacity:.75}to{opacity:1}}
+.tal:is(.tal-remous,.tal-monte) .tal-labo{animation:tal-vibre .16s linear infinite alternate}@keyframes tal-vibre{from{transform:translateX(-.12%)}to{transform:translateX(.12%)}}
+.tal-gemme{top:75.9%;width:4.4%;aspect-ratio:1;border-radius:50%;translate:-50%;opacity:0;transform:scale(.3);transition:opacity .4s .4s,transform .4s .4s cubic-bezier(.3,1.7,.5,1);background:radial-gradient(circle at 36% 30%,#fffd 6%,color-mix(in srgb,var(--g,#fff) 80%,#fff) 26%,var(--g,#fff) 62%,color-mix(in srgb,var(--g,#fff) 60%,#000));box-shadow:0 0 12px 3px color-mix(in srgb,var(--g,#fff) 65%,#0000)}
+.tal-g0{left:41.33%}.tal-g1{left:50%;top:76.6%}.tal-g2{left:58.67%}.tal-gemme.tal-oui{opacity:1;transform:none}
+.tal-serpentin{left:57.58%;top:10.2%;width:21.21%;height:45.92%;background:color-mix(in srgb,var(--liquide) 62%,#fff);-webkit-mask:url(../assets/telephone/alchimie/serpentin.webp) 0 0/100% 100%;mask:url(../assets/telephone/alchimie/serpentin.webp) 0 0/100% 100%;clip-path:inset(100% 0 0)}
+.tal:is(.tal-monte,.tal-sort) .tal-serpentin{clip-path:inset(0);animation:tal-grimpe .85s linear}@keyframes tal-grimpe{from{clip-path:inset(100% 0 0)}}
+.tal-sort .tal-serpentin{opacity:0;transition:opacity .6s}
+
+/* ce qui se touche dans le décor */
+.tal-vifs :is(button,.tal-potion){pointer-events:auto}
+.tal-cuve{visibility:hidden}
+.tal-livre{left:14.5%;top:28.8%;width:35.2%;height:19.2%;display:grid;place-items:end center;transition:scale .15s}.tal-livre:active{scale:.96}
+.tal-livre b{padding:5px 20px 8px;margin-bottom:-9px;font-size:18px;line-height:1.1;color:#ffe9b0;text-shadow:var(--ombre);background:url(../monde3d/hud/images/plaquette.webp) center/100% 100%;filter:drop-shadow(0 3px 3px #0a031c90)}
+.tal-livre .mn-jeton{top:auto;bottom:-6px;right:calc(50% - 74px);width:31px;height:31px}
+.tal-flotte{width:13.6%;aspect-ratio:1;display:grid;place-items:center}
+.tal-flotte :is(img,i){width:100%;height:100%;object-fit:contain;-webkit-mask:linear-gradient(#000 72%,#0000 95%);mask:linear-gradient(#000 72%,#0000 95%);animation:tal-flotte 2.6s ease-in-out infinite alternate}.tal-flotte i,.tal-ing i,.tal-fantome i{display:grid;place-items:center;font-size:38px}
+@keyframes tal-flotte{from{transform:translateY(-3%) rotate(-5deg)}to{transform:translateY(5%) rotate(5deg)}}
+.tal-f0{left:30.4%;top:51.7%}.tal-f1{left:43.2%;top:53.6%}.tal-f2{left:56%;top:51.7%}.tal-f1 :is(img,i){animation-delay:-1.3s}.tal-f2 :is(img,i){animation-delay:-2.1s}
+.tal-remous .tal-flotte{animation:tal-avale 1.1s cubic-bezier(.5,0,.8,.6) forwards}.tal-f0{--x:94%;--y:18%}.tal-f1{--x:0%;--y:-8%}.tal-f2{--x:-94%;--y:18%}
+@keyframes tal-avale{40%{transform:translate(calc(var(--x)*.9),calc(var(--y) + 26%)) rotate(150deg) scale(.8)}to{transform:translate(var(--x),var(--y)) rotate(420deg) scale(.1);opacity:0}}
+.tal-potion{left:39%;top:42%;width:22%;aspect-ratio:1;display:grid;place-items:center;animation:tal-jaillit 1s cubic-bezier(.2,1.1,.4,1)}
+@keyframes tal-jaillit{from{transform:translate(68%,-35%) scale(.12);opacity:0}25%{opacity:1}}
+.tal-potion::before,.tal-gain::before{content:"";position:absolute;inset:-70%;background:radial-gradient(closest-side,color-mix(in srgb,var(--p) 80%,#fff),color-mix(in srgb,var(--p) 45%,#0000) 42%,#0000);animation:tal-eclat 1s ease-out}@keyframes tal-eclat{from{transform:scale(.2);opacity:0}60%{transform:scale(1.15);opacity:1}}
+.tal-potion :is(img,i){position:relative;width:100%;height:100%;object-fit:contain;font-size:70px;filter:drop-shadow(0 6px 6px #0a031c90)}
+.tal-nuage{left:50%;top:58%}.tal-nuage i{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,#6d6672e0,#4b4552a0 55%,#0000);animation:tal-fume .8s ease-out both}
+.tal-nuage i:nth-child(2){--x:-60px}.tal-nuage i:nth-child(3){--x:60px}.tal-nuage i:nth-child(4){--x:-28px;animation-delay:.1s}.tal-nuage i:nth-child(5){--x:32px;animation-delay:.14s}
+@keyframes tal-fume{from{transform:scale(.2);opacity:0}30%{opacity:1}to{transform:translate(var(--x,0),-130px) scale(1.6);opacity:0}}
+
+
+/* la bande de parchemin, au pied du chaudron */
+.tal .tal-mot{grid-area:1/1;z-index:4;align-self:end;justify-self:center;width:calc(var(--l) - 20px);min-height:0;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;font-size:16px;font-weight:600;line-height:1.2;color:#3a2110}
+.tal .tal-dit{opacity:1;transform:none}
+.tal-mot>span{display:block;width:fit-content;margin:auto;padding:15px 34px 17px;text-align:center;text-wrap:balance;background:url(../monde3d/hud/images/traversee.webp) center/100% 100%;filter:drop-shadow(0 4px 5px #0a031c90)}
+.tal-mot b{display:block;font-size:17px;color:#8a3d0c}.tal-alerte{color:#8f1d0b!important}
+
+/* l'établi et ses coupelles */
+.tal-geste{grid-row:2;position:relative;z-index:2;display:grid;justify-items:center;margin-bottom:-3px;pointer-events:none}.tal-geste .mn-bouton{pointer-events:auto;min-width:min(290px,80cqw)}.tal .tal-geste .mn-bouton:disabled{font-size:20px;padding-inline:34px}
+.tal-geste::before{content:"";position:absolute;inset:50% 0 0;background:url(../assets/telephone/alchimie/etabli.webp) 0 100%/100% var(--h);z-index:-1}
+.tal-etabli{grid-row:3;position:relative;z-index:1;background:url(../assets/telephone/alchimie/etabli.webp) 0 0/100% var(--h) repeat-y;box-shadow:0 -14px 18px -6px #0a031ca0}
+.tal-etabli::after{content:"";position:absolute;inset:100% 0 auto;height:90px;background:linear-gradient(#220a08,#3a1510 12px,#2a0e0b)}
+.tal-peu{--r:1}
+.tal-coupes{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),var(--h));--c:var(--c2);grid-auto-columns:calc((var(--l) - 12px)/min(4.2,max(3.4,var(--c))));justify-content:safe center;overflow:auto hidden;overscroll-behavior:contain;scrollbar-width:none;padding:0 6px}
+.tal-peu .tal-coupes{--c:var(--c1)}
+.tal .tal-coupe{position:relative;display:grid;grid-template-rows:70px 40px;justify-items:center;touch-action:pan-x;user-select:none}
+.tal-bol{position:relative;width:62px;height:70px}
+.tal-bol>img{position:absolute;left:0;bottom:5px;width:100%}
+.tal-ing{position:absolute;left:4px;bottom:15px;width:54px;height:54px;transition:transform .15s;filter:drop-shadow(0 3px 3px #0a031c80);animation:tal-repose .3s cubic-bezier(.3,1.6,.5,1)}@keyframes tal-repose{from{transform:scale(.3)}}
+.tal-ing :is(img,i),.tal-fantome :is(img,i){width:100%;height:100%;object-fit:contain}
+.tal-coupe:active .tal-ing{transform:translateY(-7px) scale(1.08)}
+.tal-bol .mn-jeton{top:auto;bottom:1px;right:-14px}
+.tal .tal-coupe>b{align-self:center;min-width:min-content;max-width:calc(100% - 8px);padding:0;font:600 15px/1.08 Fredoka,sans-serif;text-align:center;text-shadow:var(--ombre);color:#fff3d6;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tal-coupe[aria-pressed=true]>b{color:#ffdf8a}.tal-creuse{opacity:.7}
+.tal-fantome{position:fixed;z-index:9;left:-42px;top:-62px;width:84px;height:84px;pointer-events:none;filter:drop-shadow(0 12px 8px #0a031c90)}
+
+/* petits téléphones : un seul rang ; couché : le chaudron à gauche, l'établi à droite */
+@container (max-height:760px){.tal-etabli{--r:1}.tal-coupes{--c:var(--c1)}}
+@media (orientation:landscape) and (max-height:480px){
+  .tal .tl-fixe{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr) minmax(0,1fr);--l:50cqw;padding-top:8px}.tal-scene,.tal-vifs{grid-row:1/4}.tal .tal-mot{grid-area:1/2;align-self:center;padding-top:60px}.tal-geste,.tal-etabli{grid-column:2}
+  .tal-geste::before{display:none}.tal-geste{margin:0}.tal .tal-geste .mn-bouton{min-height:46px;padding-block:7px 9px;min-width:0}body:has(.mn-rappel) .mn.tal{--barre:118px}
+}
+
+/* les feuilles : résultat et grimoire */
+.tal-resultat .tl-lire{text-align:center}.tal-resultat .tl-effets li::first-letter,.tal-recettes p::first-letter{text-transform:uppercase}.tal-resultat .tl-effets{width:fit-content;margin-inline:auto;text-align:left}
+.tal-gain{position:relative;width:132px;height:132px;margin:2px auto 6px;animation:tal-repose .5s cubic-bezier(.3,1.6,.5,1)}.tal-gain::before{inset:-34%;opacity:.75;animation:none}
+.tal-gain :is(img,i){position:relative;display:block;width:100%;height:100%;object-fit:contain;font-size:92px;line-height:132px;filter:drop-shadow(0 7px 6px #5a2a0880)}
+.tal-neuve{width:max-content;max-width:100%;margin:-6px auto 4px!important;padding:7px 46px 11px;background:url(../monde3d/hud/images/bandeau.webp) center/100% 100%}.tal-neuve b{font-size:19px;line-height:1.1;color:#ffe9b0;text-shadow:var(--ombre)}
+.tal-ecrite{margin-top:10px!important;font-weight:600;color:#6b563a}
+.tal-resultat h2~p:not([class]){margin-top:8px}
+.tal-perdus{display:flex;justify-content:center;gap:6px;margin-bottom:8px;filter:grayscale(1) brightness(.55) sepia(.3)}.tal-perdus :is(img,i){width:64px;height:64px;object-fit:contain;font-size:46px;opacity:.75}
+.tal-tete{display:flex;align-items:center;gap:8px;margin:-8px 0 0 -8px}.tal-tete img{width:72px;height:72px}.tal-tete p{font-weight:600;color:#6b563a}
+.tal-choix{display:flex;gap:4px;overflow:auto hidden;scrollbar-width:none;margin-inline:-12px;padding:3px 12px 6px;-webkit-mask:linear-gradient(90deg,#0000,#000 12px calc(100% - 22px),#0000);mask:linear-gradient(90deg,#0000,#000 12px calc(100% - 22px),#0000)}
+.tal-choix button{flex:none;width:56px;height:56px;padding:11px!important;display:grid;place-items:center}.tal-choix :is(img,i){width:100%;height:100%;object-fit:contain;font-size:28px;transform:scale(1.25)}
+.tal-choix [aria-pressed=true]{background:url(../monde3d/hud/images/monture.webp) center/100% 100%}.tal-choix [aria-pressed=true] :is(img,i){transform:none}
+.tal-modes{display:flex;flex-wrap:wrap;gap:0 18px}.mn .tal-modes button{min-height:44px;font:400 18px/1 var(--lilita);color:#7d6340}.mn .tal-modes [aria-pressed=true]{color:#a3260f;box-shadow:inset 0 -12px 0 -9px #d9901f}.mn .tal-modes .tal-efface{margin-left:auto;color:#1f5cab}
+.mn .tal-rien{margin:20px 0;text-align:center;font-size:18px;font-weight:600}
+.tal-recettes{list-style:none;margin:6px 0 0;padding:0}
+.tal-recettes li{display:grid;grid-template-columns:62px 1fr;gap:4px 10px;padding:12px 0;border-top:2px solid #c9a56e}
+.tal-fiole{width:62px;height:62px}.tal-fiole :is(img,i){width:100%;height:100%;object-fit:contain;font-size:44px;filter:drop-shadow(0 4px 3px #5a2a0870)}
+.tl-lire .tal-recettes h3{margin:0 0 2px;font-size:20px;color:#7a2c06}.tal-recettes p{font-size:16px;line-height:1.25;text-wrap:pretty}
+.tal-trio{grid-column:1/3;display:flex;align-items:center;gap:4px}.tal-trio>span{flex:none;width:44px;height:44px}.tal-trio :is(img,i){width:100%;height:100%;object-fit:contain;font-size:30px}.tal-absent{filter:grayscale(1);opacity:.42}
+.mn .tal-trio .mn-bouton{margin-left:auto;min-width:0;min-height:48px;padding:8px 26px 10px;font-size:19px}
+.mn .tal-manque{grid-column:1/3;font-weight:600;color:#a3260f}

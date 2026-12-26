@@ -1,0 +1,141 @@
+/* Onglet Troc du téléphone (préfixe `tt-`) : le ponton où attendent les autres équipes, et le comptoir où l'on compose une offre.
+   Une offre se lit toujours dans le même sens : à gauche ce que je donne (rouge), à droite ce que je reçois (vert). */
+.tt{--l:min(100cqw,540px)}
+.tt .tl-corps{padding-inline:0}.tt .tl-enseigne{max-width:94%}
+.tt .mn-bouton,.tt-choix .mn-bouton{min-width:0}
+
+/* qui est qui */
+.tt-duo{display:flex;justify-content:space-between;gap:8px;padding:0 10px}
+.tt-blason{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 48%}
+.tt-blason .mn-pastille{width:50px;height:50px}
+.tt-blason b{font-size:18px;line-height:1.05;text-shadow:var(--ombre);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tt-blason .tt-longnom{font-size:15px;-webkit-line-clamp:4}.tt-comptoir .tt-blason{gap:5px}.tt-comptoir .tt-blason .mn-pastille{width:46px;height:46px}
+.tt-droite{flex-direction:row-reverse;text-align:right}
+
+/* la balance : quatre images superposées, le fléau tourne et les plateaux suivent */
+.tt-balance{position:relative;width:min(var(--l) - 24px,400px);aspect-ratio:440/330;margin:-6px auto 0;pointer-events:none}
+.tt-balance>img,.tt-plat>img{position:absolute;inset:0;width:100%;height:100%}
+.tt-fleau{transform-origin:50% 15.8%;transform:rotate(var(--a));transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.tt-plat{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.tt-plat-g{transform:translateY(calc(var(--dy)*-1))}.tt-plat-d{transform:translateY(var(--dy))}
+.tt-tas{position:absolute;left:4.5%;width:37.6%;bottom:35.2%;height:44%}.tt-plat-d .tt-tas{left:57.9%}
+.tt-pose{position:absolute;translate:-50%;aspect-ratio:1;pointer-events:auto;animation:tt-tombe .34s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tt-tombe{from{transform:translateY(-60%);opacity:0}}
+.tt-pose img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 3px #2a0a30a0)}.tt-pose i{display:grid;place-items:center;height:100%;font-size:calc(var(--l)*.075)}
+.tt-pose b{position:absolute;left:50%;bottom:-6%;translate:-50%;font-size:22px;line-height:1;color:#ffe08a;text-shadow:var(--ombre)}
+
+/* le papier : une feuille de parchemin dans la page */
+.tt-papier{position:relative;z-index:0;margin:0;padding:40px 26px 36px;list-style:none;color:#3a2110;filter:drop-shadow(0 8px 10px #0a031c90)}
+.tt-papier::before{content:"";position:absolute;z-index:-1;inset:0 6px;border:1px solid transparent;background:linear-gradient(#f1e0bf 0 0) center/calc(100% - 60px) calc(100% - 28px) no-repeat;border-image:url(../monde3d/hud/images/parchemin.webp) 92 88 fill/36px 34px/6px 6px stretch}
+.tt-contrat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tt-contrat h3{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;margin:0;padding:0 6px 3px;font:400 19px/1 var(--lilita);color:#fff3d6;text-shadow:0 2px 2px #0009;background:url(../monde3d/hud/images/plaquette-faux.webp) center/100% 100%}
+.tt-recoit h3{background-image:url(../monde3d/hud/images/plaquette-juste.webp)}
+.tt-contrat h3 svg{display:block;width:20px;fill:none;stroke:#fff3d6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tt-contrat ul{margin:4px 0 0;padding:0;list-style:none}
+.tt-contrat li>:is(button,div){display:flex;align-items:center;gap:7px;width:100%;min-height:50px;text-align:left;font-weight:600;font-size:16.5px;line-height:1.15;color:#3a2110}
+.tt-contrat li>button span{text-decoration:underline;text-decoration-color:#a67c44;text-underline-offset:3px}
+.tt-contrat li>* >:is(img,i):first-child{flex:none;width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 2px #5a2a0870)}.tt-contrat li i{display:grid;place-items:center;font-size:30px}
+.tt-contrat li small{display:block;font-size:15px;font-weight:500;color:#6b4a24}
+.tt-contrat .tt-rune{flex:none;width:26px;height:26px;margin-left:auto}
+.tt-contrat .tt-long>div{flex-direction:column;gap:2px;padding:4px 0;text-align:center}.tt-contrat .tt-long>div>img{width:54px;height:54px}
+.tt-rien{display:grid;place-items:center;min-height:50px;font-size:18px;font-weight:600;color:#6b4a24}
+
+/* une offre */
+.tt-offre{position:relative;margin:0 0 30px;padding:0 4px}
+.tt-offre .tt-papier{margin-top:-26px}.tt-envoyee .tt-papier{margin-top:0}
+.tt-reponse{display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;margin-top:-6px;padding:0 6px;position:relative;z-index:1}
+.mn .tt-reponse .mn-bouton{padding-inline:14px;width:100%}.mn .tt-contrer{grid-column:1/3;justify-self:center;width:auto!important;padding-inline:34px!important;min-height:52px;font-size:19px}
+.tt-envoyee{display:grid;justify-items:center}.tt-envoyee .tt-papier{width:100%}.mn .tt-envoyee>.mn-bouton{margin-top:-10px;z-index:1;min-height:54px;font-size:20px}
+.tt-pour{margin-bottom:10px}.tt-pour .tt-blason b{color:#7a2c06;text-shadow:none;font-size:21px}.tt-pour p{margin-top:4px;font-size:17px}
+/* un complot : la nuit tombe sur le papier */
+.tt-secret .tt-papier{color:#f3e6ff}.tt-secret .tt-papier::before{filter:brightness(.17) sepia(.45) hue-rotate(215deg) saturate(2.8)}
+.tt-secret :is(.tt-contrat li>:is(button,div),.tt-contrat li small,.tt-rien,.tt-pour .tt-blason b){color:#f3e6ff}
+.tt-comptoir.tt-secret .tl-lieu::after{background:linear-gradient(#0a031cd0,#12052ab0 40%,#0a031ce0)}
+.tt-secret .tl-non{color:#ffb4a4}
+.mn .tt-sceau{position:relative;width:max-content;margin:-6px auto 8px;padding:0 0 0 56px;min-height:46px;display:grid;align-items:center;font:400 22px/1 var(--lilita);color:#ff9d8c}
+.tt-sceau::before{content:"";position:absolute;left:0;top:0;width:48px;height:46px;background:url(../assets/telephone/troc/pacte.webp) center/contain no-repeat}
+
+/* le quai : les autres équipes attendent sur les planches */
+.tt-quai{position:relative;z-index:0;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100cqh - var(--barre) - 0px);margin:-88px 0 26px;padding:96px 6px calc(var(--l)*.055)}
+.tt-quai::before{content:"";position:absolute;z-index:-1;inset:0;background:url(../assets/telephone/ponton.webp) 50% 100%/100% auto no-repeat}
+.tt-suite{min-height:calc(var(--l)*1.12);margin-top:0;padding-top:60px}.tt-suite::before{-webkit-mask:linear-gradient(#0000,#000 90px);mask:linear-gradient(#0000,#000 90px)}
+@container (min-width:541px){.tt-quai::before{-webkit-mask:linear-gradient(#0000,#000 90px),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#0000,#000 90px),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-composite:intersect}}
+.tt-equipes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;row-gap:0}
+.tt-equipes button{display:grid;justify-items:center}
+.tt-heros{pointer-events:none;position:relative;display:block;width:min(100%,150px);aspect-ratio:7/10}
+.tt-heros .cp-ile{position:absolute;left:50%;bottom:-97%;width:225%;translate:-50%}.tt-heros .cp-ile>img,.tt-heros .cp-garde{display:none}.tt-heros .cp-bob{animation:none}
+.tt-equipes button:active .cp-toile{transform:translateY(-4%) scale(1.05)}
+.tt-equipes b{position:relative;z-index:1;display:grid;place-items:center;width:calc(100% - 4px);min-height:48px;padding:9px 11px 12px;font-size:17px;line-height:1.05;text-align:center;color:#fff}
+.tt-equipes b::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../monde3d/hud/images/bois.webp) center/100% 100%,color-mix(in srgb,var(--c) 80%,#fff);background-blend-mode:luminosity;filter:saturate(1.3);-webkit-mask:url(../monde3d/hud/images/bois.webp) center/100% 100%;mask:url(../monde3d/hud/images/bois.webp) center/100% 100%}
+.tt-equipes b span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 0 #0008,0 0 5px #000a}
+.tt-equipes .tt-longnom{font-size:15px;padding-inline:9px}
+.tt-deux .tt-heros{width:min(84%,120px)}.tt-deux b{font-size:16px;padding-inline:6px}
+.tt-accords{margin-bottom:20px}.tt-accords li{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;min-height:56px;font-size:18px;font-weight:600;line-height:1.25}.tt-accords img{width:48px;height:48px;object-fit:contain}
+.tt-notes{display:grid;gap:8px;padding:0 30px 10px;text-align:center;font-weight:600;text-shadow:var(--ombre)}
+
+/* que proposer ? */
+.tt-choix h2{padding-right:26px}.tt-choix .tl-lire>div{display:grid;margin-top:8px}
+.tt-choix .tl-lire button{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:12px;min-height:76px;padding:5px 0;text-align:left}
+.tt-choix .tl-lire button+button{border-top:2px dashed #a67c4470}
+.tt-choix button>img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 3px #5a2a0880);transition:transform .15s}.tt-choix button:active>img{transform:scale(1.1)}
+.tt-choix button b{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-size:21px;line-height:1.1;color:#7a2c06}.tt-choix .tt-tu b{color:#5a2482}.tt-choix em{font:600 15px/1.1 Fredoka,sans-serif;color:#a3260f}
+.tt-choix small{display:block;font-size:16px;line-height:1.25;color:#3a2110}.tt-choix button:disabled>img{filter:grayscale(1) opacity(.5)}.tt-choix button:disabled b{color:#6b563a}
+
+/* le comptoir */
+.tt-comptoir .tl-fixe{padding:90px 0 calc(var(--barre) + 6px);overflow:hidden auto;scrollbar-width:none}
+.tt-pesee{position:relative;flex:none}.tt-pesee>.mn-ferme{position:absolute;z-index:3;left:50%;top:0;translate:-50%}
+.tt-comptoir .tt-duo .tt-blason{flex-basis:41%}
+.tt-comptoir .tt-balance{width:min(var(--l) - 30px,400px,(100cqh - var(--barre) - var(--reste,460px))*1.333);min-width:150px;margin-top:-4px}
+.tt-ors{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:-13%;padding:0 6px}
+.tt-compteur{display:grid;grid-template-columns:46px auto 46px;align-items:center;justify-content:center;justify-items:center;gap:0 2px;font:400 21px/1 var(--lilita)}
+.mn .tt-compteur button{width:46px;height:46px;display:grid;place-items:center;background:url(../monde3d/hud/images/medaille.webp) center/100%}.tt-compteur button:active{transform:scale(.92)}.tt-compteur button:disabled{filter:grayscale(1) brightness(.7)}
+.tt-compteur button svg{width:20px;fill:none;stroke:#ffe9b0;stroke-width:4.5;stroke-linecap:round}
+.tt-compteur>b{min-width:64px;text-align:center;font-size:20px}
+.tt-compteur label{position:relative;display:flex;align-items:center;height:44px;padding:0 8px 2px 6px;background:url(../monde3d/hud/images/bois-enfonce.webp) center/100% 100%}.tt-compteur label img{width:24px}
+.tt-compteur input{width:50px;height:40px;padding:0;border:0;outline:0;background:none;text-align:center;font:400 22px/1 var(--lilita);color:#ffe08a;user-select:text;-webkit-user-select:text;appearance:textfield;-moz-appearance:textfield}.tt-compteur input::-webkit-inner-spin-button{display:none}
+.tt-compteur label:focus-within{outline:3px solid #fff3b8;border-radius:10px}
+.tt-compteur small{grid-column:1/4;margin-top:-2px;font:600 15px/1.1 Fredoka,sans-serif;text-shadow:var(--ombre)}
+/* l'étal : deux auvents aux couleurs des équipes, des rayons de bois */
+.tt-etal{position:relative;flex:1 1 0;min-height:200px;display:flex;flex-direction:column;margin-top:6px}
+.tt-auvents{position:relative;z-index:1;display:flex}
+.tt-auvents button{position:relative;flex:1;height:50px;padding:0 6px 8px;filter:brightness(.55) saturate(.8);transition:filter .2s}.tt-auvents .tt-ouvert{filter:none}
+.tt-auvents button::before,.tt-auvents i{content:"";position:absolute;inset:0;background:url(../assets/telephone/troc/auvent.webp) center/100% 100%}
+.tt-auvents i{background:url(../assets/telephone/troc/auvent.webp) center/100% 100%,var(--c);background-blend-mode:multiply;-webkit-mask:url(../assets/telephone/troc/auvent.webp) center/100% 100%,repeating-linear-gradient(90deg,#000 0 8.333%,#0000 0 16.667%);-webkit-mask-composite:source-in;mask:url(../assets/telephone/troc/auvent.webp) center/100% 100%,repeating-linear-gradient(90deg,#000 0 8.333%,#0000 0 16.667%);mask-composite:intersect}
+.tt-auvents b{position:relative;font-size:21px;text-shadow:var(--ombre)}
+.tt-rayons{--p:calc(var(--l)*.2244);flex:1 1 0;min-height:var(--p);margin-top:-14px;padding:0 5%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:var(--p);overflow:hidden auto;scrollbar-width:none;background:#1a0b0a url(../assets/telephone/troc/rayon.webp) 0 0/100% auto repeat-y local}
+.tt-rayons button{position:relative;display:grid;justify-items:center;align-content:end;padding-bottom:16%}
+.tt-rayons button>:is(img,i){width:74%;height:calc(var(--p)*.7);object-fit:contain;filter:drop-shadow(0 3px 3px #000b);transition:transform .2s,opacity .2s}.tt-rayons i{display:grid;place-items:center;font-size:calc(var(--l)*.12)}
+.tt-rayons button:active>:is(img,i){transform:translateY(-8%)}
+.tt-rayons [aria-pressed=true]>:is(img,i){opacity:.22;transform:scale(.86)}
+.tt-rayons [aria-pressed=true]::after{content:"";position:absolute;left:50%;top:44%;translate:-50% -50%;width:34px;height:34px;background:url(../monde3d/hud/images/troc.webp) center/150%}
+.tt-rayons .mn-jeton{top:auto;bottom:14%;right:6%}.tt-rayons small{position:absolute;bottom:1px;font-size:15px;font-weight:600;line-height:1;text-shadow:var(--ombre)}
+.tt-rayons>p{grid-column:1/5;align-self:center;text-align:center;font-weight:600;font-size:18px;text-shadow:var(--ombre)}
+.tt-lecture{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:6px 28px 8px;color:#3a2110;background:url(../monde3d/hud/images/traversee.webp) center/100% 100%}
+.tt-lecture p{flex:1;font-size:16px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:wrap}.tt-lecture p b{color:#7a2c06;font-size:17px}
+.mn .tt-lecture>button{flex:none;min-height:44px;padding:0 4px;font-weight:600;font-size:17px;color:#7a2c06;text-decoration:underline;text-underline-offset:3px}
+.tt-lecture .tt-compteur{flex:none;color:#7a2c06}
+.tt-v-gift,.tt-v-mutual{--reste:490px}.tt-v-extort{--reste:540px}.tt-v-coalition{--reste:560px}
+/* un accord secret s'écrit sur le papier, sans étal */
+.tt-pacte{flex:none;margin-top:4px;padding-block:34px 30px;text-align:center}.tt-pacte h2{font-size:25px;color:#ffd98a}.tt-pacte>p{margin-top:4px;font-size:17px}
+.tt-regle{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin-top:6px}.tt-pacte h3{margin:0;font:400 20px/1.1 var(--lilita);color:#ffd98a}
+.tt-cibles{margin-top:6px}.tt-cibles>div{display:flex;justify-content:center;gap:4px;margin-top:4px}.tt-cibles button{min-height:58px;padding:3px 6px;opacity:.6}.tt-cibles .tt-blason{flex-direction:column;gap:3px;text-align:center}.tt-cibles b{max-width:112px}.tt-cibles [aria-checked=true]{opacity:1}.tt-cibles [aria-checked=true] .mn-pastille{box-shadow:0 0 0 4px #ff6a4a,0 0 16px #ff6a4a}
+.mn .tt-chut{margin-top:8px;font-weight:600;color:#ffb4a4}
+.tt-envoi{position:sticky;z-index:4;bottom:0;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;padding:4px 8px 0}
+.mn .tt-envoi .mn-bouton{flex:1 1 0;padding-inline:14px;min-height:58px;font-size:21px}.mn .tt-envoi .mn-bois{flex:0 1 40%;font-size:18px}
+.tt-envoi>p{flex:0 0 100%;text-align:center;font-size:16px;font-weight:600;line-height:1.2;text-shadow:var(--ombre)}
+
+/* échange conclu */
+.tt-conclu .tl-lire{text-align:center}.tt-conclu .tt-grande{width:120px;margin:-8px auto -4px;animation:tt-tombe .5s cubic-bezier(.3,1.5,.5,1)}.mn .tt-avec{font-size:18px;margin-bottom:12px}
+
+@media (max-height:700px) and (orientation:portrait){
+  .tt-comptoir .tt-balance{min-width:136px}.tt-ors{margin-top:-9%}.tt-etal{min-height:176px;margin-top:2px}
+  .tt-lecture{min-height:56px}.mn .tt-envoi .mn-bouton{min-height:50px}.tt-envoi{background:linear-gradient(#12052a00,#12052ae0 45%)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .tt-heros{width:min(84%,104px)}.tt-quai{padding-top:86px}.tt-suite{min-height:330px;padding-top:44px}
+  .tt-comptoir .tl-fixe{max-width:none;padding-top:0;display:grid;grid-template:1fr auto/minmax(0,1fr) minmax(0,1fr);gap:0 8px}
+  .tt-pesee{grid-row:1/3;padding-top:84px}.tt-comptoir .tt-balance{width:min(46cqw,240px)}.tt-ors{margin-top:-8%}
+  .tt-comptoir .mn-equipe{max-width:none;margin:0 51% 0 0}.tt-pesee>.mn-ferme{top:84px}.tt-envoi{background:linear-gradient(#12052a00,#12052ae0 45%)}
+  .tt-etal{min-height:0;margin-top:4px}.tt-comptoir .tt-etal,.tt-comptoir .tt-pacte{--l:48cqw;align-self:stretch}.tt-comptoir .tt-pacte{align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.tt-fleau,.tt-plat{transition:none}.tt-pose,.tt-conclu .tt-grande{animation:none}}

@@ -1,25 +1,26 @@
-// Rapport détaillé d'UNE partie archivée : taux global, par matière/thème/niveau,
-// par équipe, questions les plus ratées (avec explication), objets/pouvoirs utilisés.
-import { useMemo, useState } from 'react';
-import { SUBJECTS } from '../../data/subjects';
+// Le rapport d'UNE partie archivée : questions ratées et matières fragiles d'abord,
+// puis les équipes, le temps, les niveaux, les objets et les pouvoirs. Export CSV.
+import { useMemo } from 'react';
 import { ITEMS } from '../../data/items';
 import { POWERS } from '../../data/powers';
+import { locName } from '../../i18n/content';
+import { itemImg } from '../../logic/itemAssets';
 import { computeGameReport } from '../../logic/statsAggregate';
-import { Bar, Card, Kpi, RateBadge, rateColor } from './parts';
+import { image } from '../../monde3d/hud/images';
+import Feuille from './Feuille';
+import Livre, { ARevoir } from './Livre';
+import { Ligne, Taux, Tube, nomMatiere, pluriel, quand } from './parts';
 
-const subjName = (k) => SUBJECTS[k]?.name || k || '—';
-const subjIcon = (k) => SUBJECTS[k]?.icon || '•';
-const subjColor = (k) => SUBJECTS[k]?.color || '#5b6cc4';
-
-function exportCsv(report, meta) {
+export function exportCsv(stats, meta) {
+  const report = computeGameReport(stats);
   const lines = [['Section', 'Clé', 'Posées', 'Justes', 'Taux %']];
   lines.push(['Global', 'Total', report.totals.answered, report.totals.correct, report.totals.rate]);
-  for (const s of report.bySubject) lines.push(['Matière', subjName(s.subject), s.answered, s.correct, s.rate]);
+  for (const s of report.bySubject) lines.push(['Matière', nomMatiere(s.subject), s.answered, s.correct, s.rate]);
   for (const t of report.byTheme) lines.push(['Thème', t.theme, t.answered, t.correct, t.rate]);
   for (const t of report.byTeam) lines.push(['Équipe', t.teamName, t.answered, t.correct, t.rate]);
   for (const q of report.hardestQuestions) lines.push(['Question', q.qText, q.asked, q.correct, q.rate]);
   const csv = lines.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
-  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `analyse-${meta.classLabel || 'partie'}-${(meta.endedAt || '').slice(0, 10)}.csv`;
@@ -27,126 +28,67 @@ function exportCsv(report, meta) {
   URL.revokeObjectURL(a.href);
 }
 
-export default function GameReport({ row, onBack }) {
-  const stats = row?.data || {};
-  const report = useMemo(() => computeGameReport(stats), [stats]);
-  const [openQ, setOpenQ] = useState(null);
+function Usages({ report }) {
+  const L = [
+    ...report.powerUses.map((p) => ({ cle: `p${p.powerKey}`, img: image(`pouvoir-${p.powerKey}`), nom: locName(POWERS[p.powerKey]) || p.powerKey, n: p.count })),
+    ...report.itemUses.map((o) => ({ cle: `o${o.itemKey}`, img: ITEMS[o.itemKey] && itemImg(ITEMS[o.itemKey]), nom: locName(ITEMS[o.itemKey]) || o.itemKey, n: o.count })),
+  ];
+  if (!L.length) return null;
+  return <><h3>Pouvoirs et objets utilisés</h3><ul className="bil-usages">{L.map((u) => <li key={u.cle}><span>{<img src={u.img || image('besace')} alt="" />}<i>{u.n}</i></span>{u.nom}</li>)}</ul></>;
+}
 
-  const maxSubj = Math.max(1, ...report.bySubject.map((s) => s.answered));
-  const meta = { classLabel: row?.class_label, endedAt: row?.ended_at || stats.endedAt };
+const Chiffre = ({ n, children }) => <li><b>{n}</b>{children}</li>;
 
+export default function GameReport({ row, chapitre, setChapitre }) {
+  const stats = row?.data || {}; const report = useMemo(() => computeGameReport(stats), [stats]); const t = report.totals;
+  const reponses = stats.answers || []; const fin = row?.ended_at || stats.endedAt;
+  const { ratees, reussies, matieres } = useMemo(() => ({ ratees: report.hardestQuestions.filter((q) => q.rate < 100), reussies: report.hardestQuestions.filter((q) => q.rate === 100), matieres: [...report.bySubject].sort((a, b) => a.rate - b.rate) }), [report]);
+  const couleur = (i) => stats.teams?.find((e) => e.idx === i)?.color || '#8a5a2a';
+  const phrase = `${pluriel(t.answered, 'question posée', 'questions posées')}, ${t.rate} % de bonnes réponses.`;
+  const themes = report.byTheme.length > 0 && (
+    <><h3>Les thèmes, du plus fragile au mieux réussi</h3><ul className="bil-lignes">{report.byTheme.slice(0, 12).map((x) => <Ligne key={x.theme} petite nom={x.theme} taux={x.rate} justes={x.correct} total={x.answered} />)}</ul></>
+  );
   return (
-    <div className="dash-report">
-      <div className="dash-report-head">
-        <button className="dash-btn" onClick={onBack}>← Retour</button>
-        <div className="dash-report-title">
-          {row?.class_label ? <span className="dash-chip">{row.class_label}</span> : null}
-          <span>{(meta.endedAt || '').replace('T', ' ').slice(0, 16)}</span>
-          <span className="dash-subtle">· {(stats.subjects || []).map(subjIcon).join(' ')}</span>
-        </div>
-        <div className="dash-report-actions">
-          <button className="dash-btn" onClick={() => exportCsv(report, meta)}>⬇ CSV</button>
-          <button className="dash-btn" onClick={() => window.print()}>🖨 Imprimer</button>
-        </div>
-      </div>
-
-      <div className="dash-kpis">
-        <Kpi value={report.totals.answered} label="Questions posées" />
-        <Kpi value={`${report.totals.rate}%`} label="Taux de réussite" color={rateColor(report.totals.rate)} />
-        <Kpi value={report.totals.wrong} label="Mauvaises" color="#b5341f" />
-        <Kpi value={report.totals.timedOut} label="Temps écoulé" color="#8a6418" />
-        <Kpi value={`${report.totals.avgTimeLeft}%`} label="Temps restant moyen" />
-      </div>
-
-      <div className="dash-grid">
-        <Card title="Réussite par matière">
-          {report.bySubject.length === 0 && <p className="dash-empty">Aucune donnée.</p>}
-          {report.bySubject.map((s) => (
-            <Bar key={s.subject} label={`${subjIcon(s.subject)} ${subjName(s.subject)}`}
-              value={s.rate} max={100} color={rateColor(s.rate)}
-              right={<span><b>{s.rate}%</b> <span className="dash-subtle">({s.correct}/{s.answered})</span></span>} />
-          ))}
-        </Card>
-
-        <Card title="Volume par matière">
-          {report.bySubject.map((s) => (
-            <Bar key={s.subject} label={`${subjIcon(s.subject)} ${subjName(s.subject)}`}
-              value={s.answered} max={maxSubj} color={subjColor(s.subject)} right={s.answered} />
-          ))}
-        </Card>
-
-        <Card title="Classement des équipes">
-          {report.byTeam.map((t) => (
-            <Bar key={t.teamIdx} label={t.teamName} value={t.rate} max={100} color={rateColor(t.rate)}
-              right={<span><b>{t.rate}%</b> <span className="dash-subtle">({t.correct}/{t.answered})</span></span>} />
-          ))}
-        </Card>
-
-        {report.byLevel.length > 1 && (
-          <Card title="Réussite par niveau">
-            {report.byLevel.map((l) => (
-              <Bar key={l.level} label={String(l.level)} value={l.rate} max={100} color={rateColor(l.rate)}
-                right={<span><b>{l.rate}%</b> <span className="dash-subtle">({l.correct}/{l.answered})</span></span>} />
-            ))}
-          </Card>
-        )}
-
-        {report.byTheme.length > 0 && (
-          <Card title="Réussite par thème (les plus faibles en premier)" className="dash-card--wide">
-            {report.byTheme.slice(0, 12).map((t) => (
-              <Bar key={t.theme} label={`${subjIcon(t.subject)} ${t.theme}`} value={t.rate} max={100} color={rateColor(t.rate)}
-                right={<span><b>{t.rate}%</b> <span className="dash-subtle">({t.correct}/{t.answered})</span></span>} />
-            ))}
-          </Card>
-        )}
-
-        {(report.itemUses.length > 0 || report.powerUses.length > 0) && (
-          <Card title="Objets & pouvoirs utilisés">
-            <div className="dash-uses">
-              {report.powerUses.map((p) => (
-                <span key={p.powerKey} className="dash-use-pill">⚡ {POWERS[p.powerKey]?.name || p.powerKey} <b>×{p.count}</b></span>
-              ))}
-              {report.itemUses.map((it) => (
-                <span key={it.itemKey} className="dash-use-pill">{ITEMS[it.itemKey]?.icon || '🎒'} {ITEMS[it.itemKey]?.name || it.itemKey} <b>×{it.count}</b></span>
-              ))}
-            </div>
-            {report.itemUses.length === 0 && report.powerUses.length === 0 && <p className="dash-empty">Aucun usage.</p>}
-          </Card>
-        )}
-      </div>
-
-      <Card title="Questions les plus ratées" className="dash-card--wide">
-        {report.hardestQuestions.length === 0 && <p className="dash-empty">Aucune question.</p>}
-        <ul className="dash-qlist">
-          {report.hardestQuestions.slice(0, 30).map((q, i) => {
-            const open = openQ === i;
-            return (
-              <li key={i} className="dash-qitem">
-                <button className="dash-qrow" onClick={() => setOpenQ(open ? null : i)}>
-                  <RateBadge rate={q.rate} />
-                  <span className="dash-qtext">{subjIcon(q.subject)} {q.qText}</span>
-                  <span className="dash-subtle">{q.correct}/{q.asked}</span>
-                  <span className="dash-caret">{open ? '▾' : '▸'}</span>
-                </button>
-                {open && (
-                  <div className="dash-qdetail">
-                    {Array.isArray(q.answers) && (
-                      <div className="dash-qanswers">
-                        {q.answers.map((a, idx) => (
-                          <div key={idx} className={'dash-qans' + (idx === q.correctIndex ? ' is-correct' : '')}>
-                            {idx === q.correctIndex ? '✓ ' : '• '}{a}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    {q.explanation && <div className="dash-qexpl"><b>Explication :</b> {q.explanation}</div>}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
-    </div>
+    <>
+      <Livre
+        chapitres={[['revoir', 'À revoir'], ['equipes', 'Les équipes']]} chapitre={chapitre} choisir={setChapitre}
+        {...(chapitre === 'revoir' ? ARevoir({ phrase, ratees, reussies, reponses, matieres, themes }) : {
+          gauche: (
+            <>
+              <h1>Les équipes</h1>
+              <ol className="bil-equipes">
+                {report.byTeam.map((e) => (
+                  <li key={e.teamIdx} style={{ '--c': couleur(e.teamIdx) }}>
+                    <b className="bil-ruban"><i /><span>{e.teamName}</span></b><Taux taux={e.rate} />
+                    <Tube taux={e.rate} /><span className="bil-compte">{pluriel(e.correct, 'juste')} sur {e.answered}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ),
+          droite: (
+            <>
+              <h2>La partie en chiffres</h2>
+              <ul className="bil-chiffres">
+                <Chiffre n={t.answered}>{t.answered > 1 ? 'questions posées' : 'question posée'}</Chiffre><Chiffre n={`${t.rate} %`}>de bonnes réponses</Chiffre>
+                <Chiffre n={t.wrong}>{t.wrong > 1 ? 'mauvaises réponses' : 'mauvaise réponse'}</Chiffre><Chiffre n={t.timedOut}>fois où le temps s’est écoulé</Chiffre>
+                <Chiffre n={`${t.avgTimeLeft} %`}>du temps encore disponible, en moyenne</Chiffre>
+              </ul>
+              {report.byLevel.length > 1 && <><h3>Réussite par niveau</h3><ul className="bil-lignes">{report.byLevel.map((l) => <Ligne key={l.level} petite nom={String(l.level)} taux={l.rate} justes={l.correct} total={l.answered} />)}</ul></>}
+              <Usages report={report} />
+            </>
+          ),
+        })}
+      />
+      <Feuille
+        titre={`Bilan de partie${row?.class_label ? `, ${row.class_label}` : ''}`} phrase={`${quand(fin)}. ${phrase}`} questions={ratees} reponses={reponses}
+        tableaux={[
+          { titre: 'Matières', tete: 'Matière', lignes: matieres.map((s) => ({ ...s, cle: s.subject, nom: nomMatiere(s.subject) })) },
+          { titre: 'Thèmes, du plus fragile au mieux réussi', tete: 'Thème', lignes: report.byTheme.slice(0, 12).map((x) => ({ ...x, cle: x.theme, nom: x.theme })) },
+          { titre: 'Équipes', tete: 'Équipe', lignes: report.byTeam.map((e) => ({ ...e, cle: e.teamIdx, nom: e.teamName })) },
+          { titre: 'Niveaux', tete: 'Niveau', lignes: report.byLevel.length > 1 ? report.byLevel.map((l) => ({ ...l, cle: l.level, nom: String(l.level) })) : [] },
+        ]}
+      />
+    </>
   );
 }

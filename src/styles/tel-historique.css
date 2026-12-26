@@ -1,0 +1,31 @@
+/* Onglet Historique du téléphone : le journal de bord (préfixe `th-`). Le parchemin sans fin vient de assets/telephone/journal. */
+.th .tl-corps{padding-inline:0;-webkit-mask:linear-gradient(#0000 70px,#000 92px);mask:linear-gradient(#0000 70px,#000 92px)}
+.th-signets{position:relative;z-index:1;display:flex;justify-content:center;gap:4px;padding:0 10px}
+.mn .th-signets button{flex:1;max-width:210px;min-height:58px;padding:6px 12px 10px;font:400 20px/1.05 var(--lilita);color:#f3d9ae;text-shadow:var(--ombre);background:url(../monde3d/hud/images/bois.webp) center/100% 100%;transition:transform .15s}
+.mn .th-signets [aria-selected=true]{color:#4a1c05;text-shadow:0 1px 0 #ffe9a0b0;background-image:url(../monde3d/hud/images/bouton.webp)}
+.th-signets button:active{transform:translateY(2px)}
+.th-rouleau{--l:min(100cqw,540px);position:relative;z-index:0;min-height:calc(var(--l)*.98);margin:2px 0 8px;padding:calc(var(--l)*.16) 11.5% calc(var(--l)*.17);color:#3a2110;filter:drop-shadow(0 12px 16px #0a031cc0);user-select:text;-webkit-user-select:text;
+  background:url(../assets/telephone/journal/haut.webp) 0 0/100% auto no-repeat,url(../assets/telephone/journal/bas.webp) 0 100%/100% auto no-repeat}
+.th-rouleau::before{content:"";position:absolute;z-index:-1;inset:calc(var(--l)*.5) 0 calc(var(--l)*.12);background:url(../assets/telephone/journal/milieu.webp) 0 calc(var(--l)*.245)/100% auto repeat-y}
+.th-etapes,.th-recit{margin:0;padding:0;list-style:none}
+.th-etapes>li{position:relative;padding-bottom:26px}
+.th-etapes>li+li{padding-top:22px;border-top:3px dashed #a67c4480}
+.th-etapes header{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.th-ile{position:relative;width:104px;height:88px;margin-left:-8px}.th-ile>img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 5px #5a2a0890)}
+.th-ile>i{position:absolute;right:-6px;bottom:-4px;width:44px;height:44px;display:grid;place-items:center;background:url(../monde3d/hud/images/medaille-faux.webp) center/100%;filter:drop-shadow(0 2px 2px #3a211080)}.th-ile>.th-m-juste{background-image:url(../monde3d/hud/images/medaille-juste.webp)}
+.th-ile svg{width:23px;fill:none;stroke:#fff3d6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.th-etapes header div{display:grid}.th-etapes header span:not(.th-ile){font-weight:600;font-size:17px;line-height:1.2;color:#5d452c}
+.th-verdict{font-size:26px;line-height:1.05;color:#a3260f}.th-juste .th-verdict{color:#2f6d14}
+.mn .th-question{margin:12px 0 10px;font-weight:600;font-size:20px;line-height:1.3;text-wrap:pretty}
+.th-rep{margin-top:8px;padding:9px 20px 12px;color:#fff6e0;background:url(../monde3d/hud/images/plaquette-juste.webp) center/100% 100%}.th-rouge{background-image:url(../monde3d/hud/images/plaquette-faux.webp)}
+.th-rep small{display:block;font-size:15px;font-weight:600;line-height:1.2;text-shadow:0 1px 2px #0009}.th-rep b{display:block;font:600 19px/1.2 Fredoka,sans-serif;text-shadow:0 1px 3px #000a;overflow-wrap:anywhere}
+.mn .th-muet{font-weight:600;color:#a3260f}
+.mn .th-autres{margin-top:10px;font-size:16px;line-height:1.35;color:#5d452c;text-wrap:pretty}.th-autres b{font:600 16px/1.35 Fredoka,sans-serif}
+.th-pourquoi{margin-top:12px}.th-pourquoi h3{margin:0;font:400 21px/1.15 var(--lilita);color:#8a3d0c}
+.mn .th-pourquoi p{margin-top:2px;font-size:18px;line-height:1.42;text-wrap:pretty}
+.mn .th-vierge{padding:12% 4% 0;text-align:center;font-size:20px;font-weight:600}
+.th-recit li{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;padding:9px 0;min-height:58px}
+.th-recit li+li{border-top:2px dashed #a67c4460}
+.th-recit li:first-child p{font-weight:600}
+.th-recit p{font-size:18px;line-height:1.3;text-wrap:pretty;overflow-wrap:anywhere}
+.th-marge{display:grid;place-items:center}.th-marge>img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 2px #5a2a0880)}.th-marge>i{font-size:30px;line-height:1}.th-marge .mn-pastille{width:44px;height:44px}

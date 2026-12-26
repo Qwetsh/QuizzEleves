@@ -35,6 +35,17 @@ import m3dDuel from './dicts/m3dDuel.js';
 import m3dTroc from './dicts/m3dTroc.js';
 import m3dPirate from './dicts/m3dPirate.js';
 import m3dService from './dicts/m3dService.js';
+import telephone from './dicts/telephone.js';
+import telPouvoirs from './dicts/telPouvoirs.js';
+import telBoutique from './dicts/telBoutique.js';
+import telTroc from './dicts/telTroc.js';
+import telHistorique from './dicts/telHistorique.js';
+import telForge from './dicts/telForge.js';
+import telAdmin from './dicts/telAdmin.js';
+import telAlchimie from './dicts/telAlchimie.js';
+import telScribe from './dicts/telScribe.js';
+import telMagie from './dicts/telMagie.js';
+import telMetier from './dicts/telMetier.js';
 
 // DICT[key] = { fr, en } (ou { fr:[sing,plur], en:[sing,plur] } pour les pluriels).
 export const DICT = {
@@ -42,6 +53,7 @@ export const DICT = {
   ...logStore, ...logEffects, ...logEvents, ...logPowers, ...logItems, ...logFight, ...logTurn,
   ...logMagic, ...weather,
   ...m3dBoutique, ...m3dInventaire, ...m3dForge, ...m3dAlchimie, ...m3dAutel, ...m3dSorts, ...m3dTour, ...m3dDuel, ...m3dTroc, ...m3dPirate, ...m3dService,
+  ...telephone, ...telPouvoirs, ...telBoutique, ...telTroc, ...telHistorique, ...telForge, ...telAdmin, ...telAlchimie, ...telScribe, ...telMagie, ...telMetier,
 };
 
 const interpolate = (s, vars) => (vars

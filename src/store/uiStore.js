@@ -14,13 +14,19 @@ export const useUiStore = create((set, get) => ({
   openInfo: (info) => set({ info }),
   closeInfo: () => set({ info: null }),
 
-  // Affichage du plateau sur cet appareil ('classique' | 'beau' | 'allege').
+  // Affichage du plateau sur cet appareil ('classique' | 'beau' | 'allege' ; « beau » par défaut, voir logic/affichage).
   affichage: lireAffichage(),
   setAffichage: (v) => {
     if (!AFFICHAGES.includes(v)) return;
     retenirAffichage(v);
     set({ affichage: v });
   },
+  // Voies que donneraient les thèmes posés dans le Curioscope : leurs îles se fabriquent d'avance.
+  sujetsPoses: [],
+  setSujetsPoses: (l) => set({ sujetsPoses: l }),
+  // Duels lancés depuis le menu : on y revient après chacun.
+  duelsLibres: false,
+  setDuelsLibres: (v) => set({ duelsLibres: !!v }),
   // Le Monde 3D ou son tableau de bord a échoué : on est revenu au classique, un avis le dit.
   panne3d: false,
   setPanne3d: (v) => { if (v) get().setAffichage('classique'); set({ panne3d: !!v }); },

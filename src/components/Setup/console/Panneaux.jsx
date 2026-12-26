@@ -1,5 +1,5 @@
-// Onglets JOUEURS et RÉGLAGES de la console : ils hébergent les composants Setup
-// existants dans l'habillage de la console (aucune règle ici).
+// Onglets JOUEURS et RÉGLAGES : un seul gros appareil, façade anthracite et joues en noyer,
+// posé dans la chambre. Il héberge les composants Setup (aucune règle ici).
 import { useGameStore } from '../../../store/gameStore';
 import { characterById } from '../../../data/characters';
 import { EXTENSIONS, extOn } from '../../../extensions/registry';
@@ -14,20 +14,22 @@ import ItemsChecklist, { equipmentItemKeys } from '../ItemsChecklist';
 import StarterChestConfig from '../StarterChestConfig';
 import RulesConfig from '../RulesConfig';
 import OutilsEdition from './OutilsEdition';
+import besace from '../../../monde3d/hud/images/besace.webp';
+import { Etiqueteuse, Molette, Touche } from './Pieces';
 
 const NIVEAU_ROBOT = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
 
 // Adversaires IA (mode solo) — lecture seule : la composition se règle à l'accueil.
 function Robots({ teams }) {
   return (
-    <div className="cu-equipes">
+    <div className="rg rg-equipes">
       {teams.map((team, i) => {
         if (!team.isBot) return null;
         const sprite = characterById(team.character)?.body;
         return (
-          <div key={`solo-bot-${i}`} className="cu-equipe cu-equipe--robot" style={{ '--equipe': team.color }}>
-            <div>
-              <span className="cu-pion">{sprite ? <img src={sprite} alt="" /> : team.emoji}</span>
+          <div key={`solo-bot-${i}`} className="rg-equipe rg-equipe--robot" style={{ '--c': team.color }}>
+            <div className="rg-equipe-k7">
+              <span className="rg-pion">{sprite ? <img src={sprite} alt="" /> : team.emoji}</span>
               <b>{team.name}</b><em>{NIVEAU_ROBOT[team.botLevel] || team.botLevel}</em>
             </div>
           </div>
@@ -44,12 +46,12 @@ export function PanneauJoueurs() {
   const soloConfig = useGameStore((s) => s.soloConfig);
   const setupTeams = useGameStore((s) => s.setupTeams);
   return (
-    <div className="cu-atelier cu-atelier--seul">
-      <div className="cu-feuille">
+    <div className="rg-caisse rg-caisse--seule">
+      <div className="rg-feuille rg">
         {soloConfig ? (<>
-          <div className="cu-section">Ton équipe</div>
+          <Etiqueteuse>Ton équipe</Etiqueteuse>
           <TeamCustomization indices={[0]} />
-          <div className="cu-section">Adversaires (ordinateur)</div>
+          <Etiqueteuse>Adversaires (ordinateur)</Etiqueteuse>
           <Robots teams={setupTeams} />
         </>) : (<><TeamCount /><TeamCustomization /></>)}
       </div>
@@ -89,50 +91,43 @@ export function PanneauReglages({ rubrique, setRubrique, outils }) {
     plateau: `${bp.casesParVoie ?? '?'} cases, ${bp.nbVoies ?? '?'} voies`,
     regles: forcedDuels ? 'Duels forcés' : 'Duels au choix',
     butin: objets ? `${nbObjets} objets, ${coffre ? 'avec' : 'sans'} coffre` : 'Extension requise',
-    events: sansEvenement ? 'Désactivés' : `Tous les ${bp.eventEveryX} tours, ${(enabledEvents || []).length} sur ${Object.keys(EVENTS).length}`,
+    events: sansEvenement ? 'Désactivés' : `Tous les ${bp.eventEveryX}\u00a0tours, ${(enabledEvents || []).length}\u00a0sur\u00a0${Object.keys(EVENTS).length}`,
     outils: 'Questions, équilibrage',
   };
   return (
-    <div className="cu-atelier">
-      <nav className="cu-rail" aria-label="Réglages">
+    <div className="rg-caisse">
+      <nav className="rg-rubriques" aria-label="Réglages">
         {(outils ? [...RUBRIQUES, RUBRIQUE_OUTILS] : RUBRIQUES).map((r) => (
-          <button key={r.id} type="button" aria-pressed={rubrique === r.id} onClick={() => setRubrique(r.id)}>
+          <Touche key={r.id} on={rubrique === r.id} className="rg-touche--noire" onClick={() => setRubrique(r.id)}>
             <Picto n={r.picto} /><span><b>{r.label}</b><small>{resume[r.id]}</small></span>
-          </button>
+          </Touche>
         ))}
       </nav>
-      <div className="cu-feuille" key={rubrique}>
-        {rubrique === 'extensions' && <div className="cu-loupe qm-ext-compact"><ExtensionsChecklist embedded /></div>}
-        {rubrique === 'plateau' && <div className="cu-loupe"><BoardParams /></div>}
-        {rubrique === 'regles' && <div className="cu-loupe"><RulesConfig /></div>}
-        {rubrique === 'events' && (
-          <div className="cu-loupe" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            <div>
-              <div className="field-label" style={{ marginBottom: 8 }}>Fréquence des événements</div>
-              <div style={{ fontSize: 14, color: 'var(--ink-600)', marginBottom: 6 }}>
-                Un événement {sansEvenement ? <strong>jamais (désactivés)</strong> : <>en moyenne <strong>tous les {bp.eventEveryX} tours</strong></>}
+      {rubrique === 'outils' ? <div className="cu-feuille">{outils && <OutilsEdition />}</div> : (
+        <div className={`rg-feuille rg rg-feuille--${rubrique}`} key={rubrique}>
+          {rubrique === 'extensions' && <ExtensionsChecklist />}
+          {rubrique === 'plateau' && <BoardParams />}
+          {rubrique === 'regles' && <RulesConfig />}
+          {rubrique === 'events' && (<>
+            <div className="rg-module rg-frequence">
+              <Molette label="Fréquence des événements" value={bp.eventEveryX ?? 0} max={6} repere={(n) => (n ? String(n) : 'Jamais')} onChange={(n) => setBoardParam('eventEveryX', n)} />
+              <div>
+                <Etiqueteuse>Fréquence des événements</Etiqueteuse>
+                <p className="rg-lcd rg-lcd--texte" role="status">{sansEvenement ? 'Aucun événement.' : <>Un événement en moyenne <b>{bp.eventEveryX > 1 ? `tous les ${bp.eventEveryX} tours` : 'à chaque tour'}</b>.</>}</p>
               </div>
-              <input type="range" min={0} max={6} value={bp.eventEveryX ?? 0} aria-label="Fréquence des événements"
-                onChange={(e) => setBoardParam('eventEveryX', Number(e.target.value))} style={{ width: '100%' }} />
             </div>
-            <div style={{ borderTop: '2px solid #1f1a1733', paddingTop: 14 }}><EventsChecklist embedded /></div>
-          </div>
-        )}
-        {rubrique === 'butin' && (objets ? (
-          <div className="cu-loupe" style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <StarterChestConfig />
-            <div style={{ borderTop: '2px solid #1f1a1733', paddingTop: 14 }}><ItemsChecklist embedded /></div>
-          </div>
-        ) : (
-          <div className="cu-vide">
-            <Picto n="coffre" />
-            <h3>Objets désactivés</h3>
-            <p>Le coffre de départ, le butin et l'équipement dépendent de l'extension « Objets ». Active-la pour régler cette rubrique.</p>
-            <button type="button" className="cu-btn" onClick={() => setRubrique('extensions')}><Picto n="ext" />Ouvrir les extensions</button>
-          </div>
-        ))}
-        {rubrique === 'outils' && outils && <OutilsEdition />}
-      </div>
+            <EventsChecklist />
+          </>)}
+          {rubrique === 'butin' && (objets ? (<><StarterChestConfig /><ItemsChecklist /></>) : (
+            <div className="rg-module rg-vide">
+              <img src={besace} alt="" />
+              <Etiqueteuse>Objets désactivés</Etiqueteuse>
+              <p>Le coffre de départ, le butin et l'équipement dépendent de l'extension « Objets ». Active-la pour régler cette rubrique.</p>
+              <Touche onClick={() => setRubrique('extensions')}>Ouvrir les extensions</Touche>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

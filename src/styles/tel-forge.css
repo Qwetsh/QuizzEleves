@@ -1,0 +1,102 @@
+/* ==========================================================================
+   La forge du téléphone (préfixe `tf-`) et le forgeage pour une autre équipe (`ts-atelier`).
+   Images de assets/forge-tel, photographiées dans la forge 3D. Le moule mesure 466 × 592 unités, une tuile 100, une case 127.
+   ========================================================================== */
+.tf-place{flex:1 1 0;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
+.tf-moule{position:relative;width:min(100cqw,78.7cqh,430px);aspect-ratio:466/592;container-type:inline-size;filter:drop-shadow(0 12px 16px #0a031cc0)}
+.tf-moule>img{position:absolute;inset:0;width:100%;height:100%}
+.tf-ardent{opacity:0;animation:tf-couve 4.5s ease-in-out infinite alternate}@keyframes tf-couve{to{opacity:.55}}
+.tf-case,.tf-coup{position:absolute;width:27.25%;height:21.45%;translate:-50% -50%;left:50%}
+.mn .tf-case{display:grid;place-items:center}
+.tf-case .tf-tuile{width:78.7%}
+.tf-c1{top:17.82%}.tf-c2,.tf-c3,.tf-c4{top:39.27%}.tf-c5{top:60.73%}.tf-c6{top:82.18%}.tf-c3{left:22.75%}.tf-c4{left:77.25%}
+.tf-case>em,.tf-tuile>em{position:absolute;display:grid;place-items:center;width:max(23px,9.6cqw);aspect-ratio:1;border-radius:50%;translate:-50% -50%;left:.4%;top:-.4%;background:url(../assets/forge-tel/moule.webp) 35% 3.58%/1059% auto;font:400 max(15px,6cqw)/1 var(--lilita);color:#4a1c05}
+.tf-case .tf-tuile{transition:transform .2s,opacity .2s}
+.tf-case:active .tf-tuile{transform:scale(.94)}
+.tf-case::before{content:"";position:absolute;inset:-27%;background:url(../assets/forge-tel/braise.webp) center/100% 100%;opacity:0;transition:opacity .2s}
+.tf-vise::before,.tf-neuve::before{opacity:1;animation:tf-appel .7s ease-in-out infinite alternate}@keyframes tf-appel{to{transform:scale(1.1);opacity:.6}}
+.tf-neuve::before{animation-duration:1.6s}
+.tf-pale .tf-tuile{opacity:.45}
+.tf-faux .tf-tuile{animation:tf-refus .42s}@keyframes tf-refus{20%,60%{transform:translateX(-7px) rotate(-3deg)}40%,80%{transform:translateX(7px) rotate(3deg)}}
+
+/* une tuile */
+.tf-tuile{position:relative;display:block;aspect-ratio:1;container-type:inline-size;background:center/100% 100%;filter:drop-shadow(0 3px 3px #0a031ca0)}
+.tf-commun{background-image:url(../assets/forge-tel/face-commun.webp)}.tf-rare{background-image:url(../assets/forge-tel/face-rare.webp)}.tf-legendaire,.tf-origine{background-image:url(../assets/forge-tel/face-legendaire.webp)}
+.tf-points{background:url(../assets/forge-tel/faces-origine.webp) calc(1.15% + var(--x)*.977) 50%/680% 113.3%}
+.mn .tf-tuile>b{position:absolute;inset:0;display:grid;place-items:center;font-size:62cqw;line-height:1;color:#fff3d6;-webkit-text-stroke:7cqw #3a1605;paint-order:stroke fill}
+.mn .tf-rare>b{-webkit-text-stroke-color:#152450}.mn .tf-legendaire>b{-webkit-text-stroke-color:#6b2f02}
+.mn .tf-tuile>.tf-bas{inset:59% 0 5%;font-size:37cqw}
+.tf-signes{position:absolute;left:6%;right:6%;top:9%;height:52%;display:flex;justify-content:center;align-items:center}
+.tf-signe{display:block;flex:none;width:52cqw;aspect-ratio:1;background:url(../assets/forge-tel/signes.webp) 0 0/1100% 100%}
+.tf-s2 .tf-signe{width:42cqw}.tf-s3 .tf-signe{width:33cqw;margin:0 -2.5cqw}
+.mn .tf-tuile>em{left:4%;top:4%;width:max(24px,34cqw);font-size:max(15px,22cqw)}
+
+/* le bac */
+.tf-mot{flex:none;min-height:52px;display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.2;color:#fff3d6;text-shadow:var(--ombre);padding:4px 8px}
+.tf-mot.tf-bon{font:400 21px/1.1 var(--lilita);color:#ffdf8a}.tf-mot.tf-non{color:#ffc3a6;font-weight:600}
+.tf-bac{position:relative;flex:none;margin-top:12px;padding:26px 17px 15px;border:1px solid transparent;border-image:url(../assets/forge-tel/bac.webp) 46 fill/30px/0 stretch;filter:drop-shadow(0 8px 10px #0a031ca0);--h:78px;--H:125px;--col:3}
+.tf-r4{--col:4}.tf-r5{--col:5}.tf-r6{--col:6}.tf-deux{--h:58px}.tf-r5.tf-deux{--h:54px}.tf-r6.tf-deux{--h:47px;--e:7px}
+.mn .tf-bac h2{position:absolute;left:50%;top:-14px;translate:-50%;display:flex;align-items:baseline;gap:9px;white-space:nowrap;padding:5px 22px 7px;font-size:20px;line-height:1;color:#ffe9b0;text-shadow:var(--ombre);background:url(../monde3d/hud/images/plaquette.webp) center/100% 100%}
+.tf-bac h2 small{font-size:16px;color:#ffdf8a}
+.tf-bac>div{height:var(--H)}
+.tf-bac>div:not(.tf-rien){display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:9px var(--e,9px);max-width:calc(var(--col)*(var(--h) + var(--e,9px)));margin:auto}
+.tf-prise,.tf-trou{width:var(--h);height:var(--h)}.tf-r3{--e:22px}.tf-r4{--e:14px}.tf-r4:not(.tf-deux){--h:70px;--e:11px}
+.mn .tf-prise{position:relative;touch-action:none;cursor:grab;transition:transform .15s}.tf-prise:active{transform:scale(1.06)}
+.mn .tf-fixe{cursor:pointer}.tf-partie{opacity:.25}
+.tf-rien{display:grid;align-content:center;justify-items:center;gap:4px;padding:4px 6px;text-align:center;font-size:17px;color:#f6e8ff}
+.mn.tf-fantome{inset:0 auto auto 0;width:74px;height:74px;z-index:110;background:none;overflow:visible;container-type:normal;pointer-events:none}
+
+/* le coup de marteau */
+.tf-coup{z-index:5;pointer-events:none;display:grid;place-items:center}
+.tf-coup>*{position:absolute}
+.tf-vieille{width:78.7%}
+.mn .tf-braise{width:118%;height:118%;filter:drop-shadow(0 0 12px #ffae30)}
+.tf-coup canvas{width:560%;height:560%;left:-230%;top:-230%}
+.mn .tf-marteau{width:255%;height:255%;left:14%;top:-34%;transform-origin:80% 60%;filter:drop-shadow(0 10px 8px #0a031c90)}
+
+/* la fiche */
+.tf-change{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 10px}
+.tf-change>.tf-tuile{width:112px}.tf-change span>.tf-tuile{width:92px}
+.tf-change>span:not(.tf-tuile){display:grid;justify-items:center;gap:3px}.tf-change small{font-size:16px;font-weight:600;color:#6b3a14}
+.tf-change>span:first-child:not(.tf-tuile)>.tf-tuile{width:74px;opacity:.85}
+.tf-fleche{width:36px;fill:none;stroke:#b0560f;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.tf-fiche h2,.tf-fiche .tl-rang{text-align:center}
+.tf-effets{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.tf-effets li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;font-weight:600;line-height:1.25}
+.tf-effets .tf-signe{width:40px}.tf-effets b{display:block;font-size:17px;color:#8a3d0c}
+.tf-effets .tf-pas{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:url(../assets/forge-tel/moule.webp) 35% 3.58%/1059% auto;font:400 23px/1 var(--lilita);color:#4a1c05}
+.mn .tf-note{margin-top:12px;padding-top:10px;border-top:2px solid #b8915a;text-wrap:pretty}
+.tf-choix h3{text-align:center;text-wrap:balance}.tf-choix{display:grid;justify-items:center}
+.tf-choix>div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.tf-choix>div>button{width:66px}.tf-choix [aria-pressed=true]{outline:4px solid #e0912a;outline-offset:2px;border-radius:12px}
+
+@media (max-height:700px){.tf-mot{min-height:42px;font-size:16px;line-height:1.15;padding-block:2px}.tl-forge .tl-fixe{padding-top:80px}.tf-bac{padding:22px 13px 13px;--h:70px;--H:97px}.tf-r4:not(.tf-deux){--h:66px}.tf-deux{--h:45px!important}.tf-r6.tf-deux{--h:44px!important;--e:6px}.tf-bac>div:not(.tf-rien){row-gap:7px}}
+@media (orientation:landscape) and (max-height:480px){
+  .tl-forge .mn-equipe{margin:0;max-width:52%}
+  .tl-forge .tl-fixe{max-width:900px;display:grid;grid-template:1fr auto auto 1fr/1.12fr 1fr;column-gap:14px;padding:84px 14px calc(var(--barre) + 8px)}
+  .tl-forge .tf-place{grid-area:1/2/5/3;margin-top:-78px;height:calc(100% + 78px)}.tl-forge .tf-mot{grid-area:2/1}.tl-forge .tf-bac{grid-area:3/1}
+}
+@media (min-width:600px) and (min-height:700px){.tf-bac{--h:96px;--H:150px}.tf-r4:not(.tf-deux){--h:92px}.tf-deux{--h:70px!important}.tf-r6.tf-deux{--h:64px!important}}
+
+/* forger pour une autre équipe : au-dessus de la manette (60) et du choix de métier (80) */
+.mn.tl.ts-atelier{z-index:82;--barre:env(safe-area-inset-bottom)}.mn.ts-dessus{z-index:96}
+.ts-atelier .tl-fixe{padding:10px 14px calc(var(--barre) + 10px)}
+.ts-face{flex:none;display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:start;margin-bottom:8px}
+.ts-qui{position:relative;display:grid;justify-items:center;text-align:center;line-height:1.1}
+.ts-qui .mn-pastille{width:66px;height:66px;margin-top:6px}
+.ts-qui>i{position:absolute;left:50%;top:44px;margin-left:12px;width:34px;height:34px;display:grid;place-items:center;background:url(../monde3d/hud/images/medaille.webp) center/100%;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.ts-ok>i{background-image:url(../monde3d/hud/images/medaille-juste.webp);transform:scale(1.2)}.ts-qui svg{width:19px;fill:none;stroke:#fff3d6;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ts-qui>b{margin-top:7px;font-size:17px;line-height:1.05;text-shadow:var(--ombre);text-wrap:balance}
+.ts-qui>small{margin-top:2px;font-size:15px;font-weight:600;color:#f0dcff;text-shadow:var(--ombre)}.ts-ok>small{color:#b9f59a}
+.mn .ts-prix{min-width:112px;min-height:126px;display:grid;justify-items:center;align-content:center;gap:2px;padding:42px 12px 15px;background:url(../monde3d/hud/images/ecriteau.webp) center/100% 100%;color:#ffe9b0;text-shadow:var(--ombre)}
+.ts-prix:active{transform:translateY(2px)}.ts-prix small{font-size:15px;font-weight:600}.ts-prix>b{font-size:20px}
+.ts-objets{display:flex;align-items:center;gap:3px}.mn .ts-objets .mn-case{width:36px;height:36px}
+.ts-gestes{flex:none;display:flex;justify-content:center;gap:4px;margin-top:9px}.mn .ts-gestes .mn-bouton{min-width:0;flex:1 1 0;padding-inline:18px;max-width:230px}.ts-gestes .mn-bouton:last-child{flex-grow:1.35}
+.mn .ts-impaye{flex:none;margin:4px 0;padding:12px 20px 13px;text-align:center;font-weight:600;line-height:1.2;color:#fff3d6;text-shadow:0 1px 3px #3a0500;background:url(../monde3d/hud/images/plaquette-faux.webp) center/100% 100%}
+.ts-atelier .tf-bac{--H:112px}.ts-client .tf-mot{font-size:18px;min-height:60px}
+.ts-liste{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.ts-liste li{display:flex;align-items:center;gap:12px}.ts-liste :is(img,.mn-case){flex:none}.ts-liste>li>img{width:58px}.mn .ts-liste .mn-case{width:58px;height:58px}.ts-liste b{font-size:20px}
+@media (max-height:700px){.ts-atelier .tl-fixe{padding-top:4px}.ts-qui .mn-pastille{width:52px;height:52px}.ts-qui>i{top:32px}.ts-qui>b{font-size:16px;margin-top:5px}.ts-atelier .tf-bac{--H:92px}.mn .ts-prix{min-height:110px;padding:35px 10px 12px}.mn .ts-objets .mn-case{width:30px;height:30px}.mn .ts-gestes .mn-bouton{min-height:50px;padding-block:8px 10px}.ts-gestes{margin-top:5px}}
+@media (orientation:landscape) and (max-height:480px){
+  .ts-atelier .tl-fixe{max-width:900px;display:grid;grid-template:auto 1fr auto auto/1.2fr 1fr;column-gap:16px;padding:8px 14px}
+  .ts-atelier .tf-place{grid-area:1/2/5/3}.ts-face{grid-area:1/1}.ts-atelier :is(.tf-mot,.ts-impaye){grid-area:2/1}.ts-atelier .tf-bac{grid-area:3/1}.ts-gestes{grid-area:4/1}
+}
+@media (min-width:600px) and (min-height:700px){.ts-atelier .tf-bac{--H:142px}}

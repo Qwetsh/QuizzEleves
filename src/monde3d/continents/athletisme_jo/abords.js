@@ -20,7 +20,7 @@ export function bati(x, z) { let m = hypot(x - 16.9, z + 7) - 2.1; m = Math.min(
 const M = [[-7.4, 11.6, .5, .4], [-3.2, 12.2, .5, .3], [12.6, 10.2, .7, .35], [10.4, 10.6, .4, .3], [2.3, -.45, .7, .28], [6.8, -.35, .7, .28], [-13.7, 9.4, .5, .4], [16.9, 6.6, .4, .8], [-3.0, 6.9, .5, .9]], massif = (x, z) => M.some(([a, b, l, p]) => ((x - a) / l) ** 2 + ((z - b) / p) ** 2 < 1) ? 1 : 0;
 /* Tête de lampadaire : quatre sports */
 const balle = (k, i, x, y, z, r) => { if (i === 0) { k.boule('lisse', '#e8722a', r, x, y, z, { n: 14 }); for (const a of [[0, 0], [PI / 2, 0], [0, PI / 2]]) k.tore('lisse', '#2a2030', r * 1.005, .009, x, y, z, { rx: a[0], ry: a[1], n: 20 }); } else if (i === 1) { k.boule('lisse', '#d6ec35', r, x, y, z, { n: 14 }); for (const s of [-1, 1]) k.tore('lisse', '#f6f6ee', r * .8, .012, x + s * r * .62, y, z, { ry: PI / 2, n: 18 }); } else if (i === 2) { k.boule('lisse', '#eceae4', r, x, y, z, { n: 14 }); const P = 1.618; for (const a of [-1, 1]) for (const b of [-P, P]) for (const [u, v, w] of [[0, a, b], [a, b, 0], [b, 0, a]]) { const l = hypot(u, v, w); k.boule('lisse', '#22253a', r * .36, x + u / l * r * .72, y + v / l * r * .72, z + w / l * r * .72, { n: 6 }); } } else { k.boule('lisse', '#f7d23a', r, x, y, z, { n: 14 }); for (const s of [-1, 0, 1]) k.tore('lisse', s ? '#2a74d8' : '#f4f2ea', r * (s ? .78 : 1.0), .022, x + s * r * .6, y, z, { ry: PI / 2, n: 18 }); } };
-export function abords(k, F, ile) {
+export async function abords(k, F, ile) {
   const G = ile.groupe, H = ile.hauteur, r = hasard(41), libre0 = ile.libre, L = (x, z, d = .5) => libre0(x, z, d) && bati(x, z) > d * .8 + .12 && distAllee(x, z) > .42 + d * .6 && distSentier(x, z) > .28 + d * .6 && jeux(x, z) > d * .6 + .12; ile.libre = L;
   /* oriflammes : entrée du stade, parvis, promenade */
   const V = [[CYAN, '#f4f2ea', BLEU], [ORANGE, JAUNE, '#f4f2ea'], [ROSE, '#f4f2ea', VIOLET], [VERT, '#f4f2ea', JAUNE], [VIOLET, JAUNE, '#f4f2ea']]; [[2.9, .15, 1.9], [6.1, .2, 1.9], [1.1, -1.2, 1.9], [7.9, -1.2, 1.9], [-5.35, 10.25, 1.7], [-7.55, 11.95, 1.5], [11.9, 9.75, 1.7], [18.0, 5.75, 1.9], [-19.3, 2.75, 2.2], [-19.9, -.95, 2.2], [14.3, 9.45, 1.7]].forEach(([x, z, h], i) => { F.voile(k, x, H(x, z), z, h, V[i % 5], .15 + .1 * (i % 3)); ile.reserver(x, z, .3); });
@@ -43,5 +43,5 @@ export function abords(k, F, ile) {
   fleurs(ile, { n: 720, couleurs: ['#ffd84a', '#f0628e', '#ff8a3a'], s: [.75, 1.2], zone: (x, z) => H(x, z) > .6 ? 0 : massif(x, z) + .9 * lisse(.85, .5, distSentier(x, z)) + lisse(1.1, .35, Math.min(bati(x, z), distAllee(x, z), ile.route.dist(x, z) - 1.1)) * .25 + .015, graine: 15 });
   /* l'herbe reste à distance des terrains, davantage quand elle pousse devant eux : ses brins se penchent */
   const net = (x, z) => { const q = min(bati(x, z), jeux(x, z)); return q > .24 && bati(x, z - .24) > .1 && jeux(x, z - .25) > .16 && distAllee(x, z) > .58 && distAllee(x, z - .25) > .5 && distSentier(x, z) > .42 && distSentier(x, z - .2) > .36 ? 1 : 0; };
-  gazon(ile, { n: 15000, h: .24, zone: net });
+  await gazon(ile, { n: 15000, h: .24, zone: net });
 }

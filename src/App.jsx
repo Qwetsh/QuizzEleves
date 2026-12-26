@@ -8,12 +8,14 @@ import GameLayout from './components/Game/GameLayout';
 import OnlineHost from './components/Online/OnlineHost';
 import BotDriver from './components/Game/BotDriver';
 import AvancePlateau from './components/Game/AvancePlateau';
+import { useUiStore } from './store/uiStore';
 
 // Console de setup « CURIOSCOPE » (écran principal) : paresseuse. Repli vers
 // l'ancien Setup via ?classic (filet de sécurité pendant la transition).
 const Chambre = lazy(() => import('./components/Chambre/Chambre'));
 // Choix des pouvoirs : le menu le précharge à l'ouverture de la fenêtre de lancement.
 const ChoixPouvoirs = lazy(() => import('./components/Pouvoirs/ChoixPouvoirs'));
+const EssaiDuels = lazy(() => import('./components/Chambre/EssaiDuels'));
 const OnlineLobby = lazy(() => import('./components/Online/OnlineLobby'));
 const CLASSIC_SETUP = new URLSearchParams(window.location.search).has('classic');
 
@@ -27,6 +29,7 @@ const pageTransition = { duration: 0.35, ease: 'easeInOut' };
 
 export default function App() {
   const phase = useGameStore((s) => s.phase);
+  const duelsLibres = useUiStore((s) => s.duelsLibres);
   // Tient la langue globale (getLang) synchronisée avec le toggle, pour les
   // helpers de contenu (effectText, noms de données) côté TBI. SYNCHRONE pendant
   // le rendu (et non dans un effet) : sinon locName/locDesc, lus pendant le rendu
@@ -82,6 +85,7 @@ export default function App() {
       <BotDriver />
       {/* Affichage 3D : le plateau se prépare pendant le choix des pouvoirs. */}
       <AvancePlateau />
+      {duelsLibres && <Suspense fallback={null}><EssaiDuels /></Suspense>}
     </div>
   );
 }

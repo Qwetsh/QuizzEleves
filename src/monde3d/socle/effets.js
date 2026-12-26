@@ -12,12 +12,19 @@ import { mat } from './matieres.js';
 export const SOLEIL = new THREE.Vector3(-.655, .555, .51).normalize(); // direction du soleil, commune aux îles, aux planètes et aux rais
 U.px ||= { value: 540 };                                               // demi-hauteur de l'image en pixels (tenue à jour par rendu.js)
 /* Image de bruit calculée une fois, raccordable : R nuage déformé, G filaments, B grain fin, A grandes masses */
-let vol; oublier(() => { vol = undefined; }); export function volutes() {
-  if (vol) return vol; const N = 512, T = new Uint8Array(N * N * 4), G = Array.from({ length: 1024 }, (_, i) => { const a = hach(i, 3.1) * 6.2832; return [Math.cos(a), Math.sin(a)]; }), gx = Float32Array.from(G, g => g[0]), gy = Float32Array.from(G, g => g[1]);
+let vol, grain; oublier(() => { vol = undefined; }); // l'image oubliée se refait sans recalcul : ses valeurs (1 Mo) restent
+/* Rend un pas à pas : chaque appel calcule quelques lignes, puis dit si c'est fini */
+function semerGrain() {
+  const N = 512, T = new Uint8Array(N * N * 4), G = Array.from({ length: 1024 }, (_, i) => { const a = hach(i, 3.1) * 6.2832; return [Math.cos(a), Math.sin(a)]; }), gx = Float32Array.from(G, g => g[0]), gy = Float32Array.from(G, g => g[1]);
   const b = (x, y, p, s) => { x = (x % p + p) % p; y = (y % p + p) % p; const i = x | 0, j = y | 0, i1 = (i + 1) % p, j1 = (j + 1) % p, u = x - i, v = y - j, h = (a, c) => (Math.imul(a + s * 57, 374761393) ^ Math.imul(c + s * 131, 668265263)) >>> 11 & 1023, U_ = u * u * u * (u * (u * 6 - 15) + 10), V = v * v * v * (v * (v * 6 - 15) + 10), a = h(i, j), c = h(i1, j), d = h(i, j1), e = h(i1, j1);
     const n0 = gx[a] * u + gy[a] * v, n1 = gx[c] * (u - 1) + gy[c] * v, n2 = gx[d] * u + gy[d] * (v - 1), n3 = gx[e] * (u - 1) + gy[e] * (v - 1); return (n0 + (n1 - n0) * U_ + (n2 + (n3 - n2) * U_ - n0 - (n1 - n0) * U_) * V) * 1.45; };
   const f = (x, y, p, o, s) => { let t = 0, a = .5; for (let i = 0; i < o; i++) { t += a * b(x, y, p, s + i); a *= .52; x *= 2; y *= 2; p *= 2; } return t; };
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = i / N, y = j / N, wx = f(x * 3, y * 3, 3, 3, 1), wy = f(x * 3, y * 3, 3, 3, 9), X = x + wx * .22, Y = y + wy * .22, r = f(X * 4, Y * 4, 4, 5, 17); let g = 0, a = .55, p = 4, qx = X + r * .06, qy = Y - r * .06; for (let o = 0; o < 4; o++) { const q = 1 - Math.min(1, Math.abs(b(qx * p, qy * p, p, 31 + o)) * 2.6); g += a * q * q * q; a *= .55; p *= 2; } const k = (i + j * N) * 4; T[k] = borne(.5 + r * .95) * 255; T[k + 1] = borne(g * .95) * 255; T[k + 2] = borne(.5 + f(x * 16, y * 16, 16, 3, 41) * .9) * 255; T[k + 3] = borne(.5 + f(x * 2, y * 2, 2, 3, 53) * 1.15) * 255; }
+  let ligne = 0; return { T, N, suite(fin = N) { for (const f0 = Math.min(N, ligne + fin); ligne < f0; ligne++) for (let i = 0, j = ligne; i < N; i++) { const x = i / N, y = j / N, wx = f(x * 3, y * 3, 3, 3, 1), wy = f(x * 3, y * 3, 3, 3, 9), X = x + wx * .22, Y = y + wy * .22, r = f(X * 4, Y * 4, 4, 5, 17); let g = 0, a = .55, p = 4, qx = X + r * .06, qy = Y - r * .06; for (let o = 0; o < 4; o++) { const q = 1 - Math.min(1, Math.abs(b(qx * p, qy * p, p, 31 + o)) * 2.6); g += a * q * q * q; a *= .55; p *= 2; } const k = (i + j * N) * 4; T[k] = borne(.5 + r * .95) * 255; T[k + 1] = borne(g * .95) * 255; T[k + 2] = borne(.5 + f(x * 16, y * 16, 16, 3, 41) * .9) * 255; T[k + 3] = borne(.5 + f(x * 2, y * 2, 2, 3, 53) * 1.15) * 255; } return ligne >= N; } };
+}
+/** En avance, par petites tranches : `souffle` rend la main entre deux. */
+export async function preparerVolutes(souffle) { grain ||= semerGrain(); while (!grain.suite(12)) await souffle(); }
+export function volutes() {
+  if (vol) return vol; grain ||= semerGrain(); grain.suite(); const { T, N } = grain;
   vol = new THREE.DataTexture(T, N, N); vol.wrapS = vol.wrapT = THREE.RepeatWrapping; vol.magFilter = THREE.LinearFilter; vol.minFilter = THREE.LinearMipmapLinearFilter; vol.generateMipmaps = true; vol.anisotropy = 4; vol.needsUpdate = true; return vol;
 }
 const voile = o => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...o, uniforms: { uT: U.t, uPx: U.px, tV: { value: volutes() }, ...o.uniforms } }); // couleur prémultipliée : lumière et matière dans le même mélange

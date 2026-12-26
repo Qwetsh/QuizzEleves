@@ -17,7 +17,8 @@ import '../../styles/cassettes.css';
 import '../../styles/menu.css';
 import { useGameStore } from '../../store/gameStore';
 import { useAudioStore } from '../../store/audioStore';
-import { themesToCassetteModel, buildPerimeter, randomThemeSelection, eligibleThemesByDomain } from '../../logic/perimeter';
+import { useUiStore } from '../../store/uiStore';
+import { themesToCassetteModel, buildPerimeter, hasardDe, randomThemeSelection, eligibleThemesByDomain } from '../../logic/perimeter';
 import { getQuestions } from '../../data/questions';
 import { N_VOIES } from '../../logic/mapComposer';
 import {
@@ -464,13 +465,24 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     themeKey: v.themeId,
     excludedSubjectKeys: (v.subs || []).filter((s) => s.excluded).map((s) => s.subjectKey).filter(Boolean),
   }));
-  const nbVoies = useGameStore((s) => (s.boardParams?.nbSections || 3) * N_VOIES); // continents du plateau
+  // Même graine tant qu'on reste dans la chambre : les îles préparées d'avance sont celles du plateau.
+  const [graine] = useState(Math.random);
+  const nbVoies = useGameStore((s) => (s.boardParams?.nbSections || 3) * N_VOIES);
   const perimeterFor = (levelIds, list = loaded) => {
     const level = levelArg(levelIds);
     const questions = getQuestions(level, { brevet: useBrevet });
     const hasContent = (k) => !!questions[k]?.length;
-    return buildPerimeter(selectionOf(list), { level, hasContent, nbVoies });
+    return buildPerimeter(selectionOf(list), { level, hasContent, nbVoies, hasard: hasardDe(graine) });
   };
+
+  // Les îles des thèmes posés se fabriquent d'avance (affichage 3D).
+  const setSujetsPoses = useUiStore((s) => s.setSujetsPoses);
+  useEffect(() => {
+    if (!main || !liveData) return;
+    const l = loaded.length && levels.length ? perimeterFor(levels).voies || [] : []; const avant = useUiStore.getState().sujetsPoses;
+    if (l.join('|') !== avant.join('|')) setSujetsPoses(l);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [main, liveData, slots, useBrevet, levels, nbVoies]);
 
   // Menu de lancement : nb de voies posables PAR niveau (marqueur « 0 question »,
   // ex. Lycée) + nb pour la sélection courante (bouton « C'EST PARTI »).
@@ -766,7 +778,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
           </Dessus>
         )}
         {/* Preview seulement : il n'y a pas de plateau à ouvrir. */}
-        {launching && <Dessus><div className="cu-voile"><div className="cu-boite" style={{ width: 'auto' }}><h3>C'est parti !</h3></div></div></Dessus>}
+        {launching && <Dessus><div className="cu-voile"><div className="rg-caisse rg-fenetre rg rg-depart"><p className="rg-lcd rg-lcd--texte">C'est parti !</p></div></div></Dessus>}
         <div className={`ch-mot ${message.on ? 'ch-mot--la' : ''}`} role="status">{message.texte}</div>
       </Dans>
 

@@ -18,6 +18,7 @@
 .tour3 .ruban { position: relative; display: inline-grid; place-items: center; height: 46px; padding: 0 40px 0 34px; font-size: 21px; max-width: 100%; box-sizing: border-box; }
 .tour3 .ruban i { position: absolute; inset: 0; background: var(--i-ruban) center/100% 100%, var(--c); background-blend-mode: hard-light; -webkit-mask: var(--i-ruban) center/100% 100%; mask: var(--i-ruban) center/100% 100%; }
 .tour3 .ruban b { position: relative; font: 400 1em/1.1 var(--lilita); color: #fff8e2; text-shadow: 0 2px 0 #0008, 0 0 6px #0009; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tour3 .ruban.long b { white-space: normal; text-wrap: balance; text-align: center; line-height: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: max(14px, .74em); }
 .tour3 .sous, .tour3 .consigne, .tour3 .net { padding: 6px 44px; margin: -6px 0; background: radial-gradient(closest-side, #0d0524b8, #0d052480 55%, #0000); }
 /* équipes à choisir */
 .tour3 .rangee { align-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 0; --t: min(290px, (calc(100 * var(--vw)) - 48px) / var(--col), (calc(100 * var(--vh)) - 330px) / var(--lig) / 1.28); width: calc(var(--t) * var(--col)); }

@@ -80,6 +80,14 @@ export function choisirModeles(iles) {
   return iles;
 }
 
+// Avant le tirage du plateau : les îles qui serviront sans doute, une entrée par exemplaire.
+// Assez de thèmes pour toutes les voies : chacun une fois, huit au plus. Sinon ils se répètent.
+export function modelesProbables(themes, nbSections = 3, nbVoies = 2) {
+  const voies = nbSections * nbVoies; const n = themes.length; if (!n) return [];
+  const iles = Array.from({ length: Math.min(8, Math.max(voies, n)) }, (_, i) => ({ theme: themes[i % n], section: Math.floor(i / nbVoies) }));
+  return choisirModeles(iles).map((i) => i.modele);
+}
+
 /* ---------------------------------------------------------------- places */
 
 // Signature de la STRUCTURE d'un plateau : elle ne change pas quand on pose un piège

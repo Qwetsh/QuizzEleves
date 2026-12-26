@@ -7,53 +7,54 @@ import { SUBJECTS, SUBJECT_KEYS, FORCED_SUBJECT_KEYS } from '../../data/subjects
 import { ITEMS } from '../../data/items';
 import { RUNES, RUNE_KEYS, runeName } from '../../data/runes';
 import { SPELLS, spellName } from '../../data/spells';
+import Pic from './pictosEdition';
 
 const ACTIONS = [
-  { key: 'money', label: '💰 Or' },
-  { key: 'move', label: '🏃 Déplacer' },
-  { key: 'rerollQuestion', label: '🔄 Changer la question' },
-  { key: 'forceSubject', label: '🎯 Imposer un thème' },
-  { key: 'askFlag', label: '🚩 Poser une question sur un drapeau' },
-  { key: 'randomPathNext', label: '🎲 Voie aléatoire (carrefour)' },
-  { key: 'teleportFurthest', label: '✨ Téléport. case la + avancée' },
-  { key: 'swapPositions', label: '🔀 Échanger de place' },
-  { key: 'challenge', label: '🎲 Défi (mon thème + pari)' },
-  { key: 'startDuel', label: '⚔️ Débute un duel contre une équipe' },
-  { key: 'placeTrap', label: '🪤 Poser un piège' },
-  { key: 'gainCharge', label: '⚡ Recharger un pouvoir' },
-  { key: 'hideWrong', label: '💡 Éliminer une mauvaise réponse' },
-  { key: 'shieldNext', label: '🛡️ Bouclier' },
-  { key: 'fumigene', label: '💨 Fumigène' },
-  { key: 'extraTime', label: '⏳ Temps en +' },
-  { key: 'stealTime', label: '⏳ Voler du temps (vers moi)' },
-  { key: 'buff', label: '🕒 Effet de durée (X tours)' },
-  { key: 'loot', label: '🎁 Loot un objet' },
-  { key: 'loseItem', label: '💔 Perdre un objet' },
-  { key: 'stealItem', label: '🕵️ Voler un objet (vers moi)' },
-  { key: 'stealCharge', label: '⚡ Voler une charge de pouvoir' },
-  { key: 'bounty', label: '🎯 Prime (prochaine erreur = or)' },
-  { key: 'invest', label: '📈 Investir (mise au choix, N% si juste)' },
-  { key: 'startMinigame', label: '🔭 Défi Curioscope (guessr)' },
-  { key: 'setCheckpoint', label: '🚩 Point de contrôle' },
-  { key: 'curseTimer', label: '⏱️ Malédiction : timer réduit' },
-  { key: 'curseExtraQuestion', label: '❓ Malédiction : question(s) en +' },
-  { key: 'blockPowers', label: '🚫 Bloquer les pouvoirs (X tours)' },
-  { key: 'blockConsumables', label: '🚫 Bloquer les consommables (X tours)' },
-  { key: 'hackApp', label: '💀 Hacking : tour(s) perdu(s) + cinématique' },
+  { key: 'money', label: 'Or' },
+  { key: 'move', label: 'Déplacer' },
+  { key: 'rerollQuestion', label: 'Changer la question' },
+  { key: 'forceSubject', label: 'Imposer un thème' },
+  { key: 'askFlag', label: 'Poser une question sur un drapeau' },
+  { key: 'randomPathNext', label: 'Voie aléatoire (carrefour)' },
+  { key: 'teleportFurthest', label: 'Téléporter sur la case la plus avancée' },
+  { key: 'swapPositions', label: 'Échanger de place' },
+  { key: 'challenge', label: 'Défi (mon thème + pari)' },
+  { key: 'startDuel', label: 'Débute un duel contre une équipe' },
+  { key: 'placeTrap', label: 'Poser un piège' },
+  { key: 'gainCharge', label: 'Recharger un pouvoir' },
+  { key: 'hideWrong', label: 'Éliminer une mauvaise réponse' },
+  { key: 'shieldNext', label: 'Bouclier' },
+  { key: 'fumigene', label: 'Fumigène' },
+  { key: 'extraTime', label: 'Temps en plus' },
+  { key: 'stealTime', label: 'Voler du temps (vers moi)' },
+  { key: 'buff', label: 'Effet de durée (X tours)' },
+  { key: 'loot', label: 'Gagner un objet' },
+  { key: 'loseItem', label: 'Perdre un objet' },
+  { key: 'stealItem', label: 'Voler un objet (vers moi)' },
+  { key: 'stealCharge', label: 'Voler une charge de pouvoir' },
+  { key: 'bounty', label: 'Prime (prochaine erreur = or)' },
+  { key: 'invest', label: 'Investir (mise au choix, N% si juste)' },
+  { key: 'startMinigame', label: 'Défi Curioscope (guessr)' },
+  { key: 'setCheckpoint', label: 'Point de contrôle' },
+  { key: 'curseTimer', label: 'Malédiction : timer réduit' },
+  { key: 'curseExtraQuestion', label: 'Malédiction : question(s) en plus' },
+  { key: 'blockPowers', label: 'Bloquer les pouvoirs (X tours)' },
+  { key: 'blockConsumables', label: 'Bloquer les consommables (X tours)' },
+  { key: 'hackApp', label: 'Hacking : tour(s) perdu(s) + cinématique' },
   // Alchimie & Enchantement (extensions) :
-  { key: 'grantIngredient', label: '🌿 Donner des ingrédients (alchimie)' },
-  { key: 'discoverRecipe', label: '📖 Révéler une recette (alchimie)' },
-  { key: 'grantItem', label: '🎒 Donner un objet précis' },
-  { key: 'enchantEquipped', label: '🔮 Enchanter une pièce équipée' },
-  { key: 'unenchant', label: '🧽 Effacer un enchantement' },
+  { key: 'grantIngredient', label: 'Donner des ingrédients (alchimie)' },
+  { key: 'discoverRecipe', label: 'Révéler une recette (alchimie)' },
+  { key: 'grantItem', label: 'Donner un objet précis' },
+  { key: 'enchantEquipped', label: 'Enchanter une pièce équipée' },
+  { key: 'unenchant', label: 'Effacer un enchantement' },
   // Magie (extension) :
-  { key: 'gainMagic', label: '✨ Donner de la magie' },
-  { key: 'learnRune', label: '🌀 Révéler une rune (codex)' },
-  { key: 'learnSpell', label: '📜 Apprendre un sort' },
-  { key: 'blessFace', label: '🎲 Bénir une face du dé (+or)' },
-  { key: 'curseFace', label: '☠️ Maudire une face du dé (−or)' },
-  { key: 'cleanseFaces', label: '💧 Purifier le dé (bénéd./maléd.)' },
-  { key: 'unstableAnswers', label: '🌫️ Réponses instables (mélange)' },
+  { key: 'gainMagic', label: 'Donner de la magie' },
+  { key: 'learnRune', label: 'Révéler une rune (codex)' },
+  { key: 'learnSpell', label: 'Apprendre un sort' },
+  { key: 'blessFace', label: 'Bénir une face du dé (+or)' },
+  { key: 'curseFace', label: 'Maudire une face du dé (−or)' },
+  { key: 'cleanseFaces', label: 'Purifier le dé (bénéd./maléd.)' },
+  { key: 'unstableAnswers', label: 'Réponses instables (mélange)' },
 ];
 
 // Types d'effet de durée (buff) — voir gameStore (application) et teamStatus (affichage).
@@ -79,7 +80,7 @@ const BUFF_TYPES = [
   { k: 'insurance', label: 'assurance : récupère N% de l’or qu’on te prend' },
   { k: 'interest', label: 'intérêts : +N% de ton or par tour' },
   { k: 'tithe', label: 'dîme : prélève N% de l’or gagné par les adversaires' },
-  { k: 'magicRegen', label: 'magie : régénération accélérée (+N ✨/min)' },
+  { k: 'magicRegen', label: 'magie : régénération accélérée (+N par minute)' },
 ];
 const TARGETS = [
   { key: 'self', label: 'moi' }, { key: 'target', label: 'une cible' },
@@ -163,7 +164,7 @@ export function describeAction(a) {
     case 'enchantEquipped': return `enchanter une pièce équipée de ${who}`;
     case 'unenchant': return `effacer un enchantement de ${who}`;
     // — Magie —
-    case 'gainMagic': return `donner ${amountLabel(a.n ?? 10)} ✨ magie à ${who}`;
+    case 'gainMagic': return `donner ${amountLabel(a.n ?? 10)} de magie à ${who}`;
     case 'learnRune': return `révéler une rune${a.rune ? ` (${runeName(a.rune)})` : ' (inconnue au hasard)'} à ${who}`;
     case 'learnSpell': {
       const sp = SPELLS.find((s) => s.key === a.spell);
@@ -207,17 +208,17 @@ export function describeAction(a) {
 const W = ({ children }) => <span className="fx-word">{children}</span>;
 
 const numInput = (value, onChange, { min = 0, max = 999 } = {}) => (
-  <input type="number" className="qed-input fx-blank" style={{ width: 58 }} value={value ?? 0}
+  <input type="number" className="qed-input fx-blank fx-nb" value={value ?? 0}
     min={min} max={max} onChange={(e) => onChange(Math.max(min, Math.min(max, Number(e.target.value) || 0)))} />
 );
 
 export const DEFAULT_DICE = ['d4', 'd6', 'd10'];
-const diceFaceLabel = (d) => `🎲 1${d.toUpperCase()}`;
+const diceFaceLabel = (d) => `dé 1${d.toUpperCase()}`;
 const SCALE_METRICS = [
   { key: 'streak', label: 'série' },
   { key: 'precision', label: 'précision %' },
   { key: 'imprecision', label: 'imprécision %' },
-  { key: 'timeleft', label: '% temps restant' },
+  { key: 'timeleft', label: 'temps restant' },
   { key: 'correct', label: 'bonnes rép.' },
   { key: 'wrong', label: 'ratées' },
 ];
@@ -242,10 +243,10 @@ function ScalePreview({ value, unit = '' }) {
   const samples = SCALE_SAMPLES[value.per];
   if (!samples) return null;
   return (
-    <span style={{ flexBasis: '100%', fontSize: 11, color: 'var(--ink-500)', lineHeight: 1.4, marginTop: 1 }}>
-      <span style={{ opacity: 0.7 }}>Ex. : </span>
+    <span className="fx-exemple">
+      Exemples :{' '}
       {samples.map(([l, m], i) => (
-        <span key={l}>{i > 0 && '  ·  '}{l} → <b style={{ color: 'var(--ink-700)' }}>{resolveScale(value, m)}{unit}</b></span>
+        <span key={l}>{i > 0 && '  ·  '}{l} : <b>{resolveScale(value, m)}{unit}</b></span>
       ))}
     </span>
   );
@@ -257,7 +258,7 @@ export function AmountInput({ value, onChange, min = 0, max = 999, dice = DEFAUL
   const faces = isDice && !dice.includes(value) ? [value, ...dice] : dice;
   const mode = isScale ? `scale:${value.per}` : (isDice ? value : 'fixed');
   return (
-    <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+    <span className="fx-groupe">
       <select className="qed-select fx-blank" value={mode} onChange={(e) => {
         const m = e.target.value;
         if (m === 'fixed') onChange(Math.max(min, 1));
@@ -266,11 +267,11 @@ export function AmountInput({ value, onChange, min = 0, max = 999, dice = DEFAUL
       }}>
         <option value="fixed">valeur fixe</option>
         {faces.map((d) => <option key={d} value={d}>{diceFaceLabel(d)}</option>)}
-        {scale && SCALE_METRICS.map((s) => <option key={s.key} value={`scale:${s.key}`}>{`📈 par ${s.label}`}</option>)}
+        {scale && SCALE_METRICS.map((s) => <option key={s.key} value={`scale:${s.key}`}>{`selon ${s.label}`}</option>)}
       </select>
       {!isDice && !isScale && numInput(value, onChange, { min, max })}
       {isScale && (
-        <span style={{ display: 'inline-flex', gap: 3, alignItems: 'center', fontSize: 12, color: 'var(--ink-500)' }}>
+        <span className="fx-groupe">
           {numInput(value.factor ?? 1, (v) => onChange({ ...value, factor: v }), { min: 0, max: 99 })}
           <W>{`× ${metricLabel(value.per)} +`}</W>
           {numInput(value.base ?? 0, (v) => onChange({ ...value, base: v }), { min: 0, max })}
@@ -298,10 +299,10 @@ function SubjectSelect({ value, onChange, extra, allowRandom = true, allowRandom
       {extra}
       {allowRandom && (
         <optgroup label="Aléatoire">
-          <option value="__rand0">🎲 au hasard (sans choix)</option>
-          {allowRandomChoices && <option value="__rand2">🎲 au hasard, 2 choix</option>}
-          {allowRandomChoices && <option value="__rand3">🎲 au hasard, 3 choix</option>}
-          {allowRandomChoices && <option value="__rand4">🎲 au hasard, 4 choix</option>}
+          <option value="__rand0">au hasard (sans choix)</option>
+          {allowRandomChoices && <option value="__rand2">au hasard, 2 choix</option>}
+          {allowRandomChoices && <option value="__rand3">au hasard, 3 choix</option>}
+          {allowRandomChoices && <option value="__rand4">au hasard, 4 choix</option>}
         </optgroup>
       )}
       {SUBJECT_KEYS.map((k) => <option key={k} value={k}>{SUBJECTS[k]?.name || k}</option>)}
@@ -340,12 +341,12 @@ function DuelSubjectSelect({ value, onChange }) {
             <option value="custom">une liste que je choisis</option>
           </select>
           {poolMode === 'custom' && (
-            <div className="fx-sentence" style={{ flexWrap: 'wrap', marginTop: 4, flexBasis: '100%' }}>
+            <div className="bal-chips">
               {[...SUBJECT_KEYS, ...FORCED_SUBJECT_KEYS].map((k) => {
                 const on = list.includes(k);
                 return (
                   <button key={k} type="button" onClick={() => toggle(k)}
-                    className={'fx-die' + (on ? ' is-on' : '')} style={{ width: 'auto', padding: '2px 8px', fontSize: 12 }}>
+                    className={'fx-die' + (on ? ' is-on' : '')} aria-pressed={on}>
                     {SUBJECTS[k]?.icon} {SUBJECTS[k]?.name || k}
                   </button>
                 );
@@ -371,14 +372,14 @@ function RerollChance({ a, onChange }) {
         <SubjectSelect value={a.elseSubject || 'hardcore'} onChange={(v) => onChange({ ...a, elseSubject: v })}
           allowRandomChoices={false} extra={<option value="same">le même thème</option>} />
         <button type="button" className="bal-fx-x" title="Retirer la probabilité"
-          onClick={() => onChange({ action: 'rerollQuestion', subject: a.subject || 'same' })}>{'\u{1F5D1}'}</button>
+          onClick={() => onChange({ action: 'rerollQuestion', subject: a.subject || 'same' })}><Pic n="jeter" /></button>
       </>
     );
   }
   return (
-    <button type="button" className="btn btn--ghost btn--sm" style={{ marginLeft: 4 }}
+    <button type="button" className="ed-touche"
       onClick={() => onChange({ ...a, chance: 0.5, elseSubject: 'hardcore' })}>
-      + % de chance
+      <Pic n="plus" /> % de chance
     </button>
   );
 }
@@ -465,7 +466,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
           <select className="qed-select fx-blank" value={a.mode} onChange={(e) => upd({ mode: e.target.value })}>
             <option value="gain">donner</option><option value="lose">retirer</option><option value="steal">voler</option><option value="give">distribuer (je paie)</option>
           </select>
-          <AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit={a.unit === 'percent' ? ' %' : ' 🪙'} />
+          <AmountInput value={a.n} onChange={(v) => upd({ n: v })} min={1} unit={a.unit === 'percent' ? ' %' : ' pièces'} />
           <select className="qed-select fx-blank" value={a.unit} onChange={(e) => upd({ unit: e.target.value })}>
             <option value="flat">pièces</option><option value="percent">% d'or</option>
           </select>
@@ -564,8 +565,8 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
       {a.action === 'gainMagic' && (
         <>
           <W>donner</W>
-          <AmountInput value={a.n ?? 10} onChange={(v) => upd({ n: v })} min={1} unit=" ✨" />
-          <W>✨ magie à</W>
+          <AmountInput value={a.n ?? 10} onChange={(v) => upd({ n: v })} min={1} unit=" magie" />
+          <W>de magie à</W>
           <TargetSelect value={a.target || 'self'} onChange={(v) => upd({ target: v })} opts={targetOpts} />
         </>
       )}
@@ -573,7 +574,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
         <>
           <W>révéler la rune</W>
           <select className="qed-select fx-blank" value={a.rune || ''} onChange={(e) => upd({ rune: e.target.value || undefined })}>
-            <option value="">🎲 au hasard (inconnue)</option>
+            <option value="">au hasard (inconnue)</option>
             {RUNE_KEYS.map((k) => <option key={k} value={k}>{RUNES[k].icon} {runeName(k)}</option>)}
           </select>
           <W>au codex de</W>
@@ -584,7 +585,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
         <>
           <W>apprendre le sort</W>
           <select className="qed-select fx-blank" value={a.spell || ''} onChange={(e) => upd({ spell: e.target.value || undefined })}>
-            <option value="">🎲 au hasard (inconnu)</option>
+            <option value="">au hasard (inconnu)</option>
             {SPELLS.map((s) => <option key={s.key} value={s.key}>{s.icon} {spellName(s)}</option>)}
           </select>
           <W>à</W>
@@ -601,7 +602,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
           <W>du dé de</W>
           <TargetSelect value={a.target || (a.action === 'curseFace' ? 'target' : 'self')} onChange={(v) => upd({ target: v })} opts={targetOpts} />
           <W>{a.action === 'blessFace' ? ': +' : ': −'}</W>
-          <AmountInput value={a.n ?? 10} onChange={(v) => upd({ n: v })} min={1} unit=" 🪙" />
+          <AmountInput value={a.n ?? 10} onChange={(v) => upd({ n: v })} min={1} unit=" pièces" />
           <W>or quand elle tombe</W>
         </>
       )}
@@ -621,7 +622,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
         <>
           <W>à la prochaine question de</W>
           <TargetSelect value={a.target || 'target'} onChange={(v) => upd({ target: v })} opts={targetOpts} />
-          <W>, mélanger les réponses toutes les</W>
+          <W>mélanger les réponses toutes les</W>
           {numInput(a.interval ?? 3, (v) => upd({ interval: Math.max(1, v) }), { min: 1, max: 30 })}
           <W>secondes</W>
         </>
@@ -643,7 +644,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
             {numInput(a.rounds ?? 1, (v) => upd({ rounds: Math.max(1, v) }), { min: 1, max: 5 })}
             <W>manche(s) — récompense :</W>
             {tiers.map((t, i) => (
-              <span key={i} style={{ display: 'inline-flex', gap: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+              <span key={i} className="fx-groupe">
                 <W>si ≥</W>
                 {numInput(t.min ?? 0, (v) => updTier(i, { min: v }), { max: 99999 })}
                 <W>pts :</W>
@@ -651,18 +652,18 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
                   <option value="none">rien</option>
                   <option value="money">gagner de l'or</option>
                   <option value="move">avancer</option>
-                  <option value="loot">looter un objet</option>
+                  <option value="loot">gagner un objet</option>
                 </select>
                 {(t.kind === 'money' || t.kind === 'move') && numInput(t.n ?? 0, (v) => updTier(i, { n: v }), { min: 1, max: 999 })}
-                {t.kind === 'money' && <W>🪙</W>}
+                {t.kind === 'money' && <W>pièces</W>}
                 {t.kind === 'move' && <W>case(s)</W>}
-                <button type="button" className="bal-fx-x" title="Retirer ce palier" onClick={() => delTier(i)}>{'\u{1F5D1}'}</button>
+                <button type="button" className="bal-fx-x" title="Retirer ce palier" onClick={() => delTier(i)}><Pic n="jeter" /></button>
               </span>
             ))}
             {tiers.length < 4 && (
-              <button type="button" className="btn btn--ghost btn--sm" style={{ marginLeft: 4 }}
+              <button type="button" className="ed-touche"
                 onClick={() => upd({ tiers: [...tiers, { min: 0, kind: 'none' }] })}>
-                + palier
+                <Pic n="plus" /> palier
               </button>
             )}
           </>
@@ -783,7 +784,7 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
 
       {a.action === 'hackApp' && (
         <>
-          <W>💀 pirate l'app :</W>
+          <W>pirate l'app :</W>
           <AmountInput value={a.turns ?? 1} onChange={(v) => upd({ turns: v })} min={1} scale={false} unit=" tour(s)" />
           <W>tour(s) perdu(s), à</W>
           <TargetSelect value={a.target || 'self'} onChange={(v) => upd({ target: v })} opts={targetOpts} />
@@ -794,10 +795,10 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
         const b = a.buff || {};
         const setB = (patch) => upd({ buff: { ...b, ...patch } });
         return (
-          <div className="fx-nest" style={{ borderColor: '#8745d4' }}>
+          <div className="fx-nest" style={{ '--c': '#8745d4' }}>
             <div className="fx-sentence">
               <W>pendant</W>
-              <input type="number" className="qed-input fx-blank" style={{ width: 56 }} min={1} max={20}
+              <input type="number" className="qed-input fx-blank fx-nb" min={1} max={20}
                 value={b.turns ?? 3} onChange={(e) => setB({ turns: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} />
               <W>tours, sur</W>
               <TargetSelect value={a.target || 'self'} onChange={(v) => upd({ target: v })} opts={targetOpts} />
@@ -849,21 +850,21 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
               {/* magicRegen : valeur FIXE uniquement (pas de dé/échelle) — le taux
                   est relu en continu par magicRegenPerMin et doit rester stable. */}
               {b.type === 'magicRegen' && (<><W>de +</W>
-                {numInput(typeof b.n === 'number' ? b.n : 2, (v) => setB({ n: Math.max(1, v) }), { min: 1, max: 99 })}<W>✨ magie / minute</W></>)}
+                {numInput(typeof b.n === 'number' ? b.n : 2, (v) => setB({ n: Math.max(1, v) }), { min: 1, max: 99 })}<W>magie / minute</W></>)}
             </div>
           </div>
         );
       })()}
 
       {a.action === 'challenge' && (
-        <div className="fx-nest" style={{ borderColor: '#8a1f2e' }}>
+        <div className="fx-nest" style={{ '--c': '#8a1f2e' }}>
           <div className="fx-sentence">
             <W>force ma prochaine question en</W>
             <SubjectSelect value={a.subject || 'hardcore'} onChange={(v) => upd({ subject: v })} />
           </div>
-          <div className="fx-nest-label">{'\u{1F381}'} Si bonne réponse :</div>
+          <div className="fx-nest-label"><Pic n="oui" /> Si bonne réponse :</div>
           <ActionList actions={a.do || []} onChange={(d) => upd({ do: d })} allowTrap={false} />
-          <div className="fx-nest-label">{'\u{1F480}'} Si ratée (optionnel) :</div>
+          <div className="fx-nest-label"><Pic n="non" /> Si ratée (optionnel) :</div>
           <ActionList actions={a.else || []} onChange={(d) => upd({ else: d })} allowTrap={false} />
         </div>
       )}
@@ -872,18 +873,18 @@ function ActionEditor({ action, onChange, allowTrap, inTrap }) {
         <>
           <W>débute un duel contre</W>
           <TargetSelect value={a.target || 'target'} onChange={(v) => upd({ target: v })} opts={DUEL_TARGETS} />
-          <W>, mini-jeu</W>
+          <W>mini-jeu</W>
           <DuelSubjectSelect value={a.subject ?? { random: true }} onChange={(v) => upd({ subject: v })} />
         </>
       )}
 
       {a.action === 'placeTrap' && (
-        <div className="fx-nest" style={{ borderColor: '#c9472f' }}>
+        <div className="fx-nest" style={{ '--c': '#c9472f' }}>
           <div className="fx-sentence">
             <W>nommé</W>
-            <input className="qed-input fx-blank" style={{ width: 120 }} placeholder="Nom du piège"
+            <input className="qed-input fx-blank fx-nom" aria-label="Nom du piège" placeholder="Nom du piège"
               value={a.trap?.label || ''} onChange={(e) => upd({ trap: { ...a.trap, label: e.target.value } })} />
-            <input className="qed-input fx-blank" style={{ width: 44, textAlign: 'center' }}
+            <input className="qed-input fx-blank fx-mini" aria-label="Icône du piège"
               value={a.trap?.icon || '🪤'} onChange={(e) => upd({ trap: { ...a.trap, icon: e.target.value } })} />
           </div>
           <div className="fx-nest-label">Effets sur « celui qui marche dessus » :</div>
@@ -900,11 +901,11 @@ export function ActionList({ actions, onChange, allowTrap = true, inTrap = false
     <div className="bal-fx-list">
       {actions.map((a, i) => (
         <div key={i} className="bal-fx-row">
-          <div style={{ flex: 1, minWidth: 0 }}><ActionEditor action={a} onChange={(v) => upd(i, v)} allowTrap={allowTrap} inTrap={inTrap} /></div>
-          <button className="bal-fx-x" onClick={() => onChange(actions.filter((_, j) => j !== i))} title="Retirer cette action">{'\u{1F5D1}'}</button>
+          <div><ActionEditor action={a} onChange={(v) => upd(i, v)} allowTrap={allowTrap} inTrap={inTrap} /></div>
+          <button className="bal-fx-x" onClick={() => onChange(actions.filter((_, j) => j !== i))} title="Retirer cette action" aria-label="Retirer cette action"><Pic n="jeter" /></button>
         </div>
       ))}
-      <button className="bal-fx-add" onClick={() => onChange([...actions, defaultAction()])}>+ action</button>
+      <button className="bal-fx-add" onClick={() => onChange([...actions, defaultAction()])}><Pic n="plus" /> action</button>
     </div>
   );
 }
@@ -956,13 +957,13 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
             </select>
           </>
         )}
-        <W>{fx.on === 'question' ? ' →' : ' :'}</W>
-        <button className="btn btn--ghost btn--sm" onClick={onRemove} style={{ marginLeft: 'auto', color: '#b5341f' }} title="Retirer ce déclencheur">{'\u{1F5D1}'}</button>
+        <W>:</W>
+        <button className="bal-fx-x" onClick={onRemove} title="Retirer ce déclencheur"><Pic n="jeter" /></button>
       </div>
 
       {fx.on === 'use' && (
         <>
-          <div className="fx-sentence" style={{ marginBottom: 6 }}>
+          <div className="fx-sentence">
             <W>Condition :</W>
             <select className="qed-select fx-blank" value={useMode} onChange={(e) => setUseMode(e.target.value)}>
               <option value="immediate">toujours</option>
@@ -973,7 +974,7 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
           </div>
           {useMode !== 'd6' && <ActionList actions={fx.do || []} onChange={(d) => upd({ do: d })} />}
           {useMode === 'chance' && (
-            <div style={{ marginTop: 6 }}>
+            <div>
               <div className="fx-nest-label">Sinon (échec) :</div>
               <ActionList actions={fx.else || []} onChange={(d) => upd({ else: d })} />
             </div>
@@ -981,11 +982,11 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
           {useMode === 'd6' && (() => {
             const d6 = expandD6Table(fx.table); // affiche correctement les tables par plages
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <div className="ed-apercu">
                 {[1, 2, 3, 4, 5, 6].map((face) => (
                   <div key={face} className="bal-fx-face">
-                    <div className="bal-fx-face-label">{'\u{1F3B2}'} {face}</div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className="bal-fx-face-label">{face}</div>
+                    <div>
                       <ActionList actions={d6[face]} onChange={(d) => upd({ table: { ...d6, [face]: d } })} />
                     </div>
                   </div>
@@ -998,7 +999,7 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
 
       {fx.on === 'roll' && (
         <>
-          <div className="fx-sentence" style={{ marginBottom: 8 }}>
+          <div className="fx-sentence">
             <W>Si le dé fait :</W>
             {[1, 2, 3, 4, 5, 6].map((v) => {
               const on = (fx.values || []).includes(v);
@@ -1022,28 +1023,28 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
         return (
           <>
             <div className="fx-nest-label">Thème(s) déclencheur(s) (aucune coche = toute matière) :</div>
-            <div className="fx-sentence" style={{ flexWrap: 'wrap', marginBottom: 6 }}>
+            <div className="bal-chips">
               {SUBJECT_KEYS.map((k) => {
                 const on = subjects.includes(k);
                 return (
                   <button key={k} type="button" onClick={() => toggleSubj(k)}
-                    className={'fx-die' + (on ? ' is-on' : '')} style={{ width: 'auto', padding: '2px 8px', fontSize: 12 }}>
+                    className={'fx-die' + (on ? ' is-on' : '')} aria-pressed={on}>
                     {SUBJECTS[k]?.icon} {SUBJECTS[k]?.name || k}
                   </button>
                 );
               })}
             </div>
-            <div className="fx-sentence" style={{ marginBottom: 6 }}>
+            <div className="fx-sentence">
               <W>Probabilité :</W>
               {typeof fx.chance === 'number' ? (
                 <>
                   {numInput(Math.round(fx.chance * 100), (v) => upd({ chance: v / 100 }), { max: 100 })}
                   <W>% de chance</W>
                   <button type="button" className="bal-fx-x" title="Toujours (retirer la probabilité)"
-                    onClick={() => { const { chance, ...rest } = fx; onChange(rest); }}>{'\u{1F5D1}'}</button>
+                    onClick={() => { const { chance, ...rest } = fx; onChange(rest); }}><Pic n="jeter" /></button>
                 </>
               ) : (
-                <button type="button" className="btn btn--ghost btn--sm" onClick={() => upd({ chance: 0.5 })}>+ % de chance</button>
+                <button type="button" className="ed-touche" onClick={() => upd({ chance: 0.5 })}><Pic n="plus" /> % de chance</button>
               )}
             </div>
             <div className="fx-nest-label">Dès que la question apparaît (avant de répondre), faire :</div>
@@ -1060,18 +1061,18 @@ export function TriggerCard({ fx, onChange, onRemove, slot }) {
         return (
           <>
             <div className="fx-nest-label">Disponible seulement quand la question est en (aucune coche = toutes les matières) :</div>
-            <div className="fx-sentence" style={{ flexWrap: 'wrap', marginBottom: 6 }}>
+            <div className="bal-chips">
               {SUBJECT_KEYS.map((k) => {
                 const on = subjects.includes(k);
                 return (
                   <button key={k} type="button" onClick={() => toggleSubj(k)}
-                    className={'fx-die' + (on ? ' is-on' : '')} style={{ width: 'auto', padding: '2px 8px', fontSize: 12 }}>
+                    className={'fx-die' + (on ? ' is-on' : '')} aria-pressed={on}>
                     {SUBJECTS[k]?.icon} {SUBJECTS[k]?.name || k}
                   </button>
                 );
               })}
             </div>
-            <div className="fx-nest-label">Pendant une question, l'objet ajoute un bouton « 🔄 Changer » qui relance la question sur :</div>
+            <div className="fx-nest-label">Pendant une question, l'objet ajoute un bouton « Changer » qui relance la question sur :</div>
             <div className="fx-sentence">
               <SubjectSelect value={a.subject || 'same'} onChange={(v) => setA({ ...a, subject: v })}
                 allowRandomChoices={false}

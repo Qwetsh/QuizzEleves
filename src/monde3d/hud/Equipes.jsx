@@ -19,7 +19,8 @@ import { useElan } from './bulle';
 import { image } from './images';
 import { Cadenas, Etiquette, Fracture, estPiratee, phrase } from './Pirate';
 
-export const Ruban = ({ className = '', children }) => <span className={`ruban ${className}`}><i /><b>{children}</b></span>;
+// Un nom long passe sur deux lignes là où le ruban est court.
+export const Ruban = ({ className = '', children }) => <span className={`ruban ${className}${typeof children === 'string' && children.length > 13 ? ' long' : ''}`}><i /><b>{children}</b></span>;
 
 function Effet({ fx }) {
   const t = useInfoTrigger(fx.link || { type: 'effect', name: fx.name, desc: fx.desc, icon: fx.icon, color: fx.color });

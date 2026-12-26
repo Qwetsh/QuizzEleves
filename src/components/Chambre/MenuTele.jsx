@@ -11,6 +11,7 @@
 // des cassettes via openConsole(intent) : c'est la caméra qui recule.
 import { useEffect, useRef, useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
+import { useUiStore } from '../../store/uiStore';
 import { loadGame } from '../../store/persistence';
 import { onlineJoinUrl, readLobbyResume, clearLobbyResume } from '../../logic/sessionConfig';
 import { OFFLINE } from '../../logic/offline';
@@ -72,6 +73,7 @@ export default function MenuTele({ actif }) {
     return () => clearInterval(t);
   }, [actif, gresiller]);
 
+  const setDuels = useUiStore((s) => s.setDuelsLibres);
   const aller = (ou) => { gresiller(180); setSub(ou); };
   // Choisit un mode et ouvre la console de composition (thèmes → LANCER).
   const play = (conn, controller) => {
@@ -141,6 +143,7 @@ export default function MenuTele({ actif }) {
         {!OFFLINE && <Ligne label="Multi en ligne" sub="Chacun chez soi" onClick={() => aller('online')} />}
         <div className="ch-trio">
           <button type="button" onClick={() => openConsole('browse')}>Thèmes</button>
+          <button type="button" onClick={() => setDuels(true)}>Duels</button>
           <button type="button" onClick={() => openConsole('settings')}>Réglages</button>
           <button type="button" onClick={() => aller('credits')}>Crédits</button>
         </div>

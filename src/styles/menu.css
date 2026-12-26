@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Panneaux et fenêtres du menu (Joueurs, Réglages, tirage, lobby, lancement),
+   Panneaux et fenêtres du menu (tirage, lobby, outils) ; Joueurs et Réglages : reglages.css,
    affichés par-dessus la chambre (voir chambre.css).
    Tout est préfixé `cu-` (Curioscope) et vit sous .cu-root, pour ne rien laisser
    fuir sur le plateau. Les tailles sont en px de SCÈNE (voir Menu/useScene.js) :
    la scène est ensuite mise à l'échelle.
    ========================================================================== */
-.cu-root, .cu-equipes, .cu-nb, .ch-barre {
+.cu-root, .cu-nb, .ch-barre {
   --encre: #2a1610; --creme: #f7eed8; --ivoire: #efe0c0; --petrole: #4a2614; --nuit: #35190c;
   --ocre: #f4b942; --brique: #c94f1d; --canard: #2f6f4a;
   --titre: 'Archivo Black', system-ui, sans-serif; --texte: 'Hanken Grotesk', system-ui, sans-serif;
@@ -45,22 +45,13 @@
 .cu-choix { display: flex; gap: 10px; margin-left: auto; align-items: center; }
 .cu-choix button { width: 64px; height: 56px; border-radius: 10px; border: 3px solid var(--encre); font: 400 26px var(--titre); background: #fff6e2; }
 .cu-choix button[aria-pressed=true] { background: var(--ocre); }
-.cu-champ { height: 60px; padding: 0 16px; border-radius: 10px; border: 3px solid var(--encre); background: #fffaf0; color: var(--encre); font: 700 24px var(--texte); user-select: text; -webkit-user-select: text; width: 100%; }
 .cu-console--panneau { grid-template-rows: minmax(0, 1fr) auto; }
-.cu-lecteur { position: relative; z-index: 5; background: var(--ivoire); border-top: 5px solid var(--encre); box-shadow: inset 0 5px 0 #fff8e6; padding: 12px 28px 18px; display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 0 18px; }
-.cu-titre { grid-column: 1 / -1; min-width: 0; display: flex; align-items: center; gap: 20px; height: 54px; margin-bottom: 10px; }
-.cu-titre h2 { margin: 0; min-width: 0; font: 400 29px/1.2 var(--titre); color: var(--encre); letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cu-compte { flex: none; font-size: 23px; font-weight: 800; white-space: nowrap; }
-.cu-lecteur--fin { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 14px 28px 22px; }
-.cu-lecteur--fin .cu-titre { grid-column: auto; margin: 0; }
-.cu-lecteur--fin .cu-key { height: 82px; min-width: 260px; padding: 0 26px 18px; justify-items: center; }
 
 /* ---------- fenêtres ---------- */
 .cu-voile { position: absolute; inset: 0; display: grid; place-items: center; background: #0b1718c9; z-index: 50; padding: 24px; }
 .cu-boite { width: min(100%, 860px); max-height: 100%; overflow: auto; background: var(--ivoire); border: 5px solid var(--encre); border-radius: 20px; padding: 30px 34px 38px; box-shadow: 0 14px 0 #0007; }
 .cu-boite h3 { margin: 0 0 6px; font: 400 40px/1.05 var(--titre); color: var(--encre); letter-spacing: 0; }
 .cu-boite p { margin: 0 0 18px; font-size: 23px; line-height: 1.25; }
-.cu-boite .cu-alerte { color: #a32c17; font-weight: 800; margin-top: -10px; }
 .cu-puces { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
 .cu-puce { min-height: 60px; padding: 0 20px; border-radius: 10px; border: 3px solid var(--encre); background: #fff6e2; font-size: 24px; font-weight: 800; display: flex; align-items: center; gap: 10px; text-align: left; line-height: 1.1; }
 .cu-puce small { font-size: 18px; font-weight: 700; }
@@ -68,127 +59,42 @@
 .cu-puce[aria-pressed=false] { color: #57493a; background: #dfcda9; border-color: #8b7a5e; }
 .cu-boite label { display: block; font-size: 23px; font-weight: 800; margin-bottom: 24px; }
 .cu-boite label small { display: block; font-size: 20px; font-weight: 500; margin: 2px 0 8px; color: #4a3c30; }
-.cu-act { display: flex; gap: 14px; }
-.cu-act .cu-key { flex: 1; min-height: 96px; justify-items: center; padding: 0 20px 20px; }
-.cu-act .cu-key--non { flex: 0 0 auto; }
 
-/* ---------- Joueurs, Réglages, tirage au hasard ---------- */
-.cu-atelier { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 18px; padding: 6px 28px 22px; min-height: 0; }
-.cu-atelier--seul { grid-template-columns: minmax(0, 1100px); justify-content: center; }
-.cu-rail { display: grid; gap: 10px; align-content: start; overflow: auto; }
-.cu-rail button { display: flex; align-items: center; gap: 14px; text-align: left; padding: 0 16px; min-height: 84px; border-radius: 10px; background: var(--nuit); color: var(--creme); }
-.cu-rail button .cu-i { font-size: 34px; color: var(--ocre); }
-.cu-rail button b { display: block; font-size: 24px; font-weight: 800; line-height: 1.1; }
-.cu-rail button small { display: block; font-size: 19px; font-weight: 500; line-height: 1.15; margin-top: 3px; color: #c4d6d2; }
-.cu-rail button[aria-pressed=true] { background: var(--creme); color: var(--encre); }
-.cu-rail button[aria-pressed=true] .cu-i { color: var(--brique); }
-.cu-rail button[aria-pressed=true] small { color: #57493a; }
+/* ---------- feuille des outils, tirage au hasard ---------- */
 .cu-feuille { min-height: 0; overflow: auto; background: var(--ivoire); border: 4px solid var(--encre); border-radius: 14px; box-shadow: inset 0 5px 0 #fff8e6; padding: 24px 28px 28px;
   /* les réglages existants lisent ces variables : on les accorde au reste */
   --font-ui: var(--texte); --font-display: var(--titre); --font-body: var(--texte);
   --ink-900: #2a1610; --ink-800: #2a1610; --ink-700: #2e2620; --ink-600: #43372c; --ink-500: #57493a; --ink-400: #75654f;
   --gold-600: #a3391f; --gold-700: #7d2a16; --gold-500: #c4452b; }
-/* Composants de réglage écrits en petits px : agrandis d'un bloc pour être lus de loin. */
-.cu-loupe { zoom: 1.42; }
-.cu-loupe .field-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 400; }
-.cu-loupe input[type=range] { accent-color: #a3391f !important; height: 26px; }
-.cu-loupe .chip { border: 2px solid #2a1610; background: #fff6e2; border-radius: 7px; font-weight: 700; box-shadow: none; }
-.cu-loupe .chip.is-active { background: #2f6f4a; color: #fff; }
 .cu-feuille h3 { margin: 0 0 6px; font: 400 27px/1.15 var(--titre); color: var(--encre); letter-spacing: 0; }
 .cu-feuille p { margin: 0 0 14px; font-size: 21px; line-height: 1.25; color: #43372c; }
-.cu-vide { display: grid; justify-items: center; text-align: center; padding: 40px 20px; gap: 6px; }
-.cu-vide > .cu-i { font-size: 72px; color: var(--brique); }
-.cu-vide p { max-width: 26em; }
 .cu-outils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
 .cu-outils button { min-height: 66px; padding: 8px 14px; border-radius: 10px; border: 3px solid var(--encre); background: #fff6e2; font-size: 21px; font-weight: 800; text-align: left; line-height: 1.1; display: flex; gap: 12px; align-items: center; }
 .cu-outils small { display: block; font-size: 17px; font-weight: 500; color: #57493a; margin-top: 2px; }
 
-.cu-equipes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.cu-equipe { background: #fff6e2; border: 3px solid var(--encre); border-radius: 12px; padding: 12px 14px; }
-.cu-equipe--ouverte { grid-column: 1 / -1; }
-.cu-equipe--robot { background: #e6d3ac; border-style: dashed; }
-.cu-equipe > div:first-child { display: flex; align-items: center; gap: 12px; }
-.cu-pion { width: 72px; height: 72px; flex: none; border-radius: 12px; border: 4px solid var(--equipe); background: #fffdf6; display: grid; place-items: center; font-size: 34px; padding: 3px; overflow: hidden; }
-button.cu-pion { cursor: pointer; box-shadow: 0 4px 0 var(--encre); }
-.cu-pion img, .cu-pions img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
-.cu-equipe .cu-champ { height: 58px; flex: 1; border-width: 0 0 3px; border-color: #2a161066; border-radius: 0; background: none; padding: 0 6px; }
-.cu-equipe b { flex: 1; font-size: 24px; font-weight: 800; }
-.cu-equipe em { font-style: normal; font-size: 21px; font-weight: 700; color: #57493a; }
-.cu-pions { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 14px; }
-.cu-pions button { height: 90px; border-radius: 10px; border: 3px solid #2a161033; background: #fffdf6; padding: 5px; }
-.cu-pions button[aria-pressed=true] { border-color: var(--encre); background: var(--ocre); }
-.cu-lv2 { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 20px; font-weight: 700; }
-.cu-lv2 .cu-puce { min-height: 48px; font-size: 19px; padding: 0 14px; flex: 1; justify-content: center; }
 .cu-nb { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; font-size: 25px; font-weight: 800; }
-.cu-section { font-size: 24px; font-weight: 800; margin: 0 0 10px; }
-.cu-section + .cu-equipes { margin-bottom: 22px; }
 
-.cu-tirage { background: var(--nuit); border-top: 7px solid var(--creme); padding: 22px 40px; overflow: auto; color: var(--creme); }
-.cu-tirage h3 { margin: 0 0 4px; font: 400 30px/1.15 var(--titre); color: var(--creme); letter-spacing: 0; }
-.cu-tirage p { margin: 0 0 18px; font-size: 23px; line-height: 1.25; }
-.cu-tirage h4 { margin: 0 0 9px; font: 800 24px/1 var(--texte); color: var(--creme); letter-spacing: 0; display: flex; align-items: center; gap: 10px; }
-.cu-tirage h4 .cu-i { font-size: 30px; padding: 4px; border-radius: 7px; background: var(--c); color: #fff; }
-.cu-tirage .cu-puces { gap: 9px; margin-bottom: 20px; }
-.cu-tirage .cu-puce { min-height: 50px; font-size: 21px; padding: 0 14px; }
-.cu-tirage .cu-puce[aria-pressed=true] { background: var(--creme); color: var(--encre); }
-.cu-tirage .cu-puce[aria-pressed=false] { background: #0000; color: #bcd0cc; border: 3px dashed #ffffff66; text-decoration: line-through; }
 .cu-idees { position: absolute; right: 28px; top: calc(100% - 4px); width: 440px; max-height: 430px; overflow: auto; background: var(--ivoire); border: 4px solid var(--encre); border-radius: 14px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 12px 0 #0006; }
 .cu-idees > div { display: flex; align-items: center; gap: 10px; }
-.cu-idees span { flex: 1; font-size: 22px; font-weight: 800; line-height: 1.1; }
-.cu-idees small { display: block; font-size: 18px; font-weight: 500; color: #57493a; }
-.cu-idees button { height: 50px; border-radius: 9px; border: 3px solid var(--encre); padding: 0 14px; font-size: 20px; font-weight: 800; background: var(--ocre); }
-.cu-idees button:last-child { width: 50px; padding: 0; display: grid; place-items: center; background: #fff6e2; }
 
 
 /* ---------- 4/3 (1024x768) et tablette debout ---------- */
-.std .cu-lecteur { grid-template-columns: minmax(0, 1fr) 170px; padding-inline: 18px; }
-.std .cu-lecteur--fin { grid-template-columns: minmax(0, 1fr) auto; }
-.std .cu-atelier { grid-template-columns: 290px minmax(0, 1fr); padding-inline: 18px; gap: 14px; }
-.std .cu-atelier--seul { grid-template-columns: minmax(0, 1fr); }
 .std .cu-outils { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.std .cu-loupe { zoom: 1.32; }
 .mid .cu-key strong { font-size: 24px; }
-.mid .cu-lecteur:not(.cu-lecteur--fin) { gap: 6px; }
-.mid .cu-lecteur:not(.cu-lecteur--fin) { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- petit écran debout ---------- */
 .tall .cu-key strong { font-size: 23px; }
 .tall .cu-key strong .cu-i { font-size: 30px; }
 .tall .cu-key > span { font-size: 18px; }
-.tall .cu-lecteur { grid-template-columns: minmax(0, 1fr); padding: 8px 10px 16px; gap: 8px; }
-.tall .cu-titre { height: auto; margin: 0; gap: 10px; }
-.tall .cu-titre h2 { font-size: 18px; flex: 1 1 0; }
-.tall .cu-compte { font-size: 18px; }
-.tall .cu-lecteur--fin { grid-template-columns: minmax(0, 1fr) auto; }
-.tall .cu-lecteur--fin .cu-key { min-width: 150px; height: 66px; padding: 0 14px 14px; }
-.tall .cu-lecteur--fin .cu-compte { display: none; }
 .tall .cu-boite { padding: 20px 18px 28px; }
 .tall .cu-boite h3 { font-size: 27px; }
 .tall .cu-boite p, .tall .cu-boite label { font-size: 19px; }
 .tall .cu-puces { gap: 8px; }
 .tall .cu-puce { min-height: 50px; font-size: 19px; padding: 0 13px; }
-.tall .cu-act .cu-key { min-height: 74px; padding: 0 14px 16px; }
-.tall .cu-atelier { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 2px 10px 12px; gap: 8px; }
-.tall .cu-atelier--seul { grid-template-rows: minmax(0, 1fr); }
-.tall .cu-rail { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.tall .cu-rail::-webkit-scrollbar { display: none; }
-.tall .cu-rail button { flex: none; min-height: 50px; padding: 0 12px; gap: 8px; }
-.tall .cu-rail button .cu-i { font-size: 24px; }
-.tall .cu-rail button b { font-size: 18px; }
-.tall .cu-rail button small { display: none; }
 .tall .cu-feuille { padding: 14px; }
-.tall .cu-loupe { zoom: 1.12; }
-.tall .cu-loupe .grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
-.tall .cu-equipes { grid-template-columns: minmax(0, 1fr); }
-.tall .cu-pion { width: 58px; height: 58px; }
-.tall .cu-pions { grid-template-columns: repeat(5, 1fr); }
-.tall .cu-pions button { height: 74px; }
 .tall .cu-nb { flex-wrap: wrap; font-size: 20px; gap: 10px; }
 .tall .cu-nb .cu-choix { margin: 0; gap: 6px; }
 .tall .cu-outils { grid-template-columns: minmax(0, 1fr); }
-.tall .cu-tirage { padding: 14px 16px; }
-.tall .cu-tirage h3 { font-size: 22px; }
-.tall .cu-tirage p { font-size: 18px; }
 .tall .cu-idees { right: 10px; width: calc(100% - 20px); }
 
 @media (prefers-reduced-motion: reduce) { .cu-root * { animation: none !important; transition: none !important; } }

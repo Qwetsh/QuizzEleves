@@ -8,7 +8,7 @@ import { getMinigame } from '../Fight/minigames';
 import { POWERS } from '../../data/powers';
 import { ITEMS, SLOTS, RARITIES } from '../../data/items';
 import { merchantPrice } from '../../store/eventHandlers';
-import { canReceiveItem, cellKey } from '../../store/itemHandlers';
+import { canReceiveItem, cellKey, objetsAPrendre } from '../../store/itemHandlers';
 import { EVENTS } from '../../data/events';
 import { EVENT_IMG } from '../../data/eventAssets';
 import ItemIcon from './ItemIcon';
@@ -502,13 +502,10 @@ function ChoiceBody({ eventKey, team, teams, data, onChoice, onMarcheNoirBuy, on
   if (eventKey === 'pillage') {
     const target = teams?.[data?.targetIndex];
     if (!target) return null;
-    const equipmentEntries = Object.entries(target.equipment || {}).filter(([, k]) => k);
-    const bagEntries = (target.bag || []).map((c, i) => [i, cellKey(c)]).filter(([, k]) => k && ITEMS[k]);
     return (
       <>
         <div className="evm-title" style={{ fontSize: 15 }}>{T('modal.event.pillage.which', { team: `${target.emoji} ${target.name}` })}</div>
-        {equipmentEntries.map(([slot, k]) => <ItemOpt key={`eq-${slot}`} itemKey={k} onClick={() => { soundClick(); onPillageApply({ kind: 'equipment', slot }); }} />)}
-        {bagEntries.map(([index, k]) => <ItemOpt key={`bag-${index}`} itemKey={k} onClick={() => { soundClick(); onPillageApply({ kind: 'bag', index }); }} />)}
+        {objetsAPrendre(target).map(({ key, pick }) => <ItemOpt key={`${pick.kind}-${pick.slot ?? pick.index}`} itemKey={key} onClick={() => { soundClick(); onPillageApply(pick); }} />)}
       </>
     );
   }

@@ -10,6 +10,8 @@ export function aiguiller(Classique, importer) {
   return function Fenetre(props) {
     const affichage = useUiStore((s) => s.affichage); const attente = useUiStore((s) => s.plateauEnAttente);
     const [rompu, setRompu] = useState(false); const surPanne = useCallback(() => setRompu(true), []);
+    const essai = useUiStore((s) => s.duelsLibres); // duel choisi dans le menu : on attend l'arène, sans passer par la fenêtre classique
+    if (attente && essai && !rompu) return null;
     if (affichage === 'classique' || attente || rompu) return <Classique {...props} />;
     return <Filet surPanne={surPanne}><Suspense fallback={null}><Lieu {...props} echec={surPanne} /></Suspense></Filet>;
   };

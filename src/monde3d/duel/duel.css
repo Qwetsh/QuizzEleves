@@ -7,6 +7,7 @@
 .duel3 .ruban { position: relative; display: inline-grid; place-items: center; height: 52px; padding: 0 44px 0 36px; font-size: clamp(20px, calc(1.8 * var(--vw)), 29px); max-width: 100%; box-sizing: border-box; }
 .duel3 .ruban i { position: absolute; inset: 0; background: var(--i-ruban) center/100% 100%, var(--c); background-blend-mode: hard-light; -webkit-mask: var(--i-ruban) center/100% 100%; mask: var(--i-ruban) center/100% 100%; }
 .duel3 .ruban b { position: relative; font: 400 1em/1.1 var(--lilita); color: #fff8e2; text-shadow: 0 2px 0 #0008, 0 0 6px #0009; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.duel3 .ruban.long b { white-space: normal; text-wrap: balance; text-align: center; line-height: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: max(14px, .74em); }
 
 /* l'affiche */
 .duel3 .affiche { position: absolute; inset: 0; }

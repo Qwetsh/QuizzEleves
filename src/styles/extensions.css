@@ -1,242 +1,38 @@
-/* ============================================================
-   Galerie de sélection des EXTENSIONS (affiches dessinées)
-   Utilisée par ExtensionsChecklist.jsx — chaque affiche est un
-   sélecteur (clic = activer/désactiver) ; survol OU focus révèle
-   joliment l'explication de l'extension.
-   ============================================================ */
+/* Les extensions : des films rangés dans une étagère en noyer (ExtensionsChecklist.jsx).
+   Allumé : la jaquette est éclairée. Éteint : elle reste dans l'ombre. Tailles en px de scène. */
+.ext { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; min-height: 0; }
+.rg-feuille--extensions { align-content: stretch; padding: 0; }
+.ext-etagere { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; }
+.ext-casier { --sous: #55301a; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; padding: 6px 8px 0; border: solid transparent; border-width: 14px 18px 24px; border-image: url('../assets/reglages/niche.webp') 27 34 43 fill / 15px 19px 25px; }
+.ext-film { position: relative; min-height: 0; display: grid; place-items: end center; cursor: pointer; transition: transform .14s; }
+.ext-film > img, .ext-film > em { grid-area: 1 / 1; max-width: 100%; height: 100%; min-height: 0; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 2px #14100e, 3px 0 0 3px #26211f, 0 8px 12px rgba(0, 0, 0, .7); transition: filter .16s; }
+.ext-film > em { display: grid; place-items: center; font-size: 60px; background: #33220f; }
+.ext-film[aria-pressed=true] > img { box-shadow: 0 0 0 3px #ffb84d, 0 0 26px rgba(255, 160, 50, .6), 0 8px 12px rgba(0, 0, 0, .6); }
+.ext-film[aria-pressed=false] > img, .ext-film[aria-pressed=false] > em { filter: brightness(.5) saturate(.45); }
+button.ext-film:hover { transform: translateY(-4px); }
+button.ext-film[aria-pressed=false]:hover > img { filter: brightness(.75) saturate(.7); }
+.ext-film > .rg-bascule { grid-area: 1 / 1; z-index: 2; width: 84px; margin-bottom: 6px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .8)); }
+.ext-film > small { grid-area: 1 / 1; z-index: 2; margin-bottom: 60px; max-width: 94%; padding: 2px 8px 3px; background: #ffd84f; color: #2a1610; font: 800 18px/1.05 var(--texte); text-align: center; rotate: -2deg; box-shadow: 0 2px 5px rgba(0, 0, 0, .6); }
+.ext-film > b { grid-area: 1 / 1; z-index: 2; margin-bottom: 16px; padding: 4px 12px 5px; background: #f7eed8; color: #2a1610; font: 800 19px/1.1 var(--texte); rotate: -3deg; box-shadow: 0 2px 5px rgba(0, 0, 0, .6); }
+.ext-film--bientot { cursor: default; }
+.ext-film--bientot > img { filter: brightness(.55) saturate(.5); }
+.rg p.ext-notice { display: block; height: 142px; overflow: auto; padding: 14px 22px; font: 500 20px/1.27 var(--texte); color: #d9ffe9; }
+.rg p.ext-notice > b { margin-right: 6px; font: 400 29px/.8 var(--cristal); color: var(--vert); }
+.rg p.ext-notice > strong { color: #ffd98a; font-weight: 700; }
 
-.ext-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 16px;
-  margin-top: 6px;
-}
-
-.ext-card {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: 14px;
-  overflow: hidden;
-  cursor: pointer;
-  user-select: none;
-  background: #1c1408;
-  border: 2px solid rgba(122, 94, 58, 0.3);
-  box-shadow: 0 2px 8px rgba(40, 28, 10, 0.18);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  outline: none;
-}
-
-.ext-card:hover,
-.ext-card:focus-visible {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 26px rgba(40, 28, 10, 0.32);
-}
-
-.ext-card__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: filter 0.25s ease, transform 0.4s ease;
-}
-
-.ext-card:hover .ext-card__img,
-.ext-card:focus-within .ext-card__img {
-  transform: scale(1.04);
-}
-
-/* --- État DÉSACTIVÉ : grisé et assombri --- */
-.ext-card.is-off {
-  border-color: rgba(122, 94, 58, 0.22);
-  box-shadow: 0 1px 5px rgba(40, 28, 10, 0.12);
-}
-.ext-card.is-off .ext-card__img {
-  filter: grayscale(0.85) brightness(0.62) contrast(0.95);
-}
-.ext-card.is-off::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 14, 6, 0.34);
-  pointer-events: none;
-}
-
-/* --- État « À VENIR » : aperçu non sélectionnable --- */
-.ext-card.is-soon {
-  cursor: default;
-  border-color: rgba(122, 94, 58, 0.25);
-}
-.ext-card.is-soon:hover,
-.ext-card.is-soon:focus-visible {
-  transform: none; /* pas d'effet d'élévation : carte non interactive */
-  box-shadow: 0 2px 8px rgba(40, 28, 10, 0.18);
-}
-.ext-card.is-soon .ext-card__img {
-  filter: grayscale(0.45) brightness(0.7) contrast(0.96);
-}
-.ext-card.is-soon:hover .ext-card__img { transform: none; }
-.ext-card.is-soon::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(20, 14, 6, 0.4);
-  pointer-events: none;
-}
-/* Bandeau « À venir » au bas de l'affiche (ne masque pas le titre dessiné en haut) */
-.ext-card__soon {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 4;
-  padding: 9px 8px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #ffe9b8;
-  background: linear-gradient(to top, rgba(14, 9, 3, 0.96), rgba(14, 9, 3, 0.72));
-  border-top: 1px solid rgba(232, 169, 88, 0.5);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
-}
-
-/* --- État ACTIVÉ : liseré doré lumineux --- */
-.ext-card.is-on {
-  border-color: var(--gold-500, #e8a958);
-  box-shadow: 0 0 0 2px rgba(232, 169, 88, 0.45), 0 10px 24px rgba(40, 28, 10, 0.3),
-    0 0 22px rgba(232, 169, 88, 0.35);
-}
-
-/* --- Pastille d'état (coin haut-droit) --- */
-.ext-card__badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1;
-  backdrop-filter: blur(2px);
-  transition: all 0.2s ease;
-}
-.ext-card.is-on .ext-card__badge {
-  background: var(--gold-500, #e8a958);
-  color: #2a1c0a;
-  border: 2px solid #fff7e6;
-  box-shadow: 0 2px 8px rgba(40, 28, 10, 0.4);
-}
-.ext-card.is-off .ext-card__badge {
-  background: rgba(20, 14, 6, 0.55);
-  color: rgba(255, 255, 255, 0.85);
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  font-size: 13px;
-}
-
-/* --- Cartouche « dépendance » : petite plaque dorée gravée façon cadre --- */
-.ext-card__dep {
-  position: absolute;
-  bottom: 9px;
-  left: 9px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: #3a2810;
-  padding: 4px 9px 4px 7px;
-  border-radius: 7px;
-  background: linear-gradient(160deg, #ffe9b0 0%, #e9b35d 55%, #c8893a 100%);
-  border: 1px solid rgba(110, 72, 26, 0.55);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 -1px 2px rgba(110, 72, 26, 0.4), 0 2px 5px rgba(20, 14, 6, 0.45);
-  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.4);
-  transition: opacity 0.25s ease;
-}
-.ext-card__dep svg {
-  width: 12px;
-  height: 12px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 1px 0 rgba(255, 248, 230, 0.35));
-}
-.ext-card:hover .ext-card__dep,
-.ext-card:focus-within .ext-card__dep {
-  opacity: 0;
-}
-
-/* --- Volet d'explication (révélé au survol / focus) --- */
-.ext-card__desc {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  padding: 14px 13px 12px;
-  color: #fdf6e6;
-  background: linear-gradient(
-    to top,
-    rgba(14, 9, 3, 0.96) 0%,
-    rgba(14, 9, 3, 0.92) 55%,
-    rgba(14, 9, 3, 0) 100%
-  );
-  transform: translateY(101%);
-  opacity: 0;
-  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.25s ease;
-  max-height: 78%;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.ext-card:hover .ext-card__desc,
-.ext-card:focus-within .ext-card__desc {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.ext-card__desc-title {
-  font-size: 13px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 5px;
-  color: #ffe9b8;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-.ext-card__desc-text {
-  font-size: 11.5px;
-  line-height: 1.42;
-  color: #f3e9d3;
-}
-.ext-card__desc-dep {
-  margin-top: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: #ffd27a;
-}
-.ext-card__desc-dep svg {
-  width: 13px;
-  height: 13px;
-  flex-shrink: 0;
-}
-
-@media (max-width: 520px) {
-  .ext-gallery {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 12px;
-  }
-}
+/* tablette debout : quatre étagères basses, on voit le haut des jaquettes (leur titre) */
+.mid .ext-etagere, .tall .ext-etagere { grid-template-columns: minmax(0, 1fr); overflow: auto; }
+.mid .ext-etagere { grid-auto-rows: minmax(184px, 1fr); }
+.mid .rg p.ext-notice, .mid p.ext-notice.ext-notice { height: 124px; }
+.mid .ext-film { place-items: end; }
+.mid .ext-film > img { width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 5%; }
+.mid .ext-film > .rg-bascule { width: 78px; margin: 0 6px 6px 0; }
+.mid .ext-film > :is(small, b) { justify-self: start; max-width: 58%; margin: 0 0 12px 8px; }
+.tall .ext-etagere { grid-auto-rows: max-content; }
+.std:not(.mid) .ext-film > small { margin-bottom: 56px; }
+.tall .ext-casier { padding-inline: 2px; gap: 6px; }
+.tall .ext-film > img { height: auto; width: 100%; }
+.tall .ext-film > .rg-bascule { width: 74px; }
+.tall .ext-film > small { font-size: 17.5px; margin-bottom: 50px; }
+.tall .rg p.ext-notice, .tall p.ext-notice { font-size: 19px; height: 168px; }
+.panel .ext-film > img { height: auto; }

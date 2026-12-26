@@ -1,0 +1,3 @@
+Images du bilan de classe (?analyse), rendues par Blender 5.2 : outils/carnet-bilan.py dans OneDrive/Code/quizz-eleve-3d.
+livre.webp : le carnet ouvert, deux pages ; page.webp : le même à une page (téléphone). Coins de 110 et 92 px, étirés par border-image.
+table.webp : la table ; signet*.webp : les marque-pages ; etiquette*.webp : les étiquettes des classes.

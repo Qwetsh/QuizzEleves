@@ -37,6 +37,7 @@
 .mn-ruban{position:absolute;left:66px;top:12px;height:35px;max-width:calc(100% - 214px);padding:0 28px 0 25px;display:grid;place-items:center}
 .mn-ruban i{position:absolute;inset:0;background:url(../monde3d/hud/images/ruban.webp) center/100% 100%,var(--c);background-blend-mode:hard-light;-webkit-mask:url(../monde3d/hud/images/ruban.webp) center/100% 100%;mask:url(../monde3d/hud/images/ruban.webp) center/100% 100%}
 .mn-ruban b{position:relative;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 2px 0 #0008}
+.mn-ruban b.mn-long2{white-space:normal;text-wrap:balance;text-align:center;font-size:15px;line-height:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .mn-or{position:absolute;right:58px;top:9px;display:flex;align-items:center;gap:2px}.mn-or img{width:42px}
 .mn-or b{font-size:24px;color:#ffdf8a;text-shadow:var(--ombre);font-variant-numeric:tabular-nums}
 .mn .mn-reduit{position:absolute;right:8px;top:9px;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;background:url(../monde3d/hud/images/medaille.webp) center/100%}

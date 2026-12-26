@@ -7,10 +7,15 @@ import { useT } from '../../i18n';
 import { usePouvoirs } from '../../components/Game/Sidebar/usePouvoirs';
 import { eclaircir } from '../couleurs';
 import { useScene } from '../pont';
+import { image } from './images';
 import Portrait from './Portrait';
 import { Ruban } from './Equipes';
 import './habit.css';
 import './question.css';
+
+// Les cadres juste et faux ne servent qu'au verdict : on les charge et on les décode dès l'ouverture du plateau, dans un moment creux.
+const cadres = [];
+const chargerCadres = () => { if (!cadres.length) for (const n of ['plaquette-juste', 'plaquette-faux', 'medaille-juste', 'medaille-faux']) { const i = new Image(); i.src = image(n); i.decode?.().catch(() => {}); cadres.push(i); } };
 
 const lettre = (i) => String.fromCharCode(65 + i);
 
@@ -90,6 +95,10 @@ function Carte({ q, sourd }) {
 
 export default function Question3D({ sourd }) {
   const q = useQuestion(); const clairvoyance = usePouvoirs().ultimes.find((u) => u.cle === 'clair');
+  useEffect(() => { // au plus tard quand une question s'ouvre
+    if (q.isOpen || !window.requestIdleCallback) { chargerCadres(); return undefined; }
+    const attente = requestIdleCallback(chargerCadres, { timeout: 4000 }); return () => cancelIdleCallback(attente);
+  }, [q.isOpen]);
   if (!q.isOpen) return null;
   return <div className="q3 habit"><Carte q={{ ...q, clairvoyance }} sourd={sourd} /></div>;
 }

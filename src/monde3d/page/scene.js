@@ -123,7 +123,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, avance 
     const par = {}; liste.forEach((e, i) => (par[e.pos] ||= []).push(i));
     liste.forEach((e, i) => {
       const cle = `${e.perso?.id}|${e.couleur}`; let q = P[i];
-      if (!q || q.cle !== cle) { q?.h.groupe.removeFromParent(); const h = heros(e.perso, e.couleur, e.emoji, R.camera); h.groupe.scale.setScalar(GRAND); R.scene.add(h.groupe); q = P[i] = { ...(q || { p: null, marche: null }), cle, h }; }
+      if (!q || q.cle !== cle) { q?.h.groupe.removeFromParent(); const h = heros(e.perso, e.couleur, e.emoji, R.camera, calme); h.groupe.scale.setScalar(GRAND); R.scene.add(h.groupe); q = P[i] = { ...(q || { p: null, marche: null }), cle, h }; }
       if (!M.cases[e.pos]) return; const k = par[e.pos].indexOf(i); const n = par[e.pos].length; const saut = q.pos !== undefined && q.pos !== e.pos; q.pos = e.pos; q.rang = k; q.nb = n;
       if (!q.p) q.p = place(e.pos, k, n); else if (saut && !q.marche) { q.eclipse = 0; } // déplacé sans marcher (téléportation, échange) : il disparaît et réapparaît
     });
@@ -142,7 +142,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, avance 
       if (w && w.k === 0 && w.t === 0 && effets?.retient(i)) { g.userData.marche = 0; g.position.copy(q.p); q.h.maj(T, dt); return; } // frappé : il ne recule qu'après le coup
       if (w) {
         g.userData.marche = 1; w.t += dt; const dernier = w.k === w.ids.length - 2; const a = w.de; const b = dernier && w.ids.at(-1) === q.pos ? place(q.pos, q.rang, q.nb) : M.lieu(w.ids[w.k + 1]); const e = a.distanceTo(b); const duree = w.pas * borne(e / 7.5, 0.85, 1.7); const k = borne(w.t / duree);
-        q.p.lerpVectors(a, b, k); q.p.y += Math.sin(k * Math.PI) * borne(e * 0.16, 0.35, 2.2); const cap = Math.atan2(b.x - a.x, b.z - a.z) + (w.recul ? Math.PI : 0); g.userData.cap = cap;
+        q.p.lerpVectors(a, b, k); q.p.y += Math.sin(k * Math.PI) * (calme ? borne(e * 0.05, 0.12, 0.6) : borne(e * 0.16, 0.35, 2.2)); const cap = Math.atan2(b.x - a.x, b.z - a.z) + (w.recul ? Math.PI : 0); g.userData.cap = cap;
         g.rotation.y += Math.atan2(Math.sin(cap - g.rotation.y), Math.cos(cap - g.rotation.y)) * Math.min(1, dt * 14); if (i === actif && !libre) but.c.lerp(q.p, Math.min(1, dt * 9));
         if (k >= 1) { w.k += 1; w.t = 0; w.de = b.clone(); if (w.k >= w.ids.length - 1) { if (w.ids.at(-1) !== q.pos) q.eclipse = 0; if (i === actif && !libre) suivre(q.pos, 2); w.rendre(); } }
       } else if (q.eclipse !== undefined) {
@@ -154,7 +154,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, avance 
   }
   /* halo de l'équipe qui joue */
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.68, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false })); halo.renderOrder = 7; R.scene.add(halo);
-  function animerHalo() { const q = P[actif]; halo.visible = !!q?.p; if (!q?.p) return; const s = 1 + 0.12 * Math.sin(T * 4); halo.position.copy(q.p); halo.position.y += 0.03; if (q.marche) halo.visible = false; halo.scale.set(s, 1, s); halo.material.color.set(q.cle.split('|')[1]).multiplyScalar(1.7); halo.material.opacity = 0.55 + 0.35 * Math.sin(T * 4); }
+  function animerHalo() { const q = P[actif]; halo.visible = !!q?.p; if (!q?.p) return; const bat = calme ? 0 : Math.sin(T * 4); const s = 1 + 0.12 * bat; halo.position.copy(q.p); halo.position.y += 0.03; if (q.marche) halo.visible = false; halo.scale.set(s, 1, s); halo.material.color.set(q.cle.split('|')[1]).multiplyScalar(1.7); halo.material.opacity = (calme ? 0.8 : 0.55) + 0.35 * bat; }
 
   /* --- repères HTML : ils suivent les pions, les cases et les îles à l'écran --- */
   let reperes = [];

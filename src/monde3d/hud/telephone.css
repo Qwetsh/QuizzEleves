@@ -6,6 +6,7 @@
   .hud3 .equipe { left: 4px; top: 4px; }
   .hud3 .equipe > .ruban { font-size: 15px; max-width: min(210px, calc(100vw - var(--r) - 50px)); }
   .hud3 .equipe > .ruban b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 3px 0; }
+  .hud3 .equipe > .ruban.long b { white-space: normal; text-wrap: balance; text-align: center; line-height: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; padding: 0; }
   .hud3 .etat { font-size: 14px; }
   .hud3 .biens { gap: 6px; }
   .hud3 .nombre { font-size: 17px; }

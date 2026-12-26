@@ -1,0 +1,20 @@
+// Onglet du téléphone : Magie (préfixe tel.magie.). Les mots communs avec la tour des sorts du tableau sont dans m3dSorts.js.
+export default {
+  'tel.magie.table': { fr: 'La table', en: 'The table' },
+  'tel.magie.versTable': { fr: 'Revenir à la table des sorts', en: 'Back to the spell table' },
+  'tel.magie.parti': { fr: 'Le sort est parti : regarde le tableau !', en: 'The spell is on its way: watch the board!' },
+  'tel.magie.deuxieme': { fr: 'Trace une deuxième rune', en: 'Draw a second rune' },
+  'tel.magie.visee': { fr: 'Équipe visée', en: 'Target team' },
+  'tel.magie.faces': { fr: 'Face du dé', en: 'Die face' },
+  'tel.magie.runes': { fr: 'Tes runes', en: 'Your runes' },
+  'tel.magie.de': { fr: 'Ton dé', en: 'Your die' },
+  'tel.magie.marqueRunes': { fr: 'Runes', en: 'Runes' },
+  'tel.magie.marqueSorts': { fr: 'Sorts', en: 'Spells' },
+  'tel.magie.marqueDe': { fr: 'Dé', en: 'Die' },
+  'tel.magie.compte': { fr: '{n} sur {total}', en: '{n} of {total}' },
+  'tel.magie.sens': { fr: 'Du point rouge à la flèche.', en: 'From the red dot to the arrow.' },
+  'tel.magie.apprendsRunes': { fr: 'Réponds juste et vite : tu découvriras des runes.', en: 'Answer correctly and fast to discover runes.' },
+  'tel.magie.apprendsSorts': { fr: 'Essaie des suites de runes sur la table : tu découvriras des sorts.', en: 'Try rune sequences on the table to discover spells.' },
+  'tel.magie.essaie': { fr: 'Essayer la rune {nom} sur la table', en: 'Try the {nom} rune on the table' },
+  'tel.magie.page': { fr: 'Page {n} sur {total}', en: 'Page {n} of {total}' },
+};

@@ -14,15 +14,22 @@ const TYPES = { depart: 'depart', arrivee: 'arrivee', event: 'evenement' };
 const LARGEUR_BLOC = 84;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
+/** Fabrique une île d'avance, avant de connaître le plateau. */
+export async function ileEnReserve(id, reserve, souffle) {
+  MODE.monde = true; respirerAvec(souffle);
+  try { const def = await charger(id); const c = await def.construire(); (reserve.get(id) || reserve.set(id, []).get(id)).push(c); return c; } finally { MODE.monde = false; respirerAvec(null); }
+}
+
 /**
  * @param {THREE.Scene} scene
  * @param {{ board:object, plan:object, couleurDe:(sujet:string)=>string|null }} donnees
+ * @param {Map<string, object[]>} [donnees.reserve]  îles déjà fabriquées, par modèle (ileEnReserve)
  * @param {(k:number)=>void} avance   avancement de 0 à 1
  * @param {(g:THREE.Group)=>void} pret  appelé après chaque île
  * @param {()=>boolean} vivant  faux si l'on a quitté le plateau entre-temps
  * @param {()=>Promise} souffle  rend la main entre deux morceaux
  */
-export async function creerMonde(scene, { board, plan, couleurDe }, avance, pret, vivant, souffle) {
+export async function creerMonde(scene, { board, plan, couleurDe, reserve = null }, avance, pret, vivant, souffle) {
   MODE.monde = true; respirerAvec(souffle);
   try {
     // Mode allégé : tout ce qui relie les îles est immobile, regroupé en quelques blocs
@@ -45,7 +52,7 @@ export async function creerMonde(scene, { board, plan, couleurDe }, avance, pret
     const total = plan.iles.length + 1;
     for (const [rang, i] of plan.iles.entries()) {
       avance(rang / total); await souffle(); if (!vivant()) return null;
-      const def = DEFS[i.modele]; const c = await def.construire(); if (!vivant()) return null; await souffle(); const couleur = i.exact ? def.couleur : couleurDe(i.sujet) || def.couleur;
+      const def = DEFS[i.modele]; const c = reserve?.get(i.modele)?.pop() || await def.construire(); if (!vivant()) return null; await souffle(); const couleur = i.exact ? def.couleur : couleurDe(i.sujet) || def.couleur;
       c.groupe.position.set(i.x, i.y, i.z); scene.add(c.groupe); flotte(c.groupe, 0.35, r(0.25, 0.4));
       const points = i.cases.map((id) => c.ile.route.point(plan.places[id].t).clone());
       const o = { ...c, def, info: i, couleur, centre: V(i.x, i.y, i.z), cases: points, relief: mesurer(c.groupe) };

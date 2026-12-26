@@ -96,6 +96,22 @@ const mkFloat = (ampMin, ampMax) => {
  *
  * @returns {{ nodes: object, viewBox: {w,h}, space: object }}
  */
+// Continent d'une voie : asset du thème s'il existe (ou alias, cf. espace.js),
+// sinon on REMONTE l'arbre de thèmes — un sous-thème sans île propre joue sur
+// l'île de son parent (Horreur → Cinéma, HP tome 1 → Harry Potter…).
+// Repli final : le continent générique.
+export function continentDe(subj) {
+  if (CONTINENTS[subj]) return CONTINENTS[subj];
+  let node = THEMES[subj]
+    || Object.values(THEMES).find((t) => t.subjectKey === subj);
+  for (let guard = 0; node && guard < 8; guard++) {
+    const k = node.subjectKey || node.key;
+    if (CONTINENTS[k]) return CONTINENTS[k];
+    node = node.parentKey ? THEMES[node.parentKey] : null;
+  }
+  return CONTINENT;
+}
+
 export function composeSpaceBoard(params) {
   const {
     casesParVoie = 4,
@@ -109,21 +125,7 @@ export function composeSpaceBoard(params) {
   const subjectPool = (Array.isArray(subjects) && subjects.length) ? subjects : SUBJECT_KEYS;
   const nVoies = N_VOIES;
 
-  // Continent d'une voie : asset du thème s'il existe (ou alias, cf. espace.js),
-  // sinon on REMONTE l'arbre de thèmes — un sous-thème sans île propre joue sur
-  // l'île de son parent (Horreur → Cinéma, HP tome 1 → Harry Potter…).
-  // Repli final : le continent générique.
-  const defFor = (subj) => {
-    if (CONTINENTS[subj]) return CONTINENTS[subj];
-    let node = THEMES[subj]
-      || Object.values(THEMES).find((t) => t.subjectKey === subj);
-    for (let guard = 0; node && guard < 8; guard++) {
-      const k = node.subjectKey || node.key;
-      if (CONTINENTS[k]) return CONTINENTS[k];
-      node = node.parentKey ? THEMES[node.parentKey] : null;
-    }
-    return CONTINENT;
-  };
+  const defFor = continentDe;
   const S = (v) => Math.round(v * CONT_SCALE);
 
   // Tirage des thèmes de chaque section AVANT la géométrie : la hauteur du

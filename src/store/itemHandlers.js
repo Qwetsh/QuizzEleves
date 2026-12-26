@@ -43,6 +43,12 @@ export const cellKey = (c) => (c == null ? null : typeof c === 'string' ? c : c.
 export const cellN = (c) => (c == null ? 0 : typeof c === 'string' ? 1 : (Number(c.n) || 1));
 // Enchantements portés par une case (Enchantement) — vide si objet « nu ».
 export const cellEnchants = (c) => (c && typeof c === 'object' && Array.isArray(c.enchants) ? c.enchants : []);
+// Objets qu'on peut prendre à une équipe (Pillage) : portés puis rangés, pièces enchantées comprises.
+// `pick` est l'ordre attendu par eventPillageApply.
+export const objetsAPrendre = (team) => [
+  ...Object.entries(team?.equipment || {}).map(([slot, c]) => ({ key: cellKey(c), pick: { kind: 'equipment', slot } })),
+  ...(team?.bag || []).map((c, index) => ({ key: cellKey(c), pick: { kind: 'bag', index } })),
+].filter((o) => o.key && ITEMS[o.key]);
 // Forme canonique : chaîne si 1 exemplaire nu ; objet { key, n } pour une pile ;
 // objet { key, n, enchants } pour une pièce enchantée (toujours non empilable).
 export const mkCell = (key, n, enchants) => {

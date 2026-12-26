@@ -1,37 +1,59 @@
-// PRÉPARATION À L'AVANCE DU PLATEAU : le monde est connu dès le choix des pouvoirs (les règles ont déjà
-// tiré le plateau). On le fabrique donc pendant que les équipes choisissent, morceau par morceau, dans
-// les moments où personne ne touche l'écran. La partie s'ouvre ensuite sur un monde prêt ou presque.
+// PRÉPARATION À L'AVANCE DU PLATEAU, morceau par morceau, dans les moments où personne ne touche l'écran.
+//  1) reserver() : dans la chambre, le plateau n'est pas encore tiré, mais on connaît les thèmes posés. On fabrique
+//     le ciel et les îles qui serviront sans doute ;
+//  2) preparer() : le plateau est connu dès le choix des pouvoirs (ou par la sauvegarde). On assemble le monde, en
+//     reprenant les îles de la réserve ;
+//  3) prendre() : la partie s'ouvre sur un monde prêt ou presque.
 import { SUBJECTS } from '../data/subjects';
+import { continentDe } from '../logic/mapComposer';
+import { travail3d } from '../logic/affichage';
 import { eclaircir } from './couleurs';
-import { signature } from './plan';
+import { signature, modelesProbables } from './plan';
 import { planDe } from './usePlan';
 import { premiersObjets } from './menus/avance';
 import { fabriquer } from './page/atelier';
+import { preparerVolutes } from './socle/effets';
 
 export const couleurDe = (sujet) => (SUBJECTS[sujet]?.color ? eclaircir(SUBJECTS[sujet].color) : null);
 const CALME = 700; // rien touché depuis (ms) : la fabrication d'une île fige la page une fraction de seconde
 
-let enCours = null; let geste = 0;
+let enCours = null; let geste = 0; // { cle (null : réserve), leger, atelier }
 const noter = () => { geste = performance.now(); };
 const dors = (ms) => new Promise((f) => setTimeout(f, ms));
 async function calme() {
-  await dors(16); while (performance.now() - geste < CALME) await dors(120); // 16 ms : l'écran des pouvoirs garde une image entre deux morceaux
+  await dors(16); while (performance.now() - geste < CALME) await dors(120); // 16 ms : l'écran affiché garde une image entre deux morceaux
 }
 const ecouter = (oui) => { for (const e of ['pointerdown', 'pointermove', 'keydown', 'wheel']) window[oui ? 'addEventListener' : 'removeEventListener'](e, noter, { passive: true, capture: true }); };
+window.addEventListener('pagehide', () => travail3d(false));
 
-/** Lance la fabrication du plateau de cet état du jeu (sans effet si elle est déjà en route). */
+function ouvrir(cle, leger, o) {
+  abandonner(); noter(); ecouter(true);
+  try { enCours = { cle, leger, atelier: fabriquer({ leger, couleurDe, L: window.innerWidth, H: window.innerHeight, calme, travail: travail3d, ...o }) }; } catch (e) { console.warn('[monde3d] pas de préparation à l’avance', e); ecouter(false); }
+}
+const enReserve = (leger) => enCours && enCours.cle === null && enCours.leger === leger && !enCours.atelier.perdu;
+
+/** Le calcul le plus long du ciel et des fumées, par petites tranches, avant toute fabrication. */
+export const echauffer = () => preparerVolutes(() => dors(12));
+/** Avant le tirage du plateau : le ciel, et les îles de ces thèmes. Peut être rappelé quand le choix change. */
+export function reserver(sujets, leger, nbSections) {
+  const modeles = modelesProbables(sujets.map((s) => (continentDe(s).img || s).replace(/^cont-/, '')), nbSections);
+  if (!enReserve(leger)) ouvrir(null, leger, { reserve: true });
+  enCours?.atelier.garnir(modeles);
+}
+/** Le plateau est connu : lance ou termine sa fabrication (sans effet si elle est déjà en route). */
 export function preparer(s, leger) {
   const cle = signature(s.board); if (!cle || (enCours?.cle === cle && enCours.leger === leger)) return;
-  abandonner(); const plan = planDe(s.board, s.boardSpace, cle); if (!plan) return;
-  noter(); ecouter(true);
-  try { enCours = { cle, leger, atelier: fabriquer({ board: s.board, plan, couleurDe, leger, premiers: premiersObjets(s), L: window.innerWidth, H: window.innerHeight, calme }) }; } catch (e) { console.warn('[monde3d] pas de préparation à l’avance', e); ecouter(false); }
+  const plan = planDe(s.board, s.boardSpace, cle); if (!plan) { abandonner(); return; }
+  const d = { board: s.board, plan, premiers: premiersObjets(s) };
+  if (enReserve(leger)) { enCours.atelier.livrer(d); enCours.cle = cle; } else ouvrir(cle, leger, d);
 }
-/** Le plateau s'ouvre : rend l'atelier s'il correspond, et l'oublie. */
-export function prendre(cle, leger) {
+/** Le plateau s'ouvre : rend l'atelier s'il correspond (la réserve reçoit alors ce plateau), et l'oublie. */
+export function prendre(cle, leger, d) {
   const e = enCours; if (!e) return null;
+  if (enReserve(leger)) { e.atelier.livrer(d); e.cle = cle; }
   if (e.cle !== cle || e.leger !== leger || e.atelier.perdu) { abandonner(); return null; }
   enCours = null; ecouter(false); return e.atelier;
 }
-/** On a quitté le choix des pouvoirs sans jouer : tout est rendu. */
+/** Rien de tout cela ne servira : tout est rendu. */
 export function abandonner() { if (!enCours) return; const e = enCours; enCours = null; ecouter(false); e.atelier.fermer(); }
 export const etat = () => enCours;

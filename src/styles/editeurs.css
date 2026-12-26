@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Le bureau des éditeurs de l'enseignant (questions, thèmes, événements,
+   équilibrage) : plateau de bois, classeur à anneaux, fiches cartonnées, touches
+   de magnétoscope. Ici, l'habillage commun ; les pièces propres à chaque éditeur
+   sont dans questions-editor.css, balance-editor.css et themes-editor.css.
+   Images : assets/editeurs (bois, papier) et assets/reglages (touches, afficheur).
+   ========================================================================== */
+.qed-overlay {
+  --creme: #f7eed8; --encre: #2a1610; --brun: #5a3a22; --trait: #a9865c; --ocre: #f4b942; --brique: #a5301a; --vert: #256b41; --lcd: #7dffba;
+  --titre: 'Archivo Black', system-ui, sans-serif; --texte: 'Hanken Grotesk', system-ui, sans-serif; --cristal: 'VT323', monospace;
+  position: fixed; inset: 0; z-index: 260; display: flex; flex-direction: column; padding: 12px 16px 14px;
+  background: #6b3413 url('../assets/editeurs/bureau.webp') right bottom / cover;
+  color: var(--encre); font: 500 16px/1.4 var(--texte);
+}
+.qed-overlay *, .qed-overlay *::before { box-sizing: border-box; }
+.qed-overlay button, .qed-overlay input, .qed-overlay select, .qed-overlay textarea { font-family: inherit; }
+.qed-overlay button { touch-action: manipulation; }
+.qed-overlay :is(button, input, select, textarea, label:focus-within > .ed-cache):focus-visible { outline: 3px solid #1f5fae; outline-offset: 2px; }
+.qed-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.ed-i { width: 1.25em; height: 1.25em; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- la façade du haut : cassette, afficheur, touches ---------- */
+.qed-head { flex: none; display: flex; align-items: center; gap: 12px; min-height: 70px; border: solid transparent; border-width: 8px 14px; border-image: url('../assets/reglages/touche-noire.webp') 30 fill / 14px; filter: drop-shadow(0 6px 5px rgba(20, 6, 0, .5)); }
+.qed-title { flex: none; display: flex; align-items: center; height: 54px; padding: 0 22px 1px 48px; background: center / 100% 100% no-repeat; font: 400 20px/1 var(--titre); color: var(--encre); white-space: nowrap; }
+.qed-status { flex: 0 1 auto; min-width: 0; padding: 9px 16px 10px; border: 0 solid transparent; border-image: url('../assets/reglages/afficheur.webp') 36 fill / 12px; font: 400 23px/1 var(--cristal); color: var(--lcd); }
+.qed-status .qed-err { color: #ffb08a; font: inherit; }
+.ed-pousse { margin-left: auto !important; }
+
+/* ---------- touches ---------- */
+.ed-touche, .qed-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 0 3px; margin: 0; border: solid transparent; border-width: 7px 11px; border-image: url('../assets/reglages/touche.webp') 30 fill / 13px; background: none; color: var(--encre); font: 800 16px/1.1 var(--texte); text-align: center; cursor: pointer; }
+.ed-touche:not(:disabled):hover, .qed-tab:hover { filter: brightness(1.08); }
+.ed-touche:not(:disabled):active, .qed-tab:active { filter: brightness(.9); }
+.ed-touche--go:not(:disabled) { border-image-source: url('../assets/reglages/touche-orange.webp'); color: #fff; text-shadow: 0 1px 0 #6d2b05, 0 0 3px #8a3a0a; }
+.ed-touche--danger { color: var(--brique); }
+.ed-touche:disabled { border-image-source: url('../assets/reglages/touche-noire.webp'); color: #b8ae9c; cursor: default; }
+.ed-touche[aria-pressed=true], .qed-tab.is-active { border-image-source: url('../assets/reglages/touche-on.webp'); }
+.ed-touche--large { width: 100%; }
+
+/* ---------- rangée d'outils ---------- */
+.qed-toolbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; }
+.qed-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.qed-search { flex: 1; min-width: 170px; }
+.ed-cherche { position: relative; flex: 1; min-width: 200px; display: block; }
+.ed-cherche > .ed-i { position: absolute; left: 13px; top: 12px; color: var(--brun); pointer-events: none; }
+.ed-cherche > .qed-search { width: 100%; padding-left: 44px; }
+.ed-serrure { padding: 8px 14px; background: url('../assets/editeurs/kraft.webp'); border-radius: 3px; box-shadow: 0 4px 6px rgba(20, 6, 0, .45); font-weight: 700; }
+.ed-serrure > span { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- champs ---------- */
+.qed-input, .qed-textarea, .qed-select, .qed-search { width: 100%; min-height: 46px; padding: 8px 12px; border: 2px solid var(--trait); border-radius: 4px; background-color: #fffdf7; box-shadow: inset 0 2px 3px rgba(80, 45, 15, .16); color: var(--encre); font: 500 16px/1.35 var(--texte); }
+.qed-overlay :is(.qed-input, .qed-textarea, .qed-search)::placeholder { color: #7c6549; opacity: 1; }
+.qed-overlay :is(.qed-input, .qed-textarea, .qed-select, .qed-search):hover { border-color: #7d5a34; }
+.qed-textarea { display: block; resize: vertical; min-height: 78px; line-height: 1.45; }
+.qed-select, select.qed-input { padding-right: 34px; cursor: pointer; appearance: none; background: #fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a3a22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") right 10px center / 17px no-repeat; }
+.qed-overlay input[type=color] { width: 54px; height: 46px; padding: 3px; border: 2px solid var(--trait); border-radius: 4px; background: #fffdf7; cursor: pointer; }
+.qed-overlay input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 80px; height: 45px; margin: 0; border-radius: 8px; background: url('../assets/reglages/bascule-off.webp') center / 100% 100%; cursor: pointer; }
+.qed-overlay input[type=checkbox]:checked { background-image: url('../assets/reglages/bascule-on.webp'); }
+.qed-overlay input[type=radio] { appearance: none; -webkit-appearance: none; flex: none; width: 44px; height: 44px; margin: 0; border: 9px solid transparent; border-radius: 50%; background: #fffdf7 padding-box; box-shadow: inset 0 0 0 3px var(--brun); cursor: pointer; }
+.qed-overlay input[type=radio]:checked { background: radial-gradient(circle, var(--vert) 0 6px, #fffdf7 7px) padding-box; box-shadow: inset 0 0 0 3px var(--vert); }
+.ed-cache { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.ed-coche { display: flex; align-items: center; gap: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+
+.qed-field { margin-bottom: 18px; }
+.qed-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 7px; font: 800 16px/1.25 var(--texte); color: var(--brun); }
+.ed-titre { display: flex; align-items: center; gap: 10px; margin: 24px 0 12px; padding-bottom: 7px; border-bottom: 2px solid #d9685a; font: 400 19px/1.2 var(--titre); color: var(--encre); }
+.ed-titre:first-child { margin-top: 0; }
+.ed-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.ed-ligne--bas { align-items: flex-end; }
+.ed-colonne { display: flex; flex-direction: column; gap: 12px; }
+.ed-colonnes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 34px; }
+.ed-colonnes > * { flex: 1 1 360px; min-width: 0; }
+.ed-large { flex: 1 1 220px; min-width: 0; }
+.ed-etroit { flex: 0 1 120px; }
+.ed-aide { margin: 6px 0 12px; font-size: 15px; line-height: 1.4; color: var(--brun); }
+.ed-note { padding: 11px 16px; border-left: 8px solid var(--ocre); background: #fbe7b4; font-size: 16px; line-height: 1.4; box-shadow: 0 2px 3px rgba(80, 45, 15, .25); }
+.ed-note--alerte { border-color: var(--brique); background: #f8d8c8; }
+.ed-note ul { margin: 6px 0 0; padding-left: 20px; }
+.ed-apercu { margin-top: 10px; }
+.ed-vide { padding: 14px; font-size: 16px; color: var(--brun); }
+.qed-err { color: var(--brique); font-size: 16px; font-weight: 700; }
+.ed-ok { color: var(--vert); font-size: 16px; font-weight: 700; }
+
+/* ---------- le corps : tiroir de fiches et classeur ---------- */
+.qed-body { flex: 1; min-height: 0; display: flex; gap: 14px; }
+.qed-tree, .qed-list { flex: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px; background: url('../assets/editeurs/kraft.webp'); border: 3px solid #6b421f; border-radius: 4px; box-shadow: 0 6px 9px rgba(20, 6, 0, .5), inset 0 0 0 1px #e9cc97; scrollbar-color: #7a4c26 transparent; }
+.qed-list { width: 370px; }
+.qed-item { position: relative; display: flex; gap: 10px; align-items: center; width: 100%; min-height: 50px; margin: 0 0 5px; padding: 8px 12px 8px 14px; text-align: left; border: 0; border-left: 7px solid var(--bande, #b99a6d); border-radius: 2px; background: #fdf6e6; box-shadow: 0 2px 2px rgba(60, 28, 5, .42); color: var(--encre); font: 600 16px/1.3 var(--texte); overflow-wrap: anywhere; cursor: pointer; content-visibility: auto; contain-intrinsic-size: auto 50px; }
+.qed-item:hover { background: #fff; }
+.qed-item.is-active { background: #ffdf8e; box-shadow: 0 0 0 3px var(--encre); }
+.qed-item.is-disabled { background: #d9c8a8; color: #5c4a35; }
+.qed-item.is-disabled > :first-child { opacity: .55; }
+.qed-item-nom { flex: 1; min-width: 0; }
+.qed-item small { display: block; margin-top: 1px; font-size: 14px; font-weight: 600; color: var(--brun); }
+.qed-item-tag { flex: none; display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: #7a4308; }
+.ed-emoji { flex: none; width: 30px; font-size: 23px; line-height: 1; text-align: center; }
+.ed-groupe { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 14px 2px 7px; font: 400 16px/1.2 var(--titre); color: var(--encre); }
+.ed-groupe:first-child { margin-top: 2px; }
+.ed-groupe small { font: 700 15px/1.25 var(--texte); }
+
+/* la feuille du classeur */
+.qed-form, .bal-detail { flex: 1; min-width: 0; min-height: 0; background: url('../assets/editeurs/anneaux.webp') left top / 44px 72px repeat-y, url('../assets/editeurs/papier.webp'); border-radius: 3px; box-shadow: 0 7px 10px rgba(20, 6, 0, .5), 5px 5px 0 -1px #e6d8b8, 9px 9px 0 -2px #d3c19b; margin: 0 8px 8px 0; }
+.qed-form { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 20px 26px 0 62px; scrollbar-color: #a9865c transparent; }
+.bal-detail { display: flex; flex-direction: column; overflow: hidden; }
+.bal-detail-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 26px 20px 62px; scrollbar-color: #a9865c transparent; }
+.qed-actions, .bal-detail-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 20px 9px 62px; background: #2b2623; border-top: 3px solid #120d0b; color: var(--creme); }
+.qed-actions { position: sticky; bottom: 0; z-index: 3; margin: auto -26px 0 -62px; }
+:is(.qed-actions, .bal-detail-foot) .qed-err { color: #ffb08a; }
+:is(.qed-actions, .bal-detail-foot) .ed-ok { color: var(--lcd); }
+.ed-voyant { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: #ffcf6b; }
+.ed-voyant::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #ff5a36; box-shadow: 0 0 9px #ff5a36; }
+
+/* rien de choisi : un mot laissé sur le bureau */
+.qed-empty { align-self: flex-start; flex: 0 1 520px; margin: 26px 0 0 26px; padding: 24px 28px; background: url('../assets/editeurs/papier.webp'); border-top: 14px solid var(--ocre); box-shadow: 0 9px 14px rgba(20, 6, 0, .5); font: 600 19px/1.45 var(--texte); }
+.qed-form > * { flex: none; }
+.qed-form > :nth-last-child(2) { margin-bottom: 22px; }
+.qed-form > .qed-empty { margin: 12px 0 24px; padding: 0; border: 0; background: none; box-shadow: none; }
+
+@media (max-width: 1150px) {
+  .qed-overlay { padding: 8px 10px; }
+  .qed-body { gap: 10px; }
+  .qed-title { font-size: 17px; padding: 0 14px 1px 38px; }
+  .qed-head { gap: 8px; }
+  .qed-list { width: 290px; }
+  .qed-form { padding-left: 54px; padding-right: 16px; }
+  .bal-detail-scroll { padding-left: 54px; padding-right: 16px; }
+  .bal-detail-foot { padding-left: 54px; }
+  .qed-actions { padding-left: 54px; margin-left: -54px; margin-right: -16px; }
+}
+@media (min-width: 1700px) { .qed-list { width: 470px; } }

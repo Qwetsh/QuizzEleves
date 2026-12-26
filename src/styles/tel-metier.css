@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Choix du métier au téléphone : les trois ateliers sur leurs îles (rendus de la scène 3D du
+   tableau, enseigne vierge : le nom est écrit dessus, dans la langue du jeu). Préfixe `mt-`.
+   Au-dessus de tout (80). Seuls transform et opacity bougent.
+   ========================================================================== */
+.mn.mt{z-index:80}
+.mt-scene{position:absolute;inset:0;--l:min(59cqw,31cqh);--z:1.6;--cx:50cqw;--haut:2cqh;--h:calc(var(--l)*1.469)}
+.mt-ile{position:absolute;left:var(--x);top:var(--y);transform-origin:50% 0;width:var(--l);height:var(--h);transition:transform .55s cubic-bezier(.3,1.1,.4,1),opacity .35s;animation:mt-monte .8s cubic-bezier(.2,1.1,.35,1) calc(var(--n)*110ms) backwards}
+@keyframes mt-monte{from{transform:translateY(70cqh)}}
+.mt-ile>span{position:relative;display:block;animation:mn-bob 4.6s ease-in-out calc(var(--n)*-1.5s) infinite alternate}
+.mt-ile img{width:100%}
+.mt-ile b{position:absolute;left:50%;top:21.6%;translate:-50% -54%;font-size:calc(var(--l)*.098);line-height:1;white-space:nowrap;color:#fff0c8;text-shadow:0 2px 0 #1d0b03,0 0 5px #1d0b03,0 0 3px #1d0b03}
+.mt-alchemy b,.mt-enchant b{top:20.8%}
+.mt-ile:active>span{scale:.97}
+.mt-forge{--x:calc(50cqw - var(--l)*.88);--y:13cqh}
+.mt-alchemy{--x:calc(50cqw - var(--l)*.12);--y:32cqh}
+.mt-enchant{--x:calc(50cqw - var(--l)*.88);--y:54cqh}
+.mt-moi{position:absolute;left:calc(50% + var(--l)*.2);top:74cqh;width:calc(var(--l)*.72);transition:opacity .35s,transform .45s}.mt-moi .mn-ile{width:100%}
+.mt-titre{position:absolute;left:0;right:0;top:calc(8px + env(safe-area-inset-top));padding:0 14px;text-align:center;transition:opacity .3s,transform .4s;pointer-events:none}
+.mt-titre .tl-enseigne{margin-bottom:2px!important}
+.mn .mt-titre p{font-size:18px;font-weight:600;line-height:1.2;text-shadow:0 1px 8px #1c0b45,0 0 3px #1c0b45,0 0 3px #1c0b45}
+
+/* un atelier s'approche, les autres s'écartent */
+.mt-pres .mt-titre{opacity:0;transform:translateY(-70px)}
+.mt-pres .mt-moi{opacity:0;transform:translateY(30cqh)}
+.mt-pres .mt-ile{opacity:0;pointer-events:none;transform:translateY(-40cqh)}.mt-pres .mt-ici~.mt-ile{transform:translateY(60cqh)}
+.mt-pres .mt-ici{opacity:1;z-index:1;pointer-events:auto;transform:translate(calc(var(--cx) - var(--l)*.5 - var(--x)),calc(var(--haut) - var(--y))) scale(var(--z))}
+.mt-feuille{z-index:2}.mt-feuille .tl-lire{text-align:center;padding-top:38px;padding-bottom:36px}
+.mt-feuille p{font-size:18px;white-space:pre-line}.mn .mt-regle{margin-top:6px;font-size:16px;font-weight:600;color:#6b563a}
+.mt-feuille .tl-gestes{margin-top:10px}
+@container (max-height:700px){.mt-scene{--l:min(56cqw,29cqh);--z:1.35;--haut:1cqh}.mt-feuille .tl-lire{padding-top:32px;padding-bottom:30px}.mt-feuille h2{font-size:23px}.mt-feuille p{font-size:17px}.mt-titre .tl-enseigne{font-size:22px;padding-block:11px 13px}.mn .mt-titre p{font-size:16px}}
+@media (orientation:landscape) and (max-height:480px){
+  .mt-scene{--l:min(25cqw,54cqh);--z:1.28;--cx:27cqw;--haut:-1cqh}
+  .mt-forge{--x:calc(50cqw - var(--l)*2);--y:18cqh}.mt-alchemy{--x:calc(50cqw - var(--l)*.96);--y:22cqh}.mt-enchant{--x:calc(50cqw + var(--l)*.08);--y:18cqh}.mt-moi{left:calc(50% + var(--l)*1.16);top:44cqh}
+  .mt-feuille{left:auto;right:12px;bottom:0;top:0;height:max-content;width:min(50cqw,440px)}
+  .mt-titre{top:2px}.mt-titre .tl-enseigne{padding-block:8px 10px}
+}

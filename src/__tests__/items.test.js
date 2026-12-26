@@ -5,7 +5,7 @@ import { useGameStore } from '../store/gameStore.js';
 import { ITEMS, RARITIES, SLOTS, setItemsData } from '../data/items.js';
 import { getEffectValue, reducedRecul, reducedSteal, reducedTax } from '../logic/itemEffects.js';
 import { resolveWrongAnswer } from '../logic/turnHelpers.js';
-import { generateShopStock, generateBlackMarketStock, pickLootItem, pickReplacement, isValidMove, BAG_SIZE, itemSubjectAllowed, itemExtensionAllowed } from '../store/itemHandlers.js';
+import { generateShopStock, generateBlackMarketStock, pickLootItem, pickReplacement, isValidMove, BAG_SIZE, itemSubjectAllowed, itemExtensionAllowed, objetsAPrendre } from '../store/itemHandlers.js';
 import { EVENTS } from '../data/events.js';
 
 // Le sac est positionnel (BAG_SIZE cases, null = vide) : on compare le contenu
@@ -884,6 +884,18 @@ describe('événements : marchand ambulant & pillage', () => {
     S().eventPillageApply({ kind: 'equipment', slot: 'feet' });
     expect(team(1).equipment.feet).toBeNull();
     expect(team(0).equipment.feet).toBe('pegase');
+  });
+
+  it('pillage : une cible qui ne porte que des pièces enchantées reste pillable', () => {
+    const teams = [...S().teams];
+    teams[1] = { ...teams[1], equipment: { head: null, body: null, feet: { key: 'pegase', enchants: [{ type: 'loot' }] } }, bag: [] };
+    useGameStore.setState({ teams, showEvent: { key: 'pillage', event: EVENTS.pillage, phase: 'choice', data: { targetIndex: 1 } } });
+    const choix = objetsAPrendre(team(1));
+    expect(choix).toEqual([{ key: 'pegase', pick: { kind: 'equipment', slot: 'feet' } }]);
+    S().eventPillageApply(choix[0].pick);
+    expect(team(1).equipment.feet).toBeNull();
+    expect(team(0).equipment.feet).toBe('pegase');
+    expect(objetsAPrendre(team(1))).toEqual([]);
   });
 
   it('pillage : vole un consommable du sac', () => {

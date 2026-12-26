@@ -16,6 +16,9 @@ import {
 import { currentAdmin, signInAdmin, signOutAdmin } from '../../logic/adminAuth';
 import { useGameStore } from '../../store/gameStore';
 import ThemesEditor from './ThemesEditor';
+import Pic from './pictosEdition';
+import { imageTranche } from '../Chambre/images';
+import '../../styles/editeurs.css';
 import '../../styles/questions-editor.css';
 
 const REP_KEYS = ['rep_a', 'rep_b', 'rep_c', 'rep_d'];
@@ -54,23 +57,19 @@ function MediaPicker({ url, onChange, label, compact }) {
     catch (e) { setErr(e.message || 'échec'); }
     finally { setBusy(false); }
   };
-  const size = compact ? 40 : 88;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      {url ? (
-        <img src={url} alt="" style={{ width: size, height: size, objectFit: 'contain', borderRadius: 6, border: '1px solid rgba(122,94,58,0.25)', background: '#fff' }} />
-      ) : (
-        <div style={{ width: size, height: size, borderRadius: 6, border: '1px dashed rgba(122,94,58,0.35)', display: 'grid', placeItems: 'center', color: 'var(--ink-400)', fontSize: compact ? 16 : 22 }}>🖼️</div>
-      )}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        {label && !compact && <span style={{ fontSize: 12, color: 'var(--ink-500)' }}>{label}</span>}
-        <label className="btn btn--ghost" style={{ fontSize: 12, padding: '3px 8px', cursor: 'pointer', margin: 0 }}>
-          {busy ? '⏳…' : (url ? 'Remplacer' : 'Ajouter une image')}
-          <input type="file" accept="image/*" style={{ display: 'none' }} disabled={busy}
+    <div className={`qed-media ${compact ? 'qed-media--mini' : ''}`}>
+      {url ? <img src={url} alt="" /> : <span className="qed-media-vide"><Pic n="image" /></span>}
+      <div className="qed-media-gestes">
+        {label && !compact && <span>{label}</span>}
+        <label className="ed-touche" title={compact && !url ? 'Ajouter une image' : undefined}>
+          {busy ? 'Envoi…' : (url ? 'Remplacer' : (compact ? <Pic n="plus" /> : 'Ajouter une image'))}
+          <input type="file" accept="image/*" className="ed-cache" disabled={busy}
+            aria-label={url ? 'Remplacer l’image' : 'Ajouter une image'}
             onChange={(e) => pick(e.target.files?.[0])} />
         </label>
-        {url && <button type="button" className="btn btn--ghost" style={{ fontSize: 12, padding: '3px 8px' }} onClick={() => onChange(null)}>Retirer</button>}
-        {err && <span style={{ fontSize: 11, color: '#b3261e' }}>{err}</span>}
+        {url && <button type="button" className="ed-touche" onClick={() => onChange(null)}>Retirer</button>}
+        {err && <span className="qed-err">{err}</span>}
       </div>
     </div>
   );
@@ -90,13 +89,13 @@ function LoginBar({ onLogin }) {
     catch (ex) { setErr(ex.message || 'Connexion impossible'); setPassword(''); setBusy(false); }
   };
   return (
-    <form className="qed-toolbar" onSubmit={submit}>
-      <span style={{ fontSize: 13 }}>{'\u{1F512}'} Lecture seule. Connecte-toi pour modifier les questions.</span>
+    <form className="qed-toolbar ed-serrure" onSubmit={submit}>
+      <span><Pic n="cadenas" /> Lecture seule. Connecte-toi pour modifier les questions.</span>
       <input className="qed-search" type="email" required autoComplete="username" placeholder="Adresse e-mail"
         aria-label="Adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
       <input className="qed-search" type="password" required autoComplete="current-password" placeholder="Mot de passe"
         aria-label="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button type="submit" className="btn btn--green btn--sm" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
+      <button type="submit" className="ed-touche ed-touche--go" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
       {err && <span className="qed-err" role="alert">{err}</span>}
     </form>
   );
@@ -259,14 +258,15 @@ export default function QuestionsEditor({ onClose }) {
     const n = countUnder(key);
     return (
       <div key={key}>
-        <div className={`qed-tree-row ${sel === key ? 'is-active' : ''}`} style={{ paddingLeft: 8 + depth * 14 }}>
+        <div className={`qed-tree-row ${depth ? '' : 'qed-tree-row--rayon'} ${sel === key ? 'is-active' : ''}`} style={depth ? { paddingLeft: (depth - 1) * 14 } : undefined}>
           {kids.length ? (
-            <button className="qed-tree-caret" onClick={() => setExpanded((e) => {
+            <button className="qed-tree-caret" aria-expanded={open} aria-label={`${open ? 'Replier' : 'Déplier'} ${node.name}`} onClick={() => setExpanded((e) => {
               const ne = new Set(e); ne.has(key) ? ne.delete(key) : ne.add(key); return ne;
-            })}>{open ? '▾' : '▸'}</button>
+            })}><Pic n={open ? 'ouvert' : 'ferme'} /></button>
           ) : <span className="qed-tree-caret" />}
-          <button className="qed-tree-label" onClick={() => setSel(key)} title={node.path}>
-            {node.icon && <span className="qed-tree-ic">{node.icon}</span>}
+          <button className="qed-tree-label" onClick={() => setSel(key)} title={node.path}
+            style={depth ? undefined : { backgroundImage: `url(${imageTranche(key)})` }}>
+            {depth > 0 && node.icon && <span className="qed-tree-ic">{node.icon}</span>}
             <span className="qed-tree-name">{node.name}</span>
             {n > 0 && <span className="qed-tree-count">{n}</span>}
           </button>
@@ -280,24 +280,24 @@ export default function QuestionsEditor({ onClose }) {
 
   return createPortal(
     <div className="qed-overlay" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="qed-panel">
+      <div className="qed-panel qed-questions">
         <div className="qed-head">
-          <span className="qed-title">{'\u{1F4DA}'} Éditeur de questions</span>
+          <span className="qed-title" style={{ backgroundImage: `url(${imageTranche('scolaire')})` }}>Questions</span>
           <span className="qed-status">
             {rows == null ? 'Chargement…' : `${rows.length} questions en base`}
             {error && <span className="qed-err"> · {error}</span>}
           </span>
-          <button className="btn btn--ghost btn--sm" style={{ marginLeft: 'auto' }} onClick={() => setShowThemes(true)} disabled={busy}>
-            {'\u{1F333}'} Thèmes
+          <button className="ed-touche ed-pousse" onClick={() => setShowThemes(true)} disabled={busy}>
+            <Pic n="arbre" /> Thèmes
           </button>
-          <button className="btn btn--ghost btn--sm" onClick={load} disabled={busy}>
-            {'↻'} Recharger
+          <button className="ed-touche" onClick={load} disabled={busy}>
+            <Pic n="relire" /> Recharger
           </button>
           {admin && (
-            <button className="btn btn--ghost btn--sm" title={admin} disabled={busy}
-              onClick={async () => { await signOutAdmin(); setAdmin(null); setError(null); }}>Se déconnecter</button>
+            <button className="ed-touche" title={admin} disabled={busy}
+              onClick={async () => { await signOutAdmin(); setAdmin(null); setError(null); }}><Pic n="sortir" /> Se déconnecter</button>
           )}
-          <button className="btn btn--ghost btn--sm" onClick={onClose}>{'✕'} Fermer</button>
+          <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
 
         {!admin && <LoginBar onLogin={setAdmin} />}
@@ -305,42 +305,44 @@ export default function QuestionsEditor({ onClose }) {
         {showThemes && <ThemesEditor onClose={() => { setShowThemes(false); load(); }} />}
 
         <div className="qed-toolbar">
-          <input className="qed-search" placeholder="Rechercher un énoncé…"
-            value={search} onChange={(e) => setSearch(e.target.value)} />
+          <span className="ed-cherche"><Pic n="loupe" />
+            <input className="qed-search" placeholder="Rechercher un énoncé…" aria-label="Rechercher un énoncé"
+              value={search} onChange={(e) => setSearch(e.target.value)} />
+          </span>
           <div className="qed-tabs">
             {[['all', 'Tous'], ...TIERS.map((t) => [t.key, t.label]), ['none', 'Non classé']].map(([k, label]) => (
-              <button key={k} className={`qed-tab qed-tf ${k !== 'all' && k !== 'none' ? `tf-${k}` : ''} ${tierFilter === k ? 'is-active' : ''}`}
+              <button key={k} className={`qed-tab qed-tf ${k !== 'all' ? `tf-${k}` : ''} ${tierFilter === k ? 'is-active' : ''}`} aria-pressed={tierFilter === k}
                 onClick={() => setTierFilter(k)}>{label}</button>
             ))}
           </div>
-          <button className="btn btn--green btn--sm" disabled={!admin || !defaultSubject()}
+          <button className="ed-touche ed-touche--go" disabled={!admin || !defaultSubject()}
             onClick={() => { setDraft(emptyDraft(defaultSubject())); setShowEn(false); }}>
-            {'+'} Nouvelle
+            <Pic n="plus" /> Nouvelle
           </button>
         </div>
 
         <div className="qed-body">
           {/* Colonne 1 : arbre des thèmes */}
           <div className="qed-tree">
-            {rows == null && <div style={{ padding: 12, color: 'var(--ink-500)' }}>Chargement…</div>}
+            {rows == null && <div className="ed-vide">Chargement…</div>}
             {THEME_ROOTS.length === 0 && rows != null && (
-              <div style={{ padding: 12, color: 'var(--ink-500)', fontSize: 13 }}>Arbre de thèmes vide.</div>
+              <div className="ed-vide">Arbre de thèmes vide.</div>
             )}
             {THEME_ROOTS.map((k) => renderNode(k, 0))}
             {orphanSubjects.length > 0 && (
               <div className="qed-tree-orphans">
-                <div className={`qed-tree-row ${sel === ORPHAN_KEY ? 'is-active' : ''}`} style={{ paddingLeft: 8 }}>
-                  <button className="qed-tree-caret" onClick={() => setExpanded((e) => {
+                <div className={`qed-tree-row ${sel === ORPHAN_KEY ? 'is-active' : ''}`}>
+                  <button className="qed-tree-caret" aria-expanded={expanded.has(ORPHAN_KEY)} aria-label="Déplier ou replier les thèmes hors arbre" onClick={() => setExpanded((e) => {
                     const ne = new Set(e); ne.has(ORPHAN_KEY) ? ne.delete(ORPHAN_KEY) : ne.add(ORPHAN_KEY); return ne;
-                  })}>{expanded.has(ORPHAN_KEY) ? '▾' : '▸'}</button>
+                  })}><Pic n={expanded.has(ORPHAN_KEY) ? 'ouvert' : 'ferme'} /></button>
                   <button className="qed-tree-label" onClick={() => setSel(ORPHAN_KEY)}>
-                    <span className="qed-tree-ic">{'\u{1F4E6}'}</span>
+                    <span className="qed-tree-ic"><Pic n="boite" /></span>
                     <span className="qed-tree-name">Hors arbre / à ranger</span>
                     <span className="qed-tree-count">{orphanTotal}</span>
                   </button>
                 </div>
                 {expanded.has(ORPHAN_KEY) && orphanSubjects.map((sk) => (
-                  <div key={sk} className={`qed-tree-row ${sel === `orphan:${sk}` ? 'is-active' : ''}`} style={{ paddingLeft: 36 }}>
+                  <div key={sk} className={`qed-tree-row ${sel === `orphan:${sk}` ? 'is-active' : ''}`} style={{ paddingLeft: 14 }}>
                     <span className="qed-tree-caret" />
                     <button className="qed-tree-label" onClick={() => setSel(`orphan:${sk}`)}>
                       <span className="qed-tree-name">{SUBJECTS[sk]?.name || sk}</span>
@@ -355,16 +357,16 @@ export default function QuestionsEditor({ onClose }) {
           {/* Colonne 2 : liste des questions du nœud sélectionné */}
           <div className="qed-list">
             {rows != null && filtered.length === 0 && (
-              <div style={{ padding: 12, color: 'var(--ink-500)', fontSize: 13 }}>Aucune question ici.</div>
+              <div className="ed-vide">Aucune question ici.</div>
             )}
             {filtered.map((r) => {
               const t = tierOf(r.difficulte);
               return (
                 <button key={r.id}
-                  className={`qed-item ${draft?.id === r.id ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`}
+                  className={`qed-item ${draft?.id === r.id ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''} ${t ? t.cls : 'tier-none'}`}
+                  title={t ? t.label : 'Non classé'}
                   onClick={() => setDraft({ ...r, rep_c: r.rep_c ?? '', rep_d: r.rep_d ?? '', e: r.e ?? '', t: r.t ?? '', level: r.level ?? '', q_en: r.q_en ?? '', rep_a_en: r.rep_a_en ?? '', rep_b_en: r.rep_b_en ?? '', rep_c_en: r.rep_c_en ?? '', rep_d_en: r.rep_d_en ?? '', e_en: r.e_en ?? '' })}>
-                  <span className={`qed-tier-dot ${t ? t.cls : 'tier-none'}`} title={t ? t.label : 'non classé'} />
-                  <span className="qed-item-q">{r.q}</span>
+                  <span className="qed-item-q">{r.q}{r.enabled === false && <small>désactivée</small>}</span>
                 </button>
               );
             })}
@@ -372,10 +374,10 @@ export default function QuestionsEditor({ onClose }) {
 
           {/* Colonne 3 : formulaire */}
           {draft ? (
-            <div className="qed-form">
+            <div key={draft.id ?? 'neuve'} className="qed-form">
               <div className="qed-field">
                 <label className="qed-label">Énoncé</label>
-                <textarea className="qed-textarea" value={draft.q}
+                <textarea className="qed-textarea" aria-label="Énoncé" value={draft.q}
                   onChange={(e) => set({ q: e.target.value })} />
               </div>
 
@@ -386,13 +388,13 @@ export default function QuestionsEditor({ onClose }) {
               </div>
 
               <div className="qed-field">
-                <label className="qed-label">Réponses (coche la bonne — image par réponse en option)</label>
+                <label className="qed-label">Réponses : coche la bonne. Une image par réponse est possible.</label>
                 {REP_KEYS.map((k, i) => (
-                  <div key={k} className={`qed-answer ${draft.correcte === i + 1 ? 'is-correct' : ''}`} style={{ alignItems: 'center' }}>
-                    <input type="radio" name="correcte" checked={draft.correcte === i + 1}
+                  <div key={k} className={`qed-answer ${draft.correcte === i + 1 ? 'is-correct' : ''}`}>
+                    <input type="radio" name="correcte" aria-label={`Bonne réponse : ${String.fromCharCode(65 + i)}`} checked={draft.correcte === i + 1}
                       onChange={() => set({ correcte: i + 1 })} />
-                    <input className="qed-input" value={draft[k]}
-                      placeholder={i >= 2 ? '(optionnel — laisser vide pour Vrai/Faux)' : ''}
+                    <input className="qed-input" aria-label={`Réponse ${String.fromCharCode(65 + i)}`} value={draft[k]}
+                      placeholder={i >= 2 ? 'optionnelle (vide pour Vrai/Faux)' : ''}
                       onChange={(e) => set({ [k]: e.target.value })} />
                     <MediaPicker compact url={draft[REP_IMG_KEYS[i]]} onChange={(u) => set({ [REP_IMG_KEYS[i]]: u })} />
                   </div>
@@ -405,17 +407,17 @@ export default function QuestionsEditor({ onClose }) {
                 <div className="qed-tiers">
                   {TIERS.map((t) => (
                     <button key={t.key} type="button"
-                      className={`qed-tier ${t.cls} ${draftTier?.key === t.key ? 'is-active' : ''}`}
+                      className={`qed-tab qed-tf tf-${t.key} ${draftTier?.key === t.key ? 'is-active' : ''}`} aria-pressed={draftTier?.key === t.key}
                       onClick={() => set({ difficulte: t.mid })}>{t.label}</button>
                   ))}
-                  <button type="button" className={`qed-tier tier-none ${draft.difficulte == null ? 'is-active' : ''}`}
+                  <button type="button" className={`qed-tab qed-tf tf-none ${draft.difficulte == null ? 'is-active' : ''}`} aria-pressed={draft.difficulte == null}
                     onClick={() => set({ difficulte: null })}>Non classé</button>
                 </div>
                 <div className="qed-fine">
                   <span className="qed-fine-lab">Précis&nbsp;:</span>
                   {[1, 2, 3, 4, 5].map((v) => (
                     <button key={v} type="button"
-                      className={`qed-fine-dot ${draft.difficulte === v ? 'is-active' : ''}`}
+                      className={`qed-tab qed-fine-dot ${draft.difficulte === v ? 'is-active' : ''}`} aria-pressed={draft.difficulte === v} aria-label={`Difficulté ${v}`}
                       onClick={() => set({ difficulte: v })}>{v}</button>
                   ))}
                 </div>
@@ -428,7 +430,7 @@ export default function QuestionsEditor({ onClose }) {
                   <span className="qed-fine-lab">Grand public</span>
                   {[1, 2, 3, 4, 5].map((v) => (
                     <button key={v} type="button"
-                      className={`qed-fine-dot ${draft.generalite === v ? 'is-active' : ''}`}
+                      className={`qed-tab qed-fine-dot ${draft.generalite === v ? 'is-active' : ''}`} aria-pressed={draft.generalite === v} aria-label={`Généralité ${v}`}
                       onClick={() => set({ generalite: draft.generalite === v ? null : v })}>{v}</button>
                   ))}
                   <span className="qed-fine-lab">Pointu</span>
@@ -436,8 +438,8 @@ export default function QuestionsEditor({ onClose }) {
               </div>
 
               {/* Thème (subject) + facettes scolaires */}
-              <div className="qed-field" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <div style={{ flex: '1 1 220px' }}>
+              <div className="qed-field ed-ligne ed-ligne--bas">
+                <div className="ed-large">
                   <label className="qed-label">Thème</label>
                   <select className="qed-select" value={draft.subject}
                     onChange={(e) => set({ subject: e.target.value })}>
@@ -457,7 +459,7 @@ export default function QuestionsEditor({ onClose }) {
                 {draftScolaire && (
                   <>
                     {draft.pool !== 'brevet' && (
-                      <div style={{ flex: '0 1 120px' }}>
+                      <div className="ed-etroit">
                         <label className="qed-label">Niveau</label>
                         <select className="qed-select" value={draft.level}
                           onChange={(e) => set({ level: e.target.value })}>
@@ -466,7 +468,7 @@ export default function QuestionsEditor({ onClose }) {
                         </select>
                       </div>
                     )}
-                    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, alignSelf: 'flex-end', paddingBottom: 8 }}>
+                    <label className="ed-coche">
                       <input type="checkbox" checked={draft.pool === 'brevet'}
                         onChange={(e) => set({ pool: e.target.checked ? 'brevet' : 'cycle4', level: e.target.checked ? '' : draft.level })} />
                       Brevet (examen)
@@ -476,7 +478,7 @@ export default function QuestionsEditor({ onClose }) {
               </div>
 
               <div className="qed-field">
-                <label className="qed-label">Étiquette (optionnel — regroupement libre)</label>
+                <label className="qed-label">Étiquette (optionnelle, pour regrouper à ta façon)</label>
                 <input className="qed-input" value={draft.t} onChange={(e) => set({ t: e.target.value })} />
               </div>
 
@@ -487,53 +489,52 @@ export default function QuestionsEditor({ onClose }) {
               </div>
 
               {/* Version anglaise (repliable) — alignée sur les réponses FR. */}
-              <div className="qed-field" style={{ border: '1px solid rgba(122,94,58,0.2)', borderRadius: 10, padding: 10 }}>
-                <button type="button" className="qed-label" style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, width: '100%' }}
+              <div className="qed-en">
+                <button type="button" className="qed-en-titre" aria-expanded={showEn}
                   onClick={() => setShowEn((v) => !v)}>
-                  <span>{showEn ? '▾' : '▸'}</span>
-                  {'🇬🇧 Version anglaise'}
-                  <span style={{ fontWeight: 400, color: 'var(--ink-500)', fontSize: 12 }}>
-                    ({[draft.q_en, draft.rep_a_en, draft.rep_b_en, draft.e_en].filter((x) => (x || '').trim()).length ? 'partielle/remplie' : 'vide — repli français'})
+                  <Pic n={showEn ? 'ouvert' : 'ferme'} />
+                  Version anglaise
+                  <span>
+                    ({[draft.q_en, draft.rep_a_en, draft.rep_b_en, draft.e_en].filter((x) => (x || '').trim()).length ? 'commencée ou remplie' : 'vide : le français s’affiche'})
                   </span>
                 </button>
                 {showEn && (
-                  <div style={{ marginTop: 8 }}>
+                  <div>
                     <label className="qed-label">Énoncé (EN)</label>
                     <textarea className="qed-textarea" value={draft.q_en} placeholder="English statement…"
                       onChange={(e) => set({ q_en: e.target.value })} />
-                    <label className="qed-label" style={{ marginTop: 6 }}>Réponses (EN — même ordre que ci-dessus)</label>
+                    <label className="qed-label">Réponses (EN, dans le même ordre)</label>
                     {REP_EN_KEYS.map((k, i) => (
                       (draft[REP_KEYS[i]] || '').trim() ? (
                         <div key={k} className={`qed-answer ${draft.correcte === i + 1 ? 'is-correct' : ''}`}>
-                          <span style={{ width: 18, textAlign: 'center', fontWeight: 700 }}>{String.fromCharCode(65 + i)}</span>
-                          <input className="qed-input" value={draft[k]} placeholder={`EN — ${draft[REP_KEYS[i]]}`}
+                          <b>{String.fromCharCode(65 + i)}</b>
+                          <input className="qed-input" value={draft[k]} placeholder={`EN : ${draft[REP_KEYS[i]]}`}
                             onChange={(e) => set({ [k]: e.target.value })} />
                         </div>
                       ) : null
                     ))}
-                    <label className="qed-label" style={{ marginTop: 6 }}>Explication (EN)</label>
+                    <label className="qed-label">Explication (EN)</label>
                     <textarea className="qed-textarea" value={draft.e_en} placeholder="English explanation…"
                       onChange={(e) => set({ e_en: e.target.value })} />
                   </div>
                 )}
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, cursor: 'pointer' }}>
+              <label className="ed-coche">
                 <input type="checkbox" checked={draft.enabled !== false}
                   onChange={(e) => set({ enabled: e.target.checked })} />
                 Activée (décocher = exclue du jeu sans la supprimer)
               </label>
 
               <div className="qed-actions">
-                <button className="btn btn--green" onClick={handleSave}
+                <button className="ed-touche ed-touche--go" onClick={handleSave}
                   disabled={!admin || busy || !validate(draft)}>
                   {busy ? 'Enregistrement…' : (draft.id ? 'Enregistrer' : 'Créer')}
                 </button>
                 {draft.id && (
-                  <button className="btn btn--ghost" onClick={handleDelete} disabled={!admin || busy}
-                    style={{ color: '#b5341f' }}>Supprimer</button>
+                  <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>
                 )}
-                <button className="btn btn--ghost" onClick={() => setDraft(null)} disabled={busy}>Annuler</button>
+                <button className="ed-touche" onClick={() => setDraft(null)} disabled={busy}>Annuler</button>
                 {!validate(draft) && <span className="qed-err">Énoncé, 2 réponses min. et bonne réponse requise.</span>}
                 {!admin && <span className="qed-err">Connecte-toi (en haut) pour enregistrer.</span>}
                 {error && <span className="qed-err">{error}</span>}
@@ -541,8 +542,8 @@ export default function QuestionsEditor({ onClose }) {
             </div>
           ) : (
             <div className="qed-empty">
-              Choisis un thème à gauche, puis une question — ou crée-en une nouvelle.<br />
-              Les modifications sont enregistrées dans Supabase et rechargées dans le jeu.
+              Choisis un thème à gauche, puis une question, ou crée-en une nouvelle.<br />
+              Ce que tu enregistres arrive tout de suite dans le jeu.
             </div>
           )}
         </div>

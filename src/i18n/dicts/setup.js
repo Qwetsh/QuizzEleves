@@ -174,7 +174,7 @@ export default {
   // --- ExtensionsChecklist.jsx ---
   'setup.extensionsTitle': { fr: '🧩 Extensions de jeu', en: '🧩 Game extensions' },
   'setup.extensionsHint': {
-    fr: 'Cliquez une affiche pour activer/désactiver. Survolez (ou touchez) pour lire son explication.',
+    fr: 'Touche une affiche pour l’activer ou la couper. Survole-la pour lire son explication.',
     en: 'Click a poster to enable/disable it. Hover (or tap) to read its details.',
   },
   'setup.extRequires': { fr: 'Nécessite :', en: 'Requires:' },

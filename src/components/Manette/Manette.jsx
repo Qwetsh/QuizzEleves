@@ -105,7 +105,7 @@ export default function Manette({ session, teamIdx, code, token, T, lastSync = 0
     <div ref={racine} className={`mn${['targetPicker', 'duelChoice', 'fight'].includes((affiche || turn).phase) ? ' mn-att' : ''}`} style={{ '--c': team.color }}>
       <div className="mn-fond" aria-hidden="true"><i style={{ backgroundImage: `url("${IMG.ciel}")` }} /><i className="mn-braise" style={{ backgroundImage: `url("${IMG['ciel-rouge']}")` }} /></div>
       <header className="mn-equipe">
-        <span className="mn-rosace"><i /><Portrait team={team} /></span><span className="mn-ruban"><i /><b>{team.name}</b></span>
+        <span className="mn-rosace"><i /><Portrait team={team} /></span><span className="mn-ruban"><i /><b className={team.name.length > 13 ? 'mn-long2' : undefined}>{team.name}</b></span>
         <span ref={or} className="mn-or"><img src={image('bourse')} alt={T('mobile.ctrlCoinsAlt')} /><b>{compte}</b></span>
         <button type="button" className="mn-reduit" aria-label={T('mobile.ctrlHide')} onClick={() => setReduite(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" /></svg></button>
       </header>

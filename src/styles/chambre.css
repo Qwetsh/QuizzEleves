@@ -196,6 +196,10 @@
 .ch-etroit .ch-barre:has(.ch-mode) { max-width: 98vw; }
 .ch-etroit .ch-dessus--panneau.cu-root { top: 50px; }
 .ch-debout .ch-barre, .ch-debout .ch-barre:has(.ch-mode) { left: 0; right: 0; top: auto; bottom: 0; max-width: none; min-height: 60px; padding: 8px; background: #2c140a; justify-content: center; }
+/* En ligne, la barre porte jusqu'à huit boutons : une seule rangée, sinon elle passe sur « Lancer ». */
+.ch-debout .ch-barre:has(.ch-bascule) { flex-wrap: nowrap; gap: 4px; }
+.ch-debout .ch-barre:has(.ch-bascule) > button { flex: 1 1 0; min-width: 0; padding-inline: 0; justify-content: center; }
+.ch-debout .ch-barre:has(.ch-bascule) > button .cu-i + span { display: none; }
 .ch-debout .ch-dessus--panneau.cu-root { top: 0; bottom: 60px; }
 .ch-debout .ch-barre .cu-idees { top: auto; bottom: calc(100% + 8px); left: 8px; }
 .ch-etroit:not(.ch-debout) .ch-consigne { left: 0; top: 0; width: var(--bac); max-width: none; border-radius: 0; }

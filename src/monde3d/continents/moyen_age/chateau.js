@@ -1,31 +1,41 @@
 /* LE CHÂTEAU : éperon rocheux, enceinte à cinq tours, châtelet à pont-levis, logis seigneurial, chapelle et donjon.
    Tout est posé à l'altitude Y0 ; x et z sont ceux de l'île. */
 import { THREE, cellule, fbm, lisse, mix } from '../../socle/index.js';
+import { respire } from '../../socle/respire.js';
 import * as B from './batir.js';
 const { PI, sin, cos, atan2, hypot, PIERRE, SOUB, ARDOISE, OR, BOIS, BOIS2 } = B;
 export const Y0 = 3.1, SOMMETS = [[-17.2, -4.5], [-8.7, -5], [-8.5, -9.3], [-12.6, -10.7], [-17, -8.8]], PORTE = [-14.4, -4.65];
 const ROUGE = '#c22f2f', JAUNE = '#f2bb3a', BLEU = '#2f55b8', BLANC = '#f3ead6';
-export function chateau(k, ile, D) {
+export async function chateau(k, ile, D) {
   const [A, Bb, C, E, F] = SOMMETS; k.eclat = 1.7;
+  const u = (x) => [x, A[1] + (Bb[1] - A[1]) * (x - A[0]) / (Bb[0] - A[0])];
   k.dans(0, Y0, 0, 0, 1, () => {
     // Enceinte. La courtine avant est coupée par le châtelet.
-    const u = (x) => [x, A[1] + (Bb[1] - A[1]) * (x - A[0]) / (Bb[0] - A[0])];
     B.courtine(k, A, u(PORTE[0] - 1.1), 2.2, { fentes: false }); B.courtine(k, u(PORTE[0] + 1.1), Bb, 2.2); B.courtine(k, Bb, C, 2.4); B.courtine(k, C, E, 2.6); B.courtine(k, E, F, 2.6); B.courtine(k, F, A, 2.4);
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
     B.tourRonde(k, ...A, 1.02, 3.3, { toit: 2.3, bas: 3.3, baies: [[.15, 1.75, .24, .52], [-.75, 2.35, .2, .44], [1.1, 2.3, .2, .44]], fentes: [[-.3, .75], [.6, .75]] });
     B.tourRonde(k, ...Bb, 1.12, 2.9, { toit: 2.1, bas: 3.3, baies: [[-.1, 1.7, .26, .52], [.85, 1.7, .22, .46]], fentes: [[.4, .75], [-.55, .75]] });
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
     B.tourRonde(k, ...C, .85, 4.2, { toit: 2.1, bas: 3.3, baies: [[.1, 3, .22, .48], [1.2, 2.6, .22, .48]] });
     B.tourRonde(k, ...E, .8, 4.6, { toit: 2, bas: 3.3, baies: [[0, 3.5, .2, .46]] });
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
     B.tourRonde(k, ...F, .92, 5, { toit: 2.5, bas: 3.3, baies: [[.1, 3.7, .24, .52], [-1, 3, .22, .46], [1.1, 3, .22, .46]], fentes: [[.3, 2.5]] });
     // Tour demi-ronde au milieu de la longue courtine, terrasse ouverte et bannière
     { const m = u(-11.2); B.tourRonde(k, m[0], m[1] + .05, .72, 2.75, { toit: 0, bas: 2.6, fentes: [[0, .8], [.7, 1.2], [-.7, 1.2]], baies: [[0, 1.75, .2, .42]] }); D.mat(k, m[0], 2.7, m[1], 1.5, .95, .55, ROUGE, JAUNE); }
-    chatelet(k, D); donjon(k, D); logis(k, D);
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
+    chatelet(k, D);
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
+    donjon(k, D);
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
+    logis(k, D);
+  }); await respire(); k.dans(0, Y0, 0, 0, 1, () => {
     // Bannières pendues à la courtine
     for (const [x, c, d, o] of [[-12.75, ROUGE, JAUNE, 'bord'], [-9.95, BLEU, JAUNE, 'bord']]) { const p = u(x); D.poser(k, p[0], 1.98, p[1] + .44, -.05, .56, 1.35, c, d, { pend: true, motif: o }); k.boite('bois', BOIS2, .7, .05, .05, p[0], 1.97, p[1] + .43); }
     // Cour : puits, foin, charrette, appentis d'écurie
     k.cyl('pierre', SOUB, .32, .34, .34, 14, -11, 0, -6.5); k.cyl('lisse', '#16304a', .24, .24, .02, 14, -11, .33, -6.5); B.tonneau(k, -9.8, 0, -6.1); B.tonneau(k, -9.5, 0, -6.3); B.caisse(k, -12.2, 0, -6);
     k.boite('pierre', '#b9a78d', 8, .12, 5, -12.8, -.05, -7.2);
   });
-  rampe(k, ile); eperon(k, ile);
+  await respire(); rampe(k, ile); await respire(); eperon(k, ile);
 }
 function chatelet(k, D) {
   k.dans(PORTE[0], 0, PORTE[1], -.03, 1, () => {

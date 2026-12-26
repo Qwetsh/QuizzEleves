@@ -1,21 +1,18 @@
 import { useGameStore } from '../../store/gameStore';
 import { useT } from '../../i18n';
-import '../../styles/menu.css';
+import { Etiqueteuse, Touche } from './console/Pieces';
 
-// Nombre d'équipes : rangée de grosses touches 2→6 (accordée à la console).
+// Nombre d'équipes : rangée de touches liées, de 2 à 6.
 export default function TeamCount() {
   const T = useT();
   const nbTeams = useGameStore((s) => s.nbTeams);
   const setNbTeams = useGameStore((s) => s.setNbTeams);
-
   return (
-    <div className="cu-nb">
-      <span>{T('setup.teamsInPlay', { n: nbTeams })}</span>
-      <span className="cu-choix">
-        {[2, 3, 4, 5, 6].map((n) => (
-          <button key={n} type="button" aria-pressed={n === nbTeams} onClick={() => setNbTeams(n)}>{n}</button>
-        ))}
-      </span>
+    <div className="rg rg-nb">
+      <Etiqueteuse>{T('setup.teamsInPlay', { n: nbTeams }).replace(' — ', ' : ')}</Etiqueteuse>
+      <div className="rg-touches">
+        {[2, 3, 4, 5, 6].map((n) => <Touche key={n} on={n === nbTeams} onClick={() => setNbTeams(n)}>{n}</Touche>)}
+      </div>
     </div>
   );
 }

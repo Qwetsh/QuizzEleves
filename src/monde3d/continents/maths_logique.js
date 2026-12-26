@@ -67,7 +67,7 @@ export default { id: 'maths_logique', nom: 'Maths et logique', couleur: '#ffd84a
   semer(ile, modele('buisson', 0), points(ile, { n: 34, zone: (x, z) => bord(x, z), s: [.6, 1], ecart: .9, graine: 12, reserve: true })); cailloux(ile, { n: 16, s: [.12, .36], zone: bord });
   fleurs(ile, { n: 300, s: [.5, .85], couleurs: ['#ffffff', '#ffd23a', '#ff8a3a', '#8fd8de'], zone: (x, z) => bord(x, z) * .8 + (z < -8 ? .5 : 0) + .05 });
   semer(ile, fleurRonde(), semis, { ombre: false });
-  gazon(ile, { n: 15000, h: .12, couleur: '#6fa838', zone: (x, z) => TERRASSES.some(T => dansT(T, x, z) < .08) ? 0 : (Math.floor((x + z) / 1.5) + Math.floor((x - z) / 1.5)) % 2 ? .45 : 1 });
+  await gazon(ile, { n: 15000, h: .12, couleur: '#6fa838', zone: (x, z) => TERRASSES.some(T => dansT(T, x, z) < .08) ? 0 : (Math.floor((x + z) / 1.5) + Math.floor((x - z) / 1.5)) % 2 ? .45 : 1 });
   eaux(ile, { couleur: '#35c3cf', fond: '#0b6a86', berges: false }); aura(ile, this.couleur);
   for (const [[x, z], dx, y, dz, s] of [[MOU, 1.5, 5.3, -.5, .6], [MAISONS[1], .45, 4.6, -.4, .4], [MAISONS[2], .5, 3.2, -.55, .4], [MAISONS[0], .5, 3.2, -.4, .4]]) fumee(G, x + dx, H(x, z) + y, z + dz, { taille: s, monte: 1.7, n: 9, opacite: .24 });
   etincelles(G, SOL[0], .8, SOL[1], { n: 24, couleur: '#ffe08a', rayon: 2.6, monte: 1.6, taille: .09 }); lucioles(ile, { n: 60, couleur: '#ffe9a0', taille: .11 });

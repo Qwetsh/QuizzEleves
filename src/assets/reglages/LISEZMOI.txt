@@ -1,0 +1,5 @@
+Pièces de l'appareil des Réglages : caisse, touches, bascules, curseur, molette, étiquettes…
+
+Calculées par Blender avec les matières de la chambre (assets/chambre), sans image
+extérieure. Elles s'étirent en neuf morceaux (border-image, voir styles/reglages.css).
+Script hors du dépôt : quizz-eleve-3d/outils/reglages-blender.py, puis reglages-images.py.

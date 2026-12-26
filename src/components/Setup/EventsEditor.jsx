@@ -17,6 +17,10 @@ import {
 import { fetchEventRows, saveEventRow, deleteEventRow, refreshEvents } from '../../logic/eventsConfig';
 import { ActionList, describeAction, defaultAction } from './EffectBuilder';
 import { soundClick } from '../../logic/sounds';
+import Pic from './pictosEdition';
+import { imageTranche } from '../Chambre/images';
+import '../../styles/editeurs.css';
+import '../../styles/balance-editor.css';
 
 const slug = (s) => (s || 'evt').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'evt';
@@ -25,21 +29,22 @@ const clamp = (v, min, max) => Math.max(min, Math.min(max, Number(v) || 0));
 
 // Groupes de la liste (mêmes tons que le tri du Setup) + section persos.
 const GROUP_ORDER = ['positive', 'negative', 'gamble', 'boss', 'other', 'custom'];
-const GROUP_LABEL = {
-  positive: '😊 Positifs', negative: '💀 Négatifs', gamble: '🎲 Paris & hasard',
-  boss: '👨‍🏫 Boss', other: '✨ Autres', custom: '✚ Personnalisés',
+const GROUPE = {
+  positive: ['soleil', 'Positifs'], negative: ['orage', 'Négatifs'], gamble: ['de', 'Paris et hasard'],
+  boss: ['prof', 'Boss'], other: ['baguette', 'Autres'], custom: ['crayon', 'À toi'],
 };
 const TONE_OPTIONS = [
-  { v: '', label: '— (automatique)' },
-  { v: 'positive', label: '😊 Positif' },
-  { v: 'negative', label: '💀 Négatif' },
-  { v: 'gamble', label: '🎲 Pari & hasard' },
+  { v: '', label: 'automatique' },
+  { v: 'positive', label: 'Positif' },
+  { v: 'negative', label: 'Négatif' },
+  { v: 'gamble', label: 'Pari et hasard' },
 ];
+// Ce qu'on peut changer : tout (scripté, perso), les valeurs (chiffré) ou les textes (verrouillé).
 const TIER_CHIP = {
-  scripted: { label: 'Scripté', color: '#3f9d5a' },
-  params: { label: 'Chiffré', color: '#a06a12' },
-  structural: { label: 'Verrouillé', color: '#8a6b6b' },
-  custom: { label: 'Perso', color: '#6b46c1' },
+  scripted: { label: 'Scripté', color: '#2f8f4e' },
+  params: { label: 'Chiffré', color: '#e0a010' },
+  structural: { label: 'Verrouillé', color: '#8c7c66' },
+  custom: { label: 'Perso', color: '#3c6d8c' },
 };
 
 // Libellés des extensions qui conditionnent le tirage (info lecture seule).
@@ -170,16 +175,14 @@ export default function EventsEditor({ onClose }) {
     const ev = builtin ? EVENTS[key] : draftFromRow(row);
     const tier = builtin ? eventEditability(key) : 'custom';
     const chip = TIER_CHIP[tier];
-    const badge = builtin ? (isOverridden(key) ? { t: '✎ modifié', c: '#a06a12' } : { t: '⚙️ intégré', c: 'var(--ink-400)' }) : { t: '✚ perso', c: '#6b46c1' };
+    const etat = !builtin ? 'perso' : (isOverridden(key) ? 'modifié' : 'intégré');
     const selected = draft?.key === key && (builtin ? draft.isBuiltin : !draft.isBuiltin);
     return (
-      <button key={key}
-        onClick={() => { soundClick(); setDraft(builtin ? draftFromBuiltin(key) : draftFromRow(row)); }}
-        style={{ textAlign: 'left', padding: '7px 9px', borderRadius: 10, cursor: 'pointer', border: `2px solid ${selected ? 'var(--gold-600)' : 'rgba(122,94,58,0.2)'}`, background: '#fffefb', display: 'flex', alignItems: 'center', gap: 8 }}>
-        <span style={{ fontSize: 18 }}>{ev.icon || '✨'}</span>
-        <span style={{ fontSize: 13, minWidth: 0, flex: 1 }}>{ev.name || '(sans nom)'}</span>
-        <span style={{ fontSize: 8.5, fontWeight: 700, color: chip.color, background: `${chip.color}1a`, border: `1px solid ${chip.color}55`, borderRadius: 999, padding: '1px 5px', whiteSpace: 'nowrap' }}>{chip.label}</span>
-        <span style={{ fontSize: 8.5, color: badge.c, whiteSpace: 'nowrap' }}>{badge.t}</span>
+      <button key={key} className={`qed-item ${selected ? 'is-active' : ''}`} style={{ '--bande': chip.color }}
+        onClick={() => { soundClick(); setDraft(builtin ? draftFromBuiltin(key) : draftFromRow(row)); }}>
+        <span className="ed-emoji">{ev.icon || '✨'}</span>
+        <span className="qed-item-nom">{ev.name || '(sans nom)'}<small>{chip.label}, {etat}</small></span>
+        {etat === 'modifié' && <span className="qed-item-tag"><Pic n="crayon" /></span>}
       </button>
     );
   };
@@ -188,108 +191,107 @@ export default function EventsEditor({ onClose }) {
   const paramSchema = draft?.editability === 'params' ? (EVENT_PARAMS_SCHEMA[draft.key] || []) : [];
 
   return createPortal(
-    <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(28,18,6,0.6)', backdropFilter: 'blur(4px)', display: 'flex', flexDirection: 'column', padding: 16 }}>
-      <div style={{ margin: '0 auto', width: 'min(1120px, 97vw)', flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg,#fffefb,#f4e8cf)', borderRadius: 18, border: '1.5px solid var(--gold-600)', boxShadow: '0 24px 60px rgba(0,0,0,0.5)' }}>
-        <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 18px', borderBottom: '1px solid rgba(122,94,58,0.2)' }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, color: '#8a6418' }}>✨ Éditeur d'événements</div>
-          <button className="btn btn--ghost btn--sm" onClick={onClose}>Fermer</button>
+    <div className="qed-overlay">
+      <div className="qed-panel">
+        <div className="qed-head">
+          <span className="qed-title" style={{ backgroundImage: `url(${imageTranche('arts_g')})` }}>Événements</span>
+          <span className="qed-status">{rows == null ? 'Chargement…' : `${Object.keys(BUILTIN_EVENTS).length} intégrés, ${(rows || []).filter((r) => !BUILTIN_EVENTS[r.key]).length} perso`}</span>
+          <button className="ed-touche ed-touche--go ed-pousse" onClick={() => { soundClick(); setDraft(blankDraft()); }}><Pic n="plus" /> Nouvel événement</button>
+          <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
 
-        <div style={{ display: 'flex', gap: 14, padding: 16, minHeight: 0, flex: 1 }}>
+        <div className="qed-body">
           {/* Liste */}
-          <div style={{ width: 280, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 6, overflowY: 'auto', paddingRight: 4 }}>
-            <button className="btn btn--green btn--sm" onClick={() => { soundClick(); setDraft(blankDraft()); }}>+ Nouvel événement</button>
-            <div style={{ fontSize: 11, color: 'var(--ink-500)' }}>{rows == null ? 'Chargement…' : `${Object.keys(BUILTIN_EVENTS).length} intégrés · ${(rows || []).filter((r) => !BUILTIN_EVENTS[r.key]).length} perso`}</div>
+          <div className="qed-list">
             {GROUP_ORDER.filter((g) => groups[g]?.length).map((g) => (
               <div key={g}>
-                <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-500)', margin: '8px 2px 3px' }}>{GROUP_LABEL[g]}</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                  {groups[g].map(listItem)}
-                </div>
+                <div className="ed-groupe"><Pic n={GROUPE[g][0]} /> {GROUPE[g][1]} <small>{groups[g].length}</small></div>
+                {groups[g].map(listItem)}
               </div>
             ))}
           </div>
 
-          {/* Formulaire */}
-          <div style={{ flex: 1, minWidth: 0, overflowY: 'auto', paddingRight: 4 }}>
+          {/* Fiche */}
             {!draft ? (
-              <div style={{ color: 'var(--ink-500)', fontStyle: 'italic', padding: 20 }}>
-                Sélectionne un événement à gauche (intégré ou perso), ou crée-en un nouveau.
+              <div className="qed-empty">
+                Choisis un événement à gauche, ou crée-en un nouveau.
+                {err && <div className="qed-err" role="alert">{err}</div>}
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="bal-detail">
+                <div key={draft.key || 'nouveau'} className="bal-detail-scroll">
                 {/* Bandeau statut (pleine largeur) */}
                 {draft.isBuiltin && (
-                  <div style={{ fontSize: 11.5, color: 'var(--ink-500)', background: 'rgba(232,169,88,0.12)', border: '1px solid rgba(122,94,58,0.2)', borderRadius: 8, padding: '6px 10px' }}>
+                  <div className="ed-note qed-field">
                     Événement <b>intégré</b>{draft.overridden ? ' (modifié)' : ''}. {gating.length ? <>Nécessite : <b>{gating.join(', ')}</b>.</> : 'Aucune extension requise.'}
                   </div>
                 )}
 
                 {/* Deux colonnes : Infos | Effet (layout horizontal, comme l'éditeur d'objets) */}
-                <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                <div className="ed-colonnes">
                   {/* Colonne Infos */}
-                  <div style={{ flex: '1 1 360px', minWidth: 300, display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    <div className="field-label" style={{ color: '#8a6418', fontWeight: 700, borderBottom: '1px solid rgba(122,94,58,0.2)', paddingBottom: 4 }}>📋 Infos</div>
-                    <div style={{ display: 'flex', gap: 10, alignItems: 'flex-end' }}>
-                      <label style={{ width: 60 }}>
-                        <div className="field-label">Icône</div>
-                        <input className="qed-input" style={{ width: '100%', textAlign: 'center', fontSize: 22 }} value={draft.icon} maxLength={4} onChange={(e) => upd({ icon: e.target.value })} />
+                  <div className="ed-colonne">
+                    <h3 className="ed-titre">Infos</h3>
+                    <div className="ed-ligne ed-ligne--bas">
+                      <label>
+                        <div className="qed-label">Icône</div>
+                        <input className="qed-input ed-icone" value={draft.icon} maxLength={4} onChange={(e) => upd({ icon: e.target.value })} />
                       </label>
-                      <label style={{ flex: 1 }}>
-                        <div className="field-label">Nom (FR)</div>
-                        <input className="qed-input" style={{ width: '100%' }} value={draft.name} onChange={(e) => upd({ name: e.target.value })} placeholder="Trésor du dragon…" />
+                      <label className="ed-large">
+                        <div className="qed-label">Nom (FR)</div>
+                        <input className="qed-input" value={draft.name} onChange={(e) => upd({ name: e.target.value })} placeholder="Trésor du dragon…" />
                       </label>
                     </div>
                     <label>
-                      <div className="field-label">Nom (EN)</div>
-                      <input className="qed-input" style={{ width: '100%' }} value={draft.name_en} onChange={(e) => upd({ name_en: e.target.value })} placeholder="Dragon's hoard…" />
+                      <div className="qed-label">Nom (EN)</div>
+                      <input className="qed-input" value={draft.name_en} onChange={(e) => upd({ name_en: e.target.value })} placeholder="Dragon's hoard…" />
                     </label>
                     <label>
-                      <div className="field-label">Description (FR)</div>
-                      <textarea className="qed-input" style={{ width: '100%', minHeight: 56, resize: 'vertical' }} value={draft.desc} onChange={(e) => upd({ desc: e.target.value })} />
+                      <div className="qed-label">Description (FR)</div>
+                      <textarea className="qed-textarea" value={draft.desc} onChange={(e) => upd({ desc: e.target.value })} />
                     </label>
                     <label>
-                      <div className="field-label">Description (EN)</div>
-                      <textarea className="qed-input" style={{ width: '100%', minHeight: 56, resize: 'vertical' }} value={draft.desc_en} onChange={(e) => upd({ desc_en: e.target.value })} />
+                      <div className="qed-label">Description (EN)</div>
+                      <textarea className="qed-textarea" value={draft.desc_en} onChange={(e) => upd({ desc_en: e.target.value })} />
                     </label>
-                    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+                    <div className="ed-ligne">
+                      <label className="ed-coche">
                         <input type="checkbox" checked={draft.optional} onChange={(e) => upd({ optional: e.target.checked })} /> Refusable
                       </label>
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+                      <label className="ed-coche">
                         Poids
-                        <input type="number" className="qed-input" style={{ width: 70 }} step="0.05" min="0" max="5" value={draft.weight} onChange={(e) => upd({ weight: Math.max(0, Number(e.target.value) || 0) })} />
+                        <input type="number" className="qed-input ed-nb" step="0.05" min="0" max="5" value={draft.weight} onChange={(e) => upd({ weight: Math.max(0, Number(e.target.value) || 0) })} />
                       </label>
                       {draft.key !== 'bossProf' && (
-                        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+                        <label className="ed-coche">
                           Ton
-                          <select className="qed-select" value={draft.tone} onChange={(e) => upd({ tone: e.target.value })}>
+                          <select className="qed-select fx-blank" value={draft.tone} onChange={(e) => upd({ tone: e.target.value })}>
                             {TONE_OPTIONS.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
                           </select>
                         </label>
                       )}
-                      <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+                      <label className="ed-coche">
                         Catégorie
-                        <select className="qed-select" value={draft.category} onChange={(e) => upd({ category: e.target.value })}>
-                          <option value="">—</option><option value="money">Argent</option><option value="item">Objet</option>
+                        <select className="qed-select fx-blank" value={draft.category} onChange={(e) => upd({ category: e.target.value })}>
+                          <option value="">aucune</option><option value="money">Argent</option><option value="item">Objet</option>
                         </select>
                       </label>
                       {!draft.isBuiltin && (
-                        <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
-                          <input type="checkbox" checked={draft.needsItems} onChange={(e) => upd({ needsItems: e.target.checked })} /> Ext. Objets
+                        <label className="ed-coche">
+                          <input type="checkbox" checked={draft.needsItems} onChange={(e) => upd({ needsItems: e.target.checked })} /> Demande l’extension Objets
                         </label>
                       )}
                     </div>
                   </div>
 
                   {/* Colonne Effet */}
-                  <div style={{ flex: '1 1 360px', minWidth: 300, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    <div className="field-label" style={{ color: '#8a6418', fontWeight: 700, borderBottom: '1px solid rgba(122,94,58,0.2)', paddingBottom: 4 }}>✨ Effet</div>
+                  <div>
+                    <h3 className="ed-titre">Effet</h3>
                     {(draft.editability === 'scripted' || draft.editability === 'custom') && (
                       <div>
                         <ActionList actions={draft.actions} onChange={(actions) => upd({ actions })} />
                         {draft.actions?.length > 0 && (
-                          <div style={{ fontSize: 11.5, color: 'var(--ink-500)', marginTop: 6 }}>
+                          <div className="ed-note ed-apercu">
                             Aperçu : {draft.actions.map(describeAction).join(' · ')}
                           </div>
                         )}
@@ -297,40 +299,40 @@ export default function EventsEditor({ onClose }) {
                     )}
                     {draft.editability === 'params' && (
                       <div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                        <div className="bal-reglages">
                           {paramSchema.map((f) => (
-                            <label key={f.key} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                              <span style={{ fontSize: 11.5, color: 'var(--ink-600)' }}>{f.label}</span>
-                              <input type="number" className="qed-input" style={{ width: 120 }} min={f.min} max={f.max}
+                            <label key={f.key} className="bal-row">
+                              <span className="bal-label bal-label--long">{f.label}</span>
+                              <input type="number" className="qed-input ed-nb" min={f.min} max={f.max}
                                 value={draft.params[f.key] ?? f.def}
                                 onChange={(e) => updParam(f.key, clamp(e.target.value, f.min, f.max))} />
                             </label>
                           ))}
                         </div>
-                        <div style={{ fontSize: 11, color: 'var(--ink-400)', marginTop: 8 }}>
-                          L'effet lui-même reste codé ; seules ces valeurs sont modifiables.
+                        <div className="ed-aide">
+                          L'effet reste le même : seules ces valeurs se changent.
                         </div>
                       </div>
                     )}
                     {draft.editability === 'structural' && (
-                      <div style={{ fontSize: 12.5, color: 'var(--ink-500)', background: 'rgba(138,107,107,0.1)', border: '1px solid rgba(138,107,107,0.3)', borderRadius: 8, padding: '8px 12px' }}>
-                        ⚙️ <b>Effet structurel codé</b> — non chiffrable ici (téléport, échange, tirage d'objet, dé…). Seuls le texte, l'apparence, la refusabilité et la fréquence (poids) sont modifiables.
+                      <div className="ed-note">
+                        <b>L'effet de cet événement ne se règle pas ici</b> (téléportation, échange, tirage d'objet, dé…). Tu peux changer son texte, son icône, son poids, et dire si on peut le refuser.
                       </div>
                     )}
                   </div>
                 </div>
 
-                {/* Actions (pleine largeur) */}
-                <div style={{ display: 'flex', gap: 10, marginTop: 4, flexWrap: 'wrap', borderTop: '1px solid rgba(122,94,58,0.2)', paddingTop: 12 }}>
-                  <button className="btn btn--green" onClick={save} disabled={busy || !draft.name.trim()}>{busy ? '…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
-                  {draft.isBuiltin && draft.overridden && <button className="btn btn--ghost" onClick={resetBuiltin} disabled={busy}>↺ Réinitialiser</button>}
-                  {!draft.isBuiltin && !draft.isNew && <button className="btn btn--ghost" onClick={remove} disabled={busy}>Supprimer</button>}
-                  <button className="btn btn--ghost" onClick={() => setDraft(null)}>Annuler</button>
-                  {err && <div style={{ fontSize: 12, color: '#b5341f', alignSelf: 'center' }}>{err}</div>}
+                </div>
+                {/* Pied d'action */}
+                <div className="bal-detail-foot">
+                  <button className="ed-touche ed-touche--go" onClick={save} disabled={busy || !draft.name.trim()}>{busy ? '…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
+                  {draft.isBuiltin && draft.overridden && <button className="ed-touche" onClick={resetBuiltin} disabled={busy}><Pic n="origine" /> Réinitialiser</button>}
+                  {!draft.isBuiltin && !draft.isNew && <button className="ed-touche ed-touche--danger" onClick={remove} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
+                  <button className="ed-touche" onClick={() => setDraft(null)}>Annuler</button>
+                  {err && <span className="qed-err" role="alert">{err}</span>}
                 </div>
               </div>
             )}
-          </div>
         </div>
       </div>
     </div>,

@@ -55,9 +55,9 @@ export default function Monde3D({ leger, surPanne }) {
     // un petit délai : React monte deux fois en développement, inutile de fabriquer deux mondes
     const depart = setTimeout(async () => {
       try {
-        const etat = useGameStore.getState();
+        const etat = useGameStore.getState(); const premiers = premiersObjets(etat);
         S = await ouvrirScene(hote.current, {
-          board: etat.board, plan, couleurDe, leger, premiers: premiersObjets(etat), atelier: prendre(cle, leger), vivant: () => vivant,
+          board: etat.board, plan, couleurDe, leger, premiers, atelier: prendre(cle, leger, { board: etat.board, plan, premiers }), vivant: () => vivant,
           avance: (k) => vivant && setAvance(k),
           surCase: (id) => { const v = vif.current; if (v.showTilePicker) v.selectTile(id); else if (v.awaitingChoice) v.chooseJunction(id); },
           traduire: (c, v) => vif.current.T(c, v), langue: getLang, hoteMenus: hote.current.closest('.rg-root') || hote.current,

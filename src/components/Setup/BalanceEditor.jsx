@@ -29,18 +29,20 @@ import { useGameStore } from '../../store/gameStore';
 import { TriggerCard, AmountInput, DEFAULT_DICE, makeTrigger, ActionList, defaultAction, describeAction } from './EffectBuilder';
 import AlchemyRecipeForm, { recipeLine } from './AlchemyRecipeForm';
 import { describeItemEffects, itemEffectLines } from '../../logic/effectText';
-import '../../styles/questions-editor.css';
+import Pic from './pictosEdition';
+import { imageTranche } from '../Chambre/images';
+import '../../styles/editeurs.css';
 import '../../styles/balance-editor.css';
 
 const TABS = [
-  { key: 'items', label: '\u{1F392} Objets' },
-  { key: 'alchemy', label: '⚗️ Alchimie' },
-  { key: 'sets', label: '⚜️ Sets' },
-  { key: 'powers', label: '⚡ Pouvoirs' },
-  { key: 'loot', label: '\u{1F3B0} Loot' },
-  { key: 'forge', label: '\u{1F3B2} Forge' },
-  { key: 'weather', label: '🌦️ Météo' },
-  { key: 'spells', label: '✨ Sorts' },
+  { key: 'items', label: 'Objets', pic: 'sac' },
+  { key: 'alchemy', label: 'Alchimie', pic: 'fiole' },
+  { key: 'sets', label: 'Sets', pic: 'couronne' },
+  { key: 'powers', label: 'Pouvoirs', pic: 'eclair' },
+  { key: 'loot', label: 'Butin', pic: 'coffre' },
+  { key: 'forge', label: 'Forge', pic: 'de' },
+  { key: 'weather', label: 'Météo', pic: 'nuage' },
+  { key: 'spells', label: 'Sorts', pic: 'baguette' },
 ];
 
 // Modèle d'une recette en cours d'édition (onglet Alchimie).
@@ -62,12 +64,12 @@ const EFFECT_LABELS = {
   extraTime: 'Temps prochaine question (+s)', shieldNext: 'Annule le prochain recul',
   gainCharge: 'Recharge un pouvoir', fumigene: 'Annule un pouvoir offensif',
   randomPath: 'Voie aléatoire aux carrefours',
-  magicRegen: 'Magie : régénération (+✨/min)', magicMax: 'Magie : plafond (+✨ max)',
+  magicRegen: 'Magie : régénération (+ par minute)', magicMax: 'Magie : plafond (+ au maximum)',
 };
 // Unité affichée dans l'aperçu chiffré de l'éditeur (AmountInput) selon l'effet.
 const EFFECT_UNIT = {
   timerBonus: ' s', extraTime: ' s', indiceBoost: ' rép.',
-  moneyPerCorrect: ' 🪙', fightStealBonus: ' 🪙', gainMoney: ' 🪙', gainMoneyAll: ' 🪙',
+  moneyPerCorrect: ' pièces', fightStealBonus: ' pièces', gainMoney: ' pièces', gainMoneyAll: ' pièces',
   taxReduction: ' %', stealProtection: ' %', reculReductionPct: ' %', hardcoreChance: ' %',
   lootBonusConsumable: ' %', lootBonusEquipment: ' %', lootBonusSubject: ' %', reflectChance: ' %',
   reculReduction: ' case(s)', moveForward: ' case(s)', diceMalus: ' case(s)',
@@ -89,10 +91,10 @@ const diceFor = (type) => (type === 'indiceBoost' ? ['d2', 'd3'] : DEFAULT_DICE)
 const isDynamicVal = (v) => typeof v === 'string' || (v != null && typeof v === 'object');
 
 const GROUPS = [
-  { slot: 'head', label: '\u{1F3A9} Coiffes' },
-  { slot: 'body', label: '\u{1F6E1}️ Armures' },
-  { slot: 'feet', label: '\u{1F4FF} Amulettes' },
-  { slot: 'consumable', label: '\u{1F9F3} Consommables' },
+  { slot: 'head', label: 'Coiffes', pic: 'chapeau' },
+  { slot: 'body', label: 'Armures', pic: 'bouclier' },
+  { slot: 'feet', label: 'Amulettes', pic: 'collier' },
+  { slot: 'consumable', label: 'Consommables', pic: 'sac' },
 ];
 // Filtres de la liste (puces) — « Tout » + un par slot.
 const SLOT_FILTERS = [{ slot: 'all', label: 'Tout' }, ...GROUPS.map((g) => ({ slot: g.slot, label: g.label }))];
@@ -115,14 +117,14 @@ const FX_LABELS = {
   swapCost: 'Coût en charges', lateStarterCharge: 'Charge retardataire',
 };
 const LOOT_FIELDS = [
-  { k: 'chestLegendaryChance', label: 'Chance légendaire — coffre', pct: true },
-  { k: 'fightLegendaryChance', label: 'Chance légendaire — duel', pct: true },
-  { k: 'answerLegendaryChance', label: 'Chance légendaire — bonne réponse (équipement)', pct: true },
-  { k: 'answerLootRate', label: 'Taux de loot ÉQUIPEMENT — bonne réponse (max)', pct: true },
-  { k: 'answerConsumableRate', label: 'Taux de loot CONSOMMABLE — bonne réponse (max)', pct: true },
-  { k: 'answerIngredientRate', label: 'Taux de loot INGRÉDIENT — bonne réponse (max)', pct: true },
-  { k: 'shopWeightCommon', label: 'Poids boutique — commun', pct: false },
-  { k: 'shopWeightOther', label: 'Poids boutique — rare/légendaire', pct: false },
+  { k: 'chestLegendaryChance', label: 'Chance de légendaire : coffre', pct: true },
+  { k: 'fightLegendaryChance', label: 'Chance de légendaire : duel', pct: true },
+  { k: 'answerLegendaryChance', label: 'Chance de légendaire : bonne réponse (équipement)', pct: true },
+  { k: 'answerLootRate', label: 'Équipement gagné sur une bonne réponse (au plus)', pct: true },
+  { k: 'answerConsumableRate', label: 'Consommable gagné sur une bonne réponse (au plus)', pct: true },
+  { k: 'answerIngredientRate', label: 'Ingrédient gagné sur une bonne réponse (au plus)', pct: true },
+  { k: 'shopWeightCommon', label: 'Poids en boutique : commun', pct: false },
+  { k: 'shopWeightOther', label: 'Poids en boutique : rare/légendaire', pct: false },
 ];
 
 // Champ numérique : on peut TAPER la valeur directement (éditeur utilisé au
@@ -138,15 +140,15 @@ function Stepper({ value, onChange, min = 0, max = 999, step = 1 }) {
   };
   return (
     <span className="bal-stepper">
-      <button onClick={() => onChange(Math.max(min, value - step))} disabled={value <= min}>{'−'}</button>
+      <button onClick={() => onChange(Math.max(min, value - step))} disabled={value <= min} aria-label="Diminuer"><Pic n="moins" /></button>
       <input
-        type="number" className="bal-val bal-val-input"
+        type="number" className="bal-val-input"
         value={text} min={min} max={max} step={step}
         onChange={(e) => setText(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => { if (e.key === 'Enter') { commit(); e.currentTarget.blur(); } }}
       />
-      <button onClick={() => onChange(Math.min(max, value + step))} disabled={value >= max}>{'+'}</button>
+      <button onClick={() => onChange(Math.min(max, value + step))} disabled={value >= max} aria-label="Augmenter"><Pic n="plus" /></button>
     </span>
   );
 }
@@ -162,30 +164,30 @@ function WeatherTab({ ov, setOv, setStatus }) {
   const sub = (sec) => ({ ...D[sec], ...(w[sec] || {}) });
   const cad = sub('cadence');
   const vent = sub('vent');
-  const num = (val, onChange, { step = 1, min = 0, max = 9999, width = 80 } = {}) => (
-    <input type="number" className="qed-input" style={{ width }} step={step} min={min} max={max}
+  const num = (val, onChange, { step = 1, min = 0, max = 9999 } = {}) => (
+    <input type="number" className="qed-input ed-nb" step={step} min={min} max={max}
       value={val} onChange={(e) => onChange(Math.max(min, Math.min(max, parseFloat(e.target.value) || 0)))} />
   );
   return (
-    <>
-      <div className="qed-label" style={{ marginBottom: 10 }}>Cadence du tirage</div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>Écart minimum (cooldown, tours)</span>
+    <div className="bal-reglages">
+      <h3 className="ed-titre">Cadence du tirage</h3>
+      <div className="bal-row"><span className="bal-label bal-label--long">Écart minimum, en tours</span>
         <Stepper value={cad.min} onChange={(v) => edit((nw) => { nw.cadence = { ...cad, min: v }; })} min={1} max={20} />
         <span className="bal-default">défaut : {D.cadence.min}</span></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>Écart maximum (tirage garanti)</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Écart maximum, en tours</span>
         <Stepper value={cad.max} onChange={(v) => edit((nw) => { nw.cadence = { ...cad, max: v }; })} min={1} max={20} />
         <span className="bal-default">défaut : {D.cadence.max}</span></div>
 
-      <div className="qed-label" style={{ margin: '16px 0 8px' }}>Météos — poids de tirage & préavis</div>
+      <h3 className="ed-titre">Poids de tirage et préavis de chaque météo</h3>
       {WEATHER_KEYS.map((id) => {
         const weight = w.weights?.[id] ?? D.weights[id] ?? 0;
         const pre = w.preavis?.[id] ?? D.preavis[id] ?? false;
         return (
-          <div className="bal-row" key={id} style={{ gap: 10, flexWrap: 'wrap' }}>
-            <span className="bal-label" style={{ width: 220 }}>{weatherIcon(id)} {weatherName(id, 'fr')}</span>
+          <div className="bal-row" key={id}>
+            <span className="bal-label">{weatherIcon(id)} {weatherName(id, 'fr')}</span>
             <span className="bal-default">poids</span>
             <Stepper value={weight} onChange={(v) => edit((nw) => { nw.weights = { ...(nw.weights || {}), [id]: v }; })} min={0} max={50} />
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <label className="ed-coche">
               <input type="checkbox" checked={!!pre} onChange={(e) => edit((nw) => { nw.preavis = { ...(nw.preavis || {}), [id]: e.target.checked }; })} />
               <span className="bal-default">préavis (1 tour avant)</span>
             </label>
@@ -193,38 +195,38 @@ function WeatherTab({ ov, setOv, setStatus }) {
         );
       })}
 
-      <div className="qed-label" style={{ margin: '16px 0 8px' }}>Valeurs des météos</div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>🌬️ Vent — durée ambiante (tours)</span>
+      <h3 className="ed-titre">Valeurs des météos</h3>
+      <div className="bal-row"><span className="bal-label bal-label--long">Vent : durée ambiante (tours)</span>
         <Stepper value={sub('durations').ventContraire} onChange={(v) => edit((nw) => { nw.durations = { ...sub('durations'), ventContraire: v, ventArriere: v }; })} min={1} max={9} />
         <span className="bal-default">(les deux vents)</span></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>🌬️ Vent contraire — facteur (÷)</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Vent contraire : facteur (÷)</span>
         {num(vent.contraireFactor, (v) => edit((nw) => { nw.vent = { ...vent, contraireFactor: v }; }), { step: 0.1, min: 0.1, max: 1 })}
         <span className="bal-default">défaut : {D.vent.contraireFactor}</span></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>🌬️ Vent arrière — facteur (×)</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Vent arrière : facteur (×)</span>
         {num(vent.arriereFactor, (v) => edit((nw) => { nw.vent = { ...vent, arriereFactor: v }; }), { step: 0.5, min: 1, max: 5 })}
         <span className="bal-default">défaut : {D.vent.arriereFactor}</span></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>☀️ Soleil — charges rechargées</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Soleil : charges rechargées</span>
         <Stepper value={sub('soleil').charge} onChange={(v) => edit((nw) => { nw.soleil = { ...sub('soleil'), charge: v }; })} min={1} max={5} /></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>⛈️ Orage — % de cases frappées</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Orage : % de cases frappées</span>
         {num(sub('orage').tileRatio, (v) => edit((nw) => { nw.orage = { ...sub('orage'), tileRatio: v }; }), { step: 0.05, min: 0, max: 1 })}
         <span className="bal-default">= {Math.round(sub('orage').tileRatio * 100)}%</span></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>🌧️ Pluie acide — or perdu (sans équip.)</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Pluie acide : or perdu (sans équip.)</span>
         <Stepper value={sub('pluieAcide').gold} onChange={(v) => edit((nw) => { nw.pluieAcide = { ...sub('pluieAcide'), gold: v }; })} min={0} max={200} /></div>
-      <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>🌍 Séisme — nombre de secousses</span>
+      <div className="bal-row"><span className="bal-label bal-label--long">Séisme : nombre de secousses</span>
         <Stepper value={sub('seisme').ticks} onChange={(v) => edit((nw) => { nw.seisme = { ...sub('seisme'), ticks: v }; })} min={1} max={12} /></div>
 
-      <div className="qed-label" style={{ margin: '16px 0 8px' }}>🌧️ Pluie maudite — pool de malédictions (poids)</div>
+      <h3 className="ed-titre">Pluie maudite : poids de chaque malédiction</h3>
       {(() => {
         const pool = { ...(D.pluieMaudite.pool), ...(w.pluieMaudite?.pool || {}) };
         const LBL = { blockPowers: 'Bloquer les pouvoirs', blockConsumables: 'Bloquer les consommables', blockShop: 'Bloquer les achats', forceHardcore: 'Question Hardcore (tous)', curseTimer: 'Sablier + réponses mélangées', loseItem: 'Perte d’un objet', loseGold: 'Perte d’or (dé par équipe)' };
         return Object.keys(D.pluieMaudite.pool).map((cz) => (
           <div className="bal-row" key={cz}>
-            <span className="bal-label" style={{ width: 290 }}>{LBL[cz] || cz}</span>
+            <span className="bal-label bal-label--long">{LBL[cz] || cz}</span>
             <Stepper value={pool[cz]?.weight ?? 0} onChange={(v) => edit((nw) => { const pm = nw.pluieMaudite || {}; const pp = { ...(D.pluieMaudite.pool), ...(pm.pool || {}) }; pp[cz] = { ...pp[cz], weight: v }; nw.pluieMaudite = { ...pm, pool: pp }; })} min={0} max={20} />
           </div>
         ));
       })()}
-    </>
+    </div>
   );
 }
 
@@ -272,13 +274,13 @@ const spellSeq = (runes) => (runes || []).filter(Boolean).join('>');
 
 // Réglages MAGIC : float = saisie décimale (proba 0-1), sinon Stepper entier.
 const MAGIC_FIELDS = [
-  { k: 'max', label: 'Plafond de la barre (✨ max)', min: 10, max: 999 },
-  { k: 'regenPerMin', label: 'Régénération de base (✨ / minute)', min: 0, max: 99 },
+  { k: 'max', label: 'Plafond de la barre (magie au maximum)', min: 10, max: 999 },
+  { k: 'regenPerMin', label: 'Régénération de base (par minute)', min: 0, max: 99 },
   { k: 'start', label: 'Magie au départ de la partie', min: 0, max: 999 },
   { k: 'fizzleCost', label: 'Coût d’un raté (séquence sans sort)', min: 0, max: 99 },
-  { k: 'castCooldownMs', label: 'Anti-spam entre 2 sorts (ms)', min: 0, max: 60000, step: 500, sec: true },
-  { k: 'recogThreshold', label: 'Seuil de reconnaissance d’une rune (0-1)', min: 0, max: 1, step: 0.05, float: true },
-  { k: 'answerRuneRate', label: 'Proba max rune / bonne réponse (0-1)', min: 0, max: 1, step: 0.05, float: true },
+  { k: 'castCooldownMs', label: 'Attente entre 2 sorts (en millisecondes)', min: 0, max: 60000, step: 500, sec: true },
+  { k: 'recogThreshold', label: 'Précision demandée pour tracer une rune (0 à 1)', min: 0, max: 1, step: 0.05, float: true },
+  { k: 'answerRuneRate', label: 'Chance de rune sur une bonne réponse, au plus (0 à 1)', min: 0, max: 1, step: 0.05, float: true },
   { k: 'starterRunes', label: 'Runes connues au départ', min: 0, max: RUNE_KEYS.length },
   { k: 'starterSpells', label: 'Sorts connus au départ (les moins chers)', min: 0, max: 20 },
 ];
@@ -337,7 +339,7 @@ function SpellsTab({ ov, setOv, setStatus }) {
       await refreshSpells();
       await reload();
       setDraft(spellRowToDraft(saved));
-      setMsg('Enregistré ✓');
+      setMsg('Enregistré');
     } catch (e) { setMsg('Erreur : ' + (e.message || 'Supabase injoignable')); }
     setBusy(false);
   }
@@ -359,24 +361,19 @@ function SpellsTab({ ov, setOv, setStatus }) {
   const addRune = () => { if (draft.runes.length < 4) upd({ runes: [...draft.runes, RUNE_KEYS[0]] }); };
   const delRune = (i) => { if (draft.runes.length > 2) upd({ runes: draft.runes.filter((_, j) => j !== i) }); };
 
-  const listBtn = (selected) => ({
-    display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', borderRadius: 8, cursor: 'pointer',
-    border: selected ? '2px solid #7a5ad4' : '1px solid rgba(122,94,58,0.2)',
-    background: selected ? 'rgba(122,90,212,0.08)' : '#fff', textAlign: 'left',
-  });
-
   return (
     <>
       {/* --- (a) Réglages de la ressource magie --- */}
-      <div className="qed-label" style={{ marginBottom: 10 }}>✨ Réglages de la magie</div>
+      <h3 className="ed-titre">Réglages de la magie</h3>
+      <div className="bal-reglages">
       {MAGIC_FIELDS.map((f) => (
         <div className="bal-row" key={f.k}>
-          <span className="bal-label" style={{ width: 290 }}>{f.label}</span>
+          <span className="bal-label bal-label--long">{f.label}</span>
           {f.float ? (
             <>
-              <input type="number" className="qed-input" style={{ width: 92 }} step={f.step} min={f.min} max={f.max}
+              <input type="number" className="qed-input ed-nb" step={f.step} min={f.min} max={f.max}
                 value={m[f.k]} onChange={(e) => setMagic(f.k, Math.max(f.min, Math.min(f.max, parseFloat(e.target.value) || 0)))} />
-              <span className="bal-default">= {Math.round(m[f.k] * 100)}% · défaut {Math.round(D[f.k] * 100)}%</span>
+              <span className="bal-default">= {Math.round(m[f.k] * 100)}%, défaut : {Math.round(D[f.k] * 100)}%</span>
             </>
           ) : (
             <>
@@ -386,26 +383,26 @@ function SpellsTab({ ov, setOv, setStatus }) {
           )}
         </div>
       ))}
+      </div>
 
       {/* --- (b) CRUD des sorts --- */}
-      <div className="qed-label" style={{ margin: '18px 0 8px' }}>📜 Sorts — table quete_spells (DB = source de vérité)</div>
+      <h3 className="ed-titre">Les sorts</h3>
       {loadErr && (
-        <div style={{ fontSize: 12.5, color: '#b5341f', background: 'rgba(181,52,31,0.08)', border: '1px solid rgba(181,52,31,0.3)', borderRadius: 8, padding: '8px 12px', marginBottom: 10 }}>
+        <div className="ed-note ed-note--alerte" role="alert">
           Erreur de chargement : {loadErr} — la table <code>quete_spells</code> existe-t-elle ?
         </div>
       )}
-      <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+      <div className="bal-duo">
         {/* Liste maître : persos puis intégrés copiables */}
-        <div style={{ width: 250, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <button className="btn btn--green btn--sm" onClick={chooseNew}>+ Nouveau sort</button>
-          <div className="bal-default" style={{ fontSize: 11 }}>{rows == null ? 'Chargement…' : `${rows.length} sort(s) perso`}</div>
+        <div className="bal-pile">
+          <button className="ed-touche ed-touche--go ed-touche--large" onClick={chooseNew}><Pic n="plus" /> Nouveau sort</button>
+          <div className="ed-groupe">{rows == null ? 'Chargement…' : `${rows.length} sort(s) à toi`}</div>
           {(rows || []).map((r) => (
             <button key={r.key} type="button" onClick={() => chooseRow(r)}
-              style={{ ...listBtn(draft && !draft.isNew && draft.key === r.key), opacity: r.enabled === false ? 0.5 : 1 }}>
-              <span style={{ fontSize: 18 }}>{r.icon || '✨'}</span>
-              <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.name || '(sans nom)'}</span>
-              {BASE_SPELLS.some((b) => b.key === r.key) && <span className="bal-default" title="Remplace le sort intégré (supprimer restaure l'original)">✎</span>}
-              {r.enabled === false && <span className="bal-default" style={{ fontSize: 10 }}>off</span>}
+              className={`qed-item ${draft && !draft.isNew && draft.key === r.key ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`}>
+              <span className="ed-emoji">{r.icon || '✨'}</span>
+              <span className="qed-item-nom">{r.name || '(sans nom)'}{r.enabled === false && <small>désactivé</small>}</span>
+              {BASE_SPELLS.some((b) => b.key === r.key) && <span className="qed-item-tag" title="Remplace le sort intégré (supprimer restaure l'original)"><Pic n="crayon" /></span>}
             </button>
           ))}
           {(() => {
@@ -414,13 +411,12 @@ function SpellsTab({ ov, setOv, setStatus }) {
             if (!base.length) return null;
             return (
               <>
-                <div className="bal-default" style={{ margin: '8px 0 2px' }}>Intégrés (clique pour copier en custom)</div>
+                <div className="ed-groupe">Sorts du jeu <small>clique pour en faire une copie à toi</small></div>
                 {base.map((s) => (
                   <button key={s.key} type="button" onClick={() => chooseBase(s)}
-                    style={listBtn(draft?.isNew && draft?.fromBase && draft.key === s.key)}>
-                    <span style={{ fontSize: 18 }}>{s.icon}</span>
-                    <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</span>
-                    <span className="bal-default" style={{ fontSize: 10 }}>⚙️</span>
+                    className={`qed-item ${draft?.isNew && draft?.fromBase && draft.key === s.key ? 'is-active' : ''}`}>
+                    <span className="ed-emoji">{s.icon}</span>
+                    <span className="qed-item-nom">{s.name}</span>
                   </button>
                 ))}
               </>
@@ -429,74 +425,73 @@ function SpellsTab({ ov, setOv, setStatus }) {
         </div>
 
         {/* Détail du sort sélectionné */}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div>
           {!draft ? (
-            <div className="bal-default" style={{ padding: 20 }}>Sélectionne un sort à gauche, copie un intégré, ou crée-en un nouveau.</div>
+            <div className="ed-vide">Choisis un sort à gauche, copie un sort du jeu, ou crée-en un nouveau.</div>
           ) : (
             <>
               {draft.fromBase && (
-                <div style={{ fontSize: 11.5, color: 'var(--ink-500)', background: 'rgba(232,169,88,0.12)', border: '1px solid rgba(122,94,58,0.2)', borderRadius: 8, padding: '6px 10px', marginBottom: 10 }}>
+                <div className="ed-note qed-field">
                   Copie du sort intégré « {draft.name} » : une fois enregistrée (même clé), elle <b>remplace</b> l'intégré. La supprimer restaure l'original.
                 </div>
               )}
 
-              <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 10, flexWrap: 'wrap' }}>
-                <input className="qed-input" style={{ width: 54, fontSize: 22, textAlign: 'center', padding: 4 }} value={draft.icon} maxLength={4}
+              <div className="qed-field ed-ligne">
+                <input className="qed-input ed-icone" value={draft.icon} maxLength={4}
                   onChange={(e) => upd({ icon: e.target.value })} title="Icône (emoji)" />
-                <input type="color" value={draft.color || '#8745d4'} onChange={(e) => upd({ color: e.target.value })} title="Couleur du sort"
-                  style={{ width: 34, height: 34, padding: 0, border: 'none', background: 'none', cursor: 'pointer' }} />
-                <input className="qed-input" style={{ flex: 1, minWidth: 140 }} value={draft.name} onChange={(e) => upd({ name: e.target.value })} placeholder="Nom (FR)" />
-                <input className="qed-input" style={{ flex: 1, minWidth: 140 }} value={draft.name_en} onChange={(e) => upd({ name_en: e.target.value })} placeholder="Name (EN)" />
+                <input type="color" value={draft.color || '#8745d4'} onChange={(e) => upd({ color: e.target.value })} title="Couleur du sort" />
+                <input className="qed-input ed-large" value={draft.name} onChange={(e) => upd({ name: e.target.value })} placeholder="Nom (FR)" />
+                <input className="qed-input ed-large" value={draft.name_en} onChange={(e) => upd({ name_en: e.target.value })} placeholder="Name (EN)" />
               </div>
 
-              <div className="bal-row" style={{ gap: 12, flexWrap: 'wrap' }}>
-                <span className="bal-label" style={{ width: 90 }}>Coût ✨</span>
+              <div className="bal-row">
+                <span className="bal-label">Coût en magie</span>
                 <Stepper value={draft.cost} onChange={(v) => upd({ cost: v })} min={0} max={999} step={5} />
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12.5 }}>
+                <label className="ed-coche">
                   <input type="checkbox" checked={draft.targeted} onChange={(e) => upd({ targeted: e.target.checked })} /> vise une équipe
                 </label>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12.5 }}>
+                <label className="ed-coche">
                   <input type="checkbox" checked={draft.facePick} onChange={(e) => upd({ facePick: e.target.checked })} /> choisit une face (1-6)
                 </label>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12.5 }}>
+                <label className="ed-coche">
                   <input type="checkbox" checked={draft.enabled} onChange={(e) => upd({ enabled: e.target.checked })} /> activé
                 </label>
               </div>
 
               {/* Séquence de runes (2-4, ordonnée) : glyphes + un dropdown par slot */}
-              <div className="bal-row" style={{ alignItems: 'flex-start', marginTop: 6 }}>
-                <span className="bal-label" style={{ width: 90 }}>Runes (2-4)</span>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: 1, minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+              <div className="bal-row bal-row--haut">
+                <span className="bal-label">Runes (2 à 4, dans l’ordre)</span>
+                <div className="ed-colonne">
+                  <div className="ed-ligne">
                     {draft.runes.map((k, i) => (
-                      <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        {i > 0 && <span className="bal-default">→</span>}
-                        <span style={{ display: 'inline-flex', padding: 3, border: '1px solid rgba(122,94,58,0.25)', borderRadius: 8, background: '#fff' }} title={runeName(k)}>
-                          <RuneGlyph runeKey={k} size={34} color={draft.color || '#8745d4'} />
+                      <span key={i} className="bal-recette">
+                        {i > 0 && <Pic n="ferme" />}
+                        <span className="bal-rune" title={runeName(k)}>
+                          <RuneGlyph runeKey={k} size={42} color={draft.color || '#8745d4'} />
                         </span>
                       </span>
                     ))}
                   </div>
-                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div className="ed-ligne">
                     {draft.runes.map((k, i) => (
-                      <span key={i} style={{ display: 'inline-flex', gap: 2, alignItems: 'center' }}>
-                        <select className="qed-select" value={k} onChange={(e) => setRune(i, e.target.value)}>
+                      <span key={i} className="bal-recette">
+                        <select className="qed-select fx-blank" aria-label={`Rune ${i + 1}`} value={k} onChange={(e) => setRune(i, e.target.value)}>
                           {RUNE_KEYS.map((rk) => <option key={rk} value={rk}>{RUNES[rk].icon} {runeName(rk)}</option>)}
                         </select>
-                        <button className="bal-fx-x" disabled={draft.runes.length <= 2} onClick={() => delRune(i)} title="Retirer cette rune">{'\u{1F5D1}'}</button>
+                        <button className="bal-fx-x" disabled={draft.runes.length <= 2} onClick={() => delRune(i)} title="Retirer cette rune"><Pic n="jeter" /></button>
                       </span>
                     ))}
-                    {draft.runes.length < 4 && <button className="btn btn--ghost btn--sm" onClick={addRune}>+ rune</button>}
+                    {draft.runes.length < 4 && <button className="ed-touche" onClick={addRune}><Pic n="plus" /> rune</button>}
                   </div>
                   {clash && (
-                    <div style={{ fontSize: 11.5, color: '#a06a12' }}>
-                      ⚠ Même séquence que « {clash.name} » — un seul des deux serait reconnu au tracé.
+                    <div className="ed-note ed-note--alerte">
+                      Même suite de runes que « {clash.name} » : un seul des deux serait reconnu au tracé.
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="qed-field" style={{ marginTop: 8 }}>
+              <div className="qed-field">
                 <label className="qed-label">Description (FR)</label>
                 <textarea className="qed-textarea" value={draft.desc} onChange={(e) => upd({ desc: e.target.value })} placeholder="Ce que fait le sort, vu par les joueurs…" />
               </div>
@@ -507,21 +502,21 @@ function SpellsTab({ ov, setOv, setStatus }) {
 
               {/* Effets : mêmes ACTIONS du moteur que les événements scriptés. */}
               <div className="qed-field">
-                <label className="qed-label">✨ Effets du sort (actions du moteur)</label>
+                <label className="qed-label">Effets du sort</label>
                 <ActionList actions={draft.actions} onChange={(actions) => upd({ actions })} />
                 {draft.actions?.length > 0 && (
-                  <div style={{ fontSize: 11.5, color: 'var(--ink-500)', marginTop: 6 }}>
+                  <div className="ed-note ed-apercu">
                     Aperçu : {draft.actions.map(describeAction).join(' · ')}
                   </div>
                 )}
               </div>
 
-              <div style={{ display: 'flex', gap: 8, marginTop: 14, borderTop: '1px solid rgba(122,94,58,0.15)', paddingTop: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-                <button className="btn btn--green" onClick={save} disabled={busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
-                <button className="btn btn--ghost btn--sm" onClick={duplicate} disabled={busy}>{'⧉'} Dupliquer</button>
-                {!draft.isNew && <button className="btn btn--ghost btn--sm" onClick={del} disabled={busy} style={{ color: '#b5341f' }}>{'\u{1F5D1}'} Supprimer</button>}
+              <div className="ed-ligne">
+                <button className="ed-touche ed-touche--go" onClick={save} disabled={busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
+                <button className="ed-touche" onClick={duplicate} disabled={busy}><Pic n="copier" /> Dupliquer</button>
+                {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={del} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
                 {!valid && <span className="qed-err">{!draft.name.trim() ? 'Un nom est requis.' : 'Il faut 2 à 4 runes.'}</span>}
-                {msg && <span style={{ fontSize: 12, fontWeight: 600, color: msg.startsWith('Erreur') ? '#b5341f' : '#2f9d5a' }}>{msg}</span>}
+                {msg && <span className={msg.startsWith('Erreur') ? 'qed-err' : 'ed-ok'}>{msg}</span>}
               </div>
             </>
           )}
@@ -571,131 +566,122 @@ function ForgeCatalogEditor({ ov, setOv, setStatus }) {
 
   const rarMeta = (r) => FORGE_RAR.find((x) => x[0] === r) || FORGE_RAR[0];
   const row = (label, children) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10, flexWrap: 'wrap' }}>
-      <span className="bal-label" style={{ width: 110, flexShrink: 0 }}>{label}</span>{children}
+    <div className="bal-row">
+      <span className="bal-label">{label}</span>{children}
     </div>
   );
 
   return (
-    <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', height: '100%', minHeight: 0 }}>
+    <div className="bal-duo bal-duo--plein">
       {/* Colonne gauche : catalogue */}
-      <div style={{ width: 248, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8, maxHeight: '100%', overflow: 'auto' }}>
-        <button className="btn btn--green" onClick={addFace} style={{ width: '100%' }}>+ Nouvelle face</button>
+      <div className="bal-pile">
+        <button className="ed-touche ed-touche--go ed-touche--large" onClick={addFace}><Pic n="plus" /> Nouvelle face</button>
 
         {/* Filtres : slot + rareté */}
         {(() => {
           const chip = (on, onClick, label, key) => (
-            <button key={key} type="button" onClick={onClick} style={{
-              padding: '3px 9px', borderRadius: 999, cursor: 'pointer', fontSize: 12,
-              border: on ? '2px solid #7a5ad4' : '1px solid rgba(122,94,58,0.3)',
-              background: on ? 'rgba(122,90,212,0.12)' : '#fff', color: 'var(--ink-800)', fontWeight: on ? 700 : 500,
-            }}>{label}</button>
+            <button key={key} type="button" onClick={onClick} aria-pressed={on} className={`bal-chip ${on ? 'is-active' : ''}`}>{label}</button>
           );
           return (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '2px 0 4px', borderBottom: '1px solid rgba(122,94,58,0.15)' }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
-                <span className="bal-default" style={{ fontSize: 11, width: 38 }}>Slot</span>
+            <div className="ed-apercu">
+              <div className="bal-filtre"><span>Emplacement sur le dé</span><div className="bal-chips">
                 {chip(fSlot === 'all', () => setFSlot('all'), 'Tous', 'all')}
                 {[1, 2, 3, 4, 5, 6].map((s) => chip(fSlot === s, () => setFSlot(s), s, s))}
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
-                <span className="bal-default" style={{ fontSize: 11, width: 38 }}>Rareté</span>
+              </div></div>
+              <div className="bal-filtre"><span>Rareté</span><div className="bal-chips">
                 {chip(fRar === 'all', () => setFRar('all'), 'Toutes', 'all')}
                 {FORGE_RAR.map(([k, lbl]) => chip(fRar === k, () => setFRar(k), lbl, k))}
-              </div>
+              </div></div>
             </div>
           );
         })()}
 
-        {catalog.length === 0 && <div className="bal-default">Aucune face. Ajoutez-en une.</div>}
-        {catalog.length > 0 && !catalog.some(matchFilter) && <div className="bal-default" style={{ fontSize: 12 }}>Aucune face pour ce filtre.</div>}
+        {catalog.length === 0 && <div className="ed-vide">Aucune face. Ajoutes-en une.</div>}
+        {catalog.length > 0 && !catalog.some(matchFilter) && <div className="ed-vide">Aucune face pour ce filtre.</div>}
         {catalog.map((f, i) => (matchFilter(f) ? (
           <button key={f.key || i} type="button" onClick={() => setSel(i)}
-            style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 6, borderRadius: 8, cursor: 'pointer',
-              border: i === idx ? '2px solid #7a5ad4' : '1px solid rgba(122,94,58,0.2)',
-              background: i === idx ? 'rgba(122,90,212,0.08)' : '#fff', textAlign: 'left', opacity: f.enabled === false ? 0.5 : 1 }}>
-            <FaceTile face={f} size={38} slotTag={f.slot} />
-            <span style={{ flex: 1, minWidth: 0 }}>
-              <span style={{ display: 'block', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.name || '(sans nom)'}</span>
-              <span className="bal-default" style={{ fontSize: 11 }}>slot {f.slot} · <span style={{ color: rarMeta(f.rarity)[2] }}>{rarMeta(f.rarity)[1]}</span>{f.enabled === false ? ' · off' : ''}</span>
+            className={`qed-item ${i === idx ? 'is-active' : ''} ${f.enabled === false ? 'is-disabled' : ''}`} style={{ '--bande': rarMeta(f.rarity)[2] }}>
+            <FaceTile face={f} size={48} slotTag={f.slot} />
+            <span className="qed-item-nom">{f.name || '(sans nom)'}
+              <small>emplacement {f.slot} · {rarMeta(f.rarity)[1].toLowerCase()}{f.enabled === false ? ' · désactivée' : ''}</small>
             </span>
           </button>
         ) : null))}
       </div>
 
       {/* Colonne droite : détail de la face sélectionnée */}
-      <div style={{ flex: 1, minWidth: 0, maxHeight: '100%', overflow: 'auto' }}>
+      <div>
         {!face ? (
-          <div className="bal-default" style={{ padding: 20 }}>Sélectionnez une face à gauche, ou créez-en une nouvelle.</div>
+          <div className="ed-vide">Choisis une face à gauche, ou crée-en une nouvelle.</div>
         ) : (
           <>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
+            <div className="bal-card">
               <FaceTile face={face} size={88} slotTag={face.slot} />
               <div>
-                <div style={{ fontSize: 18, fontWeight: 700 }}>{face.name || '(sans nom)'}</div>
-                <div className="bal-default">{effs.length ? effs.map((e) => `${FORGE_EFFECTS[e.type]?.icon} ${FORGE_EFFECTS[e.type]?.fr}`).join(' · ') : 'Face de course (sans effet)'}</div>
+                <div className="bal-card-name">{face.name || '(sans nom)'}</div>
+                <div className="bal-card-desc">{effs.length ? effs.map((e) => `${FORGE_EFFECTS[e.type]?.icon} ${FORGE_EFFECTS[e.type]?.fr}`).join(' · ') : 'Face de course (sans effet)'}</div>
               </div>
             </div>
 
-            {row('Nom', <input className="qed-input" style={{ flex: 1, minWidth: 160 }} value={face.name || ''} onChange={(e) => updFace({ name: e.target.value })} />)}
-            {row('Nom (EN)', <input className="qed-input" style={{ flex: 1, minWidth: 160 }} value={face.name_en || ''} onChange={(e) => updFace({ name_en: e.target.value })} />)}
+            {row('Nom', <input className="qed-input ed-large" value={face.name || ''} onChange={(e) => updFace({ name: e.target.value })} />)}
+            {row('Nom (EN)', <input className="qed-input ed-large" value={face.name_en || ''} onChange={(e) => updFace({ name_en: e.target.value })} />)}
             {row('Rareté', (
-              <select className="qed-input" value={face.rarity || 'commun'} onChange={(e) => updFace({ rarity: e.target.value })}>
+              <select className="qed-input fx-blank" value={face.rarity || 'commun'} onChange={(e) => updFace({ rarity: e.target.value })}>
                 {FORGE_RAR.map(([k, lbl]) => <option key={k} value={k}>{lbl}</option>)}
               </select>
             ))}
-            {row('Slot cible', (<>
-              <select className="qed-input" value={face.slot || 1} onChange={(e) => updFace({ slot: parseInt(e.target.value, 10) })}>
+            {row('Emplacement', (<>
+              <select className="qed-input fx-blank" value={face.slot || 1} onChange={(e) => updFace({ slot: parseInt(e.target.value, 10) })}>
                 {[1, 2, 3, 4, 5, 6].map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
-              <span className="bal-default">forgeable uniquement sur ce slot</span>
+              <span className="bal-default">se forge seulement à cet endroit du dé</span>
             </>))}
             {row('Avance', (<>
               <Stepper value={face.value ?? 0} onChange={(v) => updFace({ value: Math.max(0, Math.min(MAX_FACE_VALUE, v)) })} min={0} max={MAX_FACE_VALUE} />
-              <span className="bal-default">cases au lancer (0 = pas de recul si raté · max {MAX_FACE_VALUE})</span>
+              <span className="bal-default">cases au lancer (0 = pas de recul si raté, {MAX_FACE_VALUE} au plus)</span>
             </>))}
             {row('Prix', (<>
-              <input type="number" className="qed-input" style={{ width: 90 }} value={face.price ?? 0} onChange={(e) => updFace({ price: Math.max(0, parseInt(e.target.value, 10) || 0) })} />
-              <span className="bal-default">{'\u{1FA99}'} en boutique</span>
+              <input type="number" className="qed-input ed-nb" value={face.price ?? 0} onChange={(e) => updFace({ price: Math.max(0, parseInt(e.target.value, 10) || 0) })} />
+              <span className="bal-default">pièces en boutique</span>
             </>))}
             {/* Effets (0→3) : chacun = type + palier (+ valeur du palier éditable). */}
-            <div style={{ marginBottom: 10 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6, flexWrap: 'wrap' }}>
-                <span className="bal-label" style={{ width: 110, flexShrink: 0 }}>Effets</span>
+            <div className="qed-field">
+              <div className="bal-row">
+                <span className="bal-label">Effets</span>
                 <span className="bal-default">{effs.length}/{MAX_FACE_EFFECTS}</span>
-                <button className="btn btn--sm" disabled={effs.length >= MAX_FACE_EFFECTS} onClick={addEff}>+ Ajouter un effet</button>
+                <button className="ed-touche" disabled={effs.length >= MAX_FACE_EFFECTS} onClick={addEff}><Pic n="plus" /> Ajouter un effet</button>
               </div>
-              {effs.length === 0 && <div className="bal-default" style={{ marginLeft: 120 }}>Aucun effet — face de course pure.</div>}
+              {effs.length === 0 && <div className="bal-empty-fx">Aucun effet : une simple face de course.</div>}
               {effs.map((e, i) => {
                 const tv = tiers(e.type)[e.tier ?? 0];
                 return (
-                  <div key={i} style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginLeft: 120, marginBottom: 6 }}>
-                    <select className="qed-input" value={e.type} onChange={(ev) => updEff(i, { type: ev.target.value, tier: 0 })}>
+                  <div key={i} className="bal-effect">
+                    <select className="qed-input fx-blank" value={e.type} onChange={(ev) => updEff(i, { type: ev.target.value, tier: 0 })}>
                       {Object.keys(F.effects).map((t) => <option key={t} value={t}>{FORGE_EFFECTS[t]?.icon} {FORGE_EFFECTS[t]?.fr || t}</option>)}
                     </select>
-                    <select className="qed-input" value={e.tier ?? 0} onChange={(ev) => updEff(i, { tier: parseInt(ev.target.value, 10) })}>
+                    <select className="qed-input fx-blank" value={e.tier ?? 0} onChange={(ev) => updEff(i, { tier: parseInt(ev.target.value, 10) })}>
                       {tiers(e.type).map((_, ti) => <option key={ti} value={ti}>palier {ti + 1}</option>)}
                     </select>
                     {typeof tv === 'number'
-                      ? (<><span className="bal-default">valeur</span><input type="number" step="0.5" className="qed-input" style={{ width: 78 }} value={tv} onChange={(ev) => setTier(e.type, e.tier ?? 0, parseFloat(ev.target.value) || 0)} /></>)
+                      ? (<><span className="bal-default">valeur</span><input type="number" step="0.5" className="qed-input ed-nb" value={tv} onChange={(ev) => setTier(e.type, e.tier ?? 0, parseFloat(ev.target.value) || 0)} /></>)
                       : (<span className="bal-default">valeur : <b>{String(tv)}</b></span>)}
-                    <button className="btn btn--ghost btn--sm" onClick={() => delEff(i)} title="Retirer cet effet">{'\u{1F5D1}'}</button>
+                    <button className="bal-fx-x" onClick={() => delEff(i)} title="Retirer cet effet"><Pic n="jeter" /></button>
                   </div>
                 );
               })}
               {effs.some((e) => e.type === 'relance') && (
-                <div style={{ marginLeft: 120, marginTop: 4 }}>
-                  <label style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={relGet()} onChange={(e) => setRel(e.target.checked)} /> une Relance peut re-relancer</label>
+                <div>
+                  <label className="ed-coche"><input type="checkbox" checked={relGet()} onChange={(e) => setRel(e.target.checked)} /> une Relance peut re-relancer</label>
                 </div>
               )}
             </div>
             {row('Activée', (
-              <label style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}><input type="checkbox" checked={face.enabled !== false} onChange={(e) => updFace({ enabled: e.target.checked })} /> proposée en boutique</label>
+              <label className="ed-coche"><input type="checkbox" checked={face.enabled !== false} onChange={(e) => updFace({ enabled: e.target.checked })} /> proposée en boutique</label>
             ))}
 
-            <div style={{ display: 'flex', gap: 8, marginTop: 18, borderTop: '1px solid rgba(122,94,58,0.15)', paddingTop: 14 }}>
-              <button className="btn btn--ghost btn--sm" onClick={dupFace}>{'⧉'} Dupliquer</button>
-              <button className="btn btn--ghost btn--sm" onClick={delFace} style={{ color: '#b5341f' }}>{'\u{1F5D1}'} Supprimer</button>
+            <div className="ed-ligne">
+              <button className="ed-touche" onClick={dupFace}><Pic n="copier" /> Dupliquer</button>
+              <button className="ed-touche ed-touche--danger" onClick={delFace}><Pic n="jeter" /> Supprimer</button>
             </div>
           </>
         )}
@@ -742,9 +728,9 @@ const uniqueKey = (name, rows) => {
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
 const ITEM_SUBTABS = [
-  { key: 'infos', label: '\u{1F4CB} Infos' },
-  { key: 'effets', label: '✨ Effets' },
-  { key: 'textes', label: '\u{1F4DD} Textes' },
+  { key: 'infos', label: 'Infos', pic: 'fiche' },
+  { key: 'effets', label: 'Effets', pic: 'eclair' },
+  { key: 'textes', label: 'Textes', pic: 'texte' },
 ];
 
 // Éditeur des effets-bonus d'un set (pool équipement) : simples + déclencheurs.
@@ -755,11 +741,11 @@ function SetBonusEditor({ effects, onChange }) {
   const removeEffect = (i) => onChange(list.filter((_, j) => j !== i));
   const addFx = (mk) => { onChange([...list, mk()]); setMenu(false); };
   const presets = [
-    { label: '♾️ Bonus permanent', mk: () => ({ type: EQUIP_EFFECTS[0], value: 1 }) },
-    { label: '✅ Quand je réponds bien', mk: () => makeTrigger('correct') },
-    { label: '🎯 Quand je tombe sur un thème', mk: () => makeTrigger('questionSubject') },
-    { label: '🤺 Quand je gagne un duel', mk: () => makeTrigger('fightWin') },
-    { label: '🎲 Selon le dé', mk: () => makeTrigger('roll') },
+    { pic: 'infini', label: 'Bonus permanent', mk: () => ({ type: EQUIP_EFFECTS[0], value: 1 }) },
+    { pic: 'oui', label: 'Quand je réponds bien', mk: () => makeTrigger('correct') },
+    { pic: 'cible', label: 'Quand je tombe sur un thème', mk: () => makeTrigger('questionSubject') },
+    { pic: 'epees', label: 'Quand je gagne un duel', mk: () => makeTrigger('fightWin') },
+    { pic: 'de', label: 'Selon le dé', mk: () => makeTrigger('roll') },
   ];
   return (
     <div className="qed-field">
@@ -779,15 +765,15 @@ function SetBonusEditor({ effects, onChange }) {
             {!BINARY_EFFECTS.has(fx.type) && (DICEABLE_EFFECTS.has(fx.type)
               ? <AmountInput value={fx.value ?? 0} onChange={(v) => updateEffect(i, { value: v })} min={1} dice={diceFor(fx.type)} unit={EFFECT_UNIT[fx.type] || ''} />
               : <Stepper value={fx.value ?? 0} onChange={(v) => updateEffect(i, { value: v })} max={999} />)}
-            <button className="btn btn--ghost btn--sm" onClick={() => removeEffect(i)} title="Retirer">{'\u{1F5D1}'}</button>
+            <button className="bal-fx-x" onClick={() => removeEffect(i)} title="Retirer"><Pic n="jeter" /></button>
           </div>
         )
       ))}
-      <div style={{ marginTop: 6 }}>
-        <button className="btn btn--green btn--sm" onClick={() => setMenu((m) => !m)}>{menu ? '▾' : '+'} Ajouter un bonus</button>
+      <div>
+        <button className="ed-touche ed-touche--go" onClick={() => setMenu((m) => !m)}><Pic n={menu ? 'ouvert' : 'plus'} /> Ajouter un bonus</button>
         {menu && (
           <div className="fx-addmenu">
-            {presets.map((p) => <button key={p.label} onClick={() => addFx(p.mk)}>{p.label}</button>)}
+            {presets.map((p) => <button key={p.label} onClick={() => addFx(p.mk)}><Pic n={p.pic} />{p.label}</button>)}
           </div>
         )}
       </div>
@@ -866,7 +852,7 @@ export default function BalanceEditor({ onClose }) {
       await refreshRecipes();
       await reloadRecipes();
       setRecipeDraft(null);
-      setStatus('Enregistré ✓');
+      setStatus('Enregistré');
     } catch (e) { setStatus('Erreur : ' + (e.message || 'Supabase injoignable')); }
     setBusy(false);
   }
@@ -976,7 +962,7 @@ export default function BalanceEditor({ onClose }) {
   async function handleSaveBalance() {
     if (busy) return;
     setBusy(true); setStatus(null);
-    try { await saveBalance(ov); setOvBaseline(clone(ov)); setStatus('Enregistré ✓'); }
+    try { await saveBalance(ov); setOvBaseline(clone(ov)); setStatus('Enregistré'); }
     catch (e) { setStatus('Erreur : ' + (e.message || 'Supabase injoignable')); }
     setBusy(false);
   }
@@ -1023,18 +1009,18 @@ export default function BalanceEditor({ onClose }) {
   const addFx = (mk) => { set({ effects: [...draft.effects, mk()] }); setFxMenu(false); };
   // Catégories d'effet en langage clair (le menu « + Ajouter un effet »).
   const fxPresets = (slot) => slot === 'consumable' ? [
-    { label: '💥 Effet immédiat', sub: 'Gagne des pièces, avance, bouclier…', mk: () => ({ type: CONSUM_EFFECTS[0], value: 1 }) },
-    { label: "🎲 À l'utilisation (chance / dé)", sub: 'Une condition puis des effets', mk: () => makeTrigger('use') },
-    { label: '🔄 Bouton « Changer la question »', sub: 'Relance la question en jeu', mk: () => makeTrigger('question') },
+    { pic: 'eclair', label: 'Effet immédiat', sub: 'Gagne des pièces, avance, bouclier…', mk: () => ({ type: CONSUM_EFFECTS[0], value: 1 }) },
+    { pic: 'de', label: "À l'utilisation (chance / dé)", sub: 'Une condition puis des effets', mk: () => makeTrigger('use') },
+    { pic: 'relire', label: 'Bouton « Changer la question »', sub: 'Relance la question en jeu', mk: () => makeTrigger('question') },
   ] : [
-    { label: '♾️ Bonus permanent', sub: 'Tant que l’objet est équipé', mk: () => ({ type: EQUIP_EFFECTS[0], value: 1 }) },
-    { label: '✅ Quand je réponds bien', sub: 'Récompense (option : par matière)', mk: () => makeTrigger('correct') },
-    { label: '🎯 Quand je tombe sur un thème', sub: 'Effet auto à l’apparition d’une question de matière(s) choisie(s)', mk: () => makeTrigger('questionSubject') },
-    { label: '❌ Quand je rate', sub: 'Malus / effet à l’erreur', mk: () => makeTrigger('wrong') },
-    { label: '🤺 Quand je gagne un duel', sub: 'Loot, or, avancer…', mk: () => makeTrigger('fightWin') },
-    { label: '🛡️ Quand je perds un duel', sub: 'Lot de consolation, malus…', mk: () => makeTrigger('fightLose') },
-    { label: '🎲 Selon le dé (à mon tour)', sub: 'Si le dé fait certaines faces', mk: () => makeTrigger('roll') },
-    { label: '🔄 Bouton « Changer la question »', sub: 'Relance la question en jeu', mk: () => makeTrigger('question') },
+    { pic: 'infini', label: 'Bonus permanent', sub: 'Tant que l’objet est équipé', mk: () => ({ type: EQUIP_EFFECTS[0], value: 1 }) },
+    { pic: 'oui', label: 'Quand je réponds bien', sub: 'Récompense (option : par matière)', mk: () => makeTrigger('correct') },
+    { pic: 'cible', label: 'Quand je tombe sur un thème', sub: 'Effet auto à l’apparition d’une question de matière(s) choisie(s)', mk: () => makeTrigger('questionSubject') },
+    { pic: 'non', label: 'Quand je rate', sub: 'Malus / effet à l’erreur', mk: () => makeTrigger('wrong') },
+    { pic: 'epees', label: 'Quand je gagne un duel', sub: 'Butin, pièces, avancer…', mk: () => makeTrigger('fightWin') },
+    { pic: 'bouclier', label: 'Quand je perds un duel', sub: 'Lot de consolation, malus…', mk: () => makeTrigger('fightLose') },
+    { pic: 'de', label: 'Selon le dé (à mon tour)', sub: 'Si le dé fait certaines faces', mk: () => makeTrigger('roll') },
+    { pic: 'relire', label: 'Bouton « Changer la question »', sub: 'Relance la question en jeu', mk: () => makeTrigger('question') },
   ];
 
   function validate(d) { return !!(d && d.name.trim()); }
@@ -1051,7 +1037,7 @@ export default function BalanceEditor({ onClose }) {
         return i >= 0 ? rs.map((r) => (r.key === saved.key ? saved : r)) : [...rs, saved];
       });
       loadDraft(rowToDraft(saved), { keepSubtab: true });
-      setStatus('Enregistré ✓');
+      setStatus('Enregistré');
     } catch (e) { setStatus('Erreur : ' + e.message); }
     setBusy(false);
   }
@@ -1090,13 +1076,25 @@ export default function BalanceEditor({ onClose }) {
   const q = search.trim().toLowerCase();
   const matches = (r) => (slotFilter === 'all' || r.slot === slotFilter) && (!q || r.name.toLowerCase().includes(q));
 
-  const statusColor = status && (status.startsWith('Erreur') || status.includes('échec')) ? '#b5341f' : '#2f9d5a';
+  const statusCls = status && (status.startsWith('Erreur') || status.includes('échec')) ? 'qed-err' : 'ed-ok';
+  // Pied commun aux onglets de réglages : enregistrer, puis le retour aux valeurs d'origine.
+  const pied = (retour) => (
+    <div className="bal-detail-foot">
+      <button className="ed-touche ed-touche--go" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré')}</button>
+      {retour}
+      {ovDirty && <span className="ed-voyant">non enregistré</span>}
+      {status && <span className={statusCls}>{status}</span>}
+    </div>
+  );
+  const origine = (section) => (
+    <button className="ed-touche" onClick={() => setOv((prev) => ({ ...prev, [section]: {} }))}><Pic n="origine" /> Valeurs d'origine</button>
+  );
 
   return createPortal(
     <div className="qed-overlay" onPointerDown={(ev) => { if (ev.target === ev.currentTarget) handleClose(); }}>
-      <div className="qed-panel">
+      <div className="qed-panel qed-equilibrage">
         <div className="qed-head">
-          <span className="qed-title">{'⚖️'} Éditeur d'équilibrage</span>
+          <span className="qed-title" style={{ backgroundImage: `url(${imageTranche('divertissement_g')})` }}>Équilibrage</span>
           <span className="qed-status">
             {tab === 'items' ? (rows == null ? 'Chargement…' : `${rows.length} objets`)
               : tab === 'powers' ? `${Object.keys(ov.powers || {}).length} pouvoir(s) modifié(s)`
@@ -1105,25 +1103,25 @@ export default function BalanceEditor({ onClose }) {
               : tab === 'weather' ? `${Object.keys(ov.weather || {}).length} réglage(s) Météo`
               : tab === 'spells' ? `${Object.keys(ov.magic || {}).length} réglage(s) Magie`
               : `${Object.keys(ov.loot || {}).length} réglage(s) modifié(s)`}
-            {status && <span style={{ marginLeft: 6, color: status.startsWith('Erreur') || status.includes('échec') ? '#ffd9d0' : '#d6ffe0' }}>· {status}</span>}
+            {status && <span className={statusCls === 'qed-err' ? 'qed-err' : ''}> · {status}</span>}
           </span>
-          <button className="btn btn--ghost btn--sm" style={{ marginLeft: 'auto' }} onClick={handleClose}>{'✕'} Fermer</button>
+          <button className="ed-touche ed-pousse" onClick={handleClose}><Pic n="non" /> Fermer</button>
         </div>
 
         <div className="qed-toolbar">
           <div className="qed-tabs">
             {TABS.map((t) => (
-              <button key={t.key} className={`qed-tab ${tab === t.key ? 'is-active' : ''}`} onClick={() => setTab(t.key)}>{t.label}</button>
+              <button key={t.key} className={`qed-tab ${tab === t.key ? 'is-active' : ''}`} aria-pressed={tab === t.key} onClick={() => setTab(t.key)}><Pic n={t.pic} />{t.label}</button>
             ))}
           </div>
           {tab === 'items' && (
-            <button className="btn btn--green btn--sm" style={{ marginLeft: 'auto' }} onClick={chooseNew}>{'+'} Nouvel objet</button>
+            <button className="ed-touche ed-touche--go ed-pousse" onClick={chooseNew}><Pic n="plus" /> Nouvel objet</button>
           )}
           {tab === 'alchemy' && (
-            <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
-              <button className="btn btn--green btn--sm" onClick={() => chooseNewItem({ family: 'ingredient', name: 'Nouvel ingrédient', icon: '🌿', price: 4 })}>{'+'} Ingrédient</button>
-              <button className="btn btn--green btn--sm" onClick={() => chooseNewItem({ family: 'potion', lootOnly: true, price: 0, name: 'Nouvelle potion', icon: '🧪' })}>{'+'} Potion</button>
-              <button className="btn btn--green btn--sm" onClick={chooseNewRecipe} disabled={ingKeys.length < 3 || potKeys.length === 0}>{'+'} Recette</button>
+            <div className="qed-tabs ed-pousse">
+              <button className="ed-touche ed-touche--go" onClick={() => chooseNewItem({ family: 'ingredient', name: 'Nouvel ingrédient', icon: '🌿', price: 4 })}><Pic n="plus" /> Ingrédient</button>
+              <button className="ed-touche ed-touche--go" onClick={() => chooseNewItem({ family: 'potion', lootOnly: true, price: 0, name: 'Nouvelle potion', icon: '🧪' })}><Pic n="plus" /> Potion</button>
+              <button className="ed-touche ed-touche--go" onClick={chooseNewRecipe} disabled={ingKeys.length < 3 || potKeys.length === 0}><Pic n="plus" /> Recette</button>
             </div>
           )}
         </div>
@@ -1133,43 +1131,42 @@ export default function BalanceEditor({ onClose }) {
             <div className="qed-list">
               {Object.entries(POWERS).map(([k, p]) => (
                 <button key={k} className={`qed-item ${selPower === k ? 'is-active' : ''}`} onClick={() => { setSelPower(k); setStatus(null); }}>
-                  <span style={{ fontSize: 20, width: 26, textAlign: 'center' }}>{p.icon}</span>
-                  <span style={{ flex: 1 }}>{p.name}</span>
-                  {ov.powers?.[k] && <span className="qed-item-tag" title="Modifié">{'✎'}</span>}
+                  <span className="ed-emoji">{p.icon}</span>
+                  <span className="qed-item-nom">{p.name}</span>
+                  {ov.powers?.[k] && <span className="qed-item-tag" title="Modifié"><Pic n="crayon" /> modifié</span>}
                 </button>
               ))}
             </div>
             <div className="bal-detail">
-              <div className="bal-detail-scroll">
+              <div key={selPower} className="bal-detail-scroll">
               {(() => {
                 const k = selPower; const p = POWERS[k]; const d = DEFAULTS.powers[k];
                 return (
                   <>
-                    <div className="bal-card" style={{ paddingBottom: 12 }}>
-                      <span style={{ fontSize: 40 }}>{p.icon}</span>
-                      <div className="bal-card-name">{p.name}</div>
-                      <div className="bal-card-desc">{p.desc}</div>
+                    <div className="bal-card">
+                      <span className="ed-emoji">{p.icon}</span>
+                      <div><div className="bal-card-name">{p.name}</div>
+                      <div className="bal-card-desc">{p.desc}</div></div>
                     </div>
-                    <div style={{ height: 12 }} />
                     <div className="bal-row"><span className="bal-label">Prix</span>
                       <Stepper value={pVal(k, 'price')} onChange={(v) => setPowerField(k, 'price', v)} max={999} />
                       <span className="bal-default">défaut : {d.price}</span></div>
-                    <div className="bal-row"><span className="bal-label">Coût activ.</span>
+                    <div className="bal-row"><span className="bal-label">Coût d’activation</span>
                       <Stepper value={pVal(k, 'activationCost')} onChange={(v) => setPowerField(k, 'activationCost', v)} max={999} />
                       <span className="bal-default">défaut : {d.activationCost}</span></div>
-                    <div className="bal-row"><span className="bal-label">Amélio. niv.2</span>
+                    <div className="bal-row"><span className="bal-label">Passer au niveau 2</span>
                       <Stepper value={pVal(k, 'upgradeCosts')[0]} onChange={(v) => setPowerField(k, 'upgradeCosts', [v, pVal(k, 'upgradeCosts')[1]])} max={999} />
                       <span className="bal-default">défaut : {d.upgradeCosts[0]}</span></div>
-                    <div className="bal-row"><span className="bal-label">Amélio. niv.3</span>
+                    <div className="bal-row"><span className="bal-label">Passer au niveau 3</span>
                       <Stepper value={pVal(k, 'upgradeCosts')[1]} onChange={(v) => setPowerField(k, 'upgradeCosts', [pVal(k, 'upgradeCosts')[0], v])} max={999} />
                       <span className="bal-default">défaut : {d.upgradeCosts[1]}</span></div>
 
-                    <div className="bal-default" style={{ marginTop: 14, fontWeight: 700 }}>Sans l'extension Maîtrise — 3 niveaux :</div>
+                    <h3 className="ed-titre">Sans l'extension Maîtrise : 3 niveaux</h3>
                     {d.levels.map((lv, i) => {
                       const numKeys = Object.entries(lv.effect).filter(([, v]) => typeof v === 'number');
                       return (
-                        <div key={i} className="qed-field" style={{ marginTop: 10 }}>
-                          <label className="qed-label">Niveau {i + 1} — {lv.desc}</label>
+                        <div key={i} className="qed-field">
+                          <label className="qed-label">Niveau {i + 1} : {lv.desc}</label>
                           {numKeys.length === 0 && <div className="bal-default">aucune valeur numérique</div>}
                           {numKeys.map(([fxKey]) => (
                             <div key={fxKey} className="bal-row">
@@ -1185,35 +1182,35 @@ export default function BalanceEditor({ onClose }) {
                     {/* === Extension « Maîtrise » : arbre niveaux 1→10 + branches === */}
                     {p.tree && (
                       <>
-                        <div className="qed-field" style={{ marginTop: 18 }}>
-                          <label className="qed-label">{'⚡'} Maîtrise — Coûts d'amélioration (niv. 1→10)</label>
-                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+                        <div className="qed-field">
+                          <h3 className="ed-titre">Maîtrise : coûts d'amélioration, du niveau 1 au niveau 10</h3>
+                          <div className="bal-grille">
                             {d.tree.upgradeCosts.map((c, i) => (
                               <div key={i} className="bal-row">
-                                <span className="bal-label">Niv.{i + 1}→{i + 2}</span>
-                                <input className="qed-input" style={{ width: 64 }} type="number" min="0"
+                                <span className="bal-label">Niveau {i + 1} à {i + 2}</span>
+                                <input className="qed-input ed-nb" type="number" min="0"
                                   value={treeCost(k, i)} onChange={(e) => setTreeCost(k, i, Math.max(0, Math.round(Number(e.target.value) || 0)))} />
-                                <span className="bal-default">déf. {c}</span>
+                                <span className="bal-default">défaut : {c}</span>
                               </div>
                             ))}
                           </div>
                         </div>
 
-                        <div className="qed-field" style={{ marginTop: 10 }}>
-                          <label className="qed-label">Valeurs par niveau (1→10)</label>
+                        <div className="qed-field">
+                          <h3 className="ed-titre">Valeurs par niveau</h3>
                           {d.tree.scale.map((s, lvl) => {
                             const keys = Object.entries(s).filter(([key]) => key !== 'type');
                             if (!keys.length) return null;
                             return (
-                              <div key={lvl} style={{ marginTop: 6 }}>
-                                <div className="bal-default" style={{ fontWeight: 700, color: 'var(--ink-700)' }}>Niveau {lvl + 1}</div>
+                              <div key={lvl}>
+                                <div className="bal-niveau">Niveau {lvl + 1}</div>
                                 {keys.map(([fxKey, dv]) => (
                                   <div key={fxKey} className="bal-row">
                                     <span className="bal-label">{FX_LABELS[fxKey] || fxKey}</span>
                                     {typeof dv === 'string'
-                                      ? <input className="qed-input" style={{ width: 64 }} value={treeScale(k, lvl, fxKey)} onChange={(e) => setTreeScale(k, lvl, fxKey, e.target.value)} />
-                                      : <input className="qed-input" style={{ width: 64 }} type="number" step="any" value={treeScale(k, lvl, fxKey)} onChange={(e) => setTreeScale(k, lvl, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />}
-                                    <span className="bal-default">déf. {String(dv)}</span>
+                                      ? <input className="qed-input ed-nb" value={treeScale(k, lvl, fxKey)} onChange={(e) => setTreeScale(k, lvl, fxKey, e.target.value)} />
+                                      : <input className="qed-input ed-nb" type="number" step="any" value={treeScale(k, lvl, fxKey)} onChange={(e) => setTreeScale(k, lvl, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />}
+                                    <span className="bal-default">défaut : {String(dv)}</span>
                                   </div>
                                 ))}
                               </div>
@@ -1222,30 +1219,30 @@ export default function BalanceEditor({ onClose }) {
                         </div>
 
                         {[['branch5', 5], ['branch10', 10]].map(([slot, lvl]) => (
-                          <div key={slot} className="qed-field" style={{ marginTop: 10 }}>
-                            <label className="qed-label">{'🌟'} Embranchement niv.{lvl} — les 3 voies</label>
+                          <div key={slot} className="qed-field">
+                            <h3 className="ed-titre">Embranchement du niveau {lvl} : les 3 voies</h3>
                             {d.tree[slot].map((br, j) => {
                               const keys = Object.entries(br.effect).filter(([, v]) => typeof v === 'number' || typeof v === 'string');
                               return (
-                                <div key={j} style={{ marginTop: 6 }}>
-                                  <div className="bal-default" style={{ fontWeight: 700, color: 'var(--ink-700)' }}>{br.icon} {br.name}</div>
+                                <div key={j}>
+                                  <div className="bal-niveau">{br.icon} {br.name}</div>
                                   {keys.length === 0 && <div className="bal-default">aucune valeur réglable</div>}
                                   {keys.map(([fxKey, dv]) => (
                                     <div key={fxKey} className="bal-row">
                                       <span className="bal-label">{FX_LABELS[fxKey] || fxKey}</span>
                                       {typeof dv === 'string'
-                                        ? <input className="qed-input" style={{ width: 64 }} value={treeBranch(k, slot, j, fxKey)} onChange={(e) => setTreeBranch(k, slot, j, fxKey, e.target.value)} />
-                                        : <input className="qed-input" style={{ width: 64 }} type="number" step="any" value={treeBranch(k, slot, j, fxKey)} onChange={(e) => setTreeBranch(k, slot, j, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />}
-                                      <span className="bal-default">déf. {String(dv)}</span>
+                                        ? <input className="qed-input ed-nb" value={treeBranch(k, slot, j, fxKey)} onChange={(e) => setTreeBranch(k, slot, j, fxKey, e.target.value)} />
+                                        : <input className="qed-input ed-nb" type="number" step="any" value={treeBranch(k, slot, j, fxKey)} onChange={(e) => setTreeBranch(k, slot, j, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />}
+                                      <span className="bal-default">défaut : {String(dv)}</span>
                                     </div>
                                   ))}
                                   {/* Renforts de voie (paliers L7/L9) : valeurs réglables par palier. */}
                                   {Array.isArray(br.tiers) && br.tiers.map((tier, ti) => (
                                     Object.entries(tier).filter(([, v]) => typeof v === 'number').map(([fxKey, dv]) => (
                                       <div key={`t${ti}-${fxKey}`} className="bal-row">
-                                        <span className="bal-label">↳ niv.{tierLevelsFor(k)[ti] ?? '?'} · {FX_LABELS[fxKey] || fxKey}</span>
-                                        <input className="qed-input" style={{ width: 64 }} type="number" step="any" value={treeTier(k, slot, j, ti, fxKey)} onChange={(e) => setTreeTier(k, slot, j, ti, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />
-                                        <span className="bal-default">déf. {String(dv)}</span>
+                                        <span className="bal-label">niveau {tierLevelsFor(k)[ti] ?? '?'} · {FX_LABELS[fxKey] || fxKey}</span>
+                                        <input className="qed-input ed-nb" type="number" step="any" value={treeTier(k, slot, j, ti, fxKey)} onChange={(e) => setTreeTier(k, slot, j, ti, fxKey, e.target.value === '' ? dv : Number(e.target.value))} />
+                                        <span className="bal-default">défaut : {String(dv)}</span>
                                       </div>
                                     ))
                                   ))}
@@ -1260,12 +1257,7 @@ export default function BalanceEditor({ onClose }) {
                 );
               })()}
               </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                <button className="btn btn--ghost" onClick={() => resetPower(selPower)} disabled={!ov.powers?.[selPower]}>{'↺'} Valeurs d'origine</button>
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              {pied(<button className="ed-touche" onClick={() => resetPower(selPower)} disabled={!ov.powers?.[selPower]}><Pic n="origine" /> Valeurs d'origine</button>)}
             </div>
           </div>
         ) : tab === 'sets' ? (
@@ -1273,17 +1265,17 @@ export default function BalanceEditor({ onClose }) {
             <div className="qed-list">
               {setEntries.map(([k, s]) => (
                 <button key={k} className={`qed-item ${selSet === k ? 'is-active' : ''}`} onClick={() => { setSelSet(k); setStatus(null); }}>
-                  <span style={{ fontSize: 20, width: 26, textAlign: 'center' }}>{setVal(k, 'icon') || s.icon}</span>
-                  <span style={{ flex: 1 }}>{setVal(k, 'name') || s.name}</span>
+                  <span className="ed-emoji">{setVal(k, 'icon') || s.icon}</span>
+                  <span className="qed-item-nom">{setVal(k, 'name') || s.name}</span>
                   {isCustomSet(k)
-                    ? <span className="qed-item-tag" title="Set personnalisé">{'✦'}</span>
-                    : (ov.sets?.[k] && <span className="qed-item-tag" title="Modifié">{'✎'}</span>)}
+                    ? <span className="qed-item-tag" title="Set personnalisé"><Pic n="crayon" /> à toi</span>
+                    : (ov.sets?.[k] && <span className="qed-item-tag" title="Modifié"><Pic n="crayon" /> modifié</span>)}
                 </button>
               ))}
-              <button className="btn btn--green btn--sm" style={{ margin: '8px 6px 2px' }} onClick={addSet}>{'+'} Nouveau set</button>
+              <button className="ed-touche ed-touche--go ed-touche--large" onClick={addSet}><Pic n="plus" /> Nouveau set</button>
             </div>
             <div className="bal-detail">
-              <div className="bal-detail-scroll">
+              <div key={selSet} className="bal-detail-scroll">
                 {(() => {
                   const k = selSet; if (!k) return null;
                   if (!SETS[k] && !ov.sets?.[k]?.custom) return null;
@@ -1291,35 +1283,35 @@ export default function BalanceEditor({ onClose }) {
                   const members = (rows || []).filter((r) => r.set_key === k);
                   return (
                     <>
-                      <div className="bal-card bal-card--mini">
-                        <input className="qed-input" style={{ width: 50, fontSize: 24, textAlign: 'center', padding: 4 }} value={setVal(k, 'icon') || ''} onChange={(e) => setSetField(k, 'icon', e.target.value)} title="Icône (emoji)" />
-                        <div style={{ flex: 1, minWidth: 0 }}>
+                      <div className="bal-card">
+                        <input className="qed-input ed-icone" value={setVal(k, 'icon') || ''} onChange={(e) => setSetField(k, 'icon', e.target.value)} title="Icône (emoji)" />
+                        <div>
                           <input className="qed-input" value={setVal(k, 'name') || ''} onChange={(e) => setSetField(k, 'name', e.target.value)} placeholder="Nom du set" />
-                          <div className="bal-default" style={{ marginTop: 4 }}>
-                            {members.length}/{size} pièce{size > 1 ? 's' : ''}{members.length ? ` : ${members.map((r) => r.name).join(', ')}` : ' (assigne des objets via leur onglet Infos → Set)'}
+                          <div className="bal-default">
+                            {members.length}/{size} pièce{size > 1 ? 's' : ''}{members.length ? ` : ${members.map((r) => r.name).join(', ')}` : ' (choisis le set d’un objet dans son onglet Infos)'}
                           </div>
                         </div>
-                        <input type="color" value={setVal(k, 'color') || '#a8771a'} onChange={(e) => setSetField(k, 'color', e.target.value)} title="Couleur du set" style={{ width: 34, height: 34, padding: 0, border: 'none', background: 'none', cursor: 'pointer' }} />
+                        <input type="color" value={setVal(k, 'color') || '#a8771a'} onChange={(e) => setSetField(k, 'color', e.target.value)} title="Couleur du set" />
                       </div>
 
-                      <div className="bal-row" style={{ marginTop: 6 }}>
-                        <span className="bal-label" style={{ width: 72 }}>Nom (EN)</span>
-                        <input className="qed-input" style={{ flex: 1 }} value={setVal(k, 'name_en') || ''} onChange={(e) => setSetField(k, 'name_en', e.target.value)} placeholder="English name" />
+                      <div className="bal-row">
+                        <span className="bal-label">Nom (EN)</span>
+                        <input className="qed-input ed-large" value={setVal(k, 'name_en') || ''} onChange={(e) => setSetField(k, 'name_en', e.target.value)} placeholder="English name" />
                       </div>
 
-                      <div className="bal-row" style={{ marginTop: 8 }}>
-                        <span className="bal-label" style={{ width: 72 }}>Taille</span>
+                      <div className="bal-row">
+                        <span className="bal-label">Taille</span>
                         {[2, 3].map((n) => (
-                          <button key={n} type="button" className={`btn btn--sm ${size === n ? 'btn--green' : 'btn--ghost'}`} onClick={() => setSetField(k, 'size', n)}>{n} objets</button>
+                          <button key={n} type="button" className="ed-touche" aria-pressed={size === n} onClick={() => setSetField(k, 'size', n)}>{n} objets</button>
                         ))}
                         <span className="bal-default">nombre de pièces du set</span>
                       </div>
 
-                      <div className="qed-label" style={{ marginTop: 12 }}>{'\u{1F948}'} Bonus à 2 pièces équipées</div>
+                      <h3 className="ed-titre">Bonus à 2 pièces équipées</h3>
                       <SetBonusEditor effects={setVal(k, 'bonus2') || []} onChange={(e) => setSetField(k, 'bonus2', e)} />
                       {size >= 3 && (
                         <>
-                          <div className="qed-label" style={{ marginTop: 14 }}>{'\u{1F947}'} Bonus à 3 pièces équipées</div>
+                          <h3 className="ed-titre">Bonus à 3 pièces équipées</h3>
                           <SetBonusEditor effects={setVal(k, 'bonus3') || []} onChange={(e) => setSetField(k, 'bonus3', e)} />
                         </>
                       )}
@@ -1327,29 +1319,24 @@ export default function BalanceEditor({ onClose }) {
                   );
                 })()}
               </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                {isCustomSet(selSet)
-                  ? <button className="btn btn--ghost" onClick={() => deleteSet(selSet)}>{'🗑'} Supprimer le set</button>
-                  : <button className="btn btn--ghost" onClick={() => resetSet(selSet)} disabled={!ov.sets?.[selSet]}>{'↺'} Valeurs d'origine</button>}
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              {pied(isCustomSet(selSet)
+                ? <button className="ed-touche ed-touche--danger" onClick={() => deleteSet(selSet)}><Pic n="jeter" /> Supprimer le set</button>
+                : <button className="ed-touche" onClick={() => resetSet(selSet)} disabled={!ov.sets?.[selSet]}><Pic n="origine" /> Valeurs d'origine</button>)}
             </div>
           </div>
         ) : tab === 'loot' ? (
           <div className="qed-body">
             <div className="bal-detail">
-              <div className="bal-detail-scroll">
-              <div className="qed-label" style={{ marginBottom: 10 }}>Probabilités & poids de loot</div>
+              <div className="bal-detail-scroll"><div className="bal-reglages">
+              <h3 className="ed-titre">Chances et poids du butin</h3>
               {LOOT_FIELDS.map((f) => (
                 <div className="bal-row" key={f.k}>
-                  <span className="bal-label" style={{ width: 290 }}>{f.label}</span>
+                  <span className="bal-label bal-label--long">{f.label}</span>
                   {f.pct ? (
                     <>
-                      <input type="number" className="qed-input" style={{ width: 92 }} step="0.05" min="0" max="1"
+                      <input type="number" className="qed-input ed-nb" step="0.05" min="0" max="1"
                         value={lootVal(f.k)} onChange={(ev) => setLoot(f.k, Math.max(0, Math.min(1, parseFloat(ev.target.value) || 0)))} />
-                      <span className="bal-default">= {Math.round(lootVal(f.k) * 100)}% · défaut {Math.round(DEFAULTS.loot[f.k] * 100)}%</span>
+                      <span className="bal-default">= {Math.round(lootVal(f.k) * 100)}%, défaut : {Math.round(DEFAULTS.loot[f.k] * 100)}%</span>
                     </>
                   ) : (
                     <>
@@ -1361,23 +1348,23 @@ export default function BalanceEditor({ onClose }) {
               ))}
 
               {/* Loot d'ingrédients : drops multiples */}
-              <div className="qed-label" style={{ margin: '16px 0 8px' }}>⚗️ Loot d'ingrédients — drops multiples</div>
+              <h3 className="ed-titre">Ingrédients : plusieurs à la fois</h3>
               {(() => {
                 const md = { ...DEFAULTS.loot.ingredientMultiDrop, ...(ov.loot?.ingredientMultiDrop || {}) };
                 const setMd = (patch) => { setStatus(null); setOv((prev) => ({ ...prev, loot: { ...(prev.loot || {}), ingredientMultiDrop: { ...DEFAULTS.loot.ingredientMultiDrop, ...(prev.loot?.ingredientMultiDrop || {}), ...patch } } })); };
                 return (
                   <>
-                    <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>Chance d'un ingrédient supplémentaire</span>
-                      <input type="number" className="qed-input" style={{ width: 92 }} step="0.05" min="0" max="1" value={md.chance} onChange={(e) => setMd({ chance: Math.max(0, Math.min(1, parseFloat(e.target.value) || 0)) })} />
+                    <div className="bal-row"><span className="bal-label bal-label--long">Chance d'un ingrédient supplémentaire</span>
+                      <input type="number" className="qed-input ed-nb" step="0.05" min="0" max="1" value={md.chance} onChange={(e) => setMd({ chance: Math.max(0, Math.min(1, parseFloat(e.target.value) || 0)) })} />
                       <span className="bal-default">= {Math.round(md.chance * 100)}% (répété, jusqu'au max)</span></div>
-                    <div className="bal-row"><span className="bal-label" style={{ width: 290 }}>Maximum d'ingrédients EN PLUS</span>
+                    <div className="bal-row"><span className="bal-label bal-label--long">Maximum d'ingrédients en plus</span>
                       <Stepper value={md.max} onChange={(v) => setMd({ max: v })} min={0} max={5} /></div>
                   </>
                 );
               })()}
 
               {/* Loot d'ingrédients : poids + matière favorite par ingrédient */}
-              <div className="qed-label" style={{ margin: '16px 0 8px' }}>⚗️ Poids & matière favorite par ingrédient</div>
+              <h3 className="ed-titre">Poids et matière favorite de chaque ingrédient</h3>
               {(() => {
                 const base = DEFAULTS.loot.ingredients || {};
                 const curAll = { ...base, ...(ov.loot?.ingredients || {}) };
@@ -1385,26 +1372,21 @@ export default function BalanceEditor({ onClose }) {
                 return Object.keys(base).map((key) => {
                   const c = curAll[key] || {};
                   return (
-                    <div className="bal-row" key={key} style={{ gap: 8, flexWrap: 'wrap' }}>
-                      <span className="bal-label" style={{ width: 170 }}>{ITEMS[key]?.icon} {ITEMS[key]?.name || key}</span>
+                    <div className="bal-row" key={key}>
+                      <span className="bal-label">{ITEMS[key]?.icon} {ITEMS[key]?.name || key}</span>
                       <span className="bal-default">poids</span><Stepper value={c.weight ?? 1} onChange={(v) => setIng(key, { weight: v })} min={0} max={50} />
-                      <span className="bal-default">favorite</span>
-                      <select className="qed-select" style={{ width: 150 }} value={c.favSubject || ''} onChange={(e) => setIng(key, { favSubject: e.target.value || null })}>
+                      <span className="bal-default">matière favorite</span>
+                      <select className="qed-select fx-blank" aria-label="Matière favorite" value={c.favSubject || ''} onChange={(e) => setIng(key, { favSubject: e.target.value || null })}>
                         <option value="">—</option>
                         {SUBJECT_KEYS.map((s) => <option key={s} value={s}>{SUBJECTS[s]?.icon} {SUBJECTS[s]?.name || s}</option>)}
                       </select>
-                      <span className="bal-default">×</span><input type="number" className="qed-input" style={{ width: 60 }} step="0.5" min="1" max="9" value={c.favMult ?? 1} onChange={(e) => setIng(key, { favMult: Math.max(1, parseFloat(e.target.value) || 1) })} />
+                      <span className="bal-default">×</span><input type="number" className="qed-input ed-nb" step="0.5" min="1" max="9" value={c.favMult ?? 1} onChange={(e) => setIng(key, { favMult: Math.max(1, parseFloat(e.target.value) || 1) })} />
                     </div>
                   );
                 });
               })()}
-              </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                <button className="btn btn--ghost" onClick={() => setOv((prev) => ({ ...prev, loot: {} }))}>{'↺'} Valeurs d'origine</button>
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              </div></div>
+              {pied(origine('loot'))}
             </div>
           </div>
         ) : tab === 'forge' ? (
@@ -1413,12 +1395,7 @@ export default function BalanceEditor({ onClose }) {
               <div className="bal-detail-scroll">
                 <ForgeCatalogEditor ov={ov} setOv={setOv} setStatus={setStatus} />
               </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                <button className="btn btn--ghost" onClick={() => setOv((prev) => ({ ...prev, forge: {} }))}>{'↺'} Valeurs d'origine</button>
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              {pied(origine('forge'))}
             </div>
           </div>
         ) : tab === 'weather' ? (
@@ -1427,12 +1404,7 @@ export default function BalanceEditor({ onClose }) {
               <div className="bal-detail-scroll">
                 <WeatherTab ov={ov} setOv={setOv} setStatus={setStatus} />
               </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                <button className="btn btn--ghost" onClick={() => setOv((prev) => ({ ...prev, weather: {} }))}>{'↺'} Valeurs d'origine</button>
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              {pied(origine('weather'))}
             </div>
           </div>
         ) : tab === 'spells' ? (
@@ -1444,12 +1416,7 @@ export default function BalanceEditor({ onClose }) {
               <div className="bal-detail-scroll">
                 <SpellsTab ov={ov} setOv={setOv} setStatus={setStatus} />
               </div>
-              <div className="bal-detail-foot">
-                <button className="btn btn--green" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré ✓')}</button>
-                <button className="btn btn--ghost" onClick={() => setOv((prev) => ({ ...prev, magic: {} }))}>{'↺'} Valeurs d'origine</button>
-                {ovDirty && <span className="bal-default" style={{ color: '#b5341f' }}>● non enregistré</span>}
-                {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
-              </div>
+              {pied(origine('magic'))}
             </div>
           </div>
         ) : (
@@ -1460,36 +1427,36 @@ export default function BalanceEditor({ onClose }) {
                 <>
                   {/* Recherche (indispensable : ~1140 potions) */}
                   <div className="bal-listtools">
-                    <input className="qed-search" placeholder="🔎 Rechercher (nom)…" value={search} onChange={(e) => setSearch(e.target.value)} />
+                    <span className="ed-cherche"><Pic n="loupe" /><input className="qed-search" aria-label="Rechercher" placeholder="Rechercher (nom)…" value={search} onChange={(e) => setSearch(e.target.value)} /></span>
                   </div>
-                  {rows == null && <div style={{ padding: 12, color: 'var(--ink-500)' }}>Chargement…</div>}
+                  {rows == null && <div className="ed-vide">Chargement…</div>}
                   {rows != null && [
-                    { fam: 'ingredient', label: '⚗️ Ingrédients', cap: 999 },
-                    { fam: 'potion', label: '🧪 Potions', cap: 60 },
+                    { fam: 'ingredient', label: 'Ingrédients', cap: 999 },
+                    { fam: 'potion', label: 'Potions', cap: 60 },
                   ].map(({ fam, label, cap }) => {
                     const q = search.trim().toLowerCase();
                     const all = (rows || []).filter((r) => r.family === fam && (!q || r.name.toLowerCase().includes(q)));
                     const list = all.slice(0, cap);
                     return (
                       <div key={fam}>
-                        <div className="qed-label" style={{ margin: '8px 6px 4px' }}>{label} <span className="bal-default">({all.length})</span></div>
-                        {all.length === 0 && <div style={{ padding: '2px 8px', color: 'var(--ink-500)', fontSize: 12 }}>{q ? 'Aucun résultat.' : "Aucun pour l'instant."}</div>}
+                        <div className="ed-groupe">{label} <small>{all.length}</small></div>
+                        {all.length === 0 && <div className="ed-vide">{q ? 'Aucun résultat.' : "Aucun pour l'instant."}</div>}
                         {list.map((r) => {
                           const active = draft && draft.key === r.key && !draft._isNew;
                           return (
-                            <button key={r.key} className={`qed-item ${active ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`} onClick={() => chooseRow(r)}>
+                            <button key={r.key} className={`qed-item ${active ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`} style={{ '--bande': RARITIES[r.rarity]?.color }} onClick={() => chooseRow(r)}>
                               <ItemIcon item={{ name: r.name, img: r.img, icon: r.icon, rarity: r.rarity, slot: r.slot }} size={30} ring />
-                              <span style={{ flex: 1 }}>{r.name}</span>
+                              <span className="qed-item-nom">{r.name}{r.enabled === false && <small>désactivé</small>}</span>
                               {active && dirty && <span className="bal-dirty-dot" title="Modifications non enregistrées" />}
                             </button>
                           );
                         })}
-                        {all.length > list.length && <div style={{ padding: '4px 8px', color: 'var(--ink-500)', fontSize: 12 }}>+{all.length - list.length} autres — affine la recherche.</div>}
+                        {all.length > list.length && <div className="ed-vide">+{all.length - list.length} autres : précise ta recherche.</div>}
                       </div>
                     );
                   })}
                   <div>
-                    <div className="qed-label" style={{ margin: '12px 6px 4px' }}>📜 Recettes <span className="bal-default">({recipeRows == null ? '…' : recipeRows.length})</span></div>
+                    <div className="ed-groupe">Recettes <small>{recipeRows == null ? '…' : recipeRows.length}</small></div>
                     {(() => {
                       const q = search.trim().toLowerCase();
                       const matchRec = (r) => !q || (ITEMS[r.potion]?.name || '').toLowerCase().includes(q) || r.ingredients.some((k) => (ITEMS[k]?.name || '').toLowerCase().includes(q));
@@ -1501,12 +1468,12 @@ export default function BalanceEditor({ onClose }) {
                           const isBaseOverride = BASE_RECIPES.some((b) => b.id === r.key);
                           return (
                             <button key={r.key} className={`qed-item ${active ? 'is-active' : ''}`} onClick={() => chooseRecipe(r)}>
-                              <span style={{ flex: 1 }}>{recipeLine(r.ingredients, r.potion)}</span>
-                              {isBaseOverride && <span className="bal-default" title="Recette intégrée modifiée (supprime pour restaurer l'originale)">✎ intégrée</span>}
+                              <span className="qed-item-nom">{recipeLine(r.ingredients, r.potion)}</span>
+                              {isBaseOverride && <span className="qed-item-tag" title="Recette du jeu modifiée (supprime pour restaurer l'originale)"><Pic n="crayon" /> modifiée</span>}
                             </button>
                           );
                         })}
-                        {all.length > list.length && <div style={{ padding: '4px 8px', color: 'var(--ink-500)', fontSize: 12 }}>+{all.length - list.length} autres — affine la recherche.</div>}
+                        {all.length > list.length && <div className="ed-vide">+{all.length - list.length} autres : précise ta recherche.</div>}
                       </>);
                     })()}
                     {/* Recettes intégrées : cliquables pour les modifier (crée un override
@@ -1518,12 +1485,12 @@ export default function BalanceEditor({ onClose }) {
                       if (!base.length) return null;
                       return (
                         <>
-                          <div className="bal-default" style={{ margin: '8px 6px 2px' }}>Intégrées (clique pour modifier)</div>
+                          <div className="ed-groupe">Recettes du jeu <small>clique pour modifier</small></div>
                           {base.map((r) => {
                             const active = recipeDraft && recipeDraft.key === r.id;
                             return (
                               <button key={r.id} className={`qed-item ${active ? 'is-active' : ''}`} onClick={() => chooseBaseRecipe(r)}>
-                                <span style={{ flex: 1 }}>{recipeLine(r.ingredients, r.potion)}</span>
+                                <span className="qed-item-nom">{recipeLine(r.ingredients, r.potion)}</span>
                               </button>
                             );
                           })}
@@ -1536,14 +1503,14 @@ export default function BalanceEditor({ onClose }) {
                 <>
                   {/* Recherche + filtres de slot */}
                   <div className="bal-listtools">
-                    <input className="qed-search" placeholder="🔎 Rechercher un objet…" value={search} onChange={(e) => setSearch(e.target.value)} />
+                    <span className="ed-cherche"><Pic n="loupe" /><input className="qed-search" aria-label="Rechercher" placeholder="Rechercher un objet…" value={search} onChange={(e) => setSearch(e.target.value)} /></span>
                     <div className="bal-chips">
                       {SLOT_FILTERS.map((f) => (
-                        <button key={f.slot} className={`bal-chip ${slotFilter === f.slot ? 'is-active' : ''}`} onClick={() => setSlotFilter(f.slot)}>{f.label}</button>
+                        <button key={f.slot} className={`bal-chip ${slotFilter === f.slot ? 'is-active' : ''}`} aria-pressed={slotFilter === f.slot} onClick={() => setSlotFilter(f.slot)}>{f.label}</button>
                       ))}
                     </div>
                   </div>
-                  {rows == null && <div style={{ padding: 12, color: 'var(--ink-500)' }}>Chargement…</div>}
+                  {rows == null && <div className="ed-vide">Chargement…</div>}
                   {rows != null && GROUPS.map((g) => {
                     if (slotFilter !== 'all' && slotFilter !== g.slot) return null;
                     // Potions & ingrédients (alchimie) ont slot:'consumable' mais vivent dans
@@ -1555,18 +1522,18 @@ export default function BalanceEditor({ onClose }) {
                     if (!list.length) return null;
                     return (
                       <div key={g.slot}>
-                        <div className="qed-label" style={{ margin: '8px 6px 4px' }}>
-                          {g.label} <span className="bal-default">({list.length})</span>
-                          {g.slot === 'consumable' && <span className="bal-default"> — potions & ingrédients dans l’onglet ⚗️ Alchimie</span>}
+                        <div className="ed-groupe">
+                          <Pic n={g.pic} /> {g.label} <small>{list.length}</small>
+                          {g.slot === 'consumable' && <small>(potions et ingrédients : onglet Alchimie)</small>}
                         </div>
                         {list.map((r) => {
                           const active = draft && draft.key === r.key && !draft._isNew;
                           return (
                             <button key={r.key}
-                              className={`qed-item ${active ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`}
+                              className={`qed-item ${active ? 'is-active' : ''} ${r.enabled === false ? 'is-disabled' : ''}`} style={{ '--bande': RARITIES[r.rarity]?.color }}
                               onClick={() => chooseRow(r)}>
                               <ItemIcon item={{ name: r.name, img: r.img, icon: r.icon, rarity: r.rarity, slot: r.slot }} size={30} ring />
-                              <span style={{ flex: 1 }}>{r.name}</span>
+                              <span className="qed-item-nom">{r.name}{r.enabled === false && <small>désactivé</small>}</span>
                               {active && dirty && <span className="bal-dirty-dot" title="Modifications non enregistrées" />}
                             </button>
                           );
@@ -1575,7 +1542,7 @@ export default function BalanceEditor({ onClose }) {
                     );
                   })}
                   {rows != null && !rows.some(matches) && (
-                    <div style={{ padding: 12, color: 'var(--ink-500)', fontSize: 13 }}>Aucun objet ne correspond.</div>
+                    <div className="ed-vide">Aucun objet ne correspond.</div>
                   )}
                 </>
               )}
@@ -1584,12 +1551,12 @@ export default function BalanceEditor({ onClose }) {
             {tab === 'alchemy' && recipeDraft ? (
               <div className="bal-detail">
                 <div className="bal-detail-top">
-                  <div className="bal-card bal-card--mini">
-                    <span style={{ fontSize: 44 }}>{ITEMS[recipeDraft.potion]?.icon || '⚗️'}</span>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: 1 }}>
-                      <span className="bal-pill" style={{ background: '#7a5ea8', alignSelf: 'flex-start' }}>Recette</span>
-                      <div className="bal-card-name" style={{ fontSize: 17 }}>{recipeDraft.fromBase ? 'Recette intégrée (à modifier)' : recipeDraft.isNew ? 'Nouvelle recette' : 'Recette'}</div>
-                      <div className="bal-card-desc" style={{ textAlign: 'left' }}>{recipeLine(recipeDraft.ingredients, recipeDraft.potion)}</div>
+                  <div className="bal-card">
+                    <span className="ed-emoji">{ITEMS[recipeDraft.potion]?.icon || '⚗️'}</span>
+                    <div>
+                      <span className="bal-pill">Recette</span>
+                      <div className="bal-card-name">{recipeDraft.fromBase ? 'Recette intégrée (à modifier)' : recipeDraft.isNew ? 'Nouvelle recette' : 'Recette'}</div>
+                      <div className="bal-card-desc">{recipeLine(recipeDraft.ingredients, recipeDraft.potion)}</div>
                     </div>
                   </div>
                 </div>
@@ -1598,31 +1565,31 @@ export default function BalanceEditor({ onClose }) {
                   onChange={setRecipeDraft} onSave={saveRecipe} onDelete={deleteRecipe}
                   onCancel={() => setRecipeDraft(null)} busy={busy}
                 />
-                {status && <div className="qed-err" style={{ padding: '0 12px 10px', color: statusColor }}>{status}</div>}
+                {status && <div className={`ed-vide ${statusCls}`}>{status}</div>}
               </div>
             ) : draft ? (
               <div className="bal-detail">
                 {/* Aperçu carte vivante + sous-onglets (collés en haut) */}
                 <div className="bal-detail-top">
-                  <div className="bal-card bal-card--mini">
+                  <div className="bal-card">
                     <ItemIcon item={preview} size={64} radius={16} ring />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0, flex: 1 }}>
-                      <span className="bal-pill" style={{ background: rar.color, alignSelf: 'flex-start' }}>{rar.name} · {slotLabel}</span>
-                      <div className="bal-card-name" style={{ fontSize: 17 }}>{draft.name || '—'}</div>
-                      <div className="bal-card-desc" style={{ minHeight: 0, textAlign: 'left' }}>{draft.desc || <em style={{ opacity: 0.5 }}>Pas de description</em>}</div>
+                    <div>
+                      <span className="bal-pill" style={{ '--c': rar.color }}>{rar.name} · {slotLabel}</span>
+                      <div className="bal-card-name">{draft.name || '—'}</div>
+                      <div className="bal-card-desc">{draft.desc || <em>Pas de description</em>}</div>
                     </div>
                   </div>
                   <div className="bal-subtabs">
                     {ITEM_SUBTABS.map((s) => (
-                      <button key={s.key} className={`bal-subtab ${subtab === s.key ? 'is-active' : ''}`} onClick={() => setSubtab(s.key)}>
-                        {s.label}{s.key === 'effets' && draft.effects.length ? ` (${draft.effects.length})` : ''}
+                      <button key={s.key} className={`bal-subtab ${subtab === s.key ? 'is-active' : ''}`} aria-pressed={subtab === s.key} onClick={() => setSubtab(s.key)}>
+                        <Pic n={s.pic} /> {s.label}{s.key === 'effets' && draft.effects.length ? ` (${draft.effects.length})` : ''}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 {/* Contenu défilant du sous-onglet courant */}
-                <div className="bal-detail-scroll">
+                <div key={`${subtab} ${draft.key}`} className="bal-detail-scroll">
                   {subtab === 'infos' && (
                     <>
                       <div className="qed-field">
@@ -1632,12 +1599,12 @@ export default function BalanceEditor({ onClose }) {
 
                       <div className="bal-row">
                         <span className="bal-label">Image</span>
-                        <button className="btn btn--ghost btn--sm" onClick={() => setPicker((p) => !p)}>
+                        <button className="ed-touche" onClick={() => setPicker((p) => !p)}>
                           {draft.img ? 'Changer l’image' : 'Choisir une image'}
                         </button>
-                        {draft.img && <button className="btn btn--ghost btn--sm" onClick={() => set({ img: '' })}>Retirer</button>}
+                        {draft.img && <button className="ed-touche" onClick={() => set({ img: '' })}>Retirer</button>}
                         <span className="bal-default">ou emoji :</span>
-                        <input className="qed-input" style={{ width: 64, textAlign: 'center' }} value={draft.icon} onChange={(ev) => set({ icon: ev.target.value })} />
+                        <input className="qed-input ed-icone" aria-label="Emoji" value={draft.icon} onChange={(ev) => set({ icon: ev.target.value })} />
                       </div>
 
                       {picker && (
@@ -1647,26 +1614,26 @@ export default function BalanceEditor({ onClose }) {
                               <img src={assetUrl(k)} alt={k} />
                             </button>
                           ))}
-                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} title="Uploader une image">{busy ? '…' : '⬆️'}</button>
+                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} title="Envoyer une image">{busy ? '…' : <Pic n="envoyer" />}</button>
                           <input ref={fileRef} type="file" accept="image/*" hidden onChange={(ev) => handleUpload(ev.target.files?.[0])} />
                         </div>
                       )}
 
-                      <div className="bal-row" style={{ marginTop: 10 }}>
+                      <div className="bal-row">
                         <span className="bal-label">Emplacement</span>
-                        <select className="qed-select" style={{ width: 170 }} value={draft.slot}
+                        <select className="qed-select fx-blank" value={draft.slot}
                           onChange={(ev) => set({ slot: ev.target.value, effects: [] })}>
                           <option value="head">Coiffe</option>
                           <option value="body">Armure</option>
                           <option value="feet">Amulette</option>
                           <option value="consumable">Consommable</option>
                         </select>
-                        <span className="bal-default">change d’emplacement = remet les effets à zéro</span>
+                        <span className="bal-default">changer d’emplacement efface les effets</span>
                       </div>
 
                       <div className="bal-row">
                         <span className="bal-label">Rareté</span>
-                        <select className="qed-select" style={{ width: 170 }} value={draft.rarity} onChange={(ev) => set({ rarity: ev.target.value })}>
+                        <select className="qed-select fx-blank" value={draft.rarity} onChange={(ev) => set({ rarity: ev.target.value })}>
                           {Object.entries(RARITIES).map(([k, r]) => <option key={k} value={k}>{r.name}</option>)}
                         </select>
                       </div>
@@ -1680,15 +1647,15 @@ export default function BalanceEditor({ onClose }) {
                       {draft.slot === 'consumable' && (
                         <div className="bal-row">
                           <span className="bal-label">Famille</span>
-                          <select className="qed-select" style={{ width: 220 }} value={draft.family || ''}
+                          <select className="qed-select fx-blank" value={draft.family || ''}
                             onChange={(ev) => {
                               const f = ev.target.value || undefined;
                               set({ family: f, ...(f === 'parchment' && !draft.enchant ? { enchant: { type: 'timerBonus', value: 3 } } : {}) });
                             }}>
                             <option value="">Consommable normal</option>
-                            <option value="ingredient">⚗️ Ingrédient (alchimie)</option>
-                            <option value="potion">⚗️ Potion (alchimie)</option>
-                            <option value="parchment">📜 Parchemin (enchantement)</option>
+                            <option value="ingredient">Ingrédient (alchimie)</option>
+                            <option value="potion">Potion (alchimie)</option>
+                            <option value="parchment">Parchemin (enchantement)</option>
                           </select>
                         </div>
                       )}
@@ -1704,10 +1671,10 @@ export default function BalanceEditor({ onClose }) {
                         const passVal = e.value ?? 3;
                         const money = (n) => [{ action: 'money', mode: 'gain', target: 'self', n, unit: 'flat' }];
                         const TRIG_OPTS = [
-                          ['__roll', '🎲 +or quand je fais N'],
-                          ['__correct', '✅ +or à chaque bonne réponse'],
-                          ['__wrong', '❌ +or à chaque erreur'],
-                          ['__questionSubject', '🎯 +or sur une question de…'],
+                          ['__roll', '+ or quand je fais N'],
+                          ['__correct', '+ or à chaque bonne réponse'],
+                          ['__wrong', '+ or à chaque erreur'],
+                          ['__questionSubject', '+ or sur une question de…'],
                         ];
                         const buildTrigger = (kind) => {
                           const base = { kind: 'trigger', do: money(trigAmt) };
@@ -1716,11 +1683,11 @@ export default function BalanceEditor({ onClose }) {
                           return { ...base, on: kind }; // correct | wrong
                         };
                         return (
-                          <div className="qed-field" style={{ marginTop: 8, padding: 10, border: '1px solid rgba(122,94,58,0.2)', borderRadius: 10 }}>
-                            <label className="qed-label">📜 Effet du parchemin (posé sur la pièce)</label>
+                          <div className="qed-field ed-note">
+                            <label className="qed-label">Effet du parchemin (posé sur la pièce)</label>
                             <div className="bal-row">
                               <span className="bal-label">Type</span>
-                              <select className="qed-select" style={{ width: 220 }} value={isTrigger ? '__' + on : passType}
+                              <select className="qed-select fx-blank" value={isTrigger ? '__' + on : passType}
                                 onChange={(ev) => {
                                   const v = ev.target.value;
                                   if (v.startsWith('__')) set({ enchant: buildTrigger(v.slice(2)) });
@@ -1738,7 +1705,7 @@ export default function BalanceEditor({ onClose }) {
                                 )}
                                 {on === 'questionSubject' && (
                                   <div className="bal-row"><span className="bal-label">Matière</span>
-                                    <select className="qed-select" style={{ width: 220 }} value={subj} onChange={(ev) => set({ enchant: { ...e, subjects: [ev.target.value] } })}>
+                                    <select className="qed-select fx-blank" value={subj} onChange={(ev) => set({ enchant: { ...e, subjects: [ev.target.value] } })}>
                                       {SUBJECT_KEYS.map((k) => <option key={k} value={k}>{SUBJECTS[k]?.name || k}</option>)}
                                     </select></div>
                                 )}
@@ -1756,28 +1723,28 @@ export default function BalanceEditor({ onClose }) {
                       {draft.slot !== 'consumable' && (
                         <div className="bal-row">
                           <span className="bal-label">Set</span>
-                          <select className="qed-select" style={{ width: 200 }} value={draft.set || ''} onChange={(ev) => set({ set: ev.target.value })}>
-                            <option value="">— aucun —</option>
+                          <select className="qed-select fx-blank" value={draft.set || ''} onChange={(ev) => set({ set: ev.target.value })}>
+                            <option value="">aucun</option>
                             {setEntries.map(([k, s]) => <option key={k} value={k}>{setVal(k, 'icon') || s.icon} {setVal(k, 'name') || s.name}</option>)}
                           </select>
                           <span className="bal-default">bonus à 2/3 pièces équipées</span>
                         </div>
                       )}
 
-                      <label className="bal-toggle" style={{ marginTop: 4 }}>
+                      <label className="bal-toggle">
                         <input type="checkbox" checked={!!draft.lootOnly} onChange={(ev) => set({ lootOnly: ev.target.checked })} />
-                        Loot only — introuvable en boutique (reste en loot : coffres, duels…)
+                        Seulement à gagner (coffres, duels…), jamais en boutique
                       </label>
 
                       {/* Gating par matière : l'objet n'apparaît en loot / boutique que si
                           AU MOINS une matière cochée est active dans la partie. */}
-                      <div className="bal-row" style={{ marginTop: 12, alignItems: 'flex-start' }}>
+                      <div className="bal-row bal-row--haut">
                         <span className="bal-label">Matières requises</span>
-                        <div className="bal-chips" style={{ flex: 1 }}>
+                        <div className="bal-chips">
                           {[...SUBJECT_KEYS, ...FORCED_SUBJECT_KEYS].map((k) => {
                             const on = (draft.requiresSubjects || []).includes(k);
                             return (
-                              <button key={k} type="button" className={`bal-chip ${on ? 'is-active' : ''}`}
+                              <button key={k} type="button" className={`bal-chip ${on ? 'is-active' : ''}`} aria-pressed={on}
                                 onClick={() => {
                                   const cur = draft.requiresSubjects || [];
                                   set({ requiresSubjects: on ? cur.filter((s) => s !== k) : [...cur, k] });
@@ -1788,22 +1755,22 @@ export default function BalanceEditor({ onClose }) {
                           })}
                         </div>
                       </div>
-                      <div className="bal-default" style={{ marginTop: 2 }}>
+                      <div className="ed-aide qed-field">
                         {(draft.requiresSubjects || []).length
-                          ? 'Lootable / en boutique SEULEMENT si au moins une de ces matières est sélectionnée pour la partie.'
+                          ? 'À gagner ou en boutique seulement si au moins une de ces matières est sélectionnée pour la partie.'
                           : 'Aucune restriction : disponible quelles que soient les matières choisies.'}
                       </div>
 
                       {/* Gating par extension : l'objet n'existe dans la partie que si
                           TOUTES les extensions cochées sont actives (ET — contrairement
                           aux matières en OU). */}
-                      <div className="bal-row" style={{ marginTop: 12, alignItems: 'flex-start' }}>
+                      <div className="bal-row bal-row--haut">
                         <span className="bal-label">Extensions requises</span>
-                        <div className="bal-chips" style={{ flex: 1 }}>
+                        <div className="bal-chips">
                           {EXTENSIONS.map((ext) => {
                             const on = (draft.requiresExtensions || []).includes(ext.id);
                             return (
-                              <button key={ext.id} type="button" className={`bal-chip ${on ? 'is-active' : ''}`}
+                              <button key={ext.id} type="button" className={`bal-chip ${on ? 'is-active' : ''}`} aria-pressed={on}
                                 onClick={() => {
                                   const cur = draft.requiresExtensions || [];
                                   set({ requiresExtensions: on ? cur.filter((x) => x !== ext.id) : [...cur, ext.id] });
@@ -1814,13 +1781,13 @@ export default function BalanceEditor({ onClose }) {
                           })}
                         </div>
                       </div>
-                      <div className="bal-default" style={{ marginTop: 2 }}>
+                      <div className="ed-aide qed-field">
                         {(draft.requiresExtensions || []).length
-                          ? 'Disponible SEULEMENT si TOUTES ces extensions sont actives dans la partie (loot, boutique, Marché Noir, coffres…).'
+                          ? 'Disponible seulement si toutes ces extensions sont actives dans la partie (butin, boutique, Marché Noir, coffres…).'
                           : 'Aucune restriction : disponible quelles que soient les extensions actives.'}
                       </div>
 
-                      <label className="bal-toggle" style={{ marginTop: 12 }}>
+                      <label className="bal-toggle">
                         <input type="checkbox" checked={draft.enabled} onChange={(ev) => set({ enabled: ev.target.checked })} />
                         Activé (décocher = retiré du jeu sans le supprimer)
                       </label>
@@ -1835,10 +1802,10 @@ export default function BalanceEditor({ onClose }) {
                       {draft.effects.map((fx, i) => (
                         <div key={i} className="bal-fx-item">
                           <div className="bal-fx-ctrl">
-                            <span className="bal-fx-num">#{i + 1}</span>
-                            <button className="bal-fx-move" disabled={i === 0} onClick={() => moveEffect(i, -1)} title="Monter">↑</button>
-                            <button className="bal-fx-move" disabled={i === draft.effects.length - 1} onClick={() => moveEffect(i, 1)} title="Descendre">↓</button>
-                            <button className="bal-fx-move" onClick={() => duplicateEffect(i)} title="Dupliquer">{'⧉'}</button>
+                            <span className="bal-fx-num">Effet {i + 1}</span>
+                            <button className="bal-fx-move" disabled={i === 0} onClick={() => moveEffect(i, -1)} title="Monter"><Pic n="haut" /></button>
+                            <button className="bal-fx-move" disabled={i === draft.effects.length - 1} onClick={() => moveEffect(i, 1)} title="Descendre"><Pic n="bas" /></button>
+                            <button className="bal-fx-move" onClick={() => duplicateEffect(i)} title="Dupliquer"><Pic n="copier" /></button>
                           </div>
                         {fx && fx.kind === 'trigger' ? (
                           <TriggerCard fx={fx} slot={draft.slot} onChange={(v) => updateEffect(i, v)} onRemove={() => removeEffect(i)} />
@@ -1863,28 +1830,27 @@ export default function BalanceEditor({ onClose }) {
                             {!BINARY_EFFECTS.has(fx.type) && (DICEABLE_EFFECTS.has(fx.type)
                               ? <AmountInput value={fx.value ?? 0} onChange={(v) => updateEffect(i, { value: v })} min={1} dice={diceFor(fx.type)} unit={EFFECT_UNIT[fx.type] || ''} />
                               : <Stepper value={fx.value ?? 0} onChange={(v) => updateEffect(i, { value: v })} max={999} />)}
-                            <span className="bal-fx-chance" title="Probabilité que l'effet se déclenche (100 % = toujours)"
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 12, color: 'var(--ink-500)' }}>
+                            <span className="bal-fx-chance" title="Probabilité que l'effet se déclenche (100 % = toujours)">
                               <span>déclenche</span>
-                              <input type="number" className="qed-input" style={{ width: 74 }} min={1} max={100}
+                              <input type="number" className="qed-input ed-nb" min={1} max={100}
                                 value={Math.round((typeof fx.chance === 'number' ? fx.chance : 1) * 100)}
                                 onChange={(ev) => { const pct = Math.max(1, Math.min(100, Number(ev.target.value) || 0)); updateEffect(i, { chance: pct >= 100 ? undefined : pct / 100 }); }} />
                               <span>%</span>
                             </span>
-                            <button className="btn btn--ghost btn--sm" onClick={() => removeEffect(i)} title="Retirer">{'\u{1F5D1}'}</button>
+                            <button className="bal-fx-x" onClick={() => removeEffect(i)} title="Retirer"><Pic n="jeter" /></button>
                           </div>
                         )}
                         </div>
                       ))}
-                      <div style={{ marginTop: 8 }}>
-                        <button className="btn btn--green btn--sm" onClick={() => setFxMenu((m) => !m)}>
-                          {fxMenu ? '▾' : '+'} Ajouter un effet
+                      <div>
+                        <button className="ed-touche ed-touche--go" onClick={() => setFxMenu((m) => !m)}>
+                          <Pic n={fxMenu ? 'ouvert' : 'plus'} /> Ajouter un effet
                         </button>
                         {fxMenu && (
                           <div className="fx-addmenu">
                             {fxPresets(draft.slot).map((p) => (
                               <button key={p.label} onClick={() => addFx(p.mk)}>
-                                {p.label}<small>{p.sub}</small>
+                                <Pic n={p.pic} /><span>{p.label}<small>{p.sub}</small></span>
                               </button>
                             ))}
                           </div>
@@ -1902,24 +1868,24 @@ export default function BalanceEditor({ onClose }) {
                       </div>
 
                       <div className="qed-field">
-                        <label className="qed-label" style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <div className="qed-label">
                           Détail de l'effet (bouton « Détail » en jeu)
-                          <button type="button" className="btn btn--ghost btn--sm" style={{ marginLeft: 'auto' }}
+                          <button type="button" className="ed-touche ed-pousse"
                             onClick={() => set({ descExpert: describeItemEffects(draft).join('\n') })}
-                            disabled={describeItemEffects(draft).length === 0}>{'↻'} Générer depuis les effets</button>
+                            disabled={describeItemEffects(draft).length === 0}><Pic n="relire" /> Générer depuis les effets</button>
                           {draft.descExpert?.trim() && (
-                            <button type="button" className="btn btn--ghost btn--sm" onClick={() => set({ descExpert: '' })}>{'↺'} Auto</button>
+                            <button type="button" className="ed-touche" onClick={() => set({ descExpert: '' })}><Pic n="origine" /> Auto</button>
                           )}
-                        </label>
+                        </div>
                         <textarea className="qed-textarea" value={draft.descExpert} onChange={(ev) => set({ descExpert: ev.target.value })}
                           placeholder={describeItemEffects(draft).join('\n') || "Texte détaillé… (une ligne = une puce). Laisse vide pour le texte auto-généré."} />
-                        <div style={{ fontSize: 11, color: 'var(--ink-500)', marginTop: 2 }}>
-                          {draft.descExpert?.trim() ? 'Override manuel actif (le texte ci-dessus prime sur l’auto-généré).' : 'Vide → texte auto-généré depuis les effets (aperçu ci-dessous).'}
+                        <div className="ed-aide">
+                          {draft.descExpert?.trim() ? 'Ton texte ci-dessus remplace celui que le jeu écrit tout seul.' : 'Vide : le jeu écrit le texte tout seul à partir des effets (aperçu ci-dessous).'}
                         </div>
                         {itemEffectLines(draft).length > 0 && (
-                          <div style={{ marginTop: 6, padding: '8px 10px', borderRadius: 8, background: 'rgba(91,140,58,0.08)', border: '1px solid rgba(91,140,58,0.25)' }}>
-                            <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-500)', marginBottom: 4 }}>{'👁️'} Aperçu en jeu</div>
-                            <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12.5, color: 'var(--ink-800)', lineHeight: 1.5 }}>
+                          <div className="ed-note ed-apercu">
+                            <b>Aperçu en jeu</b>
+                            <ul>
                               {itemEffectLines(draft).map((l, i) => <li key={i}>{l}</li>)}
                             </ul>
                           </div>
@@ -1931,19 +1897,19 @@ export default function BalanceEditor({ onClose }) {
 
                 {/* Pied d'action collé en bas */}
                 <div className="bal-detail-foot">
-                  <button className="btn btn--green" onClick={handleSave} disabled={busy || !validate(draft) || !dirty}>
-                    {busy ? 'Enregistrement…' : (draft._isNew ? 'Créer' : (dirty ? 'Enregistrer' : 'Enregistré ✓'))}
+                  <button className="ed-touche ed-touche--go" onClick={handleSave} disabled={busy || !validate(draft) || !dirty}>
+                    {busy ? 'Enregistrement…' : (draft._isNew ? 'Créer' : (dirty ? 'Enregistrer' : 'Enregistré'))}
                   </button>
                   {!draft._isNew && (
-                    <button className="btn btn--ghost" onClick={handleDelete} disabled={busy} style={{ color: '#b5341f' }}>Supprimer</button>
+                    <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={busy}><Pic n="jeter" /> Supprimer</button>
                   )}
-                  {dirty && <span className="bal-default" style={{ color: '#b5341f' }}>● modifications non enregistrées</span>}
+                  {dirty && <span className="ed-voyant">modifications non enregistrées</span>}
                   {!validate(draft) && <span className="qed-err">Un nom est requis.</span>}
-                  {status && <span className="qed-err" style={{ color: statusColor }}>{status}</span>}
+                  {status && <span className={statusCls}>{status}</span>}
                 </div>
               </div>
             ) : (
-              <div className="qed-empty">Sélectionne un objet, ou crée-en un nouveau.</div>
+              <div className="qed-empty">Choisis un objet à gauche, ou crée-en un nouveau.</div>
             )}
           </div>
         )}

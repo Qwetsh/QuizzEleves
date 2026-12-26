@@ -11,6 +11,9 @@ import {
 } from '../../logic/themesConfig';
 import { saveCategoryRow, deleteCategoryRow, refreshCategories } from '../../logic/categoriesConfig';
 import { useGameStore } from '../../store/gameStore';
+import Pic from './pictosEdition';
+import { imageTranche } from '../Chambre/images';
+import '../../styles/editeurs.css';
 import '../../styles/questions-editor.css';
 import '../../styles/themes-editor.css';
 
@@ -152,16 +155,17 @@ export default function ThemesEditor({ onClose }) {
     const open = expanded.has(r.key);
     return (
       <div key={r.key}>
-        <div className={`qed-tree-row ${sel === r.key ? 'is-active' : ''}`} style={{ paddingLeft: 8 + depth * 14 }}>
+        <div className={`qed-tree-row ${depth ? '' : 'qed-tree-row--rayon'} ${sel === r.key ? 'is-active' : ''}`} style={depth ? { paddingLeft: (depth - 1) * 14 } : undefined}>
           {kids.length ? (
-            <button className="qed-tree-caret" onClick={() => setExpanded((e) => {
+            <button className="qed-tree-caret" aria-expanded={open} aria-label={`${open ? 'Replier' : 'Déplier'} ${r.name}`} onClick={() => setExpanded((e) => {
               const ne = new Set(e); ne.has(r.key) ? ne.delete(r.key) : ne.add(r.key); return ne;
-            })}>{open ? '▾' : '▸'}</button>
+            })}><Pic n={open ? 'ouvert' : 'ferme'} /></button>
           ) : <span className="qed-tree-caret" />}
-          <button className="qed-tree-label" onClick={() => setSel(r.key)} title={r.path}>
-            {r.icon && <span className="qed-tree-ic">{r.icon}</span>}
+          <button className="qed-tree-label" onClick={() => setSel(r.key)} title={r.path}
+            style={depth ? undefined : { backgroundImage: `url(${imageTranche(r.key)})` }}>
+            {depth > 0 && r.icon && <span className="qed-tree-ic">{r.icon}</span>}
             <span className="qed-tree-name">{r.name}</span>
-            {r.subject_key && <span className="the-leaf-dot" title="feuille jouable">●</span>}
+            {r.subject_key && <span className="the-leaf-dot" title="feuille jouable" />}
           </button>
         </div>
         {open && kids.map((c) => renderNode(c, depth + 1))}
@@ -173,13 +177,13 @@ export default function ThemesEditor({ onClose }) {
     <div className="qed-overlay" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="qed-panel">
         <div className="qed-head">
-          <span className="qed-title">{'\u{1F333}'} Éditeur de thèmes</span>
+          <span className="qed-title" style={{ backgroundImage: `url(${imageTranche('nature_g')})` }}>Thèmes</span>
           <span className="qed-status">
-            {rows == null ? 'Chargement…' : `${rows.length} nœuds`}
+            {rows == null ? 'Chargement…' : `${rows.length} thèmes`}
             {error && <span className="qed-err"> · {error}</span>}
           </span>
-          <button className="btn btn--ghost btn--sm" style={{ marginLeft: 'auto' }} onClick={load} disabled={busy}>↻ Recharger</button>
-          <button className="btn btn--ghost btn--sm" onClick={onClose}>✕ Fermer</button>
+          <button className="ed-touche ed-pousse" onClick={load} disabled={busy}><Pic n="relire" /> Recharger</button>
+          <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
 
         <div className="qed-body">
@@ -189,91 +193,91 @@ export default function ThemesEditor({ onClose }) {
 
           <div className="qed-form">
             {!node ? (
-              <div className="qed-empty">Choisis un nœud à gauche pour l’éditer, ou sélectionne un parent puis « Ajouter un sous-thème ».</div>
+              <div className="qed-empty">Choisis un thème à gauche pour le modifier, ou pour lui ajouter un sous-thème.</div>
             ) : (
               <>
                 <div className="the-crumb">{node.path}</div>
                 <div className="the-kind">{kindLabel(node, selKids)}</div>
 
                 {/* Renommer */}
-                <div className="qed-field" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
-                  <div style={{ flex: '1 1 200px' }}>
+                <div className="qed-field ed-ligne ed-ligne--bas">
+                  <div className="ed-large">
                     <label className="qed-label">Nom</label>
                     <input className="qed-input" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
                   </div>
-                  <div style={{ flex: '1 1 200px' }}>
+                  <div className="ed-large">
                     <label className="qed-label">Nom (EN)</label>
                     <input className="qed-input" value={form.name_en} onChange={(e) => setForm((f) => ({ ...f, name_en: e.target.value }))} />
                   </div>
-                  <div style={{ flex: '0 1 90px' }}>
+                  <div className="ed-etroit">
                     <label className="qed-label">Icône</label>
                     <input className="qed-input" value={form.icon} onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))} />
                   </div>
-                  <button className="btn btn--green btn--sm" style={{ alignSelf: 'flex-end' }} disabled={busy || !form.name.trim()} onClick={handleRename}>Renommer</button>
+                  <button className="ed-touche ed-touche--go" disabled={busy || !form.name.trim()} onClick={handleRename}>Renommer</button>
                 </div>
 
                 {/* Déplacer */}
                 {node.parent_key && (
-                  <div className="qed-field" style={{ display: 'flex', gap: 10, alignItems: 'flex-end', flexWrap: 'wrap' }}>
-                    <div style={{ flex: 1, minWidth: 200 }}>
+                  <div className="qed-field ed-ligne ed-ligne--bas">
+                    <div className="ed-large">
                       <label className="qed-label">Déplacer sous…</label>
                       <select className="qed-select" value={moveTo} onChange={(e) => setMoveTo(e.target.value)}>
-                        <option value="">— choisir un nouveau parent —</option>
+                        <option value="">choisir un nouveau parent</option>
                         {moveTargets.map((t) => <option key={t.key} value={t.key}>{t.path}</option>)}
                       </select>
                     </div>
-                    <button className="btn btn--ghost btn--sm" disabled={busy || !moveTo} onClick={handleMove}>Déplacer</button>
-                    <span className="the-hint">Les questions ne bougent pas (re-path du sous-arbre).</span>
+                    <button className="ed-touche" disabled={busy || !moveTo} onClick={handleMove}>Déplacer</button>
+                    <span className="the-hint">Les questions suivent leur thème, aucune n’est perdue.</span>
                   </div>
                 )}
 
                 {/* Ajouter un enfant */}
                 <div className="the-add">
                   {!adding ? (
-                    <button className="btn btn--green btn--sm" onClick={() => setAdding(true)}>➕ Ajouter un sous-thème sous « {node.name} »</button>
+                    <button className="ed-touche ed-touche--go" onClick={() => setAdding(true)}><Pic n="plus" /> Ajouter un sous-thème sous « {node.name} »</button>
                   ) : (
                     <div className="the-add-form">
-                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                        <div style={{ flex: '1 1 220px' }}>
+                      <div className="ed-ligne ed-ligne--bas">
+                        <div className="ed-large">
                           <label className="qed-label">Nom du sous-thème</label>
                           <input className="qed-input" autoFocus value={child.name}
                             onChange={(e) => setChild((c) => ({ ...c, name: e.target.value }))} placeholder="ex. Skyrim" />
                         </div>
-                        <div style={{ flex: '0 1 90px' }}>
+                        <div className="ed-etroit">
                           <label className="qed-label">Icône</label>
                           <input className="qed-input" value={child.icon} onChange={(e) => setChild((c) => ({ ...c, icon: e.target.value }))} />
                         </div>
                       </div>
-                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 8 }}>
-                        <div style={{ flex: '1 1 220px' }}>
-                          <label className="qed-label">Clé (identifiant ltree)</label>
+                      <div className="ed-colonnes ed-apercu">
+                        <div className="ed-large">
+                          <label className="qed-label">Clé (identifiant en base)</label>
                           <input className="qed-input" value={childKey}
                             onChange={(e) => setChild((c) => ({ ...c, key: slugifyKey(e.target.value), keyTouched: true }))} />
                           {!childKeyValid && childKey && <span className="qed-err">Clé déjà utilisée.</span>}
                         </div>
-                        <div style={{ flex: '1 1 260px' }}>
+                        <div className="ed-large">
                           <label className="qed-label">Type</label>
                           <div className="qed-tiers">
-                            <button type="button" className={`qed-tier ${child.type === 'leaf' ? 'is-active tier-am' : ''}`}
+                            <button type="button" className={`qed-tab ${child.type === 'leaf' ? 'is-active' : ''}`} aria-pressed={child.type === 'leaf'}
                               onClick={() => setChild((c) => ({ ...c, type: 'leaf' }))}>Feuille jouable</button>
-                            <button type="button" className={`qed-tier ${child.type === 'container' ? 'is-active tier-co' : ''}`}
+                            <button type="button" className={`qed-tab ${child.type === 'container' ? 'is-active' : ''}`} aria-pressed={child.type === 'container'}
                               onClick={() => setChild((c) => ({ ...c, type: 'container' }))}>Conteneur</button>
                           </div>
-                          <span className="the-hint">{child.type === 'leaf' ? 'Reçoit des questions (nouvelle « matière » subject).' : 'Regroupe des sous-thèmes, sans questions propres.'}</span>
+                          <p className="ed-aide">{child.type === 'leaf' ? 'Reçoit des questions (une nouvelle matière).' : 'Regroupe des sous-thèmes, sans questions propres.'}</p>
                         </div>
                       </div>
-                      <div className="qed-actions" style={{ marginTop: 12 }}>
-                        <button className="btn btn--green" disabled={busy || !child.name.trim() || !childKeyValid} onClick={handleAddChild}>
+                      <div className="ed-ligne ed-apercu">
+                        <button className="ed-touche ed-touche--go" disabled={busy || !child.name.trim() || !childKeyValid} onClick={handleAddChild}>
                           {busy ? 'Création…' : 'Créer le sous-thème'}
                         </button>
-                        <button className="btn btn--ghost" disabled={busy} onClick={() => setAdding(false)}>Annuler</button>
+                        <button className="ed-touche" disabled={busy} onClick={() => setAdding(false)}>Annuler</button>
                       </div>
                     </div>
                   )}
                 </div>
 
                 <div className="qed-actions">
-                  <button className="btn btn--ghost" style={{ color: '#b5341f' }} disabled={busy} onClick={handleDelete}>Supprimer ce nœud</button>
+                  <button className="ed-touche ed-touche--danger" disabled={busy} onClick={handleDelete}><Pic n="jeter" /> Supprimer ce thème</button>
                   {error && <span className="qed-err">{error}</span>}
                 </div>
               </>
