@@ -1,6 +1,7 @@
 // Infra i18n : traduction, interpolation, pluriel, repli.
 import { describe, it, expect } from 'vitest';
 import { t, tplural, tFor, DICT } from '../i18n/index.js';
+import { readFileSync } from 'node:fs';
 
 describe('t()', () => {
   it('traduit selon la langue avec repli FR puis clé', () => {
@@ -51,5 +52,14 @@ describe('journal (log.*)', () => {
   it('rend un message de recul en anglais', () => {
     expect(t('log.turn.wrong.normal', { reason: 'Wrong answer', cases: '2 spaces' }, 'en'))
       .toBe('❌ Wrong answer! Setback of 2 spaces.');
+  });
+});
+
+describe('mini-jeux de duel', () => {
+  it('chaque libellé cité dans le registre existe en français et en anglais', () => {
+    const code = readFileSync(new URL('../components/Fight/minigames/index.js', import.meta.url), 'utf8');
+    const cles = [...new Set(code.match(/fight\.mg\.\w+\.\w+/g))];
+    expect(cles.length).toBeGreaterThan(80);
+    expect(cles.filter((c) => !DICT[c]?.fr || !DICT[c]?.en)).toEqual([]);
   });
 });

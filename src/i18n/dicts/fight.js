@@ -385,6 +385,11 @@ export default {
   'fight.mg.expressions.rules': { fr: 'Un début d\'expression française s\'affiche : le premier à toucher la bonne fin gagne la manche. Une erreur verrouille votre côté !', en: 'The start of a French saying appears: the first to tap the right ending wins the round. A mistake locks your side!' },
   'fight.mg.expressions.goal': { fr: 'Complétez l\'expression avant l\'adversaire', en: 'Complete the saying before your opponent' },
 
+  // Mélange « Nature » : un mini-jeu différent à chaque manche (moteur mix).
+  'fight.mg.nature.name': { fr: 'Le Mélange nature', en: 'Nature Mix' },
+  'fight.mg.nature.rules': { fr: 'Le mini-jeu change à chaque manche : animaux, plantes, roches… Le premier à toucher la bonne réponse gagne la manche. Une erreur verrouille votre côté !', en: 'The mini-game changes every round: animals, plants, rocks… The first to tap the right answer wins the round. A mistake locks your side!' },
+  'fight.mg.nature.goal': { fr: 'Trouvez la bonne réponse avant l\'adversaire', en: 'Find the right answer before your opponent' },
+
   // Duels « Affiche mystère » (moteur deblur sur les affiches TMDB seedées).
   'fight.mg.cinema.name': { fr: 'L\'Affiche mystère', en: 'Mystery Poster' },
   'fight.mg.series.name': { fr: 'L\'Affiche mystère : séries', en: 'Mystery Poster: TV Shows' },
