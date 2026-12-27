@@ -9,6 +9,7 @@
 import { THREE, borne, mix, lisse, fbm, bruit, cellule, distPolyligne, lisserPoints, coul, hasard, hach, allege, retenu } from './outils.js';
 import { enrichir, mat } from './matieres.js';
 import { respire } from './respire.js';
+import { deja, releve } from './releve.js';
 export const PALETTE = { herbe: '#577f2c', herbe2: '#8a9c3a', foret: '#4b4a26', terre: '#8a6340', roche: '#8f8078', roche2: '#5f5568', sable: '#dcb877', neige: '#f1f5ff', dalle: '#a89a84', pave: '#b89c70', mousse: '#5d8a3a', cristal: '#7fd0ff' };
 const touche = (P, x, z, r) => { for (let i = 0; i < P.length; i++) { const p = P[i], a = p[0] - x, b = p[1] - z, d = p[2] + r; if (d > 0 && a * a + b * b < d * d) return true; } return false; };
 export async function creerIle(o = {}) {
@@ -46,15 +47,17 @@ export async function creerIle(o = {}) {
     const w = poids(x, z, h, pe), [d, s] = dRoute(x, z), t = 1 - w[7]; if (t < .98) { const u = t < .02 ? 0 : 1 / t; for (let i = 0; i < 7; i++) w[i] *= u; if (!u) w[2] = 1; }
     w[2] *= .34; C1.push(w[0], w[1], w[2], w[3]); C2.push(w[4], w[5], w[6]); const e = distEau(x, z); C3.push(z > zr(x) ? d : -d, s, e < -.1 && !noye(x, z, h) ? -.1 : e, ro(x, z)); // un lit à sec n'a ni reflets ni fond de galets
   }
+  await respire(); const rayon = a => { const c = Math.cos(a), s = Math.sin(a); return bord(c * rx, s * rz); }, courbure = largeurRoute * .5, groupe = new THREE.Group(), fait = await deja('ile'); let terrain, dessous;
+  if (fait) ({ terrain, dessous } = remonter(groupe, fait, palette, courbure, filons)); else {
   /* --- dessus --- */
-  await respire(); const al = allege(), NR = al ? 50 : 94, NA = al ? 170 : 310, P = [], C1 = [], C2 = [], C3 = [], I = [], rayon = a => { const c = Math.cos(a), s = Math.sin(a); return bord(c * rx, s * rz); };
+  await respire(); const al = allege(), NR = al ? 50 : 94, NA = al ? 170 : 310, P = [], C1 = [], C2 = [], C3 = [], I = [];
   await respire(); for (let i = 0; i <= NR; i++) { await respire(); for (let j = 0; j <= NA; j++) { const a = j / NA * Math.PI * 2, r = (i / NR) ** .85 * rayon(a), x = Math.cos(a) * rx * r, z = Math.sin(a) * rz * r, h = hauteur(x, z), e = .18, pe = Math.hypot(hauteur(x + e, z) - h, hauteur(x, z + e) - h) / e; P.push(x, h, z); sommetSol(x, z, h, pe, C1, C2, C3); if (i < NR && j < NA) { const k = i * (NA + 1) + j, m = k + NA + 1; I.push(k, k + 1, m, k + 1, m + 1, m); } } }
-  await respire(); const matS = matSol(palette, largeurRoute * .5), terrain = maille(P, C1, C2, C3, I, NR, NA, matS); terrain.name = 'terrain';
+  await respire(); const matS = matSol(palette, courbure); terrain = maille(P, C1, C2, C3, I, NR, NA, matS); terrain.name = 'terrain';
   /* --- tour de l'île : position, sens du dehors, nature du sol --- */
   await respire(); const NT = 360, tour = []; for (let i = 0; i < NT; i++) { if (!(i & 31)) await respire(); tour.push(((_, i) => { const a = i / NT * 6.28318531, R = rayon(a), x = Math.cos(a) * rx * R, z = Math.sin(a) * rz * R, y = hauteur(x, z), l = Math.hypot(Math.cos(a) / rx, Math.sin(a) / rz), w = poids(x, z, y, 0), xi = x * .96, zi = z * .96, wi = poids(xi, zi, hauteur(xi, zi), 0); return { a, x, z, y, nx: Math.cos(a) / rx / l, nz: Math.sin(a) / rz / l, vert: borne(wi[0] + wi[1] + .5 * wi[2] + wi[7]), neige: borne(wi[5] * 1.3), eau: distEau(x, z), w }; })(0, i)); }
   await respire(); const surTour = a => tour[((Math.round(a / 6.28318531 * NT) % NT) + NT) % NT], parcours = tour.reduce((l, p, i) => { const q = tour[(i + 1) % NT]; l.push(l.at(-1) + Math.hypot(q.x - p.x, q.z - p.z)); return l; }, [0]), perimetre = parcours.at(-1);
   await respire(); const enLong = d => { d = ((d % perimetre) + perimetre) % perimetre; let i = 0; while (parcours[i + 1] < d) i++; const f = (d - parcours[i]) / (parcours[i + 1] - parcours[i]), p = tour[i], q = tour[(i + 1) % NT], m = k => mix(p[k], q[k], f); return { x: m('x'), z: m('z'), y: m('y'), nx: m('nx'), nz: m('nz'), vert: m('vert'), neige: m('neige'), eau: m('eau'), a: p.a + f * 6.28318531 / NT }; };
-  await respire(); const groupe = new THREE.Group(); groupe.add(terrain);
+  await respire(); groupe.add(terrain);
   /* --- lèvre : le sol déborde du bord et retombe en franges inégales --- */
   await respire(); if (levre) {
     const NL = al ? 420 : 1150, L = 6, P = [], C1 = [], C2 = [], C3 = [], I = [];
@@ -92,7 +95,9 @@ export async function creerIle(o = {}) {
   await respire(); for (let q = 0; q < 260; q++) { const T = enLong(h1() * perimetre); if (T.neige < .4 || T.eau < .4 || h1() > T.neige) continue; const l = h1(.25, 1.5) * h1(.5, 1), of = h1(.02, .3); effileTube(Gl, [[T.x + T.nx * of, T.y - .1, T.z + T.nz * of], [T.x + T.nx * of, T.y - .1 - l * .5, T.z + T.nz * of], [T.x + T.nx * of, T.y - .15 - l, T.z + T.nz * of]], .05 + .045 * l, .004, 6, k0.set('#cfe9ff')); }
   await respire(); if (filons) for (let q = 0; q < 9; q++) { const T = enLong((q + h1(.1, .9)) / 9 * perimetre); if (T.eau < 1.2) continue; const y = T.y - h1(1.6, 3.6), n = 6 + h1() * 4 | 0, s = h1(.6, 1.05); k1.set(palette.cristal); for (let i = 0; i < n; i++) { const la = h1(-.5, .5) * s, dy = h1(-.45, .45) * s, L = h1(.45, 1.1) * s, dx = T.nx + h1(-.5, .5), dz = T.nz + h1(-.5, .5), up = h1(-.75, .55), l = Math.hypot(dx, dz, up), b = [T.x - T.nx * .12 - T.nz * la, y + dy, T.z - T.nz * .12 + T.nx * la], u = [dx / l, up / l, dz / l], R = .17 * s * h1(.6, 1.25), at = t => b.map((v, j) => v + u[j] * t); effileTube(D, [at(0), at(L * .72), at(L)], R, 0, 6, k0.copy(k1).offsetHSL(h1(-.02, .02), 0, h1(-.08, .08)).multiplyScalar(1.05), true); } }
   await respire(); for (const [L, m, nom] of [[Fe, 'feuille', 'lianes'], [Gl, 'cristal', 'glacons']]) if (L.p.length) { const o = new THREE.Mesh(geo(L), mat(m)); o.name = nom; o.receiveShadow = true; groupe.add(o); }
-  const dessous = new THREE.Mesh(geo(D), matRoche(palette, filons)); dessous.receiveShadow = true; dessous.name = 'dessous'; groupe.add(dessous); // le terrain lui fait déjà de l'ombre
+  dessous = new THREE.Mesh(geo(D), matRoche(palette, filons)); dessous.receiveShadow = true; dessous.name = 'dessous'; groupe.add(dessous); // le terrain lui fait déjà de l'ombre
+  releve('ile', () => groupe.children.map(o => ({ nom: o.name, index: o.geometry.index?.array, formes: Object.entries(o.geometry.attributes).map(([n, a]) => [n, a.array, a.itemSize]) })));
+  }
   const pris = [], point = t => { const p = courbe.getPointAt(borne(t)); p.y = hauteur(p.x, p.z); return p; };
   await respire(); const ile = {
     groupe, terrain, dessous, palette, graine, rx, rz, rivieres: RV, lacs, plats: PL, hauteur, poids, dedans: (x, z) => 1 - ro(x, z), bord: a => { const R = rayon(a), x = Math.cos(a) * rx * R, z = Math.sin(a) * rz * R; return new THREE.Vector3(x, hauteur(x, z), z); },
@@ -125,6 +130,13 @@ function liane(L, r, T, l, c) { // tige qui retombe, feuilles par paires de plus
   const f = (a, b, d, k) => { L.p.push(...a, ...b, ...d); for (const q of k) { L.n.push(nx * .8, .6, nz * .8); L.c.push(c.r * q, c.g * q, c.b * q); } };
   for (let i = 0; i < n; i += 3) { const a = at(i / n), b = at(Math.min(1, (i + 3) / n)), e = .014; f([a[0] - nz * e, a[1], a[2] + nx * e], b, [a[0] + nz * e, a[1], a[2] - nx * e], [.45, .45, .45]); }
   for (let i = 0; i <= n; i++) { const t = i / n, p = at(t), s = (.21 - .1 * t) * r(.7, 1.25), sens = i % 2 ? 1 : -1, a = r(.5, 1.3) * sens, dx = -nz * Math.sin(a) + nx * .35, dz = nx * Math.sin(a) + nz * .35, dy = -Math.cos(a) * .8 - .15, b = [p[0] + dx * s, p[1] + dy * s, p[2] + dz * s], m = [(p[0] + b[0]) / 2 + nx * .03, (p[1] + b[1]) / 2, (p[2] + b[2]) / 2 + nz * .03], w = s * .34, px = -nz * Math.cos(a) * w, pz = nx * Math.cos(a) * w, py = Math.sin(a) * w, u = r(.85, 1.2); f(p, [m[0] + px, m[1] + py, m[2] + pz], b, [.6 * u, 1.05 * u, 1.3 * u]); f(p, b, [m[0] - px, m[1] - py, m[2] - pz], [.6 * u, 1.25 * u, .95 * u]); }
+}
+/* L'île déjà calculée en arrière-plan : mêmes maillages, mêmes matières, dans le même ordre que ci-dessus */
+function remonter(groupe, fait, palette, demi, filons) {
+  const matS = matSol(palette, demi), M = {}; for (const { nom, index, formes } of fait) {
+    const b = new THREE.BufferGeometry(); for (const [n, t, k] of formes) b.setAttribute(n, new THREE.BufferAttribute(t, k)); if (index) b.setIndex(new THREE.BufferAttribute(index, 1));
+    const sol = nom === 'terrain' || nom === 'levre', o = M[nom] = new THREE.Mesh(b, sol ? matS : nom === 'dessous' ? matRoche(palette, filons) : mat(nom === 'lianes' ? 'feuille' : 'cristal')); o.name = nom; o.receiveShadow = true; o.castShadow = nom === 'terrain'; groupe.add(o); }
+  return M;
 }
 function geo(L) { const b = new THREE.BufferGeometry(); for (const [n, k] of [['position', 'p'], ['normal', 'n'], ['color', 'c']]) b.setAttribute(n, new THREE.Float32BufferAttribute(L[k], 3)); return b; }
 function maille(P, C1, C2, C3, I, n, na, m) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.setAttribute('aS1', new THREE.Float32BufferAttribute(C1, 4)); b.setAttribute('aS2', new THREE.Float32BufferAttribute(C2, 3)); b.setAttribute('aS3', new THREE.Float32BufferAttribute(C3, 4)); b.setIndex(I); b.computeVertexNormals(); souder(b, n, na); const o = new THREE.Mesh(b, m); o.receiveShadow = o.castShadow = true; return o; }

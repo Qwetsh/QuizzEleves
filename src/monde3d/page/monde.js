@@ -5,7 +5,10 @@ import { souder } from './souder.js';
 import { passants } from './passants.js';
 import { mesurer } from './degage.js';
 import * as P from '../plateau/pieces.js';
+import { reprendre } from '../socle/kit.js';
+import { RAYON } from '../plan.js';
 import { respirerAvec } from '../socle/respire.js';
+import { lireRelevesDe } from '../socle/releve.js';
 
 // Chaque île est un fichier à part : on ne charge que celles du plateau
 const FICHIERS = import.meta.glob(['../continents/*.js', '!../continents/_*.js'], { import: 'default' });
@@ -14,22 +17,23 @@ const TYPES = { depart: 'depart', arrivee: 'arrivee', event: 'evenement' };
 const LARGEUR_BLOC = 84;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
-/** Fabrique une île d'avance, avant de connaître le plateau. */
-export async function ileEnReserve(id, reserve, souffle) {
-  MODE.monde = true; respirerAvec(souffle);
-  try { const def = await charger(id); const c = await def.construire(); (reserve.get(id) || reserve.set(id, []).get(id)).push(c); return c; } finally { MODE.monde = false; respirerAvec(null); }
+/** Fabrique une île et la met en réserve. `lire` : ses longs calculs, déjà faits en arrière-plan (page/equipe.js). */
+export async function ileEnReserve(id, reserve, souffle, lire = null) {
+  MODE.monde = true; respirerAvec(souffle); lireRelevesDe(lire);
+  try { const def = await charger(id); const c = await def.construire(); c.relief = lire?.('relief'); (reserve.get(id) || reserve.set(id, []).get(id)).push(c); return c; } finally { MODE.monde = false; respirerAvec(null); lireRelevesDe(null); }
 }
 
 /**
  * @param {THREE.Scene} scene
  * @param {{ board:object, plan:object, couleurDe:(sujet:string)=>string|null }} donnees
- * @param {Map<string, object[]>} [donnees.reserve]  îles déjà fabriquées, par modèle (ileEnReserve)
+ * @param {Map<string, object[]>} donnees.reserve  îles déjà fabriquées, par modèle (ileEnReserve) : toutes celles du plan y sont
+ * @param {(graine:number, rayon:number)=>Promise} [donnees.volumesIlot]  volumes d'un îlot, s'ils ont été modelés en arrière-plan
  * @param {(k:number)=>void} avance   avancement de 0 à 1
  * @param {(g:THREE.Group)=>void} pret  appelé après chaque île
  * @param {()=>boolean} vivant  faux si l'on a quitté le plateau entre-temps
  * @param {()=>Promise} souffle  rend la main entre deux morceaux
  */
-export async function creerMonde(scene, { board, plan, couleurDe, reserve = null }, avance, pret, vivant, souffle) {
+export async function creerMonde(scene, { board, plan, couleurDe, reserve, volumesIlot = () => null }, avance, pret, vivant, souffle) {
   MODE.monde = true; respirerAvec(souffle);
   try {
     // Mode allégé : tout ce qui relie les îles est immobile, regroupé en quelques blocs
@@ -52,10 +56,10 @@ export async function creerMonde(scene, { board, plan, couleurDe, reserve = null
     const total = plan.iles.length + 1;
     for (const [rang, i] of plan.iles.entries()) {
       avance(rang / total); await souffle(); if (!vivant()) return null;
-      const def = DEFS[i.modele]; const c = reserve?.get(i.modele)?.pop() || await def.construire(); if (!vivant()) return null; await souffle(); const couleur = i.exact ? def.couleur : couleurDe(i.sujet) || def.couleur;
+      const def = DEFS[i.modele]; const c = reserve.get(i.modele)?.pop() || await def.construire(); if (!vivant()) return null; const couleur = i.exact ? def.couleur : couleurDe(i.sujet) || def.couleur;
       c.groupe.position.set(i.x, i.y, i.z); scene.add(c.groupe); flotte(c.groupe, 0.35, r(0.25, 0.4));
       const points = i.cases.map((id) => c.ile.route.point(plan.places[id].t).clone());
-      const o = { ...c, def, info: i, couleur, centre: V(i.x, i.y, i.z), cases: points, relief: mesurer(c.groupe) };
+      const o = { ...c, def, info: i, couleur, centre: V(i.x, i.y, i.z), cases: points, relief: await c.relief || mesurer(c.groupe) };
       const va = c.maj; const pa = passants(o); o.maj = (t, dt) => { va?.(t, dt); pa(t, dt); };
       M.continents.push(o); await souffle(); if (!vivant()) return null; pret(c.groupe);
       i.cases.forEach((id, k) => poserCase(id, c.groupe, V(points[k].x, points[k].y + 0.03, points[k].z), { ile: o, couleur: board[id].type === 'event' ? null : couleur }));
@@ -64,10 +68,10 @@ export async function creerMonde(scene, { board, plan, couleurDe, reserve = null
 
     /* --- îlots --- */
     for (const [id, p] of Object.entries(plan.places)) {
-      if (M.cases[id]) continue; if (gi % 3 === 2) { await souffle(); if (!vivant()) return null; }
-      const g = new THREE.Group(); const arrivee = board[id].type === 'arrivee'; const rayon = arrivee ? 4 : 2.2;
+      if (M.cases[id]) continue; await souffle(); if (!vivant()) return null;
+      const g = new THREE.Group(); const arrivee = board[id].type === 'arrivee'; const rayon = arrivee ? RAYON.arrivee : RAYON.ilot;
       g.position.set(p.x, p.y, p.z); bloc(p.x).add(g); gi += 1;
-      pose(P.ilot(gi, { variante: gi % 6, rayon }), g, V(0, 0, 0));
+      const faire = () => P.ilot(gi, { variante: gi % 6, rayon }); const volumes = await volumesIlot(gi, rayon); if (!vivant()) return null; pose(volumes ? reprendre(volumes, faire) : faire(), g, V(0, 0, 0));
       poserCase(id, g, V(0, 0.02, 0), { ilot: true, rayon }); flotte(g, 0.22); M.ilots.push([g, rayon * 1.8]);
       if (arrivee) pose(P.portail('#ffcf6a'), g, V(0.9, 0, -1.9)).groupe.rotation.y = -0.25;
     }

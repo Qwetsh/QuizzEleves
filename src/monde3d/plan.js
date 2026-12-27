@@ -225,3 +225,10 @@ export function voieDe(board, iles, id) {
   }
   return { genre: 'autre' };
 }
+
+/** Les îlots d'un plateau, dans l'ordre où page/monde.js les pose : [graine, rayon] */
+export const RAYON = { ilot: 2.2, arrivee: 4 };
+export function ilotsDe(plan, board) {
+  const surIle = new Set(plan.iles.flatMap((i) => i.cases));
+  return Object.keys(plan.places).filter((id) => !surIle.has(id)).map((id, i) => [i + 1, board[id].type === 'arrivee' ? RAYON.arrivee : RAYON.ilot]);
+}

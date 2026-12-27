@@ -6,6 +6,7 @@
    embruns(ile, chutes)   chutes = ce que rend eaux(ile)     rayons(parent, x, y, z, { n, longueur, largeur, couleur, force })  rais de soleil
    faisceau(parent, x, y, z, { haut, rayon, couleur, force })  colonne de lumière verticale (portail, relique, phare) */
 import { oublier } from './memoire.js';
+import { enReleve } from './releve.js';
 import { THREE, U, hasard, hach, coul, teinte, borne, lisse, mix } from './outils.js';
 import { Kit, rocher } from './kit.js';
 import { mat } from './matieres.js';
@@ -24,7 +25,8 @@ function semerGrain() {
 /** En avance, par petites tranches : `souffle` rend la main entre deux. */
 export async function preparerVolutes(souffle) { grain ||= semerGrain(); while (!grain.suite(12)) await souffle(); }
 export function volutes() {
-  if (vol) return vol; grain ||= semerGrain(); grain.suite(); const { T, N } = grain;
+  if (vol) return vol; if (enReleve()) return vol = new THREE.DataTexture(new Uint8Array(4), 1, 1); // en arrière-plan, rien ne s'affiche
+  grain ||= semerGrain(); grain.suite(); const { T, N } = grain;
   vol = new THREE.DataTexture(T, N, N); vol.wrapS = vol.wrapT = THREE.RepeatWrapping; vol.magFilter = THREE.LinearFilter; vol.minFilter = THREE.LinearMipmapLinearFilter; vol.generateMipmaps = true; vol.anisotropy = 4; vol.needsUpdate = true; return vol;
 }
 const voile = o => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, ...o, uniforms: { uT: U.t, uPx: U.px, tV: { value: volutes() }, ...o.uniforms } }); // couleur prémultipliée : lumière et matière dans le même mélange

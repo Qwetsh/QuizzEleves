@@ -6,14 +6,20 @@ import { THREE, coul, hasard, hach, seg, allege, MODE } from './outils.js';
 import { mat } from './matieres.js';
 const formes = memoire({}), forme = (cle, f) => formes[cle] ||= (g => { const o = g.index ? g.toNonIndexed() : g; return o; })(f());
 const v = new THREE.Vector3(), nm = new THREE.Matrix3(), o3 = new THREE.Object3D(), tmp = new THREE.Color();
+/* Volumes déjà modelés en arrière-plan (page/ouvrier.js) : noter(f) rend ce que f() modèle, un relevé par groupe() ; reprendre(relevé, f) rejoue f()
+   sans rien modeler. Le kit est alors `vide` : il ne garde de chaque forme que son tirage au hasard. f ne doit pas relire ses volumes, ni garder un groupe d'un appel à l'autre. */
+let lus = null, notes = null;
+export const reprendre = (releve, f) => { lus = releve.slice(); try { return f(); } finally { lus = null; } };
+export const noter = f => { notes = []; try { f(); return notes; } finally { notes = null; } };
 export class Kit {
-  constructor(graine = 1) { this.r = hasard(graine); this.lots = {}; this.M = [new THREE.Matrix4()]; this.varie = .05; this.eclat = 2.5; }
+  constructor(graine = 1) { this.vide = !!lus; this.r = hasard(graine); this.lots = {}; this.M = [new THREE.Matrix4()]; this.varie = .05; this.eclat = 2.5; }
   /* Repère local : k.pousse(x,y,z,ry,echelle) … k.tire() ; ou k.dans(x,y,z,ry,s, () => {…}) */
   pousse(x = 0, y = 0, z = 0, ry = 0, s = 1, rx = 0, rz = 0) { o3.position.set(x, y, z); o3.rotation.set(rx, ry, rz, 'YXZ'); o3.scale.setScalar(s); o3.updateMatrix(); this.M.push(this.M.at(-1).clone().multiply(o3.matrix)); return this; }
   tire() { this.M.pop(); return this; }
   dans(x, y, z, ry, s, f) { this.pousse(x, y, z, ry, s); f(this); return this.tire(); }
   /* Ajoute n'importe quelle géométrie three. t : { x,y,z,rx,ry,rz,sx,sy,sz } */
   add(matiere, geo, c, t = {}) {
+    if (this.vide) { this.r(); return this; }
     if (geo.index) geo = geo.toNonIndexed();
     if (!geo.attributes.normal) geo.computeVertexNormals();
     o3.position.set(t.x || 0, t.y || 0, t.z || 0); o3.rotation.set(t.rx || 0, t.ry || 0, t.rz || 0, 'YXZ'); o3.scale.set(t.sx ?? 1, t.sy ?? 1, t.sz ?? 1); o3.updateMatrix();
@@ -45,8 +51,8 @@ export class Kit {
   roc(m, c, r, x = 0, y = 0, z = 0, g = 1, t = {}) { const q = (g | 0) % 9; return this.add(m, forme('r' + q + (allege() ? 'a' : ''), () => rocher(q)), c, { ...t, x, y, z, ry: t.ry ?? g, sx: r * (t.sx ?? 1), sy: r * (t.sy ?? .8), sz: r * (t.sz ?? 1) }); }
   /* Rend un groupe prêt à poser. ombre=false pour les petits riens. */
   groupe({ ombre = true } = {}) {
-    const g = new THREE.Group();
-    for (const [n, l] of Object.entries(this.lots)) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(l.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(l.n, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(l.c, 3)); const o = new THREE.Mesh(b, mat(n)); o.castShadow = ombre && n !== 'lumineux' && n !== 'verre'; o.receiveShadow = n !== 'lumineux'; o.name = n; g.add(o); }
+    const g = new THREE.Group(), L = this.vide ? lus.shift() : Object.entries(this.lots).map(([n, l]) => [n, new Float32Array(l.p), new Float32Array(l.n), new Float32Array(l.c)]); notes?.push(L);
+    for (const [n, P, N, C] of L) { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.BufferAttribute(P, 3)); b.setAttribute('normal', new THREE.BufferAttribute(N, 3)); b.setAttribute('color', new THREE.BufferAttribute(C, 3)); const o = new THREE.Mesh(b, mat(n)); o.castShadow = ombre && n !== 'lumineux' && n !== 'verre'; o.receiveShadow = n !== 'lumineux'; o.name = n; g.add(o); }
     if (MODE.monde) this.lots = {}; // brouillon rendu : sans cela, 700 Mo restent en mémoire
     return g;
   }

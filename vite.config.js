@@ -59,6 +59,8 @@ export default defineConfig(({ mode }) => {
     build: {
       target: 'esnext',
     },
+    // Les ouvriers du monde 3D (src/monde3d/page/ouvrier.js) chargent leurs îles une par une
+    worker: { format: 'es' },
     test: {
       globals: true,
     },

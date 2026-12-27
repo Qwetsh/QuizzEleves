@@ -59,15 +59,16 @@ export function creerInstants(R, { hote, L, H }) {
       while (feu < 4) lampes[feu++].intensity = 0;
       cle.shadow.autoUpdate = false; cle.shadow.needsUpdate = true; R.devant(scene, camera);
     },
-    /** Fabrique et prépare des objets sans les montrer : [[genre, v], …]. Une petite pause après chacun. */
-    async preparer(liste, souffler = () => {}, encore = () => true) {
+    /** Fabrique et prépare des objets sans les montrer : [[genre, v], …]. Une petite pause après chacun.
+        `confier` : on s'arrête là, le pilote prépare les matières de son côté ; rappeler plus tard sans lui pour finir. */
+    async preparer(liste, souffler = () => {}, encore = () => true, confier = false) {
       const four = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
       try {
         for (const [genre, v] of liste) {
           if (!encore()) return; const c = cleDe(genre, v); if (libres.get(c)?.length || [...poses.values()].some((p) => p.o.c === c)) continue;
           const o = prendre(genre, v); try { o.boite.visible = true; o.arrive?.(v); o.maj?.(0, 0, v, { age: 0 }); const avant = R.rendu.getRenderTarget(); R.rendu.setRenderTarget(four); R.rendu.compile(o.boite, camera, scene); R.rendu.setRenderTarget(avant); } finally { ranger(o); } await souffler();
         }
-        await attendreProgrammes(R.rendu); if (!encore()) return; const vus = []; for (const l of libres.values()) for (const o of l) { o.boite.visible = true; vus.push(o); o.boite.traverse((q) => { q.frustumCulled = false; }); }
+        if (confier) return; await attendreProgrammes(R.rendu); if (!encore()) return; const vus = []; for (const l of libres.values()) for (const o of l) { o.boite.visible = true; vus.push(o); o.boite.traverse((q) => { q.frustumCulled = false; }); }
         const avant = R.rendu.getRenderTarget(); R.rendu.setRenderTarget(four); cle.shadow.needsUpdate = true; R.rendu.render(scene, camera); R.rendu.setRenderTarget(avant); for (const o of vus) o.boite.visible = false; // première image, hors de l'écran : tout part sur la carte graphique
       } finally { four.dispose(); }
     },

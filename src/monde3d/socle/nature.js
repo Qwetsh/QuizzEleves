@@ -6,6 +6,7 @@
    En plus : cascade(parent, {x,y,z,dx,dz,largeur,hauteur})   nenuphars(ile)   piton(k, x,y,z, r,h) (rocher en orgues)   tronc(k, …) */
 import { memoire, oublier } from './memoire.js';
 import { respire } from './respire.js';
+import { deja, releve } from './releve.js';
 import { THREE, U, hasard, fbm, borne, lisse, mix, coul, allege } from './outils.js';
 import { Kit, rocher } from './kit.js';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -101,11 +102,12 @@ let geoG; oublier(() => { geoG = undefined; }); function gerbe() {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return g;
 }
 /** Dans une île : par tranches. `gazonDirect` : d'une traite, pour les menus. */
-export async function gazon(ile, o) { const g = semis(ile, o); for (;;) { const q = g.next(); if (q.done) return q.value; await respire(); } }
+export async function gazon(ile, o) { const fait = await deja('gazon'), g = semis(ile, o, fait); for (;;) { const q = g.next(); if (q.done) { releve('gazon', () => ({ n: q.value.count, poses: q.value.instanceMatrix.array, teintes: q.value.instanceColor?.array })); return q.value; } await respire(); } }
 export function gazonDirect(ile, o) { const g = semis(ile, o); for (;;) { const q = g.next(); if (q.done) return q.value; } }
-function* semis(ile, { n = 16000, zone = null, couleur = null, h = .34, graine = 1 } = {}) {
-  const al = allege(); if (al) n *= .3; geoG ||= gerbe(); const r = hasard(graine * 31 + ile.graine), c1 = coul(couleur || ile.palette.herbe), c2 = coul(ile.palette.herbe2), sec = c2.clone().lerp(coul('#c9b25a'), .45), L = [], c = new THREE.Color(); for (let i = 0; i < n * 2 && L.length < n; i++) { if (!(i & 511)) yield; const x = r(-ile.rx, ile.rx), z = r(-ile.rz, ile.rz); if (ile.dedans(x, z) < .004 || ile.route.dist(x, z) < ile.route.largeur * .54 || (zone && zone(x, z) < r()) || !ile.libre(x, z, .02)) continue; const y = ile.hauteur(x, z), w = ile.poids(x, z, y, ile.pente(x, z))[0]; if (w < .3 + .5 * r()) continue; L.push([x, y, z, w]); }
-  const m = new THREE.InstancedMesh(geoG, enrichir(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide }), { cle: 'gazon', sommet: `\n#ifdef USE_INSTANCING\n{vec3 ip=instanceMatrix[3].xyz;float w=sin(uT*1.8+ip.x*.7+ip.z*.9)+.5*sin(uT*4.1+ip.x*2.3);transformed.x+=w*.12*position.y*position.y;}\n#endif\n`, normale: 'normal=normalize(mix(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.65));' }), L.length);
+function* semis(ile, { n = 16000, zone = null, couleur = null, h = .34, graine = 1 } = {}, fait = null) { // fait : l'herbe déjà calculée en arrière-plan (releve.js)
+  const al = allege(); if (al) n *= .3; geoG ||= gerbe(); const r = hasard(graine * 31 + ile.graine), c1 = coul(couleur || ile.palette.herbe), c2 = coul(ile.palette.herbe2), sec = c2.clone().lerp(coul('#c9b25a'), .45), L = [], c = new THREE.Color(); if (!fait) for (let i = 0; i < n * 2 && L.length < n; i++) { if (!(i & 511)) yield; const x = r(-ile.rx, ile.rx), z = r(-ile.rz, ile.rz); if (ile.dedans(x, z) < .004 || ile.route.dist(x, z) < ile.route.largeur * .54 || (zone && zone(x, z) < r()) || !ile.libre(x, z, .02)) continue; const y = ile.hauteur(x, z), w = ile.poids(x, z, y, ile.pente(x, z))[0]; if (w < .3 + .5 * r()) continue; L.push([x, y, z, w]); }
+  const m = new THREE.InstancedMesh(geoG, enrichir(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide }), { cle: 'gazon', sommet: `\n#ifdef USE_INSTANCING\n{vec3 ip=instanceMatrix[3].xyz;float w=sin(uT*1.8+ip.x*.7+ip.z*.9)+.5*sin(uT*4.1+ip.x*2.3);transformed.x+=w*.12*position.y*position.y;}\n#endif\n`, normale: 'normal=normalize(mix(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),.65));' }), fait ? fait.n : L.length);
+  if (fait) { m.instanceMatrix.array = fait.poses; if (fait.teintes) m.instanceColor = new THREE.InstancedBufferAttribute(fait.teintes, 3); }
   for (let i = 0; i < L.length; i++) { if (!(i & 1023)) yield; const [x, y, z, w] = L[i], t = fbm(x * .45 + 9, z * .45 + ile.graine), u = fbm(x * .5, z * .5); O.position.set(x, y - .02, z); O.rotation.set(0, r(0, 6.28), 0); O.scale.set(1, h * r(.6, 1.15) * mix(.42, 1.15, lisse(.3, .7, t)) * mix(.6, 1, w), 1); O.scale.x = O.scale.z = r(.8, 1.3) * (al ? 1.7 : 1); O.updateMatrix(); m.setMatrixAt(i, O.matrix); c.copy(c1).lerp(c2, borne(u * 1.6 - .4)); if (r() < .06) c.lerp(sec, .6); m.setColorAt(i, c.multiplyScalar(r(.96, 1.32))); } m.receiveShadow = true; m.computeBoundingSphere(); m.name = 'gazon'; ile.groupe.add(m); return m;
 }
 /* Fleurs : quatre formes (marguerite, coupe, épi, bouquet) distribuées selon la couleur ; tige et feuilles restent vertes */

@@ -5,6 +5,8 @@ import { THREE, MODE } from '../socle/index.js';
 import { viderMemoire } from '../socle/memoire.js';
 import { creerRendu } from '../socle/rendu.js';
 import { creerMonde, ileEnReserve } from './monde.js';
+import { ilotsDe, RAYON } from '../plan.js';
+import { commander, congedier, jumelle, poignees } from './equipe.js';
 import { creerInstants } from '../tour/instants.js';
 
 const pause = (ms = 0) => new Promise((f) => setTimeout(f, ms));
@@ -45,22 +47,49 @@ export function fabriquer({ board, plan, couleurDe, leger, premiers = [], L = 12
     } finally { for (const [l, m] of lumieres) l.layers.mask = m; }
     R.soleil.shadow.needsUpdate = true; F.cuire(() => rendu.render(scene, camera)); await R.prets(); await souffler(); if (la()) R.peindre(0);
   }
-  const stock = new Map(); let voulus = []; let livre = !reserve; let sonner = () => {};
+  /* Les îles : l'équipe d'arrière-plan prend de l'avance sur leurs longs calculs, la page les monte une par une dans `stock` */
+  const stock = new Map(); const taches = new Map(); let voulus = []; let montage = null; let livre = !reserve; let sonner = () => {};
+  const manquants = () => { const n = new Map([...stock].map(([k, l]) => [k, l.length])); if (montage) n.set(montage, (n.get(montage) || 0) + 1); return voulus.filter((m) => { const q = n.get(m) || 0; n.set(m, q - 1); return q < 1; }); };
+  function vouloir(modeles) {
+    voulus = modeles; const M = manquants(); for (const [id, t] of taches) if (!M.includes(id)) { t.oublier(); taches.delete(id); }
+    for (const id of M) if (!taches.has(id)) taches.set(id, commander(id, leger));
+  }
+  /* La prochaine à monter : celle dont le calcul est prêt ; sinon, si la partie attend, une que personne n'a commencée ; sinon la première en route */
+  function prochaine(M) {
+    const etat = (id) => taches.get(id)?.etat ?? 'fini'; const pretes = M.filter((id) => taches.get(id)?.recus.ile?.length); if (pretes.length) return pretes[0];
+    return (presse && M.findLast((id) => etat(id) !== 'en cours')) || M.find((id) => etat(id) === 'en cours') || M[0];
+  }
+  async function monter(M) {
+    const id = prochaine(M); const t = taches.get(id); taches.delete(id); if (M.indexOf(id) !== M.lastIndexOf(id)) taches.set(id, t ? jumelle(t) : commander(id, leger)); // deux fois la même île : un seul calcul
+    montage = id; try { const c = await ileEnReserve(id, stock, souffler, t?.lire); c.relief?.finally(() => t.oublier()); return c; } catch (e) { t?.oublier(); throw e; } finally { montage = null; }
+  }
+  /* Les îlots sont les mêmes d'une partie à l'autre, sauf celui de l'arrivée, plus grand : l'équipe les modèle par poignées, après les îles */
+  const mains = new Map(); const cleIlot = ([g, r]) => `${g}|${r}`;
+  function vouloirIlots(L) { for (const P of poignees(L.filter((i) => !mains.has(cleIlot(i))))) { const t = commander('ilots', leger, P); t.faits = new Map(); for (const i of P) mains.set(cleIlot(i), t); } }
+  async function volumesIlot(graine, rayon) {
+    const cle = cleIlot([graine, rayon]); const t = mains.get(cle); if (!t) return null;
+    while (!t.faits.has(cle)) { const d = await t.lire('ilot'); if (!d) return null; t.faits.set(d.cle, d.volumes); }
+    const v = t.faits.get(cle); t.faits.delete(cle); return v;
+  }
   /* Le plateau n'est pas encore tiré : une île après l'autre, celles que l'on attend encore, jusqu'à la livraison */
   async function remplir() {
     while (!livre && la()) {
-      const restent = new Map([...stock].map(([k, l]) => [k, l.length])); const id = voulus.find((m) => { const n = restent.get(m) || 0; restent.set(m, n - 1); return n < 1; });
-      if (!id) { travail(false); await new Promise((f) => { sonner = f; }); travail(true); tranche = performance.now(); continue; }
-      const c = await ileEnReserve(id, stock, souffler); await souffler(); if (la()) F.cuire(() => R.rendu.compile(c.groupe, R.camera, R.scene)); await souffler();
+      const M = manquants(); if (!M.length) { travail(false); await new Promise((f) => { sonner = f; }); travail(true); tranche = performance.now(); continue; }
+      const c = await monter(M); await souffler(); confierIle(c); await souffler();
     }
   }
-  F.garnir = (modeles) => { voulus = modeles; sonner(); };
-  F.livrer = (d) => { if (livre) return; ({ board, plan, premiers = [] } = d); livre = true; sonner(); };
+  function renvoyer() { for (const t of [...taches.values(), ...mains.values()]) t.oublier(); taches.clear(); mains.clear(); congedier(); }
+  /* Le plateau est connu : celles qui manquent encore */
+  async function completer() { const nb = plan.iles.length; for (let M = manquants(); M.length && la(); M = manquants()) { dire(0.6 * (1 - M.length / nb)); confierIle(await monter(M)); await souffler(); } }
+  const confierIle = (c) => { if (la()) F.cuire(() => R.rendu.compile(c.groupe, R.camera, R.scene)); }; // le pilote prépare ses matières pendant que l'on continue
+  F.garnir = (modeles) => { vouloir(modeles); if (modeles.length) vouloirIlots(Array.from({ length: 18 }, (_, i) => [i + 1, RAYON.ilot])); sonner(); };
+  F.livrer = (d) => { if (livre) return; ({ board, plan, premiers = [] } = d); livre = true; vouloirPlan(); sonner(); };
+  const vouloirPlan = () => { vouloir(plan.iles.map((i) => i.modele)); vouloirIlots(ilotsDe(plan, board)); }; if (livre) vouloirPlan();
   const avant = precedent;
   const fabrication = async () => {
     await avant; await pause(0); if (!la()) return null; travail(true); viderMemoire(); MODE.leger = !!leger; tranche = performance.now();
-    R.taille(L, H, 1); R.ciel.confier(); R.confier(); await pause(4); await R.prets(4000); if (!la()) return null; R.ciel.eclairer(); await souffler(); await remplir(); if (!la()) return null;
-    const M = await creerMonde(R.scene, { board, plan, couleurDe, reserve: stock }, (k) => dire(k * 0.9), (g) => F.cuire(() => R.rendu.compile(g, R.camera, R.scene)), la, souffler); stock.clear(); if (!M || !la()) return null;
+    R.taille(L, H, 1); R.ciel.confier(); R.confier(); await pause(4); await R.prets(4000); if (!la()) return null; R.ciel.eclairer(); await souffler(); await remplir(); if (la() && premiers.length) await F.instants.preparer(premiers, souffler, la, true); if (la()) await completer(); if (!la()) return null;
+    const M = await creerMonde(R.scene, { board, plan, couleurDe, reserve: stock, volumesIlot }, (k) => dire(0.6 + k * 0.3), (g) => F.cuire(() => R.rendu.compile(g, R.camera, R.scene)), la, souffler); stock.clear(); renvoyer(); if (!M || !la()) return null;
     R.confier(M.continents.map((c) => c.groupe)); if (premiers.length) await F.instants.preparer(premiers, souffler, la); dire(0.94); if (!la()) return null;
     F.cuire(() => R.rendu.compile(R.scene, R.camera)); await R.prets(); dire(0.96); await envoyer((plan.gauche + plan.droite) / 2); dire(0.98); return la() ? M : null;
   };
@@ -70,7 +99,7 @@ export function fabriquer({ board, plan, couleurDe, leger, premiers = [], L = 12
   F.presser = (o) => { avance = o.avance || avance; vivant = o.vivant || vivant; presse = true; reveiller(); avance(dernier); };
   F.poser = (hote) => { cadre = hote; hote.prepend(el); el.removeEventListener('webglcontextlost', surPerte); };
   F.fermer = () => {
-    if (ferme) return; ferme = true; reveiller(); sonner(); stock.clear(); F.instants.fermer(); four.dispose();
+    if (ferme) return; ferme = true; reveiller(); sonner(); stock.clear(); renvoyer(); F.instants.fermer(); four.dispose();
     try { R.scene.environment?.dispose(); R.rendu.dispose(); R.rendu.forceContextLoss(); } catch { /* contexte déjà perdu */ }
     el.remove(); viderMemoire();
   };

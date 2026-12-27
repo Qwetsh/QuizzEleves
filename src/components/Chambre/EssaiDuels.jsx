@@ -11,6 +11,7 @@ import { THEMES } from '../../data/themes';
 import { OFFLINE } from '../../logic/offline';
 import { tg } from '../../i18n';
 import { imageFace } from './images';
+import { avancerDuel } from '../Game/AvancePlateau';
 import '../../styles/duels.css';
 
 const FAMILLES = [
@@ -59,7 +60,7 @@ function Liste({ lancer, onFermer, surface, setSurface }) {
             <h3>{titre}</h3>
             <div className="du-k7s">
               {l.map((x) => (
-                <button key={x.k + x.moteur} type="button" onClick={() => lancer(x, surface)}>
+                <button key={x.k + x.moteur} type="button" onClick={() => lancer(x, surface)} onPointerEnter={() => avancerDuel(x.k)} onFocus={() => avancerDuel(x.k)}>
                   <img src={imageFace(x.generique ? null : x.k)} alt="" loading="lazy" />
                   <b>{x.nom}</b>{!x.generique && <small>{nomDe(x.k)}</small>}
                 </button>

@@ -5,10 +5,10 @@
 //     reprenant les îles de la réserve ;
 //  3) prendre() : la partie s'ouvre sur un monde prêt ou presque.
 import { SUBJECTS } from '../data/subjects';
-import { continentDe } from '../logic/mapComposer';
 import { travail3d } from '../logic/affichage';
 import { eclaircir } from './couleurs';
-import { signature, modelesProbables } from './plan';
+import { signature } from './plan';
+import { modelesDe } from './anticiper';
 import { planDe } from './usePlan';
 import { premiersObjets } from './menus/avance';
 import { fabriquer } from './page/atelier';
@@ -37,7 +37,7 @@ const enReserve = (leger) => enCours && enCours.cle === null && enCours.leger ==
 export const echauffer = () => preparerVolutes(() => dors(12));
 /** Avant le tirage du plateau : le ciel, et les îles de ces thèmes. Peut être rappelé quand le choix change. */
 export function reserver(sujets, leger, nbSections) {
-  const modeles = modelesProbables(sujets.map((s) => (continentDe(s).img || s).replace(/^cont-/, '')), nbSections);
+  const modeles = modelesDe(sujets, nbSections);
   if (!enReserve(leger)) ouvrir(null, leger, { reserve: true });
   enCours?.atelier.garnir(modeles);
 }

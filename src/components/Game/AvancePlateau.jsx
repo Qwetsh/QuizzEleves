@@ -11,12 +11,19 @@ let module = null; // une fois demandé, il est commun à toute la page
 const charger = () => (module ||= import('../../monde3d/preparation').then(async (p) => { await p.echauffer(); return p; }).catch((e) => { module = null; throw e; }));
 // Le tableau de bord et les premières fenêtres d'une partie : là dès que le monde s'ouvre
 const habits = () => Promise.all([import('../../monde3d/Monde3D'), import('../../monde3d/hud/Hud3D'), import('../../monde3d/hud/Question3D'), import('../../monde3d/tour/Coffre3D'), import('../../monde3d/tour/De3D')]);
+// Les longs calculs des îles, à côté de la page : ils peuvent commencer tout de suite, l'écran n'en souffre pas
+const enFond = (f) => import('../../monde3d/anticiper').then(f).catch(() => {});
 const abandonner = () => module?.then((p) => p.abandonner()).catch(() => {});
 
 /** La partie que « Reprendre » ouvrirait, ou null. */
 function sauvegarde() {
   const s = loadGame();
   return s?.phase === 'game' && s.board && Array.isArray(s.teams) && s.teams.length ? { ...useGameStore.getState(), ...s } : null;
+}
+
+/** Une cassette de duel sous la souris ou sous le doigt : ses deux îles. */
+export function avancerDuel(sujet) {
+  const { affichage } = useUiStore.getState(); if (affichage !== 'classique') enFond((a) => a.anticiperDuel(sujet, affichage === 'allege'));
 }
 
 /** Fabrique d'avance ce que l'on connaît du monde avant le tirage du plateau. */
@@ -51,13 +58,18 @@ export default function AvancePlateau() {
 
   useEffect(() => { if (!voulu) abandonner(); }, [voulu]);
   useEffect(() => {
+    if (!reprise) return undefined; let vivant = true;
+    const t = setTimeout(() => { const s = sauvegarde(); if (s) enFond((a) => vivant && a.anticiperPartie(s, affichage === 'allege')); }, 700);
+    return () => { vivant = false; clearTimeout(t); };
+  }, [reprise, affichage]);
+  useEffect(() => {
     const lire = phase === 'powerSelect' && board ? useGameStore.getState : reprise ? sauvegarde : null;
     if (!voulu || !lire) return undefined;
     let vivant = true;
     const t = setTimeout(() => { // l'écran s'installe d'abord
       const s = lire(); if (!s) return;
       charger().then((p) => { if (vivant) p.preparer(s, affichage === 'allege'); }).catch(() => {});
-    }, phase === 'home' ? 3500 : 1200);
+    }, phase === 'home' ? 2500 : 1200);
     return () => { vivant = false; clearTimeout(t); };
   }, [voulu, phase, board, affichage, reprise]);
   return null;

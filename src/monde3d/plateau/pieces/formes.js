@@ -17,6 +17,7 @@ export function pavage(graine, contour, n, joint = .03, tours = 2) {
 }
 /* Bloc de pierre : un polygone suivi le long d'un profil [[y, retrait, dx?, dz?], …] de bas en haut */
 export function bloc(k, m, c, poly, prof, t, sansFond) {
+  if (k.vide) return k.add(m); // déjà modelé (kit.js)
   const [cx, cz] = centre(poly), P = [], an = prof.map(([y, e, dx = 0, dz = 0]) => poly.map(([x, z]) => { const l = Math.hypot(x - cx, z - cz) || 1, q = Math.max(.02, 1 - e / l); return [cx + (x - cx) * q + dx, y, cz + (z - cz) * q + dz]; })), n = poly.length;
   for (let j = 0; j + 1 < an.length; j++) for (let i = 0; i < n; i++) { const a = an[j][i], b = an[j][(i + 1) % n], d = an[j + 1][i], e = an[j + 1][(i + 1) % n]; P.push(...a, ...d, ...e, ...a, ...e, ...b); }
   for (const [q, s] of sansFond ? [[an.length - 1, 1]] : [[an.length - 1, 1], [0, 0]]) { const p = prof[q], o = [cx + (p[2] || 0), p[0], cz + (p[3] || 0)]; for (let i = 0; i < n; i++) { const a = an[q][i], b = an[q][(i + 1) % n]; P.push(...o, ...(s ? b : a), ...(s ? a : b)); } }
@@ -27,6 +28,7 @@ export const dalle = (k, m, c, poly, y0, y1, b = .02, t) => bloc(k, m, c, poly, 
 export function couronne(k, m, c, r0, r1, n, y0, y1, { joint = .02, dec = 0, b = .02, inegal = 0, ecart = 0, teintes = null } = {}) { const r = k.r, A = Array.from({ length: n + 1 }, (_, i) => dec + (i + (i && i < n ? r(-inegal, inegal) : 0)) / n * 6.28319), j = joint / (r0 + r1); for (let i = 0; i < n; i++) dalle(k, m, teintes ? teintes[i % teintes.length] : c, arc(r0 + joint / 2, r1 - joint / 2, A[i] + j, A[i + 1] - j, Math.max(1, Math.ceil((allege() ? 20 : 40) / n))), y0, y1 + r(-ecart, ecart), b); }
 /* Tube effilé : branche, corne, mèche, membre. bouts=true arrondit les extrémités */
 export function corne(k, m, c, pts, r0, r1, n = 10, rad = 8, { bouts = false, fin = 1, t } = {}) {
+  if (k.vide) { k.add(m); if (bouts) k.add(m).add(m); return k; }
   if (allege()) { n = Math.max(2, Math.ceil(n * .6)); rad = Math.min(rad, 5); }
   const cu = new THREE.CatmullRomCurve3(pts.map(p => V3(...p))), g = new THREE.TubeGeometry(cu, n, 1, rad), p = g.attributes.position, o = V3();
   for (let i = 0; i <= n; i++) { cu.getPointAt(i / n, o); const q = r0 + (r1 - r0) * (i / n) ** fin; for (let j = 0; j <= rad; j++) { const a = i * (rad + 1) + j; p.setXYZ(a, o.x + (p.getX(a) - o.x) * q, o.y + (p.getY(a) - o.y) * q, o.z + (p.getZ(a) - o.z) * q); } }
