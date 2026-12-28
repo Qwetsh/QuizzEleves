@@ -24,19 +24,18 @@ export const MODELES = [
   'peinture_sculpture', 'athletisme_jo', 'corps_humain_sante',
   'animaux', 'cinema', 'prehistoire_antiquite',
   'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement',
+  'physique', 'chimie', 'gastronomie_cuisine',
 ];
-const [P, M, A, G, L, J] = MODELES;
-const [C, X, K, S, O, T] = ['corps_humain_sante', 'maths_logique', 'langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
-const [N, F, Z, V, R, E] = ['animaux', 'cinema', 'prehistoire_antiquite', 'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement'];
+const [, M, , G, L, J] = MODELES;
+const [X, K, S, O, T] = ['maths_logique', 'langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
+const [N, F, Z, V, E] = ['animaux', 'cinema', 'prehistoire_antiquite', 'xxe_siecle', 'ecologie_environnement'];
+const [H, Q] = ['physique', 'gastronomie_cuisine'];
 
 // Pour un thème sans île 3D : les îles qui lui ressemblent, de la plus proche à la
 // plus lointaine. Les clés sont celles des continents peints (cont-<thème>).
 const PROCHES = {
-  // nature et corps
-  gastronomie_cuisine: [K, E, P],
   // sciences
-  physique: [A, X], chimie: [R, A],
-  informatique_numerique: [J, V], inventions_technologies: [V, A],
+  informatique_numerique: [J, V], inventions_technologies: [V, H],
   // histoire
   epoque_moderne: [M, L], revolutions_xixe: [O, M], monde_contemporain: [V, O],
   // géographie
@@ -50,10 +49,10 @@ const PROCHES = {
   bd_comics_manga: [L, T], musique_populaire: [V, T], jeux_de_societe: [J, X],
   skyrim: [M, G],
   // sport
-  cyclisme: [S, E], sports_mecaniques: [S, V], tennis_raquettes: [S, J], sports_collectifs: [S, J],
+  cyclisme: [S, E], sports_mecaniques: [S, H], tennis_raquettes: [S, J], sports_collectifs: [S, J],
   // société
   economie_marques_logos: [O, V],
-  religions_mythologies: [Z, M], fetes_traditions_symboles: [O, K],
+  religions_mythologies: [Z, M], fetes_traditions_symboles: [Q, K],
 };
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours ; les

@@ -1,0 +1,24 @@
+/* LE MOULIN À HUILE : meule de granit qui roule dans son auge, poussée par un meunier ; jarres, pressoir, oliviers centenaires.
+   Repère : centre de l'auge, y = 0 au sol. */
+import { tronc, feuillage } from '../../socle/index.js';
+import { C, Kit, rev, surface, barre, tige, tourne, baie, jarre, habitant, panier, THREE, allege, hasard, max, sin, cos, PI, TAU } from './communs.js';
+const GR = '#b8aa98';
+export function auge(k, eau) {
+  rev(k, 'pierre', C.creme, [[1.3, -.2], [1.3, .3], [1.22, .36]], 30); rev(k, 'galet', GR, [[1.24, .34], [1.26, .52], [1.1, .54], [1.06, .36], [.2, .36], [.2, .46], [0, .46]], 30); rev(k, 'terre', '#6d6a34', [[1.06, .37], [.95, .42], [.42, .42], [.3, .37]], 26); const r = hasard(6); for (let i = 0; i < 40; i++) { const a = r(0, TAU), d = r(.4, .98); k.boule('lisse', r.de(['#4a5a2a', '#3a2f3c', '#7a8a3c']), .0335, sin(a) * d, .43, cos(a) * d, { sy: 1.2 }); }
+  /* maisonnette, hors du chemin du meunier (rayon 2,05) */
+  k.pousse(.35, 0, -2.95, .12); k.boite('pierre', '#e3c79a', 2.3, 1.75, 1.4, 0, -.2, 0); k.boite('pierre', C.creme, 2.4, .16, 1.5, 0, 1.5, 0); baie(k, -.5, 0, .62, 1.2, .7, { plein: C.boisF }); baie(k, .55, .5, .5, .72, .7, { volet: '#6f8f5a' }); for (const s of [-1, 1]) k.boite('tuile', C.terre, 2.7, .1, 1.0, 0, 1.88, s * .42, 0, s * .5); tige(k, 'tuile', C.briqueF, [[-1.35, 2.14, 0], [1.35, 2.14, 0]], .07, .07, 1, 6); for (const s of [-1, 1]) k.plaque('pierre', '#e3c79a', [[-.7, 0], [.7, 0], [0, .4]], .14, s * 1.06, 1.64, 0, { ry: PI / 2 }); k.tire();
+  /* pressoir à vis : la pâte d'olives empilée entre des scourtins, l'huile coule dans une jarre */
+  k.pousse(-1.7, 0, -2.0, .35); k.cyl('galet', GR, .44, .48, .3, 20, 0, -.08, 0); for (let i = 0; i < 4; i++) k.cyl('chaume', i % 2 ? '#b98c46' : '#d0a65a', .31, .31, .075, 16, 0, .24 + i * .085, 0); for (const s of [-1, 1]) k.boite('bois', C.boisF, .1, 1.45, .12, s * .5, -.08, 0); k.boite('bois', C.bois, 1.24, .17, .2, 0, 1.2, 0); k.cyl('bois', C.boisF, .34, .34, .07, 16, 0, .585, 0); k.cyl('bois', C.boisC, .06, .06, .95, 10, 0, .65, 0); for (let i = 0; i < 6; i++) k.tore('bois', C.bois, .062, .012, 0, .74 + i * .07, 0, { rx: PI / 2 + .12, n: 10 }); barre(k, 'bois', C.bois, [-.42, 1.55, .1], [.42, 1.55, -.1], .06); k.boite('galet', GR, .13, .06, .24, .05, .13, .5, 0, .18); eau.pose(k, (u, v) => [.05 + (u - .5) * .05, .16 - .1 * v * v, .6 + .1 * v], 2, 5, '#d3bd2c', { vite: .8, long: .5, large: .1 }); k.tire(); jarre(k, -1.45, -.18, -1.36 - .02, .55);
+  jarre(k, 2.0, 0, -1.95, 1.2); jarre(k, 1.72, 0, -1.55, .85, C.briqueC);
+}
+/* La meule roule sans glisser : son tour propre vaut le chemin parcouru divisé par son rayon */
+export function meule() {
+  const g = new THREE.Group(), k = new Kit(341), m = new Kit(342), a = new THREE.Group(); k.cyl('bois', C.boisF, .09, .11, 1.25, 10, 0, .44, 0); k.tore('metal', C.acierF, .1, .02, 0, 1.5, 0, { rx: PI / 2, n: 12 }); barre(k, 'bois', C.bois, [-.95, 1.02, 0], [1.95, 1.02, 0], .11); habitant(k, 1.72, -.02, -.3, 0, { haut: C.creme, bas: '#6a5a3a', p: 1, ch: 4, chapeau: 'paille', penche: .22, mains: [[-.13, .62, .15], [.13, .62, .15]] });
+  rev(m, 'galet', GR, [[.12, -.15], [.56, -.15], [.6, -.11], [.6, .11], [.56, .15], [.12, .15]], 26); m.cyl('bois', C.boisF, .12, .12, .36, 10, 0, -.18, 0); for (let i = 0; i < 8; i++) { const b = i / 8 * TAU; m.boite('lisse', '#8f8272', .03, .012, .34, sin(b) * .37, .15, cos(b) * .37, b); m.boite('lisse', '#8f8272', .03, .012, .34, sin(b) * .37, -.162, cos(b) * .37, b); }
+  const M = m.groupe(); M.rotation.z = PI / 2; a.add(M); a.position.set(.68, 1.02, 0); g.add(k.groupe(), a); return { groupe: g, maj(t) { const v = .42 * t; g.rotation.y = v; a.rotation.x = v * .68 / .6; } };
+}
+/* Olivier : tronc trapu et tordu, creusé, houppier argenté en coussins, olives */
+export function olivier(v) {
+  const k = new Kit(350 + v).fondre({ lisse: 'feuille' }), s = v % 2 ? -1 : 1, b = '#8a7a66', c = ['#93a578', '#a2b088', '#86986c'][v % 3]; tronc(k, b, [[-.1 * s, -.2, 0], [.1 * s, .3, .05], [-.08 * s, .72, -.02], [.1 * s, 1.05, 0]], .26, .15, { pied: .8, n: 9, cotes: 10 }); tronc(k, b, [[.14 * s, -.15, .08], [-.06 * s, .4, .1], [.12 * s, .85, .04]], .14, .09, { pied: .5, n: 6 });
+  const B = [[.75 * s, 1.75, .15], [-.62 * s, 1.68, .2], [.1 * s, 1.95, -.4], [.2 * s, 1.8, .55]]; for (const p of B) tronc(k, b, [[.06 * s, .9, 0], [p[0] * .55, 1.35, p[2] * .5], p], .09, .035, { n: 5 }); feuillage(k, c, .55, .05 * s, 2.15, 0, v, { sy: .7 }); B.forEach((p, i) => { feuillage(k, i % 2 ? '#a9b792' : c, .5 - .04 * i, p[0], p[1] + .16, p[2], v + i, { leger: i > 1, sy: .68 }); }); for (let i = 0; i < 20; i++) { const p = B[i % 4], a = i * 2.4; k.boule('lisse', i % 3 ? '#4f5f2c' : '#3a2f3c', .0335, p[0] + cos(a) * .42, p[1] + .02 + .14 * sin(i * 3), p[2] + sin(a) * .42, { sy: 1.3 }); } return k.groupe();
+}

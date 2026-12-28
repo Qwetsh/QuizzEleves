@@ -19,6 +19,7 @@ const ILES = [
   [['plantes_botanique', 'Plantes', 'svt'], ['moyen_age', 'Moyen Âge', 'histoire'], ['astronomie_espace', 'Espace', 'maths'], ['geographie_physique', 'Géographie', 'geographie'], ['litterature_auteurs', 'Littérature', 'francais'], ['jeux_video', 'Jeux vidéo', 'anglais']],
   [['corps_humain_sante', 'Corps humain', 'svt'], ['maths_logique', 'Maths', 'maths'], ['langues_expressions', 'Langues', 'anglais'], ['athletisme_jo', 'Jeux olympiques', 'geographie'], ['politique_institutions', 'Institutions', 'histoire'], ['peinture_sculpture', 'Peinture', 'francais']],
   [['animaux', 'Animaux', 'svt'], ['cinema', 'Cinéma', 'francais'], ['prehistoire_antiquite', 'Antiquité', 'histoire'], ['xxe_siecle', 'XXe siècle', 'geographie'], ['geologie_mineraux', 'Géologie', 'maths'], ['ecologie_environnement', 'Écologie', 'anglais']],
+  [['physique', 'Physique', 'maths'], ['chimie', 'Chimie', 'svt'], ['gastronomie_cuisine', 'Gastronomie', 'anglais'], ['moyen_age', 'Moyen Âge', 'histoire'], ['geographie_physique', 'Géographie', 'geographie'], ['litterature_auteurs', 'Littérature', 'francais']],
 ];
 const NOM = Object.fromEntries(ILES.flat().map(([id, nom]) => [id, nom]));
 const EQUIPES = [['Les Rouges', '#d63a3a', '🦊'], ['Les Bleus', '#2f7fd6', '🐋'], ['Les Verts', '#2f9d5a', '🐸'], ['Les Ors', '#e0a02f', '🦁'], ['Les Violets', '#8a4fc9', '🦄'], ['Les Roses', '#d6559b', '🌸']];
@@ -99,7 +100,7 @@ const EFFETS = [
 const CIEL = Object.entries(WEATHERS).map(([id, w]) => [w.name.fr, ouvrir(() => { G.setState({ extensions: { ...G.getState().extensions, weather: true } }); G.getState().triggerWeather(id, { forced: true }); })]);
 
 export default function PanneauEssai() {
-  const [ouvert, setOuvert] = useState(true); const [lot, setLot] = useState(2); const [groupe, setGroupe] = useState(2); const [iles, setIles] = useState([]);
+  const [ouvert, setOuvert] = useState(true); const [lot, setLot] = useState(3); const [groupe, setGroupe] = useState(2); const [iles, setIles] = useState([]);
   const phase = G((s) => s.phase); const affichage = useUiStore((s) => s.affichage); const enJeu = phase === 'game';
   const [choix, setChoix] = useState(affichage === 'classique' ? 'beau' : affichage);
   useEffect(() => { // les îles n'existent qu'une fois le monde fabriqué
@@ -131,7 +132,7 @@ export default function PanneauEssai() {
             <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} onClick={fait(() => changer(g))}>{persos(g)}</button>)}</div>
           </>)}
           <h3>{enJeu ? 'Recommencer une partie' : 'Préparer une partie'}</h3>
-          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Les six nouvelles îles'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
+          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Le deuxième lot', 'Les trois nouvelles îles'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
           <div className="grille trois">{[['beau', 'Beau'], ['allege', 'Allégé'], ['classique', 'Classique']].map(([k, n]) => <button type="button" key={k} aria-pressed={choix === k} onClick={() => setChoix(k)}>{n}</button>)}</div>
           {!enJeu && <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} aria-pressed={groupe === g} onClick={() => setGroupe(g)}>{persos(g)}</button>)}</div>}
           <button type="button" className="go" onClick={fait(() => lancer(lot, groupe, choix))}>Lancer la partie</button>

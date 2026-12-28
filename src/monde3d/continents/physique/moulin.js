@@ -1,0 +1,65 @@
+/* LA PETITE CENTRALE : la mare de la colline alimente un canal de bois, l'eau tombe sur la roue à augets, la roue entraîne la dynamo,
+   le courant part sur les poteaux vers la grande bobine. L'eau rejoint ensuite la rivière. */
+import { L, PONT, PASSERELLE, hauteurPont } from './plan.js';
+import { THREE, C, Kit, rev, tige, barre, nappe, poser, tourne, hasard, PI, sin, cos, min, abs, hypot, atan2 } from './communs.js';
+import { rocher } from '../../socle/index.js';
+import { respire } from '../../socle/respire.js';
+const RR = 1.34, YA = 1.72, LR = .62, NA = 16; // roue : rayon, hauteur de l'axe, largeur, augets
+const TOLE = '#4a6a9c';
+export function moulin(k, H) {
+  const [x, z] = L.moulin, y = H(x, z); k.pousse(x, y, z); k.varie = .035; const l = 3.1, p = 1.75, h = 2.35;
+  k.boite('pierre', C.pierreF, l + .2, .75, p + .2, 0, -.45, 0); k.boite('brique', C.brique, l, h, p, 0, .28, 0); k.boite('brique', C.briqueC, l + .06, .1, p + .06, 0, 1.5, 0); for (const s of [-1, 1]) for (const t of [-1, 1]) { k.boite('brique', C.briqueF, .3, h, .3, s * (l / 2 - .06), .28, t * (p / 2 - .06)); k.boite('pierre', C.pierre, .36, .12, .36, s * (l / 2 - .06), .28 + h - .12, t * (p / 2 - .06)); }
+  /* pignons et toit de tôle bleue à joints debout, faîtage de cuivre */
+  const yt = .28 + h, f = 1.05; for (const s of [-1, 1]) { k.plaque('brique', C.brique, [[-p / 2, 0], [p / 2, 0], [0, f]], .14, s * (l / 2 - .07), yt, 0, { ry: PI / 2 }); k.tore('pierre', C.pierre, .2, .045, s * (l / 2 + .01), yt + .4, 0, { ry: PI / 2, n: 18 }); k.eclat = 1.4; k.cyl('lumineux', C.lueur, .17, .17, .03, 16, s * (l / 2 + .005), yt + .385, 0, { rz: PI / 2 }); }
+  const pe = atan2(f, p / 2), lg = hypot(f, p / 2) + .28; for (const s of [-1, 1]) { k.pousse(0, yt + f + .05, 0, s < 0 ? PI : 0, 1, pe); k.boite('lisse', TOLE, l + .5, .07, lg, 0, -.035, lg / 2); for (let i = 0; i <= 12; i++) k.boite('lisse', '#6a8fc6', .035, .05, lg, -(l + .44) / 2 + i * (l + .44) / 12, .03, lg / 2); k.boite('metal', C.cuivre, l + .54, .09, .08, 0, -.04, lg); k.tire(); } k.cyl('metal', C.cuivre, .09, .09, l + .56, 10, 0, yt + f - (l + .56) / 2 + .06, 0, { rz: PI / 2 });
+  k.boite('brique', C.briqueF, .42, 1.15, .42, .95, yt + .35, -.3); k.boite('pierre', C.pierre, .52, .1, .52, .95, yt + 1.5, -.3);
+  /* façade : fenêtres et porte à droite de la roue */
+  const fz = p / 2; for (const [a, b, w, hh] of [[1.12, 1.72, .5, .62], [-1.12, 1.72, .5, .62]]) { k.boite('pierre', C.pierre, w + .18, hh + .16, .08, a, b - .08, fz + .01); k.eclat = 1.35; k.boite('lumineux', C.lueur, w, hh, .02, a, b, fz + .055); for (const d of [-w / 6, w / 6]) k.boite('lisse', C.acierF, .025, hh, .03, a + d, b, fz + .065); for (const d of [.33, .66]) k.boite('lisse', C.acierF, w, .025, .03, a, b + hh * d, fz + .065); }
+  k.boite('pierre', C.pierre, .82, 1.12, .1, 1.12, .28, fz + .01); k.boite('planches', C.rouge, .62, .98, .06, 1.12, .28, fz + .05); k.boule('metal', C.laiton, .035, 1.32, .78, fz + .1, { n: 7 }); k.boite('pierre', C.pierreF, .9, .24, .45, 1.12, .06, fz + .24);
+  k.tire(); fosse(k, H); canal(k, H); dynamo(k, H);
+}
+/* Deux piles de brique qui portent l'axe, bajoyers de pierre */
+function fosse(k, H) { const [x, z] = L.roue; k.pousse(x, 0, z); const g = H(x + .2, z + .62); k.boite('brique', C.briqueF, .5, YA - .12 - g + .5, .34, 0, g - .5, .62); k.boite('pierre', C.pierre, .62, .1, .44, 0, YA - .14, .62); k.cyl('metal', C.laiton, .15, .15, .3, 14, 0, YA - .15, .6, { rx: PI / 2 }); k.boite('pierre', C.pierreF, .5, .3, .3, 0, YA - .3, -.88); k.tire(); }
+const CANAL = [[-14.75, 3.3, -6.95], [-14.2, 3.24, -6.1], [-13.75, 3.2, -5.55], [-13.1, 3.17, -5.37], [-12.62, 3.15, -5.35]];
+/* Canal de bois sur chevalets */
+function canal(k, H) {
+  const c = new THREE.CatmullRomCurve3(CANAL.map(p => new THREE.Vector3(...p))), n = 28, S = [[-.27, .22], [-.27, -.06], [.27, -.06], [.27, .22], [.21, .22], [.21, 0], [-.21, 0], [-.21, .22], [-.27, .22]], V = (u, [a, b]) => { const p = c.getPointAt(u), t = c.getTangentAt(u), l = hypot(t.x, t.z); return [p.x - t.z / l * a, p.y + b, p.z + t.x / l * a]; }; for (let j = 0; j + 1 < S.length; j++) k.add('planches', nappe((u, v) => V(u, S[j + (v > .5 ? 1 : 0)]), n, 1, false), C.bois);
+  for (let i = 0; i <= 6; i++) { const u = .04 + i * .155, q = c.getPointAt(u), t = c.getTangentAt(u), a = atan2(-t.z, t.x); k.boite('bois', C.boisF, .07, .05, .7, q.x, q.y - .11, q.z, a); for (const s of [-1, 1]) k.boite('bois', C.boisF, .06, .34, .05, q.x + sin(a) * s * .3, q.y - .1, q.z + cos(a) * s * .3, a); if (i > 1) { for (const s of [-1, 1]) { const b = V(u, [s * .24, -.1]), e = V(u, [s * .42, 0]), g = H(e[0], e[2]); if (b[1] - g > .5) tige(k, 'bois', C.boisF, [e[0], g - .15, e[2]], b, .055, .05, 6); } } }
+  k.pousse(...CANAL[0]); k.boite('planches', C.boisF, .12, .6, .75, .1, -.15, .1, -.95); k.tore('metal', C.laiton, .13, .025, .1, .56, .1, { n: 16, ry: .6 }); k.tire();
+}
+export async function eauDuCanal(k, W) {
+  await respire(); const c = new THREE.CatmullRomCurve3(CANAL.map(p => new THREE.Vector3(...p))); await respire(); W.nappe(k, (v, u) => { const p = c.getPointAt(u), t = c.getTangentAt(u), l = hypot(t.x, t.z), a = (v - .5) * .42; return [p.x - t.z / l * a, p.y + .12, p.z + t.x / l * a]; }, 3, 26, 2, (v, u) => [v * .42, u * 2.6]);
+  /* la lame d'eau qui quitte le canal et remplit les augets, juste après le sommet de la roue */
+  await respire(); W.nappe(k, (v, u) => [-12.62 + .52 * u, 3.27 - .62 * u * u, -5.35 + (v - .5) * .42], 3, 8, 2, (v, u) => [v * .42, 2.6 + u * .8], 1); const [x, z] = L.roue; await respire(); W.nappe(k, (v, u) => { const a = .32 + u * 1.75; return [x + sin(a) * (RR + .06), YA + cos(a) * (RR + .06), z + (v - .5) * .46]; }, 3, 14, 2, (v, u) => [v * .46, 3.4 + u * 2.4], .8);
+}
+/* La roue : deux couronnes, bras, augets. Vue de face elle tourne dans le sens des aiguilles d'une montre : l'eau pèse à droite. */
+export function roue(ile) {
+  const k = new Kit(6).fondre({ metal: 'lisse' }); k.varie = .06; for (const s of [-1, 1]) { rev(k, 'bois', C.bois, [[RR - .3, -.03], [RR, -.03], [RR, .03], [RR - .3, .03], [RR - .3, -.03]], 36, 0, 0, s * LR / 2, { rx: PI / 2 }); k.tore('lisse', C.acierF, RR, .022, 0, 0, s * (LR / 2 + .03), { n: 40 }); for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI; barre(k, 'bois', C.boisF, [0, 0, s * LR * .42], [cos(a) * (RR - .1), sin(a) * (RR - .1), s * LR * .42], .07, .09); } }
+  for (let i = 0; i < NA; i++) { const a = i / NA * 2 * PI; k.pousse(0, 0, 0, 0, 1, 0, a); k.boite('planches', C.bois, .28, .03, LR, RR - .16, 0, 0, 0, 0, .0); k.boite('planches', C.bois, .17, .03, LR, RR - .045, .055, 0, 0, 0, 1.05); k.tire(); } rev(k, 'planches', C.boisF, [[RR - .3, -LR / 2], [RR - .29, LR / 2]], 36, 0, 0, 0, { rx: PI / 2 }); k.cyl('lisse', C.acierF, .09, .09, 1.75, 12, 0, -.875, -.1, { rx: PI / 2 }); k.cyl('bois', C.boisF, .2, .2, LR + .1, 14, 0, -(LR + .1) / 2, 0, { rx: PI / 2 });
+  poulieC(k, .42, .86); const [x, z] = L.roue; return poser(ile.groupe, k.groupe(), x, YA, z);
+}
+const poulieC = (k, r, z) => { rev(k, 'lisse', C.rouge, [[r * .75, -.07], [r * 1.06, -.07], [r, -.03], [r, .03], [r * 1.06, .07], [r * .75, .07], [r * .75, -.07]], 28, 0, 0, z, { rx: PI / 2 }); for (let i = 0; i < 3; i++) k.boite('lisse', C.rouge, r * 1.6, r * .16, .06, 0, -r * .08, z, 0, 0, i * PI / 3); k.cyl('lisse', C.laiton, .11, .11, .18, 10, 0, -.09, z, { rx: PI / 2 }); };
+const RP = .42, RD = .15, DY = .95, DZ = L.roue[1] + .86; // poulies de la roue et de la dynamo : la dynamo tourne RP / RD fois plus vite
+function dynamo(k, H) {
+  const [x] = L.dynamo, z = DZ - .55, y = H(x, z); k.pousse(x, y, z); k.boite('brique', C.brique, 1.25, .5, 1.05, 0, -.1, .05); k.boite('pierre', C.pierre, 1.35, .08, 1.15, 0, .4, .05); k.cyl('lisse', C.acier, .4, .4, .62, 26, 0, DY - y - .31, 0, { rx: PI / 2 }); for (const s of [-1, 1]) k.cyl('metal', C.laiton, .43, .43, .06, 26, 0, DY - y - .03, s * .31, { rx: PI / 2 }); for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * PI; k.boite('metal', C.cuivre, .1, .06, .5, cos(a) * .41, DY - y + sin(a) * .41 - .03, 0, 0, 0, a + PI / 2); } k.boite('lisse', C.acierF, .7, .14, .5, 0, .46, 0); k.boite('lisse', C.acierF, .26, .2, .3, 0, DY - y + .38, -.05);
+  for (const s of [-1, 1]) { rev(k, 'lisse', C.ceram, [[.03, 0], [.06, .04], [.035, .08], [.06, .12], [.03, .17]], 9, s * .07, DY - y + .56, -.05); } k.tire();
+  /* courroie croisant la rivière : deux brins tangents aux poulies */
+  const [xr] = L.roue, d = x - xr, a = atan2(DY - YA, d), D = hypot(d, DY - YA), b = Math.asin((RP - RD) / D); for (const s of [-1, 1]) { const w = a + s * (PI / 2 - b); barre(k, 'lisse', '#5b3b2a', [xr + cos(w) * (RP + .02), YA + sin(w) * (RP + .02), DZ], [x + cos(w) * (RD + .02), DY + sin(w) * (RD + .02), DZ], .11, .025); }
+}
+export function rotor(ile) { const k = new Kit(3).fondre({ metal: 'lisse' }); poulieC(k, RD, 0); k.cyl('lisse', C.acierC, .04, .04, .4, 8, 0, -.2, -.2, { rx: PI / 2 }); return poser(ile.groupe, k.groupe(), L.dynamo[0], DY, DZ); }
+export const RAPPORT = RP / RD;
+/* Poteaux et fils, de la dynamo au transformateur de la bobine */
+export async function poteaux(k, H) {
+  await respire(); const P = [[-9.9, -6.3], [-9.2, -10.2], [-4.2, -10.9]], T = P.map(([x, z]) => { const y = H(x, z); k.cyl('bois', C.boisF, .06, .09, 3.1, 8, x, y - .2, z); k.boite('bois', C.boisF, .9, .09, .09, x, y + 2.55, z, .5); for (const s of [-1, 1]) rev(k, 'lisse', C.ceram, [[.03, 0], [.06, .03], [.035, .07], [.055, .1], [.02, .15]], 8, x + cos(.5) * s * .36, y + 2.64, z - sin(.5) * s * .36); return [x, y + 2.8, z]; }), [x, z] = L.dynamo, B = [L.bobine[0] - 2.6, 3.2, L.bobine[1] - .8];
+  await respire(); for (const s of [-1, 1]) { await respire(); const Q = [[x + s * .07, DY + .75, DZ - .6], ...T.map(([a, b, c]) => [a + cos(.5) * s * .36, b, c - sin(.5) * s * .36]), [B[0], B[1], B[2] + s * .2]]; for (let i = 0; i + 1 < Q.length; i++) { await respire(); const [a, b] = [Q[i], Q[i + 1]], l = hypot(a[0] - b[0], a[2] - b[2]); k.tube('lisse', C.noir, Array.from({ length: 9 }, (_, j) => { const u = j / 8; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - .07 * l * 4 * u * (1 - u) * .5, a[2] + (b[2] - a[2]) * u]; }), .013, 12, 3); } }
+}
+/* Pont de brique de la route : tablier pavé légèrement bombé, deux arches, parapets bas */
+export async function pont(k, ile) {
+  const [xc] = PONT, P = [], n = 14, dem = 1.12; await respire(); for (let i = 0; i <= n; i++) { await respire(); const x = xc - 2 + 4 * i / n; let t = .5, a = 0, b = 1; for (let j = 0; j < 24; j++) { await respire(); t = (a + b) / 2; ile.route.point(t).x < x ? a = t : b = t; } const p = ile.route.point(t), g = ile.route.tangente(t); P.push([p.x, hauteurPont(p.x) - .015, p.z, g.x / hypot(g.x, g.z), g.z / hypot(g.x, g.z)]); }
+  const at = (u, d, dy) => { const f = u * n, i = min(n - 1, f | 0), w = f - i, q = P[i].map((v, j) => v + (P[i + 1][j] - v) * w); return [q[0] - q[4] * d, q[1] + dy, q[2] + q[3] * d]; }; k.varie = .03;
+  await respire(); k.add('pierre', nappe((u, v) => at(u, (v - .5) * 2 * dem, 0), n, 4, true), '#d6b48a'); await respire(); for (const s of [-1, 1]) { await respire(); k.add('brique', nappe((u, v) => { const e = abs(u - .5) * 4; return at(u, s * dem, v > .5 ? .2 : -(e < .95 ? .1 + .62 * (1 - Math.sqrt(1 - (e / .95) ** 2)) : .75)); }, 40, 1, s > 0), C.brique); k.add('pierre', nappe((u, v) => at(u, s * (dem + (v > .3 && v < .7 ? -.0 : 0) + (v < .5 ? -.12 : .06)), .2), n, 1, s > 0), C.pierre); k.add('brique', nappe((u, v) => at(u, s * (dem - .12), v * .2), n, 1, s < 0), C.briqueC); for (const u of [.02, .98]) { await respire(); const p = at(u, s * (dem - .03), 0); k.boite('brique', C.briqueF, .28, .7, .28, p[0], p[1] - .4, p[2]); k.boule('metal', C.laiton, .11, p[0], p[1] + .38, p[2], { n: 11 }); } }
+}
+/* Passerelle de bois de la promenade */
+export async function passerelle(k, H) { const [x, z] = PASSERELLE; k.pousse(x, .16, z, -.05); k.varie = .08; await respire(); for (let i = 0; i < 15; i++) { await respire(); const u = (i + .5) / 15, a = (u - .5) * 2.7; k.boite('planches', C.bois, .165, .06, 1.05, a, .16 * (1 - (2 * u - 1) ** 2), 0); } await respire(); for (const s of [-1, 1]) { await respire(); const Y = u => .16 * (1 - (2 * u - 1) ** 2); for (const u of [0, .5, 1]) { await respire(); k.boite('bois', C.boisF, .09, .62, .09, (u - .5) * 2.7, Y(u) - .1, s * .52); k.boule('metal', C.laiton, .05, (u - .5) * 2.7, Y(u) + .55, s * .52, { n: 7 }); } k.tube('lisse', C.acierF, [[-1.35, .42, s * .52], [0, .58, s * .52], [1.35, .42, s * .52]], .025, 12, 6); } k.tire(); }
+/* Rochers de la colline */
+export async function rochers(k, H) { const r = hasard(3); k.varie = .06; await respire(); for (const [x, z, s] of [[-18.3, -5.6, .8], [-17.4, -5.05, .6], [-16.5, -4.85, .75], [-15.5, -4.95, .5], [-14.6, -5.3, .45], [-19, -6.6, .7], [-18.2, -8.6, .6], [-16.9, -9.3, .55], [-15.4, -9.4, .6], [-14.2, -8.9, .5], [-17.9, -7.6, .45], [-14.5, -8.1, .32], [-17.3, -6.4, .4], [-15.9, -6.2, .35]]) k.add('roche', rocher(1 + (r() * 8 | 0), 3), ['#8d96b0', '#7c86a4', '#a09aa6'][r() * 3 | 0], { x, y: H(x, z) + s * .12, z, sx: s, sy: s * r(.7, 1.1), sz: s * .9, ry: r(0, 6) }); }

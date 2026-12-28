@@ -1,0 +1,36 @@
+/* LA GRUE ET SON PALAN : quatre brins portent la charge, une seule masse en équilibre quatre identiques… mais elle descend quatre fois plus.
+   LE LEVIER : trois masses à un cran du pivot, une seule à trois crans. */
+import { L } from './plan.js';
+import { THREE, C, Kit, bloc, disque, tige, poulie, masse, habitant, poser, lisse, PI, sin } from './communs.js';
+const D = .46, R = D / 2, X0 = -2.72, XF = [X0 + 1.5 * D, X0 + 3.5 * D], XM = [X0 + D / 2, X0 + 2.5 * D], XG = 2.3, YF = 4.62, ZP = .5, XC = (XM[0] + XM[1]) / 2, A = .44; // plan des poulies devant le mât
+export function grue(k, H) {
+  const [x, z] = L.grue; k.pousse(x, H(x, z) + .05, z); k.varie = .03;
+  bloc(k, 'brique', C.briqueF, disque(1.02, 8), .62, 0, -.2, 0, { ry: PI / 8 }); bloc(k, 'pierre', C.pierre, disque(1.1, 8), .1, 0, .4, 0, { ry: PI / 8 }); k.boite('metal', C.laiton, .96, .1, .96, 0, .5, 0);
+  /* mât en treillis */
+  const e = .3, h = 4.9; for (const [a, b] of [[-e, -e], [e, -e], [e, e], [-e, e]]) k.boite('lisse', C.acier, .1, h, .1, a, .55, b); const n = 7; for (let i = 0; i < n; i++) { const y0 = .62 + i * h / n * .98, y1 = y0 + h / n * .98; for (const s of [-1, 1]) { tige(k, 'lisse', C.acierC, [-e, i % 2 ? y0 : y1, s * e], [e, i % 2 ? y1 : y0, s * e], .026, .026, 5); tige(k, 'lisse', C.acierC, [s * e, i % 2 ? y1 : y0, -e], [s * e, i % 2 ? y0 : y1, e], .026, .026, 5); } for (const s of [-1, 1]) { k.boite('lisse', C.acier, 2 * e, .05, .05, 0, y1 - .03, s * e); k.boite('lisse', C.acier, .05, .05, 2 * e, s * e, y1 - .03, 0); } }
+  /* flèche double, poinçon et haubans */
+  const yJ = 5.05; for (const s of [-1, 1]) { k.boite('lisse', C.jaune, 5.7, .1, .08, 0, yJ, s * .3); k.boite('lisse', C.jaune, 5.7, .06, .06, 0, yJ + .42, s * .2); for (let i = 0; i < 19; i++) { const a = -2.85 + i * .3; tige(k, 'lisse', C.jaune, [a, i % 2 ? yJ + .45 : yJ + .05, s * (i % 2 ? .2 : .3)], [a + .3, i % 2 ? yJ + .05 : yJ + .45, s * (i % 2 ? .3 : .2)], .02, .02, 5); } } for (let i = 0; i <= 6; i++) k.boite('lisse', C.jaune, .06, .06, .6, -2.82 + i * .94, yJ + .02, 0);
+  for (const s of [-1, 1]) { tige(k, 'lisse', C.acier, [s * e, yJ + .4, 0], [0, 6.3, 0], .05, .04, 7); tige(k, 'lisse', C.noir, [0, 6.26, 0], [s * 2.7, yJ + .45, 0], .017, .017, 4); tige(k, 'lisse', C.noir, [0, 6.26, 0], [s * 1.45, yJ + .45, 0], .013, .013, 4); } k.boule('metal', C.laiton, .11, 0, 6.36, 0, { n: 12 }); k.cyl('lisse', C.acierF, .018, .018, .6, 6, 0, 6.4, 0); k.dans(.02, 6.72, 0, 0, 1, () => k.plaque('tissu', C.rouge, [[0, .28], [.5, .14], [0, 0]], .02));
+  /* chapes des poulies fixes, retour de corde, point d'attache */
+  for (const [px, t] of [[XF[0], 0], [XF[1], 0], [XG, 1]]) for (const s of [-1, 1]) k.boite('lisse', C.acierF, .09, yJ - YF + .12, .03, px, YF - .1, ZP + s * .085); k.boite('lisse', C.jaune, 1.9, .08, .34, XC + .3, yJ - .02, .42); k.boite('lisse', C.jaune, .3, .08, .34, XG, yJ - .02, .42); k.boite('metal', C.laiton, .1, .12, .1, X0, YF + .3, ZP); tige(k, 'lisse', C.boisF, [X0, YF, ZP], [X0, YF + .4, ZP], .02, .02, 5);
+  tige(k, 'lisse', '#e9c98a', [XF[1], YF + R, ZP], [XG, YF + R, ZP], .02, .02, 5);
+  /* aire de levage : dalle de bois, mire graduée de part et d'autre */
+  k.boite('planches', C.bois, 1.35, .1, 1.1, XC, .0, ZP); for (const [mx, c] of [[XC - 1, C.blanc], [XG + .62, C.blanc]]) { k.boite('lisse', c, .16, 4.1, .05, mx, 0, ZP - .1); for (let i = 0; i < 20; i++) if (i % 2) k.boite('lisse', C.rouge, .165, .2, .055, mx, i * .2, ZP - .1); }
+  k.boite('lisse', C.rouge, .5, .12, .36, .1, .5, .72); habitant(k, .2, .02, 1.45, -.5, { p: 3, ch: 1, haut: C.jaune, bas: C.acierF, bras: 'leve', chapeau: 'casque' }); k.tire();
+}
+export function palan(ile) {
+  const [x, z] = L.grue, g = new THREE.Group(), y0 = ile.hauteur(x, z) + .05, neuf = s => new Kit(s).fondre({ metal: 'lisse' }), corde = () => { const k = neuf(2); return k; }; ile.groupe.add(g); g.position.set(x, y0, z + ZP); g.userData.vif = true;
+  const kc = corde(); for (let i = 0; i < 4; i++) tige(kc, 'lisse', '#e9c98a', [X0 + i * D, 0, 0], [X0 + i * D, -1, 0], .02, .02, 5); const brins = kc.groupe(); brins.position.y = YF; g.add(brins); const kd = corde(); tige(kd, 'lisse', '#e9c98a', [0, 0, 0], [0, -1, 0], .02, .02, 5); const brin = kd.groupe(); brin.position.set(XG + R, YF, 0); g.add(brin);
+  /* la charge : moufle à deux poulies, plateau, quatre masses identiques */
+  const kb = neuf(3); for (const px of XM) for (const s of [-1, 1]) kb.boite('lisse', C.acierF, .08, .42, .03, px, -.38, s * .085); kb.boite('lisse', C.acierF, XM[1] - XM[0] + .3, .1, .22, XC, -.42, 0); tige(kb, 'lisse', C.noir, [XC, -.42, 0], [XC, -.62, 0], .03, .03, 6); for (const s of [-1, 1]) for (const t of [-1, 1]) tige(kb, 'lisse', C.noir, [XC, -.6, 0], [XC + s * .52, -1.62, t * .4], .012, .012, 4); kb.boite('planches', C.bois, 1.14, .07, .92, XC, -1.68, 0); for (const a of [-.24, .24]) for (const b of [-.23, .23]) masse(kb, XC + a, -1.61, b, A); const charge = kb.groupe(); g.add(charge);
+  const ka = neuf(4); tige(ka, 'lisse', C.noir, [0, 0, 0], [0, -.16, 0], .02, .02, 5); ka.tore('lisse', C.laiton, .06, .016, 0, -.2, 0, { n: 12 }); masse(ka, 0, -.26 - A, 0, A); const contre = ka.groupe(); g.add(contre);
+  const roues = [[XF[0], YF], [XF[1], YF], [XG, YF], [XM[0], 0], [XM[1], 0]].map(([a, b], i) => { const k = neuf(9 + i); poulie(k, 0, 0, 0, R - .02, i < 3 ? C.rouge : C.cuivre, .1); const o = k.groupe(); o.position.set(a, b, 0); g.add(o); return o; });
+  const bas = 1.96, haut = bas + .56; // hauteur du moufle
+  return t => { const u = lisse(.08, .42, (t / 17) % 1) - lisse(.58, .92, (t / 17) % 1), y = bas + (haut - bas) * u, d = y - bas; brins.scale.y = YF - y; charge.position.y = y; const yc = 4.02 - 4 * d; brin.scale.y = YF - yc; contre.position.set(XG + R, yc, 0); roues[3].position.y = roues[4].position.y = y; const w = d / R; roues[0].rotation.z = -2 * w; roues[1].rotation.z = -4 * w; roues[2].rotation.z = -4 * w; roues[3].rotation.z = w; roues[4].rotation.z = 3 * w; };
+}
+const CRAN = .62;
+export function levier(k, H) { const [x, z, a] = L.levier; k.pousse(x, H(x, z) + .06, z, a); for (const s of [-1, 1]) k.plaque('brique', C.brique, [[-.42, 0], [.42, 0], [.09, .7], [-.09, .7]], .12, 0, -.03, s * .3); k.boite('pierre', C.pierre, 1.15, .1, .95, 0, -.04, 0); k.cyl('metal', C.laiton, .075, .075, .86, 14, 0, .66 - .43, 0, { rx: PI / 2 }); for (const s of [-1, 1]) { k.boite('brique', C.briqueF, .3, .26, .5, s * 2.02, -.03, 0); k.boite('lisse', C.jaune, .3, .05, .5, s * 2.02, .22, 0); } habitant(k, 1.15, 0, .82, 3.5, { p: 1, ch: 2, coif: 'long', haut: C.rouge, bas: '#49557a', bras: 'parle' }); habitant(k, -1.35, 0, .78, 2.8, { p: 4, ch: 0, haut: C.blanc, bas: C.bleuF, s: .82 }); k.tire(); }
+/* La poutre : crans tous les CRAN ; 3 × 1 = 1 × 3 */
+export function fleau(ile) {
+  const k = new Kit(8).fondre({ metal: 'lisse' }); k.boite('planches', C.bois, CRAN * 7, .11, .5, 0, .06, 0); for (const s of [-1, 1]) k.boite('lisse', C.acierF, CRAN * 7, .13, .03, 0, .05, s * .26); for (let i = -3; i <= 3; i++) k.boite('lisse', i ? C.jaune : C.rouge, .045, .012, .5, i * CRAN, .17, 0); for (let i = 0; i < 3; i++) masse(k, -CRAN, .18 + i * A * .9, 0, A * .9); masse(k, 3 * CRAN, .18, 0, A * .9); const o = k.groupe(), [x, z, a] = L.levier; poser(ile.groupe, o, x, ile.hauteur(x, z) + .72, z, a); return t => { o.rotation.z = .03 * sin(t * .8); };
+}

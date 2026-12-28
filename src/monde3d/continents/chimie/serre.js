@@ -1,0 +1,21 @@
+/* LA SERRE AUX INDICATEURS : le jus de chou rouge change de couleur, rose en milieu acide, violet en milieu neutre, vert en milieu basique. */
+import { semer } from '../../socle/index.js';
+import { C, Kit, PI, sin, cos, atan2, hypot, barre, perso, caisse } from './communs.js';
+import { becher, flacon } from './verrerie.js';
+import { L } from './plan.js';
+import { respire } from '../../socle/respire.js';
+export function serre(k, sol) {
+  const [X, Z] = L.serre, y = sol(X, Z) - .04; k.pousse(X, y, Z, .12); const l = 3.4, p = 2.0, h = 1.15, f = .85, B = C.blanc, V = '#cfeee6';
+  k.boite('brique', '#c0735a', l + .1, .62, p + .1, 0, -.25, 0); k.boite('platre', C.creme2, l + .2, .06, p + .2, 0, .37, 0); k.boite('mousse', '#8fbf5a', l - .3, .06, p - .3, 0, .38, 0);
+  const m = (a, b, e = .06) => barre(k, 'lisse', B, a, b, e); for (const s of [-1, 1]) { for (let i = 0; i <= 6; i++) { const x = -l / 2 + i * l / 6; m([x, .4, s * p / 2], [x, h, s * p / 2]); m([x, h, s * p / 2], [x, h + f, 0]); } m([-l / 2, h, s * p / 2], [l / 2, h, s * p / 2], .08); m([-l / 2, .76, s * p / 2], [l / 2, .76, s * p / 2], .035); m([-l / 2, h + f * .5, s * p / 4], [l / 2, h + f * .5, s * p / 4], .035); for (let i = 1; i < 4; i++) { const z = -p / 2 + i * p / 4; m([s * l / 2, .4, z], [s * l / 2, h + f * (1 - Math.abs(z) / (p / 2)), z], .045); } m([s * l / 2, h, -p / 2], [s * l / 2, h, p / 2]); } m([-l / 2, h + f, 0], [l / 2, h + f, 0], .09); for (const s of [-1, 1]) k.boule('metal', C.cuivre, .09, s * l / 2, h + f + .1, 0, { n: 10 });
+  for (const s of [-1, 1]) { k.boite('vitre', V, l, h - .4, .02, 0, .4, s * p / 2); k.boite('vitre', V, l, .02, hypot(f, p / 2), 0, h + f / 2, s * p / 4, 0, s * atan2(f, p / 2)); k.plaque('vitre', V, [[-p / 2, .4], [p / 2, .4], [p / 2, h], [0, h + f], [-p / 2, h]], .02, s * l / 2, 0, 0, { ry: PI / 2 }); }
+  /* dedans : tablettes, semis, choux en pot */
+  for (const z of [-.5, .5]) { k.boite('platre', C.creme, l - .5, .05, .5, 0, .68, z); for (let i = 0; i < 6; i++) { const x = -1.2 + i * .48; k.cyl('lisse', '#c46a48', .11, .08, .14, 10, x, .73, z); chou(k, x, .84, z, .55, i); } }
+  /* dehors : table et trois béchers de jus de chou rouge, avec citron, eau, savon */
+  k.pousse(.9, 0, 1.75, .06); k.boite('bois', C.bois, 1.9, .06, .56, 0, .5, 0); for (const a of [-1, 1]) for (const b of [-1, 1]) k.boite('bois', C.boisF, .07, .5, .07, a * .84, 0, b * .2); [['#f0407e', -.6], ['#7a49c8', 0], ['#2f9f6a', .6]].forEach(([c, x]) => becher(k, x, .56, -.02, .21, .44, { c, niveau: .72, n: 20, levre: .016, grad: -.2 })); k.boule('lisse', '#ffd21f', .075, -.6, .62, .24, { sx: 1.25, n: 10 }); k.tour('liquide', '#5cc8f0', [[.001, .56], [.06, .6], [.055, .66], [.001, .76]], 10, 0, 0, .24); k.boite('lisse', '#a9d6b6', .16, .08, .1, .6, .56, .23, .2); k.tire();
+  caisse(k, -1.25, 0, 1.5, .62, .3, .42, .2); chou(k, -1.38, .3, 1.5, .62, 2); chou(k, -1.1, .3, 1.46, .6, 5); k.tire(); perso(k, X + 2.35, sol(X + 2.35, Z + 1.2), Z + 1.2, -.75, { bras: [.4, 1.5], peau: '#f0c39a', cheveux: '#c98a3c', tient: q => flacon(q, 0, 0, 0, .05, .16, { c: '#7a49c8' }) });
+}
+/* Chou rouge : pomme violette serrée, grandes feuilles bleu-violet nervurées de rose */
+export function chou(k, x, y, z, s = 1, g = 0) { k.dans(x, y, z, g * 1.3, s, () => { k.boule('feuille', '#8a3f92', .19, 0, .19, 0, { n: 14, sy: .95 }); for (let i = 0; i < 11; i++) { const a = i * 2.4, u = i < 5 ? .2 : .25, inc = i < 5 ? .02 : .95; k.pousse(cos(a) * u * .55, .1 - (i < 5 ? 0 : .05), sin(a) * u * .55, PI / 2 - a, 1, inc); k.boule('feuille', i < 5 ? ['#7c3a8c', '#93489c'][i % 2] : ['#6b5a94', '#5f6a92', '#74528f'][i % 3], .17, 0, .1, 0, { n: 9, sz: .22, sy: 1.05 }); k.boite('lisse', '#d79ac8', .014, .24, .012, 0, -.02, .036); k.tire(); } }); }
+export async function carreDeChoux(ile, sol) { const k = new Kit(17); chou(k, 0, 0, 0, 1.15, 0); const P = [], [X, Z] = L.serre; await respire(); for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const x = X - 1.9 + i * .62 + .1 * j, z = Z + 2.35 + j * .56 - .05 * i; if (ile.dedans(x, z) > .05) P.push({ x, z, s: .9 + .2 * ((i * 7 + j * 3) % 5) / 5, ry: i + j * 2 }); } semer(ile, k.groupe(), P, { enfonce: .03 }); await respire(); for (const p of P) ile.reserver(p.x, p.z, .25); return P; }
+
