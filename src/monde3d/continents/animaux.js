@@ -1,7 +1,7 @@
 /* CONTINENT « ANIMAUX ». Cinq milieux qui se touchent : la savane au centre (baobab, éléphants, girafes, lions), la banquise arctique au fond à gauche (baleine à bosse, ours, morse),
    la forêt tropicale au fond à droite, le lagon et son récif devant à droite, la mare et le pré devant à gauche. Au premier plan : point d'eau, poste du naturaliste, piste d'empreintes. */
-import { THREE, creerIle, gazon, fleurs, points, ESSENCES, cailloux, eaux, cascade, berges, nenuphars, aura, debris, lucioles, lisse, fbm, distPolyligne } from '../socle/index.js';
-import { Kit, M, tropical, teindreHerbe, tronc, finir, bonhomme } from './animaux/communs.js';
+import { THREE, creerIle, solDAvance, gazon, fleurs, points, ESSENCES, cailloux, eaux, cascade, berges, nenuphars, aura, debris, lucioles, lisse, fbm, distPolyligne } from '../socle/index.js';
+import { Kit, M, tropical, teindreHerbe, herbeDe, tronc, finir, bonhomme } from './animaux/communs.js';
 import * as B from './animaux/betes.js';
 import { baobab, acacia, buissonSec, butte, termitiere, rocherLions, elephants, pierre } from './animaux/pays_savane.js';
 import { icebergs, baleine, betesGlace } from './animaux/pays_glace.js';
@@ -18,13 +18,15 @@ for (const l of CHEMINS) l.boite = [0, 1].flatMap(i => [Math.min(...l.map(p => p
 const surChemin = (x, z) => { let c = 9; for (const l of CHEMINS) if (x > l.boite[0] && x < l.boite[1] && z > l.boite[2] && z < l.boite[3]) c = Math.min(c, distPolyligne(l, x, z)[0]); return c; };
 /* La piste d'empreintes : une plage de terre meuble au bord irrégulier, fondue dans l'herbe */
 const surPiste = (x, z) => z < 8.4 || x > 1 ? 0 : lisse(1.12, .62, Math.hypot((x + 3.5) / 3.7, (z - 10.9) / 1.75) + .9 * (fbm(x * .9 + 4, z * .9, 3) - .5));
-export default { id: 'animaux', nom: 'Animaux', couleur: '#f0c04a', async construire() {
+const HERBES = [['#5b8f34', '#93b34a'], ['#3f7a30', '#6a9a3c']]; // la prairie, la jungle
+// `sol` : cette île a son propre programme de sol ; l'atelier le confie au pilote avant de monter les îles
+export default { id: 'animaux', nom: 'Animaux', couleur: '#f0c04a', sol: () => herbeDe(solDAvance(), ...HERBES), async construire() {
   const bosse = (x, z, a, b, r, h) => h * Math.exp(-((x - a) ** 2 + (z - b) ** 2) / (r * r));
   await respire(); const ile = await creerIle({ graine: 23, bosses: .35, lianes: .7, palette: { herbe: '#b08a34', herbe2: '#d6b04c', foret: '#4a4a26', mousse: '#8a9a42', terre: '#b0754a', roche: '#b08464', roche2: '#6f4f58', dalle: '#d2b48a', pave: '#c9a274', sable: '#ecd09c', neige: '#d3e3f8', cristal: '#ffcf5a' },
     plats: [{ x: L.baobab[0], z: L.baobab[1], r: 2.9, h: 1.5, marge: 1.3 }, { x: L.lions[0], z: L.lions[1], r: 2.3, h: .35, marge: 1.4 }, { x: L.poste[0], z: L.poste[1], r: 2.1, h: .2, marge: 1 }, { x: L.ruche[0], z: L.ruche[1], r: .8, h: .3, marge: .8 }, { x: 4, z: -2.6, r: 2.6, h: .25, marge: 1.2, reserve: false }],
     lacs: [BAIE, POINT, MARE, VASQUE, LAGON], rivieres: [R_BAIE, R_JUNGLE, R_LAGON], relief: (x, z) => bosse(x, z, 17.4, -11, 1.8, 1.3) + .35 * lisse(-4, -9, z) + .5 * bosse(x, z, -3.4, -8, 3, 1),
     sol: (x, z) => { const s = {}, a = M.arctique(x, z), j = M.jungle(x, z), l = M.lagon(x, z), p = surPiste(x, z); if (a > .02) s.neige = 4.5 * a; if (j > .02) s.foret = .42 * j; if (l > .02) s.sable = 1.6 * l; if (p > .02) { s.terre = 1.4 * p; s.sable = Math.max(s.sable || 0, .16 * p); } else if (a + j + l < .4 && x > -7.5 && x < 11) s.terre = 1.1 * lisse(.52, .62, fbm(x * .55 + 9, z * .55)) * lisse(.12, .2, 1 - Math.hypot(x / 22, z / 14)); const c = surChemin(x, z) + .18 * (fbm(x * 2, z * 2) - .5); if (c < .7) s.dalle = 1.8 * (1 - lisse(.44, .64, c)) * (1 + 2 * a); return s; } });
-  ile.terrain.castShadow = ile.dessous.castShadow = false; await respire(); await teindreHerbe(ile, ['#5b8f34', '#93b34a'], ['#3f7a30', '#6a9a3c']);
+  ile.terrain.castShadow = ile.dessous.castShadow = false; await respire(); await teindreHerbe(ile, ...HERBES);
   await respire(); const H = ile.hauteur, G = ile.groupe, k = new Kit(7), kj = new Kit(8), kr = new Kit(9), ke = new Kit(10), R = (x, z, r) => ile.reserver(x, z, r), bouge = [], pose = (x, z, ry, s, f) => k.dans(x, H(x, z) - .02, z, ry, s, () => f(k)); k.varie = kj.varie = .035; k.eclat = 1.6;
   await respire(); for (const l of CHEMINS) for (let i = 0; i + 1 < l.length; i++) { const n = Math.ceil(Math.hypot(l[i + 1][0] - l[i][0], l[i + 1][1] - l[i][1]) / .5); for (let j = 0; j <= n; j++) R(l[i][0] + (l[i + 1][0] - l[i][0]) * j / n, l[i][1] + (l[i + 1][1] - l[i][1]) * j / n, .5); }
   /* savane */

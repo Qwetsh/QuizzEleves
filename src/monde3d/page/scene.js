@@ -19,9 +19,9 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
  * `atelier` : monde déjà en route ou fini (preparation.js) ; sans lui, tout se fabrique ici.
  * @returns la scène prête, ou null si `vivant()` est devenu faux pendant la fabrication
  */
-export async function ouvrirScene(hote, { board, plan, couleurDe, leger, avance = () => {}, vivant = () => true, surCase = () => {}, surPerte = () => {}, surLenteur = () => {}, traduire = (c) => c, langue, hoteMenus = hote, premiers = [], atelier = null }) {
+export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes: attendues = [], avance = () => {}, vivant = () => true, surCase = () => {}, surPerte = () => {}, surLenteur = () => {}, traduire = (c) => c, langue, hoteMenus = hote, premiers = [], atelier = null }) {
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const F = atelier || fabriquer({ board, plan, couleurDe, leger, premiers, L: hote.clientWidth, H: hote.clientHeight });
+  const F = atelier || fabriquer({ board, plan, couleurDe, leger, premiers, equipes: attendues, L: hote.clientWidth, H: hote.clientHeight });
   F.presser({ avance, vivant }); F.poser(hote); const { R } = F; const el = R.rendu.domElement;
   let ferme = false; const nettoyages = []; const ecoute = (o, n, f, op) => { o.addEventListener(n, f, op); nettoyages.push(() => o.removeEventListener(n, f, op)); };
   const perdu = (e) => { e.preventDefault(); if (!ferme) surPerte(); }; ecoute(el, 'webglcontextlost', perdu);
@@ -123,7 +123,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, avance 
     const par = {}; liste.forEach((e, i) => (par[e.pos] ||= []).push(i));
     liste.forEach((e, i) => {
       const cle = `${e.perso?.id}|${e.couleur}`; let q = P[i];
-      if (!q || q.cle !== cle) { q?.h.groupe.removeFromParent(); const h = heros(e.perso, e.couleur, e.emoji, R.camera, calme); h.groupe.scale.setScalar(GRAND); R.scene.add(h.groupe); q = P[i] = { ...(q || { p: null, marche: null }), cle, h }; }
+      if (!q || q.cle !== cle) { q?.h.groupe.removeFromParent(); const h = F.heros.get(cle) || heros(e.perso, e.couleur, e.emoji, R.camera, calme); F.heros.delete(cle); h.groupe.scale.setScalar(GRAND); R.scene.add(h.groupe); q = P[i] = { ...(q || { p: null, marche: null }), cle, h }; }
       if (!M.cases[e.pos]) return; const k = par[e.pos].indexOf(i); const n = par[e.pos].length; const saut = q.pos !== undefined && q.pos !== e.pos; q.pos = e.pos; q.rang = k; q.nb = n;
       if (!q.p) q.p = place(e.pos, k, n); else if (saut && !q.marche) { q.eclipse = 0; } // déplacé sans marcher (téléportation, échange) : il disparaît et réapparaît
     });

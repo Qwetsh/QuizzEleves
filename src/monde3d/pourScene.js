@@ -1,0 +1,4 @@
+import { characterById } from '../data/characters';
+
+/** Une équipe du jeu, telle que la scène 3D la reçoit. */
+export const pourScene = (t) => ({ perso: characterById(t.character), couleur: t.color, emoji: t.emoji, pos: t.pos });

@@ -12,7 +12,7 @@ import { lireRelevesDe } from '../socle/releve.js';
 
 // Chaque île est un fichier à part : on ne charge que celles du plateau
 const FICHIERS = import.meta.glob(['../continents/*.js', '!../continents/_*.js'], { import: 'default' });
-const charger = (id) => FICHIERS[`../continents/${id}.js`]();
+export const charger = (id) => FICHIERS[`../continents/${id}.js`]();
 const TYPES = { depart: 'depart', arrivee: 'arrivee', event: 'evenement' };
 const LARGEUR_BLOC = 84;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

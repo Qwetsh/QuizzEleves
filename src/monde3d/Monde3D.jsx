@@ -5,7 +5,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useGameStore } from '../store/gameStore';
 import { useUiStore } from '../store/uiStore';
 import { SUBJECTS } from '../data/subjects';
-import { characterById } from '../data/characters';
 import { getPendingMalus } from '../logic/teamStatus';
 import { locName } from '../i18n/content.js';
 import { getLang, useT } from '../i18n';
@@ -16,6 +15,7 @@ import { poserScene } from './pont';
 import { ouvrirScene } from './page/scene';
 import { preparerMenus, premiersObjets } from './menus/avance';
 import { couleurDe, prendre } from './preparation';
+import { pourScene } from './pourScene';
 import './hud/habit.css';
 import './monde3d.css';
 
@@ -55,9 +55,9 @@ export default function Monde3D({ leger, surPanne }) {
     // un petit délai : React monte deux fois en développement, inutile de fabriquer deux mondes
     const depart = setTimeout(async () => {
       try {
-        const etat = useGameStore.getState(); const premiers = premiersObjets(etat);
+        const etat = useGameStore.getState(); const premiers = premiersObjets(etat); const equipes = etat.teams.map(pourScene);
         S = await ouvrirScene(hote.current, {
-          board: etat.board, plan, couleurDe, leger, premiers, atelier: prendre(cle, leger, { board: etat.board, plan, premiers }), vivant: () => vivant,
+          board: etat.board, plan, couleurDe, leger, premiers, equipes, atelier: prendre(cle, leger, { board: etat.board, plan, premiers, equipes }), vivant: () => vivant,
           avance: (k) => vivant && setAvance(k),
           surCase: (id) => { const v = vif.current; if (v.showTilePicker) v.selectTile(id); else if (v.awaitingChoice) v.chooseJunction(id); },
           traduire: (c, v) => vif.current.T(c, v), langue: getLang, hoteMenus: hote.current.closest('.rg-root') || hote.current,
@@ -162,14 +162,12 @@ export default function Monde3D({ leger, surPanne }) {
           <button onClick={() => setLent(false)}>{T('game.world3dKeep')}</button>
         </div>
       )}
-      {/* Tant que le monde se construit, le plateau classique vit caché sous l'écran de chargement
+      {/* Tant que le monde se construit, les pions du plateau classique vivent cachés sous l'écran de chargement
           (AttentePlateau) : aucun déplacement ne reste en suspens */}
-      {!scene && <div className="m3d-dessous"><BoardSVG /></div>}
+      {!scene && <div className="m3d-dessous"><BoardSVG pionsSeuls /></div>}
     </div>
   );
 }
-
-function pourScene(t) { return { perso: characterById(t.character), couleur: t.color, emoji: t.emoji, pos: t.pos }; }
 
 // Les cases à deux pas autour d'une case, pour cadrer la pose d'un piège
 function autour(board, pos) {

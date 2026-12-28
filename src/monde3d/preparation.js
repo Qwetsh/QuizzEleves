@@ -11,6 +11,7 @@ import { signature } from './plan';
 import { modelesDe } from './anticiper';
 import { planDe } from './usePlan';
 import { premiersObjets } from './menus/avance';
+import { pourScene } from './pourScene';
 import { fabriquer } from './page/atelier';
 import { preparerVolutes } from './socle/effets';
 
@@ -45,7 +46,7 @@ export function reserver(sujets, leger, nbSections) {
 export function preparer(s, leger) {
   const cle = signature(s.board); if (!cle || (enCours?.cle === cle && enCours.leger === leger)) return;
   const plan = planDe(s.board, s.boardSpace, cle); if (!plan) { abandonner(); return; }
-  const d = { board: s.board, plan, premiers: premiersObjets(s) };
+  const d = { board: s.board, plan, premiers: premiersObjets(s), equipes: s.teams.map(pourScene) };
   if (enReserve(leger)) { enCours.atelier.livrer(d); enCours.cle = cle; } else ouvrir(cle, leger, d);
 }
 /** Le plateau s'ouvre : rend l'atelier s'il correspond (la réserve reçoit alors ce plateau), et l'oublie. */

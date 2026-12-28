@@ -17,10 +17,11 @@ export const M = {
 };
 export const tropical = (x, z) => x < 8 ? 0 : lisse(9.8, 11.8, x + flou(x, z));
 /* L'herbe change de teinte selon le milieu (même sol, autres couleurs) */
-export async function teindreHerbe(ile, [p1, p2], [j1, j2]) {
-  await respire(); const m = ile.terrain.material, avant = m.onBeforeCompile, cle = m.customProgramCacheKey(); m.onBeforeCompile = s => { avant(s); Object.assign(s.uniforms, { uP1: { value: coul(p1) }, uP2: { value: coul(p2) }, uJ1: { value: coul(j1) }, uJ2: { value: coul(j2) } });
+export async function teindreHerbe(ile, prairie, jungle) { await respire(); herbeDe(ile.terrain.material, prairie, jungle); }
+export function herbeDe(m, [p1, p2], [j1, j2]) {
+  const avant = m.onBeforeCompile, cle = m.customProgramCacheKey(); m.onBeforeCompile = s => { avant(s); Object.assign(s.uniforms, { uP1: { value: coul(p1) }, uP2: { value: coul(p2) }, uJ1: { value: coul(j1) }, uJ2: { value: coul(j2) } });
     const [a, ...b] = s.fragmentShader.split('vec3 col=vec3(0.);'); s.fragmentShader = a.replace('uniform vec3 c_herbe,', 'uniform vec3 uP1,uP2,uJ1,uJ2;uniform vec3 c_herbe,') + 'float mX=p.x+2.6*(vn3(p*.45+5.)-.5)+1.*(vn3(p*1.7)-.5),wP=smoothstep(-6.4,-8.2,mX),wJ=smoothstep(9.6,11.6,mX);vec3 HB=mix(mix(c_herbe2,uP2,wP),uJ2,wJ),HA=mix(mix(c_herbe,uP1,wP),uJ1,wJ);float dS=(1.-wP)*(1.-wJ),nS=vn3(p*.34+vec3(11.,0.,4.)),nT=vn3(p*.5+vec3(3.,0.,19.));HB=mix(HB,vec3(.36,.33,.075),dS*.75*smoothstep(.52,.7,nS));HA=mix(HA,vec3(.24,.21,.04),dS*.75*smoothstep(.52,.7,nS));HB=mix(HB,vec3(.62,.27,.075),dS*.6*smoothstep(.56,.74,nT));HA=mix(HA,vec3(.4,.15,.045),dS*.6*smoothstep(.56,.74,nT));vec3 col=vec3(0.);' + b.join('vec3 col=vec3(0.);').replace('vec3 sa=c_sable*', 'vec3 sa=mix(c_sable,mix(vec3(.12,.62,.6),vec3(.015,.3,.42),smoothstep(-.6,-1.6,p.y)),smoothstep(-.1,-.75,p.y)*step(7.,p.x)*step(0.,p.z)*step(p.z,9.2))*').replaceAll('c_herbe2', 'HB').replaceAll('c_herbe', 'HA'); };
-  m.customProgramCacheKey = () => cle + '-animaux'; m.needsUpdate = true;
+  m.customProgramCacheKey = () => cle + '-animaux'; m.needsUpdate = true; return m;
 }
 /* --- Barre droite, personnage --- */
 const H0 = new THREE.Vector3(0, 1, 0), Q0 = new THREE.Quaternion();

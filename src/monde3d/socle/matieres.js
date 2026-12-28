@@ -22,6 +22,9 @@ vec2 planMur(vec3 p,vec3 n,float f){return abs(n.y)>.8?p.xz:vec2(coteMur(p,n,f),
 float grainFin(vec3 p){vec3 q=vec3(.8*p.x+.6*p.z,p.y*.8+.6*(.8*p.z-.6*p.x),.8*(.8*p.z-.6*p.x)-.6*p.y);return .5*vn3(p)+.5*vn3(q*1.37+9.);}
 vec3 bosse(vec3 pos,vec3 nn,float hh,float f,float fd){vec3 a=dFdx(pos),b=dFdy(pos);f*=1.-.8*smoothstep(.02,.1,max(length(a),length(b)));vec3 r1=cross(b,nn),r2=cross(nn,a);float d=dot(a,r1)*fd,m=abs(d);vec3 g=sign(d)*(dFdx(hh)*r1+dFdy(hh)*r2)*f;float t=length(g);if(t>.9*m)g*=.9*m/max(t,1e-20);vec3 o=m*nn-g;float l=dot(o,o);return l>1e-24&&l<1e24?o*inversesqrt(l):nn;}
 `;
+/* Le même fb3, écrit en vraie boucle pour les matières (enrichir). Le nombre de tours arrive par une variable (uQ vaut toujours 4) : sinon le
+   traducteur de Windows recopie quatre fois le bruit à chaque appel, et préparer le sol d'une île demande 4 secondes au lieu de 2. */
+const BRUIT_B = BRUIT.replace(/float fb3\(vec3 p\)\{.*?\}\n/, 'uniform int uQ;const vec4 FA=vec4(1.,2.1,4.3,8.7),FB=vec4(0.,5.,11.,3.),FK=vec4(.53,.27,.13,.07);float fb3(vec3 p){float s=0.;for(int i=0;i<uQ;i++)s+=FK[i]*vn3(p*FA[i]+FB[i]);return s;}\n'), TOURS = { value: 4 };
 /* Mode allégé : mêmes motifs, avec deux fois moins de calculs de bruit par pixel. */
 const BRUIT_A = BRUIT.replace(/float fb3\(vec3 p\)\{.*?\}\n/, 'float fb3(vec3 p){return .66*vn3(p)+.34*vn3(p*2.3+5.);}\n'), PIXEL_A = PIXEL.replace(/float grainFin\(vec3 p\)\{.*?\}\n/, 'float grainFin(vec3 p){return vn3(p);}\n');
 // Chaque motif écrit : h (relief), k (multiplie la couleur), t (teinte), r (ajoute à la rugosité). p = position locale, n = normale locale, px = taille d'un pixel.
@@ -61,9 +64,9 @@ const REGL = { // rugosité, métal, force du relief
 /* Ajoute un bout de code à un matériau standard. Utilisable par tous : enrichir(mat, { cle, tete, sommet, couleur, normale, emission }) */
 export function enrichir(m, { cle, uniforms = {}, teteV = '', sommet = '', tete = '', couleur = '', rugosite = '', normale = '', emission = '' }) {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uT: U.t }, uniforms);
+    Object.assign(s.uniforms, { uT: U.t, uQ: TOURS }, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nuniform float uT;varying vec3 vLoc;varying vec3 vLocN;\n${teteV}`).replace('#include <begin_vertex>', `#include <begin_vertex>\nvLoc=position;vLocN=normal;\n${sommet}`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT;varying vec3 vLoc;varying vec3 vLocN;\n${MODE.leger ? BRUIT_A : BRUIT}\n${MODE.leger ? PIXEL_A : PIXEL}\n${tete}\nfloat gH,gR;`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT;varying vec3 vLoc;varying vec3 vLocN;\n${MODE.leger ? BRUIT_A : BRUIT_B}\n${MODE.leger ? PIXEL_A : PIXEL}\n${tete}\nfloat gH,gR;`)
       .replace('#include <color_fragment>', `#include <color_fragment>\ngH=0.;gR=0.;\n${couleur}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+gR,.04,1.);\n${rugosite}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${normale}`)

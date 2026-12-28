@@ -150,6 +150,8 @@ float w=abs(vn3(p*vec3(1.1,.42,1.1)+1.3*vn3(p*1.7))-.5),z=smoothstep(.66,.78,vn3
     normale: 'normal=bosse(-vViewPosition,normal,gH,.07,faceDirection);', emission: 'totalEmissiveRadiance+=cV*gV*(.34+.14*sin(uT*.8+vLoc.x*.5));',
   });
 }
+/** Un sol sans île, pour confier son programme au pilote bien avant la première île : c'est le plus long de tous à préparer. */
+export const solDAvance = () => matSol(PALETTE, 1);
 function matSol(p, demi) {
   const u = { uR: { value: demi } }; for (const k of ['herbe', 'herbe2', 'foret', 'terre', 'roche', 'sable', 'neige', 'dalle', 'pave']) u['c_' + k] = { value: coul(p[k]) };
   return enrichir(new THREE.MeshStandardMaterial({ roughness: .96, side: THREE.DoubleSide }), {

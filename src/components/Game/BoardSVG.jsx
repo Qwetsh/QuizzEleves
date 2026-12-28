@@ -710,7 +710,10 @@ const Checkpoints = React.memo(function Checkpoints({ board, teams, space, curre
   });
 });
 
-export default function BoardSVG() {
+// `pionsSeuls` : le plateau est caché sous l'écran de chargement du Monde 3D. On garde les pions, qui
+// terminent les déplacements en cours, sans le décor : ses centaines d'étoiles et d'îlots animés
+// ralentissaient la fabrication du monde sans que personne les voie.
+export default function BoardSVG({ pionsSeuls = false }) {
   const T = useT();
   const board = useGameStore((s) => s.board);
   const boardDecor = useGameStore((s) => s.boardDecor);
@@ -782,8 +785,8 @@ export default function BoardSVG() {
   // organique par le filtre "gooey" (blur + seuil alpha).
   // Inutile en mode espace (le terrain est un continent peint).
   const islandCircles = useMemo(
-    () => (board && !boardSpace ? buildIslandCircles(board) : []),
-    [board, boardSpace]
+    () => (board && !boardSpace && !pionsSeuls ? buildIslandCircles(board) : []),
+    [board, boardSpace, pionsSeuls]
   );
 
   const choiceNodes = useMemo(() => {
@@ -904,17 +907,17 @@ export default function BoardSVG() {
         className="block"
         style={{ minWidth: Math.max(1200, Math.round(viewBox.w / 1.2)) + 'px' }}
       >
-        {boardSpace ? (
+        {!pionsSeuls && (boardSpace ? (
           <SpaceTerrain space={boardSpace} board={board} viewBox={viewBox} />
         ) : (
           <Terrain board={board} islandCircles={islandCircles} viewBox={viewBox} />
-        )}
+        ))}
 
-        <BoardItems board={board} boardDecor={boardSpace ? null : boardDecor} space={boardSpace} choiceNodes={choiceNodes} chooseJunction={chooseJunction} tilePicking={!!showTilePicker} selectTile={selectTile} tilePickIcon={showTilePicker?.icon} inspectTrapAt={inspectTrapAt} trapTitle={T('game.seeTrapEffect')} />
+        {!pionsSeuls && <BoardItems board={board} boardDecor={boardSpace ? null : boardDecor} space={boardSpace} choiceNodes={choiceNodes} chooseJunction={chooseJunction} tilePicking={!!showTilePicker} selectTile={selectTile} tilePickIcon={showTilePicker?.icon} inspectTrapAt={inspectTrapAt} trapTitle={T('game.seeTrapEffect')} />}
 
         {/* Points de contrôle posés (socle + cristal animé) — cliquable par le propriétaire */}
-        <Checkpoints board={board} teams={teams} space={boardSpace} currentTeam={currentTeam}
-          onTeleport={teleportToCheckpoint} teleportLabel={T('game.checkpointTeleport')} />
+        {!pionsSeuls && <Checkpoints board={board} teams={teams} space={boardSpace} currentTeam={currentTeam}
+          onTeleport={teleportToCheckpoint} teleportLabel={T('game.checkpointTeleport')} />}
 
         {/* Animated Pawns */}
         <PawnDefs colors={[...new Set(teams.map((t) => t.color))]} />
@@ -929,10 +932,10 @@ export default function BoardSVG() {
               idx={idx}
               px={pos.px}
               py={pos.py}
-              isActive={idx === currentTeam}
+              isActive={!pionsSeuls && idx === currentTeam}
               move={move}
               onMoveComplete={onMoveComplete}
-              float={boardSpace?.nodeFloat?.[team.pos]}
+              float={pionsSeuls ? undefined : boardSpace?.nodeFloat?.[team.pos]}
             />
           );
         })}
