@@ -55,7 +55,8 @@ describe('plan du monde 3D', () => {
     }
     expect(choisirModeles([{ theme: 'animaux', section: 0 }])[0].modele).toBe('animaux');
     expect(choisirModeles([{ theme: 'physique', section: 0 }])[0].modele).toBe('physique');
-    expect(choisirModeles([{ theme: 'inventions_technologies', section: 0 }])[0].modele).toBe('xxe_siecle');
+    expect(choisirModeles([{ theme: 'epoque_moderne', section: 0 }])[0].modele).toBe('epoque_moderne');
+    expect(choisirModeles([{ theme: 'inventions_technologies', section: 0 }])[0].modele).toBe('revolutions_xixe');
     expect(choisirModeles([{ theme: 'film_horreur', section: 0 }])[0].modele).toBe('cinema');
   });
   it('chaque île a son thème, son fichier et sa vignette', () => {

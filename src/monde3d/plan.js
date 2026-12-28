@@ -25,25 +25,26 @@ export const MODELES = [
   'animaux', 'cinema', 'prehistoire_antiquite',
   'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement',
   'physique', 'chimie', 'gastronomie_cuisine',
+  'epoque_moderne', 'revolutions_xixe', 'villes_monuments',
 ];
 const [, M, , G, L, J] = MODELES;
 const [X, K, S, O, T] = ['maths_logique', 'langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
 const [N, F, Z, V, E] = ['animaux', 'cinema', 'prehistoire_antiquite', 'xxe_siecle', 'ecologie_environnement'];
-const [H, Q] = ['physique', 'gastronomie_cuisine'];
+const [H, Q, B, R, U] = ['physique', 'gastronomie_cuisine', 'epoque_moderne', 'revolutions_xixe', 'villes_monuments'];
 
 // Pour un thème sans île 3D : les îles qui lui ressemblent, de la plus proche à la
 // plus lointaine. Les clés sont celles des continents peints (cont-<thème>).
 const PROCHES = {
   // sciences
-  informatique_numerique: [J, V], inventions_technologies: [V, H],
+  informatique_numerique: [J, V], inventions_technologies: [R, H],
   // histoire
-  epoque_moderne: [M, L], revolutions_xixe: [O, M], monde_contemporain: [V, O],
+  monde_contemporain: [V, O],
   // géographie
-  villes_monuments: [K, O], pays_capitales: [K, G], drapeaux_symboles: [K, G],
+  pays_capitales: [U, G], drapeaux_symboles: [K, U],
   mers_deserts_reperes: [G, N],
   // arts et lettres
-  photographie_arts_visuels: [T, F], musique_classique_opera: [T, L],
-  architecture_design: [T, V], harrypotter: [L, M],
+  photographie_arts_visuels: [T, F], musique_classique_opera: [B, T],
+  architecture_design: [U, T], harrypotter: [L, M],
   // divertissement
   film_horreur: [F, M], series_tv: [F, V], tele_celebrites: [F, V],
   bd_comics_manga: [L, T], musique_populaire: [V, T], jeux_de_societe: [J, X],
