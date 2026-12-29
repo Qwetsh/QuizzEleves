@@ -1,5 +1,6 @@
 /* LE PLAN DE L'ÎLE, une ville-studio : chaque coin est le décor d'une série, avec l'envers du décor.
    Au fond, de gauche à droite : la porte des étoiles, la montagne de scénario, l'immeuble en coupe et sa télé géante, la soucoupe à vache, le trône de télécommandes devant son mur de glace.
+   Dans l'immeuble, de bas en haut : le jeu du « un, deux, trois, soleil » et la famille jaune ; la colocation violette et les physiciens ; le détective du 221B et la famille gothique.
    Devant : la petite ville étrange (et sa jumelle à l'envers sous l'île), le baquet du chasseur, la table ronde, l'épée, le spectateur, l'île des naufragés, la cabine, la téléportation, le berceau, le plateau du café, la loge du méchant.
    Emplacements [x, z, altitude, rotation]. */
 import { lisse, fbm, borne, distPolyligne, lisserPoints } from '../../socle/index.js';

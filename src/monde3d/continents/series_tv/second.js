@@ -1,0 +1,72 @@
+/* LE SECOND ÉTAGE.
+   À gauche, le 221B : le détective à la casquette de chasse et son violon, le sourire jaune bombé sur la tapisserie, le crâne sur la cheminée, le fauteuil du docteur.
+   À droite, la famille gothique : la grande rosace en toile d'araignée, mi-noire mi-arc-en-ciel, la fille aux tresses et son violoncelle, l'oncle à l'ampoule, le cousin tout en cheveux, la main qui se promène.
+   Mêmes repères que appartements.js. */
+import { THREE, PI, TAU, sin, cos, abs, mix, lisse, barre, perche, rev, K, eclat, mobile, ecrire, canape, garde, sculpter, ell, seg3, chaine, poser } from './outils.js';
+import { quidam } from './gens.js';
+import { F, P, cadre } from './appartements.js';
+
+/* --- 5. Le détective au violon --- */
+export const violon = (k, c = '#9a4a24') => { const O = Array.from({ length: 24 }, (_, i) => { const a = i / 24 * TAU, y = cos(a), r = (.062 + .018 * (y < 0 ? 1 : 0)) * (abs(y) < .3 ? .66 : 1); return [sin(a) * r, y * .115]; }); k.plaque('lisse', c, O, .04, 0, 0, 0, { bord: .008 }); k.boite('lisse', '#221a1c', .02, .22, .014, 0, .02, .034); k.boule('lisse', '#221a1c', .02, 0, .25, .02, { n: 6 }); k.boite('lisse', '#f3e3c8', .05, .012, .02, 0, -.03, .034); };
+export const archet = k => { k.boite('lisse', '#5f3420', .5, .012, .012, 0, 0, 0); k.boite('lisse', '#fffaf0', .48, .005, .012, 0, -.02, 0); };
+/* casquette de chasse à deux visières, écharpe bleue */
+const chasseur = q => { const T = '#b89a6a', T2 = '#8f7448'; q.dome('tissu', T, .96, 0, .3, -.06, { n: 12, sy: .9 }); for (const w of [-1, 1]) q.boule('tissu', T, 1, 0, .4, -.06 + w * .92, { n: 8, sx: .55, sy: .07, sz: .46, rx: w * .14 }); for (const v of [-1, 1]) q.boule('tissu', T2, 1, v * .78, .62, -.06, { n: 7, sx: .14, sy: .34, sz: .36, rz: v * .5 }); q.boule('tissu', T2, .12, 0, 1.17, -.06, { n: 6 });
+  q.tore('tissu', '#3f5fb0', .52, .17, 0, -1.0, .06, { rx: PI / 2, n: 12 }); q.boite('tissu', '#3f5fb0', .3, .9, .12, .22, -1.95, .8, 0, .1, .06); };
+export function enquete(k, zf) {
+  const f = k.fins || k, J = '#ffd21a', X = .12, Y = 1.36;
+  /* la tapisserie à fleurs de lys, et le sourire bombé dessus */
+  k.boite('lisse', '#2c2a34', 1.7, 1.5, .012, X, .52, F); for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) { const x = X - .74 + i * .21 + (j % 2 ? .105 : 0), y = .62 + j * .24; if (x > X + .8) continue; f.boite('lisse', '#d8d2c0', .05, .05, .008, x, y + .02, F + .008, 0, 0, PI / 4); f.boite('lisse', '#d8d2c0', .014, .09, .008, x, y - .045, F + .008); }
+  k.tore('lisse', J, .36, .035, X, Y, F + .03, { n: 22 }); for (const v of [-1, 1]) k.boule('lisse', J, .05, X + v * .13, Y + .1, F + .025, { n: 7, sy: 1.5, sz: .3 }); k.tore('lisse', J, .21, .03, X, Y - .02, F + .03, { arc: PI * .8, rz: PI * 1.1, n: 12 }); for (const [x, l] of [[-.2, .16], [.02, .26], [.24, .12], [.33, .2]]) f.boite('lisse', J, .022, l, .01, X + x, Y - .36 - l + .04 * abs(x), F + .012); // la peinture a coulé
+  for (const [x, y] of [[-.1, .18], [.08, -.2], [.3, .06], [-.28, -.1], [.2, .3]]) f.boule('lisse', '#121016', .022, X + x, Y + y, F + .014, { n: 5, sz: .4 }); // quelqu'un s'ennuyait
+  /* la porte noire : 2, 2, 1, B */
+  k.boite('bois', '#e8e2d2', .78, 1.72, .05, -1.14, 0, F); k.boite('bois', '#1c2420', .64, 1.62, .04, -1.14, 0, F + .03); for (const y of [.14, .92]) k.boite('bois', '#2a342e', .46, y > .5 ? .42 : .6, .02, -1.14, y, F + .055); ecrire(k, '221B', -1.375, 1.4, F + .065, .135, K.or, { e: .15, m: 'metal', p: .014 }); k.tore('metal', K.or, .055, .014, -1.14, 1.2, F + .08, { n: 10 }); k.boule('metal', K.or, .03, -1.14, 1.27, F + .08, { n: 6 }); k.boite('metal', K.or, .2, .035, .02, -1.14, .78, F + .06); k.boule('metal', K.or, .035, -.9, .86, F + .08, { n: 7 });
+  /* cheminée, crâne, miroir doré */
+  k.boite('pierre', '#cfc4b8', .86, .78, .26, 1.08, 0, F + .13); k.boite('lisse', '#1c1822', .5, .5, .03, 1.08, .06, F + .26); k.boite('pierre', K.creme, 1.0, .07, .36, 1.08, .78, F + .16); eclat(k, 1.4, () => { for (const [x, h] of [[-.12, .22], [0, .32], [.13, .2]]) k.cone('lumineux', '#ff9a3c', .07, h, 6, 1.08 + x, .08, F + .29); });
+  k.boule('lisse', '#f0e6d2', .12, .84, .99, F + .2, { n: 10 }); f.boite('lisse', '#f0e6d2', .12, .07, .12, .84, .85, F + .24); for (const v of [-1, 1]) f.boule('lisse', '#221a1c', .03, .84 + v * .044, .99, F + .3, { n: 5 }); f.boite('lisse', '#221a1c', .02, .03, .01, .84, .92, F + .31); k.boite('lisse', '#8a4a3a', .06, .26, .2, 1.3, .85, F + .16); k.boite('lisse', '#4a6a8a', .06, .23, .19, 1.38, .85, F + .16); k.penche(1.12, .85, F + .22, .3, 0, .15, () => { k.boite('metal', '#c9ced8', .02, .16, .006, 0, 0, 0); k.boite('bois', '#3a2418', .03, .07, .02, 0, .16, 0); }); // le courrier en retard, cloué au couteau
+  cadre(k, 1.08, 1.22, .5, .5, K.or, '#9ab4c4', F, 0, q => { q.boite('lisse', '#c8dce8', .1, .44, .006, -.1, -.22, .042, 0, 0, .5); });
+  k.boite('tissu', '#8a3a44', 2.3, .02, 1.1, 0, .015, -.4);
+  /* le canapé sous le sourire, et le coussin aux trois croix */
+  k.dans(X, 0, -.98, 0, .9, () => canape(k, '#4a3a34', 1.3, { c2: '#5f4a40' })); k.penche(X - .34, .42, -.84, -.2, .2, .12, () => { k.boite('tissu', '#2f4fa0', .3, .26, .09, 0, 0, 0); for (const r of [-.72, .72]) f.boite('tissu', '#ffffff', .4, .03, .092, 0, .115, 0, 0, 0, r); f.boite('tissu', '#ffffff', .3, .07, .094, 0, .095, 0); f.boite('tissu', '#ffffff', .08, .26, .094, 0, 0, 0); f.boite('tissu', '#d8322e', .3, .035, .098, 0, .1125, 0); f.boite('tissu', '#d8322e', .04, .26, .098, 0, 0, 0); });
+  /* il joue les yeux fermés ; le docteur se bouche les oreilles */
+  quidam(k, -.42, 0, -.08, .28, { s: P * 1.1, haut: { t: 'manteau', c: '#3a4258', dessous: '#d8d4e0' }, bas: { c: '#2c2a3a' }, ch: 0, coif: 'court', nez: 'long', p: 5, humeur: 'dort', incline: -.28, regard: .3, tourne: -.15, g: [-.27, .72, .22], d: [.2, .74, .27], porte: q => q.penche(.05, .05, -.05, -.5, .6, -1.15, () => { q.pousse(0, -.24, 0); violon(q); q.tire(); }), tient: q => q.penche(-.2, .035, .0, 0, .15, .12, () => archet(q)), chapeau: chasseur });
+  k.dans(.92, 0, -.42, -.55, .95, () => canape(k, '#b0503a', .62, { p: .56 })); quidam(k, .88, .3, -.32, -.5, { s: P, haut: { t: 'pull', c: '#d9c49a', c2: '#b79a68' }, bas: { c: '#5a4a3a' }, ch: 4, coif: 'raie', moustache: true, humeur: 'effort', jambes: 'assis', d: [.115, .87, .02], g: [-.115, .87, .02], ombre: false });
+  /* le guéridon : la loupe, la pipe, la tasse */
+  k.dans(-.02, 0, .0, 0, 1, () => { k.cyl('bois', '#5f3b28', .2, .2, .035, 12, 0, .4, 0); k.cyl('bois', '#5f3b28', .035, .06, .4, 8, 0, 0, 0); k.cyl('bois', '#5f3b28', .13, .15, .03, 10, 0, 0, 0); k.tore('metal', K.or, .07, .012, -.04, .45, .02, { rx: PI / 2, n: 12 }); k.cyl('verre', '#bfe6f4', .062, .062, .008, 12, -.04, .446, .02); perche(k, '#3a2418', [.02, .45, .06], [.13, .45, .13], .012, .012, 'bois', 5); k.cyl('lisse', '#3a2418', .03, .024, .05, 7, .1, .44, -.06); perche(k, '#3a2418', [.1, .47, -.06], [-.02, .5, -.1], .008, .008, 'lisse', 4); });
+}
+
+/* --- 6. La famille gothique --- */
+const PALE = '#efe3e6';
+function rosace(k, x, y, R) { // toile d'araignée en vitrail : la moitié gauche sans couleurs, la droite les a toutes prises
+  const f = k.fins || k, N = '#17141c', n = 12, G = ['#e4e4ec', '#a9a9b8', '#77778a', '#c6c6d2', '#8d8d9e', '#5d5d70'], A = ['#ff6fa8', '#ffb03a', '#ffe14a', '#5fd07a', '#4db8f0', '#a070f0'], a = i => PI / 2 + i / n * TAU;
+  k.cyl('bois', N, R + .08, R + .08, .05, 28, x, y - .025, F, { rx: PI / 2 });
+  eclat(k, .95, () => { for (let i = 0; i < n; i++) for (const [r0, r1, d] of [[0, .4, 0], [.4, .72, 2], [.72, 1, 4]]) { const c = (i < n / 2 ? G : A)[(i + d) % 6], q = (r, b) => [cos(b) * R * r, sin(b) * R * r], P = r0 ? [q(r0, a(i)), q(r1, a(i)), q(r1, a(i + 1)), q(r0, a(i + 1))] : [[0, 0], q(r1, a(i)), q(r1, a(i + 1))]; k.plaque('lumineux', c, P, .02, x, y, F + .035); } });
+  for (let i = 0; i < n; i++) { perche(f, N, [x, y, F + .05], [x + cos(a(i)) * R, y + sin(a(i)) * R, F + .05], .011, .011, 'lisse', 4); for (const r of [.4, .72]) perche(f, N, [x + cos(a(i)) * R * r, y + sin(a(i)) * R * r, F + .05], [x + cos(a(i + 1)) * R * r, y + sin(a(i + 1)) * R * r, F + .05], .009, .009, 'lisse', 4); }
+  k.tore('bois', N, R + .02, .035, x, y, F + .045, { n: 28 }); perche(f, N, [x, y - R, F + .055], [x, y + R, F + .055], .02, .02, 'lisse', 4);
+}
+export function manoir(k, zf) {
+  const f = k.fins || k;
+  rosace(k, .05, 1.3, .66);
+  const toile = (x, y, v) => { const c = '#cfc6e4', R = [0, .32, .7, 1.1, 1.57].map(a => [x - v * cos(a) * .52, y - sin(a) * .52]); for (const r of R) perche(f, c, [x, y, F + .05], [...r, F + .05], .005, .005, 'lisse', 3); for (const q of [.35, .65, .95]) for (let i = 0; i < 4; i++) perche(f, c, [mix(x, R[i][0], q), mix(y, R[i][1], q), F + .05], [mix(x, R[i + 1][0], q), mix(y, R[i + 1][1], q), F + .05], .004, .004, 'lisse', 3); }; toile(-1.5, 2.05, -1); toile(1.5, 2.05, 1);
+  cadre(k, -1.12, .98, .42, .56, '#8a6a3a', '#3f5a4c', F, .1, q => { q.boule('lisse', '#d8e0c8', .1, 0, .06, .04, { n: 9, sz: .3 }); q.boule('lisse', '#1c1822', .14, 0, -.22, .03, { n: 9, sz: .2 }); for (const v of [-1, 1]) q.boule('lisse', '#e0302a', .016, v * .036, .08, .075, { n: 5 }); }); // l'arrière-grand-oncle vous suit des yeux
+  k.boite('tissu', '#4a2a5c', 2.6, .02, 1.2, 0, .015, -.4);
+  for (const x of [-1.42, 1.44]) { k.cyl('metal', '#3a3448', .1, .13, .05, 8, x, 0, -1.1); perche(k, '#3a3448', [x, 0, -1.1], [x, .8, -1.1], .02); for (const v of [-1, 0, 1]) { perche(k, '#3a3448', [x, .7, -1.1], [x + v * .11, .86, -1.1], .012); k.cyl('lisse', '#efe6f4', .024, .024, .13, 6, x + v * .11, .86, -1.1); eclat(k, 1.5, () => k.cone('lumineux', '#c79aff', .022, .08, 5, x + v * .11, 1.0, -1.1)); } }
+  /* monsieur, madame : elle coupe les roses et garde les tiges */
+  quidam(k, -.82, 0, -.5, .2, { s: P * 1.08, corps: 'f', peau: PALE, haut: { t: 'toge', c: '#1d1a26' }, manches: 'large', cv: '#17141c', coif: 'long', nez: 'fin', humeur: 'blase', d: [-.02, .6, .14], g: [-.02, .56, .16], tient: q => { q.boite('lisse', '#4f7a44', .012, .26, .012, 0, 0, 0); q.boule('lisse', '#4f7a44', .02, 0, .26, 0, { n: 5 }); } });
+  quidam(k, -1.25, 0, -.28, .55, { s: P * .98, corps: 'g', peau: '#e8cfc0', haut: { t: 'costume', c: '#3a3046', papillon: '#e0453c' }, bas: { c: '#3a2e44' }, cv: '#17141c', coif: 'raie', moustache: true, humeur: 'ravi', d: 'salut', g: [-.05, .66, .22] });
+  /* la fille aux tresses, son violoncelle, pas un sourire */
+  k.dans(-.02, 0, -.42, 0, 1, () => { k.cyl('bois', '#2a2030', .15, .15, .04, 10, 0, .3, 0); for (let i = 0; i < 3; i++) perche(k, '#2a2030', [cos(i * 2.1) * .1, .3, sin(i * 2.1) * .1], [cos(i * 2.1) * .15, 0, sin(i * 2.1) * .15], .016, .016, 'bois', 5); });
+  quidam(k, -.02, .34, -.42, 0, { s: P, corps: 'f', peau: PALE, haut: { t: 'robe', c: '#1d1a26', col: '#ffffff' }, manches: 'longue', collants: '#26222e', cv: '#17141c', coif: 'nattes', humeur: 'blase', jambes: 'assis', d: [.3, .56, .2], g: [.16, .74, .16], pieds: '#17141c', ombre: false });
+  k.penche(.27, .4, -.2, -.16, -.25, -.14, () => { k.pousse(0, 0, 0, 0, 2.5); violon(k, '#5a2a1c'); k.tire(); perche(k, '#c9ced8', [0, -.28, 0], [0, -.41, .02], .008, .008, 'metal', 4); }); k.penche(.33, .47, -.1, 0, .1, -.1, () => { k.pousse(0, 0, 0, 0, 1.1); archet(k); k.tire(); });
+  /* l'oncle : une ampoule, pas de prise */
+  quidam(k, -.4, 0, -.82, .1, { s: P, corps: 'g', peau: '#e8e4dc', cv: '#6a6470', coif: 'aucun', nez: 'rond', haut: { t: 'toge', c: '#2e2a36' }, manches: 'large', humeur: 'neutre', d: 'ventre', g: 'ventre', chapeau: q => { q.cyl('metal', '#b9b9c4', .1, .1, .2, 8, 0, -.6, 1.02, { rx: PI / 2 }); eclat(q, 1.7, () => q.boule('lumineux', '#fff2a0', .24, 0, -.5, 1.34, { n: 9 })); } });
+  /* le cousin : des cheveux jusqu'au tapis, un melon, des lunettes rondes */
+  k.dans(.82, 0, -.05, -.2, 1, () => { const c = '#c9a05a'; rev(k, 'chaume', c, [[.21, 0], [.22, .22], [.17, .52], [.1, .68], [0, .73]], 12); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; perche(f, '#a8803e', [sin(a) * .1, .66, cos(a) * .1], [sin(a) * .225, .02, cos(a) * .225], .012, .014, 'lisse', 4); } k.cyl('lisse', '#17141c', .14, .14, .016, 12, 0, .69, 0); k.dome('lisse', '#17141c', .09, 0, .7, 0, { n: 10, sy: 1.15 }); for (const v of [-1, 1]) k.cyl('lisse', '#17141c', .045, .045, .016, 10, v * .055, .54, .165, { rx: PI / 2 }); f.boite('lisse', '#17141c', .05, .012, .012, 0, .56, .17); });
+  /* le majordome, trop grand pour l'étage */
+  quidam(k, 1.22, 0, -.7, -.35, { s: P * 1.68, peau: '#b8c4b0', haut: { t: 'costume', c: '#33303e', papillon: '#1c1822' }, bas: { c: '#2a2834' }, cv: '#26222e', coif: 'bol', nez: 'long', humeur: 'triste', hoche: .5, penche: .12, d: 'bas', g: [-.09, .56, .22], porte: q => { q.cyl('metal', '#c9ced8', .2, .17, .02, 14, 0, .02, .06); q.dome('metal', '#dfe4ee', .13, 0, .04, .06, { n: 12 }); q.boule('metal', K.or, .02, 0, .18, .06, { n: 6 }); } });
+}
+/* La main baladeuse : elle trotte sur le rebord, s'arrête, tambourine des doigts, repart */
+export function main() {
+  const S = () => garde('main', () => { const c = '#f0c0a0', F = [ell(0, .13, -.02, .105, .062, .12, { k: .05, c }), ell(0, .15, -.12, .075, .06, .07, { k: .05, c }), seg3([-.085, .12, -.03], [-.16, .06, .05], .036, .028, { k: .03, c })]; for (let i = 0; i < 4; i++) { const x = -.07 + i * .048, l = [.0, .02, .015, -.015][i], b = i % 2 ? .0 : .05; F.push(...chaine([[x, .13, .07, .034], [x * 1.1, .125 + .03 * (i % 2), .15 + l, .029], [x * 1.15, .035 + (i % 2 ? .0 : .03), .2 + l + b * .4, .023]], { k: .025, c })); } return sculpter({ min: [-.22, -.02, -.22], max: [.16, .24, .3], pas: .02, F, leger: 1.4, flou: .02, teinte: (x, y, z, n, q) => { if (z > .19 && y < .07 && n[2] > .2) q.lerp(new THREE.Color('#ffd9d0'), .6); return q; } }); });
+  const o = mobile(k => { poser(k, 'lisse', S(), {}); k.cyl('lisse', '#fffaf0', .075, .07, .05, 12, 0, .15, -.2, { rx: PI / 2 }); k.cyl('lisse', '#26222e', .085, .085, .05, 12, 0, .15, -.245, { rx: PI / 2 }); }); const G = new THREE.Group(); G.add(o); G.userData.vif = true; o.scale.setScalar(.62);
+  return { groupe: G, maj(t) { const T = t % 18, a = T < 7 ? T / 7 : T < 9 ? 1 : T < 16 ? 1 - (T - 9) / 7 : 0, marche = (T < 7 || (T > 9 && T < 16)) ? 1 : 0; o.position.set(mix(-1.35, 1.35, a), marche * .025 * abs(sin(t * 9)), 0); const cible = T < 7 ? PI / 2 : T < 9 ? mix(PI / 2, -PI / 2, lisse(7.8, 8.8, T)) : T < 16 ? -PI / 2 : mix(-PI / 2, PI / 2, lisse(16.8, 17.8, T)); o.rotation.set(marche ? .1 * sin(t * 18) : .1 * abs(sin(t * 7)), cible, marche * .16 * sin(t * 9), 'YXZ'); } };
+}

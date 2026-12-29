@@ -1,8 +1,8 @@
 /* LES GENS DES SÉRIES : corps cousu d'anneaux, bras et jambes pliés par leurs os, têtes sculptées (crâne, nez, coiffure, barbe en une peau) et visages expressifs.
-   Tous dessinés pour l'île : aucun visage d'acteur, aucun costume repris. Hauteur 1 à l'échelle 1 ; pieds à y = 0 (assis : fesses à y = 0).
+   Tous dessinés pour l'île : aucun visage d'acteur ; les tenues évoquent un personnage par ses couleurs et ses accessoires. Hauteur 1 à l'échelle 1 ; pieds à y = 0 (assis : fesses à y = 0).
    quidam(k, x, y, z, ry, { s, corps: m|f|g, enfant, p: peau, ch: cheveux, coif, nez, barbe, moustache, lunettes, humeur, yeux: [dx, dy], haut: { t, c, c2, motif, col }, bas: { t, c }, pieds,
      d, g: main droite / gauche (nom ou [x, y, z]), tient, porte, jambes: nom, penche, tourne, roule, hoche, regard, incline, chapeau, dos, sol }) */
-import { THREE, PI, TAU, sin, cos, abs, max, min, mix, lisse, fbm, coul, allege, barre, perche, geo, une, garde, sculpter, ell, seg3, chaine, boule, libre, poser, champ, tuyau, fut, coupe, piece, plier, K } from './outils.js';
+import { THREE, PI, TAU, sin, cos, abs, max, min, mix, lisse, fbm, coul, allege, barre, perche, geo, une, garde, sculpter, ell, seg3, chaine, boule, libre, poser, champ, tuyau, fut, coupe, piece, plier, ecrire, K } from './outils.js';
 export const PEAUX = ['#f0bd98', '#e3a77c', '#c58a5c', '#9c6440', '#6f4530', '#f6cdb0'], CHEV = ['#33211c', '#6b3f24', '#b0622b', '#211c22', '#e3b657', '#d9d6da', '#8f8a94', '#f3f0ee'];
 const fonce = (c, q = .75) => coul(c).clone().multiplyScalar(q);
 
@@ -16,7 +16,7 @@ const base = (f, nez) => { // f : visage plus fin
 const COIF = {
   court: { bas: -.35, ep: .07 }, raie: { bas: -.35, ep: .08, plus: [[.3, .82, .4, .36, .24, .42], [-.36, .74, .36, .34, .2, .36]] }, meche: { bas: -.35, ep: .07, plus: [[0, .92, .48, .5, .3, .34], [.12, 1.06, .3, .4, .22, .34]] }, bol: { bas: -.45, ep: .14, frange: .3 },
   carre: { bas: -.72, ep: .13, frange: .42, cotes: .62 }, long: { bas: -.8, ep: .1, dos: 1, cotes: 1 }, queue: { bas: -.4, ep: .07, queue: 1 }, chignon: { bas: -.4, ep: .07, chignon: 1 }, couettes: { bas: -.45, ep: .08, frange: .46, couettes: 1 },
-  boucles: { bas: -.55, ep: .16, bosses: .1 }, afro: { bas: -.6, ep: .42, bosses: .07 }, mise: { bas: -.45, ep: .22, bosses: .09, chignon: 1 }, couronne: { bas: -.45, ep: .09, chauve: 1 }, pics: { bas: -.35, ep: .07, pics: 1 }, fou: { bas: -.45, ep: .12, pics: 2 }, demi: { bas: -.8, ep: .1, dos: 1, cotes: .8, noeud: 1 }
+  boucles: { bas: -.55, ep: .16, bosses: .1 }, afro: { bas: -.6, ep: .42, bosses: .07 }, mise: { bas: -.45, ep: .22, bosses: .09, chignon: 1 }, couronne: { bas: -.45, ep: .09, chauve: 1 }, pics: { bas: -.35, ep: .07, pics: 1 }, fou: { bas: -.45, ep: .12, pics: 2 }, demi: { bas: -.8, ep: .1, dos: 1, cotes: .8, noeud: 1 }, nattes: { bas: -.45, ep: .08, frange: .44, nattes: 1 }
 };
 export function crane({ peau, cv, coif, femme, nez = 'petit', barbe }) {
   return garde(['tete', peau, cv, coif, femme, nez, barbe].join(), () => {
@@ -27,11 +27,12 @@ export function crane({ peau, cv, coif, femme, nez = 'petit', barbe }) {
       if (C.dos) F.push(ell(0, -.72, -.5, .7 * l, .78, .32, { ...h, k: .16 })); if (C.dos) for (const v of [-1, 1]) F.push(ell(v * .74 * l, -.55, -.02, .19, .7 * cotes, .32, { ...h, k: .12 }));
       if (C.queue) F.push(...chaine([[0, .35, -.9, .17], [0, .3, -1.25, .24], [.04, -.25, -1.34, .22], [.08, -.8, -1.2, .07]], h)); if (C.chignon) F.push(boule(0, C.bosses ? 1.0 : .62, C.bosses ? -.42 : -.98, C.bosses ? .4 : .32, h)); if (C.noeud) F.push(boule(0, .45, -.98, .2, h));
       if (C.couettes) for (const v of [-1, 1]) F.push(...chaine([[v * .82, .3, -.2, .13], [v * 1.12, .2, -.2, .26], [v * 1.2, -.2, -.14, .2], [v * 1.16, -.55, -.08, .06]], h));
+      if (C.nattes) for (const v of [-1, 1]) F.push(...chaine([[v * .74, 0, -.2, .2], [v * .72, -.55, .35, .16], [v * .62, -1.25, .8, .13], [v * .58, -1.95, .95, .1], [v * .57, -2.2, .97, .05]], h)); // deux tresses, ramenées devant les épaules
       for (const [x, y, z, a, b, c] of C.plus || []) F.push(ell(x, y, z, a, b, c, { ...h, k: .12 }));
       if (C.pics) for (let i = 0; i < 15; i++) { const y = 1 - i / 15 * 1.15, r = Math.sqrt(max(0, 1 - y * y)), a = i * 2.4, d = [cos(a) * r, y, sin(a) * r - .12]; if (d[2] > .5 && y < .55) continue; const q = C.pics > 1 ? 1.42 + .2 * sin(i * 5) : 1.28; F.push(seg3([d[0] * .75, d[1] * .75 + .15, d[2] * .75], [d[0] * q, d[1] * q + .12, d[2] * q], .2, .03, { ...h, k: .08 })); }
     }
     if (barbe) { F.push(ell(0, -.7, .24, .55, .36, .5, h)); for (const v of [-1, 1]) F.push(seg3([v * .08, -.36, .86], [v * .42, -.52, .7], .09, .06, h), seg3([v * .62, -.1, .22], [v * .5, -.55, .42], .12, .16, h)); if (barbe === 'longue') F.push(...chaine([[0, -.95, .42, .36], [0, -1.5, .5, .3], [0, -2.1, .42, .08]], { ...h, k: .14 })); if (barbe === 'infinie') F.push(...chaine([[0, -.95, .42, .42], [0, -1.7, .62, .4], [0, -2.7, .72, .34]], { ...h, k: .14 })); }
-    const lo = coif === 'long' || coif === 'demi', g = C?.ep > .3 || C?.pics > 1 ? 1.62 : 1.34; return sculpter({ min: [-g, barbe === 'infinie' ? -3.1 : barbe === 'longue' ? -2.25 : lo ? -1.6 : -1.1, C?.queue ? -1.62 : C?.chignon ? -1.4 : -g], max: [g, C?.bosses && C.chignon ? 1.5 : C?.pics ? 1.62 : g, 1.3], pas: .155, F, leger: 1.45, flou: .03,
+    const lo = coif === 'long' || coif === 'demi', g = C?.ep > .3 || C?.pics > 1 ? 1.62 : 1.34; return sculpter({ min: [-g, barbe === 'infinie' ? -3.1 : barbe === 'longue' ? -2.25 : C?.nattes ? -2.4 : lo ? -1.6 : -1.1, C?.queue ? -1.62 : C?.chignon ? -1.4 : -g], max: [g, C?.bosses && C.chignon ? 1.5 : C?.pics ? 1.62 : g, 1.3], pas: .155, F, leger: 1.45, flou: .03,
       relief: (x, y, z, d) => d + (C && !C.bosses && z < .1 ? .018 * sin(Math.atan2(x, z + .2) * 14 + y * 2) * lisse(.1, -.2, z) : 0),
       teinte: (x, y, z, n, c) => { if (z > .35) c.lerp(rose, .62 * lisse(.32, .1, Math.hypot(abs(x) - .43, y + .28)) + .5 * lisse(.26, .1, Math.hypot(x, y + .13, z - 1.0))); return c; } });
   });
@@ -94,7 +95,8 @@ export function quidam(k, x, y, z, ry = 0, o = {}) {
   });
 }
 const borneA = a => max(-.5, min(1.2, a)), assisJ = j => j === 'assis' || j === 'croisees';
-/* Ce qui fait la tenue : cols, revers, boutons, motifs, tabards */
+/* Ce qui fait la tenue : cols, revers, boutons, motifs, tabards, dossards */
+const COL = () => geo([0, 0, 0, .05, .012, -.02, .042, -.045, .006, 0, 0, 0, .042, -.045, .006, .004, -.03, .012]);
 function habit(k, COU, t, c, c2, motif, prof, corps, haut) {
   const Zf = y => { const [, b, d] = coupe(prof, y); return b + d; }, encolure = q => k.add('tissu', une('enc', () => new THREE.TorusGeometry(1, .16, 5, 12)), q, { y: .733, rx: PI / 2 - .12, sx: .054, sy: .048, sz: .05 });
   if (t === 'tshirt' || t === 'pull' || t === 'debardeur') { encolure(t === 'pull' ? c2 : fonce(c, .82)); if (t === 'pull') k.add('tissu', une('bordp' + corps, () => fut([[.436, prof[1][1] + .008, prof[1][2] + .008, prof[1][3]], [.47, prof[1][1] + .007, prof[1][2] + .007, prof[1][3]]], { n: 12, haut: false, bas: false })), c2); }
@@ -102,13 +104,15 @@ function habit(k, COU, t, c, c2, motif, prof, corps, haut) {
   if (t === 'chemise' || t === 'blouse' || t === 'costume' || t === 'manteau' || t === 'veste') {
     const ouvert = t !== 'chemise'; if (ouvert) { COU('tissu', haut.dessous || '#fffaf2', .005, { y0: t === 'costume' ? .56 : .47, y1: .728, x0: y => -mix(.012, .05, lisse(.5, .72, y)), x1: y => mix(.012, .05, lisse(.5, .72, y)), nx: 3, ny: 4 }); for (const v of [-1, 1]) COU('tissu', t === 'blouse' ? c2 : fonce(c, .84), .012, { y0: .55, y1: .725, x0: y => v > 0 ? mix(.01, .046, lisse(.55, .72, y)) : -mix(.032, .082, lisse(.55, .7, y)), x1: y => v > 0 ? mix(.032, .082, lisse(.55, .7, y)) : -mix(.01, .046, lisse(.55, .72, y)), nx: 1, ny: 3 }); }
     else { COU('tissu', fonce(c, .86), .005, { y0: .45, y1: .72, x0: -.008, x1: .008, nx: 1, ny: 4 }); for (const y of [.5, .56, .62, .68]) k.boule('lisse', '#fffaf0', .008, 0, y, Zf(y) + .008, { n: 5, sz: .5 }); }
-    for (const v of [-1, 1]) k.add('tissu', une('col', () => geo([0, 0, 0, .05, .012, -.02, .042, -.045, .006, 0, 0, 0, .042, -.045, .006, .004, -.03, .012])), ouvert && t !== 'costume' ? c : ouvert ? '#fffaf2' : c, { x: v * .008, y: .742, z: .054, sx: v, sy: 1, sz: 1 });
+    for (const v of [-1, 1]) k.add('tissu', une('col', COL), ouvert && t !== 'costume' ? c : ouvert ? '#fffaf2' : c, { x: v * .008, y: .742, z: .054, sx: v, sy: 1, sz: 1 });
     if (haut.cravate) { COU('lisse', haut.cravate, .014, { y0: .52, y1: .7, x0: y => -mix(.024, .011, lisse(.53, .7, y)), x1: y => mix(.024, .011, lisse(.53, .7, y)), nx: 2, ny: 4 }); k.boule('lisse', haut.cravate, .018, 0, .708, Zf(.708) + .014, { n: 6, sz: .7 }); }
     if (haut.papillon) for (const v of [-1, 1]) k.cone('lisse', haut.papillon, .024, .04, 6, v * .038, .722, .066, { rz: v * PI / 2, sz: .5 });
     if (t === 'blouse' || t === 'manteau') k.add('tissu', une('pan' + corps, () => { const Q = [[.17, .15, .13, 0], [.3, .132, .112, 0], [.45, prof[1][1] + .012, prof[1][2] + .012, prof[1][3]], [.5, prof[2][1] + .008, prof[2][2] + .008, prof[2][3]]], n = 16, pt = (i, j) => { const [y, a, b, d] = Q[j], u = mix(.34 - .07 * j, TAU - .34 + .07 * j, i / n), S = (v, p) => Math.sign(v) * abs(v) ** p; return [S(sin(u), .88) * a, y, S(cos(u), .92) * b + d]; }; const P = []; for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) { const a = pt(i, j), b = pt(i + 1, j), e = pt(i + 1, j + 1), f = pt(i, j + 1); P.push(...a, ...b, ...e, ...a, ...e, ...f); } return geo(P); }), c);
   }
   if (t === 'combi') { COU('metal', '#c9ced8', .004, { y0: .46, y1: .735, x0: -.006, x1: .006, nx: 1, ny: 4 }); encolure(c); for (const v of [-1, 1]) COU('tissu', fonce(c, .82), .008, { y0: .6, y1: .655, x0: v * .062 - .026, x1: v * .062 + .026, nx: 2, ny: 1 }); if (haut.epaules) for (const v of [-1, 1]) k.boule('tissu', haut.epaules, .049, v * .104, .686, 0, { n: 8, sy: .72 }); }
   if (t === 'cotte') { for (const f of [1, -1]) COU('tissu', c2, .012, { y0: .43, y1: .722, x0: y => -mix(.082, .045, lisse(.6, .72, y)), x1: y => mix(.082, .045, lisse(.6, .72, y)), nx: 4, ny: 5, f }); for (const f of [1, -1]) k.add('tissu', une('tab' + f, () => { const P = [], q = (i, j) => { const x = -.095 + .19 * i / 4, y = .44 - .2 * j / 2; return [x, y, f * (.105 + .02 * j - 1.5 * x * x)]; }; for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const a = q(i, j), b = q(i + 1, j), d = q(i + 1, j + 1), e = q(i, j + 1); f > 0 ? P.push(...a, ...e, ...d, ...a, ...d, ...b) : P.push(...a, ...d, ...e, ...a, ...b, ...d); } return geo(P); }), c2); k.add('metal', une('col-m', () => fut([[.7, .1, .075, 0], [.735, .062, .056, 0], [.76, .05, .05, 0]], { n: 10, haut: false, bas: false })), '#a9b1be'); }
+  if (haut.col) for (const v of [-1, 1]) k.add('tissu', une('col', COL), haut.col, { x: v * .006, y: .744, z: .056, sx: v * 1.55, sy: 1.6, sz: 1.3 }); // grand col blanc sur une robe
+  if (haut.num) { const h = .042, w = haut.num.length * .84 * h; k.penche(-w / 2 + .004, .592, Zf(.62) + .007, -.06, 0, 0, () => ecrire(k, haut.num, 0, 0, 0, h, haut.cn || '#ffffff', { e: .17, p: .006 })); } // dossard
   if (motif) k.dans(0, haut.ym ?? .625, Zf(haut.ym ?? .625) + .01, 0, 1, () => k.penche(0, 0, 0, -.06, 0, 0, () => MOTIFS[motif](k, haut.cm || c2)));
 }
 const MOTIFS = {

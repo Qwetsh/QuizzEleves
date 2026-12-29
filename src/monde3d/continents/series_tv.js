@@ -1,10 +1,13 @@
-/* CONTINENT « SÉRIES TÉLÉ » : une ville-studio de fin d'après-midi où chaque coin est le décor d'une série, avec l'envers du décor. Motifs dessinés pour le jeu : aucun acteur, logo ni costume repris.
+/* CONTINENT « SÉRIES TÉLÉ » : une ville-studio de fin d'après-midi où chaque coin est le décor d'une série, avec l'envers du décor. Les clins d'œil sont appuyés (décors, couleurs, accessoires, silhouettes) mais tout est dessiné pour le jeu : aucun visage d'acteur, aucun logo, aucun titre.
    Le plan est dans series_tv/plan.js, un fichier par lieu à côté. */
 import { creerIle, eaux, aura, debris, gazon, fleurs, cailloux, lucioles } from '../socle/index.js';
 import { Kit, Voiles, Bassins, ici, sansOmbre } from './series_tv/outils.js';
 import { IMMEUBLE, FONTAINE, PORTE, SCENARIO, SOUCOUPE, TRONE, VILLE, VOISINE, TABLE, EPEE, CANAPE, CABINE, SAS, BAQUET, BERCEAU, PLATEAU, LOGE, LINGE, BRANCARD, ENVERS, LAC, RUISSEAU, PLATS, relief, sol } from './series_tv/plan.js';
 import * as imm from './series_tv/immeuble.js';
 import * as app from './series_tv/appartements.js';
+import * as rez from './series_tv/rez.js';
+import * as un from './series_tv/premier.js';
+import * as deux from './series_tv/second.js';
 import * as tro from './series_tv/trone.js';
 import * as por from './series_tv/porte.js';
 import * as vil from './series_tv/ville.js';
@@ -22,15 +25,15 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   /* --- l'immeuble --- */
   await respire(); ici(k, IMMEUBLE, imm.gros);
   await respire(); ici(k, IMMEUBLE, imm.tele);
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'colocs', app.colocs));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'savants', app.savants));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'enquete', app.enquete));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'bureau', app.bureau));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'famille', app.famille));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'manoir', app.manoir));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'colocs', un.colocs));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'savants', un.savants));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'enquete', deux.enquete));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'jeu', rez.jeu));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'famille', rez.famille));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'manoir', deux.manoir));
   await respire(); ici(k, IMMEUBLE, app.cage);
   await respire(); ici(k, IMMEUBLE, app.demenageurs);
-  await respire(); { const [px, py] = app.PIECES.bureau, [qx, qy] = app.PIECES.famille, [mx, my, mz] = app.PIECES.manoir; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(app.gelee(), IMMEUBLE, px - .98, py + .6, .34); await respire(); mobile(app.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(app.main(), IMMEUBLE, mx, my + .02, mz - .12); await respire(); mobile(app.pivot(), IMMEUBLE, .02, imm.ETAGES[0] + .62, -.12); }
+  await respire(); { const [px, py] = app.PIECES.jeu, [qx, qy] = app.PIECES.famille, [mx, my, mz] = app.PIECES.manoir; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(rez.poupee(), IMMEUBLE, px + 1.02, py + .02, -.5); await respire(); mobile(rez.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(deux.main(), IMMEUBLE, mx, my + .02, mz - .12); await respire(); mobile(app.pivot(), IMMEUBLE, .02, imm.ETAGES[0] + .62, -.12); }
   /* --- le trône --- */
   await respire(); ici(k, TRONE, tro.trone);
   await respire(); ici(k, TRONE, q => tro.mur(q, H, TRONE));
@@ -105,6 +108,9 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); lucioles(ile, { n: 34, couleur: '#ffd0f0', taille: .09, haut: 2.4 });
   return { ile, groupe: G, maj(t) { d(t); for (const m of M) m.maj(t); }, vues: {
     immeuble: { cible: [-2.8, 4.6, -6.5], dist: 21, az: 0, el: 14 },
+    rez: { cible: [-2.8, 1.5, -6.6], dist: 10, az: 0, el: 8 },
+    premier: { cible: [-2.8, 3.8, -6.8], dist: 10, az: 0, el: 8 },
+    second: { cible: [-2.8, 6.1, -7.0], dist: 10, az: 0, el: 8 },
     trone: { cible: [14.0, 2.2, -4.6], dist: 15, az: -10, el: 18 },
     porte: { cible: [-13.6, 2.0, -5.0], dist: 15.5, az: 6, el: 18 },
     ville: { cible: [-15.0, 1.2, 7.0], dist: 13, az: 4, el: 26 },
