@@ -2,6 +2,7 @@
    un train d'engrenages juste (dents égales, sens alternés), des tuyaux de vapeur, et une araignée de laiton (clins.js) qui l'entretient. */
 import { araignee } from './clins.js';
 import { THREE, PI, TAU, sin, cos, abs, max, min, mix, lisse, N, rev, flocon, barre, perche, orgues, ancre, Kit, hasard, tronc, coul, allege, seg, geo, nordique } from './outils.js';
+import { parchemin } from './gags.js';
 export function engrenage(k, m, c, R, n, e, { rayons = 5, moyeu = .2, x = 0, y = 0, z = 0 } = {}) { // R rayon primitif, n dents ; dent n° 0 à l'angle 0
   const P = [], a = TAU / n, h = TAU * R / n * .32; for (let i = 0; i < n; i++) for (const [t, r] of [[-.29, R - h], [-.17, R + h], [.17, R + h], [.29, R - h]]) P.push([cos((i + t) * a) * r, sin((i + t) * a) * r]); const T = []; if (rayons) for (let i = 0; i < rayons; i++) { const b = i / rayons * TAU, d = TAU / rayons, r0 = R * (moyeu + .1), r1 = R - h * 2.6, q = [], w = .13; for (let j = 0; j <= 5; j++) q.push([b + d * (w + (1 - 2 * w) * j / 5), r1]); for (let j = 5; j >= 0; j--) q.push([b + d * (.2 + .6 * j / 5), r0]); T.push(q.map(([u, r]) => [cos(u) * r, sin(u) * r])); }
   k.plaque(m, c, P, e, x, y, z, { trous: T }); k.cyl(m, coul(c).clone().multiplyScalar(.75), R * moyeu, R * moyeu, e * 1.9, 12, x, y - e * .95, z, { rx: PI / 2 }); return k;
@@ -37,4 +38,4 @@ export function mecanique(k) {
   const h = araignee(k); for (const g of [p, bras, lune]) g.userData.vif = true; G.add(p, bras, h.groupe);
   return { groupe: G, maj(t) { const r = t * .22; a.rotation.z = r; b.rotation.z = suit(A, Bg, r); c.rotation.z = suit(Bg, Cg, b.rotation.z); p.rotation.y = -t * .15; bras.rotation.y = -t * .11; lune.rotation.y = -t * .9; h.maj(t); } };
 }
-export function visiteurs(k) { nordique(k, -2.35, .02, 2.2, PI - .7, { p: 1, ch: 2, c: '#2f6f8f', cape: '#a86aa8', d: 'montre', barbe: true }); nordique(k, -1.75, .02, 2.75, PI - .3, { p: 1, ch: 2, c: '#e0a040', enfant: true, g: 'leve' }); nordique(k, 2.9, 0, 1.6, -PI / 2 - .4, { p: 4, ch: 0, c: '#5f7f4a', tresse: true, tient: 'carte', d: 'carte', g: 'carte' }); }
+export function visiteurs(k) { nordique(k, -2.35, .02, 2.2, PI - .7, { tenue: 'noble', c: '#6d3a40', p: 1, ch: 2, coif: 'long', barbe: 'fourche', d: 'montre' }); nordique(k, -1.75, .02, 2.75, PI - .3, { c: '#8f7440', gilet: '#5d4630', p: 1, ch: 2, enfant: true, g: 'leve' }); nordique(k, 2.9, 0, 1.6, -PI / 2 - .4, { tenue: 'mage', c: '#5a4468', race: 'sombre', ch: 5, coif: 'chignon', d: 'carte', g: 'carte', tient: parchemin }); }

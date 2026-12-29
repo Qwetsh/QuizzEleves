@@ -1,6 +1,7 @@
 /* LE PORT DU FJORD : un navire à clins amarré au quai, le hangar à bateaux ouvert, une cabane rouge sur pilotis, les séchoirs à poisson, et la roche percée. */
 import { THREE, PI, sin, cos, abs, max, min, mix, lisse, N, coque, volute, barre, perche, nordique, orgues, ancre, Kit, hasard, hach, tronc, geo, coul, allege, feuillage } from './outils.js';
 import { lanterneDePierre } from './montagne.js';
+import { marteau } from './gens.js';
 import { respire } from '../../socle/respire.js';
 /* Navire du Nord : coque à clins, proue et poupe relevées, une seule voile carrée, gouvernail à tribord arrière */
 export function navire() {
@@ -13,7 +14,7 @@ export function navire() {
   for (const [x, z] of [[L * .46, 0], [-L * .46, 0]]) perche(k, '#d9c9a4', [.1, 3.3, 0], [x, 1.1, z], .009, .009, 'tissu', 4); for (const v of [-1, 1]) for (const x of [-.35, .55]) perche(k, '#d9c9a4', [.1, 2.9, v * .06], [x, .6, v * .6], .008, .008, 'tissu', 4);
   barre(k, 'bois', '#8a5a36', [-L * .4, 1.12, w(-.8) + .1], [-L * .43, -.15, w(-.8) + .13], .11, .035); barre(k, 'bois', '#8a5a36', [-L * .4, 1.1, w(-.8) + .1], [-L * .36, 1.12, .06], .04);
   for (let i = 0; i < 3; i++) k.cyl('bois', ['#a8713f', '#8a5634', '#b98a55'][i], .12, .12, .26, 10, -.9 + i * .3, .36, i % 2 ? .2 : -.18); k.boite('tissu', '#c9b28a', .4, .2, .3, 1.1, .36, .1);
-  nordique(k, -1.75, .36, .05, PI / 2, { p: 0, ch: 2, c: '#2f6f8f', cape: '#8a3f34', barbe: true, bonnet: '#c98a45', s: .95, d: 'montre' }); nordique(k, 1.55, .36, -.05, PI / 2 + .3, { p: 2, ch: 3, c: '#c98a45', bas: '#3a4a6a', g: 'leve', tresse: true, s: .9 });
+  nordique(k, -1.75, .36, .05, PI / 2, { tenue: 'fourrure', manche: 'longue', c: '#5b6b72', p: 0, ch: 2, coif: 'long', barbe: 'longue', bonnet: '#6a4a34', s: .98, d: 'montre', g: 'hanche' }); nordique(k, 1.55, .36, -.05, PI / 2 + .3, { race: 'lezard', c: '#8a6a40', gilet: '#54432f', g: 'leve', s: .95 });
   /* la voile : laine écrue, coutures en losanges */
   const V = [], C = [], nu = 18, nv = 24, a = coul('#f1e6cd'), b = coul('#2f8f93'), or = coul('#d98a35'), c = new THREE.Color(); for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const u = i / nu, v = j / nv, q = 4 * v * (1 - v); V.push(.04 + .42 * sin(u * PI * .85) * (.35 + .65 * q), 3.0 - 1.72 * u - .06 * q * u, (v - .5) * (2.15 + .12 * u)); C.push(0, 0, 0); }
   const g = new THREE.BufferGeometry(), I = []; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const q = i * (nv + 1) + j; I.push(q, q + nv + 1, q + 1, q + 1, q + nv + 1, q + nv + 2); } g.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); g.setIndex(I); g.computeVertexNormals(); const ng = g.toNonIndexed(), cc = []; for (let f = 0; f < nu * nv * 2; f++) { const q = f >> 1, i = q / nv | 0, j = q % nv, los = (i + j) % 6 === 0 || (i - j + 60) % 6 === 0; c.copy(i === 0 || i === nu - 1 ? or : los ? b : a);  for (let z = 0; z < 3; z++) cc.push(c.r, c.g, c.b); } ng.setAttribute('color', new THREE.Float32BufferAttribute(cc, 3)); k.varie = 0; const d = k.lots.tissu?.c.length || 0; k.pousse(.1, 0, 0, BR); k.add('tissu', ng, '#ffffff'); k.tire(); for (let i = 0; i < cc.length; i++) k.lots.tissu.c[d + i] = cc[i];
@@ -24,7 +25,7 @@ export async function quai(k) {
   const Y = .34; await respire(); k.dans(-15.3, 0, -3.95, .06, 1, () => {
     k.boite('planches', '#94704f', 4.6, .1, 1.0, 0, Y - .1, 0); k.boite('bois', N.boisF, 4.7, .12, .1, 0, Y - .16, -.5); k.boite('bois', N.boisF, 4.7, .12, .1, 0, Y - .16, .5); for (let i = 0; i < 6; i++) for (const v of [-1, 1]) { k.cyl('ecorce', '#6b4a34', .085, .1, v < 0 ? 1.7 : .9, 7, -2.2 + i * .88, v < 0 ? -1.15 : -.4, v * .46); if (v < 0) { k.cyl('neige', N.neige, .09, .09, .04, 7, -2.2 + i * .88, .55, -.46); k.tore('tissu', '#d9c9a4', .1, .018, -2.2 + i * .88, .46, -.46, { rx: PI / 2, n: 9 }); } }
     marches(k); baril(k, -1.9, Y, .1); baril(k, -1.62, Y, .3, 1); caisse(k, 1.75, Y, .1, .36); caisse(k, 1.8, Y + .3, .08, .26, .4); caisse(k, 1.35, Y, .22, .26, .2); poissons(k, .95, Y, .2); for (let i = 0; i < 3; i++) k.tore('tissu', '#d9c9a4', .15 - .02 * i, .025, -.95, Y + .03 + .045 * i, .2, { rx: PI / 2, n: 12 });
-    nordique(k, .35, Y, .1, PI - .5, { p: 4, ch: 1, c: '#8a3f34', tresse: true, d: 'leve', bas: '#4a4258' }); nordique(k, -.4, Y, .15, PI + .3, { p: 1, ch: 0, c: '#c9a15a', cape: '#2f6f8f', enfant: true });
+    nordique(k, .35, Y, .1, PI - .5, { c: '#7d4438', gilet: '#4f3a2c', robe: true, p: 4, ch: 1, tresse: true, d: 'leve' }); nordique(k, -.4, Y, .15, PI + .3, { c: '#8f7a4c', cape: '#4c5f66', p: 1, ch: 0, enfant: true });
   });
 }
 const marches = k => { for (let i = 0; i < 2; i++) k.boite('pierre', N.granit2, 1.2, .16, .3, 0, .02 + (1 - i) * .1 - .06, .66 + i * .26); };
@@ -37,7 +38,7 @@ export function hangar(k) {
   for (const x of [-1.42, 1.42]) { k.boite('planches', '#9a3f2e', .1, 1.35, 1.9, x, .42, 0); k.boite('bois', '#efe6d4', .13, 1.35, .13, x, .42, .95); k.boite('bois', '#efe6d4', .13, 1.35, .13, x, .42, -.95); } k.boite('planches', '#9a3f2e', 2.9, 1.35, .1, 0, .42, -.95); k.boite('bois', '#efe6d4', 3.0, .12, .12, 0, 1.72, .96);
   toitBois(k, 3.5, 1.25, 2.4, 0, 1.75, 0, .5); k.plaque('planches', '#9a3f2e', [[-1.45, 0], [1.45, 0], [0, 1.05]], .08, 0, 1.76, .9); k.cyl('bois', '#efe6d4', .22, .22, .06, 14, 0, 2.1, .95, { rx: PI / 2 }); k.cyl('lumineux', '#ffb850', .15, .15, .07, 12, 0, 2.095, .955, { rx: PI / 2 });
   k.dans(0, .55, .15, PI / 2, .5, () => { k.pousse(0, .6, 0, 0, 1, PI, 0); coque(k, { L: 3.6, W: .7, H: .7, rel: .1, clins: 6, nu: 20, neige: 0, c: '#c9955a', c2: '#dcae74', ep: .04, bout: 2.3, quille: '#8a5a36' }); k.tire(); }); for (const z of [-.35, .55]) { barre(k, 'bois', N.boisF, [-.35, .42, z], [.35, .62, z], .06); barre(k, 'bois', N.boisF, [.35, .42, z], [-.35, .62, z], .06); }
-  nordique(k, .95, .42, .55, -.9, { p: 0, ch: 4, c: '#e08a34', barbe: true, d: 'pousse', g: 'pousse', bas: '#54424e', s: .95 });
+  nordique(k, .95, .42, .55, -.9, { tenue: 'forgeron', c: '#8a6a40', p: 0, ch: 4, coif: 'crete', barbe: 'fourche', d: 'leve', tient: marteau, g: 'pousse', s: 1.0 });
 }
 /* Toit de planches à deux pans, faîtage croisé, neige épaisse. Faîte le long de z */
 export function toitBois(k, l, h, p, x, y, z, neige = .6, c = '#6d4a38') {

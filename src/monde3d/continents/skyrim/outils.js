@@ -43,15 +43,8 @@ export function coque(k, { L, W, H, rel = .4, clins = 12, nu = 36, c = N.bard, c
   for (const v of [-1, 1]) { const eg = Array.from({ length: 15 }, (_, i) => pt(-1 + i / 7, 0, .02, v)); k.tube('bois', quille, eg, .055 * Math.sqrt(W / 1.6), 40, 6); }
   return { faite: u => pt(u, 1, 0, 1), rive: (u, s = 0, v = 1) => pt(u, s, 0, v) };
 }
-/* Habitant du Nord : tunique, cape de laine agrafée, col de fourrure, tresses ou barbe */
-export function nordique(k, x, y, z, ry = 0, { s = 1.02, cape = null, barbe = false, tresse = false, bonnet = null, fourrure = '#cdb79a', ...o } = {}) {
-  gens(k, x, y, z, ry, { s, long: true, ...o }); const cv = ['#2a1c18', '#5a3620', '#a8682c', '#6b4a34', '#d2a552', '#cfc8bf'][(o.ch ?? 0) % 6];
-  k.dans(x, y, z, ry, s * (o.enfant ? .74 : 1), () => { const dy = o.assis ? -.18 : 0; k.pousse(0, dy, 0);
-    if (cape) k.add('tissu', une('cape', () => { const P = [], C = 7, q = (i, j) => { const a = PI * (.62 + .76 * i / C) + PI / 2 + PI * 0, u = j / 4, r = mix(.09, .2, u) + .02 * sin(i * 2.6) * u; return [sin(a - PI / 2 + PI) * -r * .95, .6 - .5 * u, cos(a - PI / 2 + PI) * r * .8]; }; for (let i = 0; i < C; i++) for (let j = 0; j < 4; j++) { const A = q(i, j), B = q(i + 1, j), D = q(i + 1, j + 1), E = q(i, j + 1); P.push(...A, ...D, ...B, ...A, ...E, ...D); } return geo(P); }), cape);
-    if (cape || o.col) k.tore('tissu', fourrure, .082, .034, 0, .59, -.006, { rx: PI / 2, n: 9 }); if (cape) k.boule('metal', N.or, .018, .055, .565, .085, { n: 5 });
-    if (bonnet) { k.dome('tissu', bonnet, .118, 0, .725, -.012, { n: 10, sy: 1.15 }); k.tore('tissu', coul(bonnet).clone().multiplyScalar(.72), .104, .026, 0, .742, -.008, { rx: PI / 2, n: 11 }); k.boule('tissu', fourrure, .036, 0, .875, -.012, { n: 6 }); }
-    if (barbe) { k.boule('lisse', cv, .062, 0, .655, .058, { n: 7, sy: 1.15, sz: .7 }); k.cone('lisse', cv, .04, .1, 6, 0, .545, .075, { rx: PI + .12 }); } if (tresse) for (const v of [-1, 1]) for (let i = 0; i < 4; i++) k.boule('lisse', cv, .026 - .003 * i, v * (.085 + .004 * i), .66 - .045 * i, .03 + .008 * i, { n: 5 }); k.tire(); });
-}
+/* Les habitants sont dessinés dans gens.js */
+export { nordique, sansOmbre } from './gens.js';
 /* Brasero de fer sur trépied : la flamme est lumineuse, l'animation est ajoutée par feux() */
 export function brasero(k, x, y, z, s = 1) { k.dans(x, y, z, 0, s, () => { for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; barre(k, 'metal', '#3f4350', [cos(a) * .3, 0, sin(a) * .3], [cos(a) * .12, .55, sin(a) * .12], .05); } k.tour('metal', '#4a4d5a', [[.02, .45], [.18, .5], [.31, .62], [.36, .78], [.33, .78], [.27, .66]], 14); k.tore('metal', N.bronze, .35, .025, 0, .78, 0, { rx: PI / 2, n: 14 }); for (let i = 0; i < 5; i++) k.cyl('ecorce', '#5a3a28', .04, .05, .42, 5, cos(i * 1.3) * .1, .64, sin(i * 1.3) * .1, { rz: PI / 2.4, ry: i * 1.3 }); flamme(k, 0, .72, 0, .8); }); }
 export function flamme(k, x, y, z, s = 1) { const e = k.eclat; k.eclat = 1.5; k.boule('lumineux', '#ff8a2a', .2 * s, x, y + .12 * s, z, { n: 8, sy: 1.15 }); k.cone('lumineux', '#ff9c34', .17 * s, .55 * s, 7, x, y + .14 * s, z, { rz: .08 }); k.cone('lumineux', '#ffc45a', .1 * s, .42 * s, 6, x + .09 * s, y + .1 * s, z + .05 * s, { rz: -.16 }); k.cone('lumineux', '#ffb044', .1 * s, .36 * s, 6, x - .1 * s, y + .1 * s, z - .02 * s, { rz: .22 }); k.eclat = e; }
