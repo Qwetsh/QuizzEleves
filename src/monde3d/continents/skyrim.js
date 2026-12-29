@@ -1,4 +1,4 @@
-/* SKYRIM : la province nordique du thème, dessinée pour le jeu (motifs génériques, aucun emblème ni personnage repris) : halle aux têtes de dragon, dragon de jade,
+/* SKYRIM : la province nordique du thème, dessinée pour le jeu (motifs génériques, aucun emblème ni personnage repris) : halle aux têtes de dragon, vieux dragon des cimes, cheval grimpeur à lunettes de soleil,
    montagne et moine au souffle, port, hameau, horloge et son araignée, mur aux signes, ossements, deux camps, caravane. Le plan est dans skyrim/plan.js, un fichier par lieu à côté. */
 import { creerIle, eaux, aura, debris, gazon, fleurs, cailloux, lucioles } from '../socle/index.js';
 import { mouettes } from './villes_monuments/vie.js';
@@ -6,6 +6,7 @@ import { Kit, Voiles, ici } from './skyrim/outils.js';
 import { HALLE, PARVIS, PERCHOIR, MONT, LAC, ARCHE, RUS, RUISSEAU, SOURCE, AUBERGE, FORGE, GRENIER, CHAUMINE, OSSEMENTS, MUR, HORLOGE, CAMPS, LANDE, TRAINEAU, TRACE, PLATS, CHEMINS, relief, sol } from './skyrim/plan.js';
 import { terrasses, escalier, parvis, murs, toit, porche, lanterne, girouette, tentures } from './skyrim/halle.js';
 import { dragon, perchoir } from './skyrim/dragon.js';
+import { cheval } from './skyrim/cheval.js';
 import { massif, escalierDuVent, cascadeGelee, refuge, lanterneDePierre } from './skyrim/montagne.js';
 import { navire, quai, hangar, cabane, sechoir, arche } from './skyrim/port.js';
 import { auberge, forge, soufflet, grenier, chaumine, chevre, cour, cloture } from './skyrim/village.js';
@@ -65,7 +66,7 @@ export default { id: 'skyrim', nom: 'Skyrim', couleur: '#8fc7e8', async construi
   await respire(); await fleursBleues(k, H, [[11.0, 10.15, 1.0, 1], [7.75, 9.75, .85, 2], [10.55, 11.35, .9, 3], [8.1, 10.9, .75, 4], [11.7, 8.2, .7, 5], [-17.9, -4.55, .9, 2], [-13.0, -3.35, .8, 4]]);
   await lanternes(ile, k);
   /* --- ce qui bouge --- */
-  const bete = dragon(); await respire(); bete.groupe.position.set(PERCHOIR[0], PERCHOIR[2] + HP, PERCHOIR[1]); bete.groupe.rotation.y = PERCHOIR[3]; G.add(bete.groupe);
+  const bete = dragon(); await respire(); bete.groupe.position.set(PERCHOIR[0], PERCHOIR[2] + HP, PERCHOIR[1]); bete.groupe.rotation.y = PERCHOIR[3]; const grimpeur = cheval(); G.add(bete.groupe, grimpeur.groupe);
   let vane, meca, sf; ici(k, HALLE, q => { vane = girouette(q); }); await respire(); ici(k, HORLOGE, q => { meca = mecanique(q); }); await respire(); ici(k, FORGE, q => { sf = soufflet(q); }, .9); vane.groupe.userData.vif = true; const noir = dragonNoir(); await respire(); G.add(vane.groupe, meca.groupe, sf.groupe, noir.groupe);
   const bat = navire(); bat.position.set(-15.2, -.32, -5.75); bat.userData.vif = true; G.add(bat);
   await respire(); G.add(aurore([MONT[0] + SOUFFLE[0], MONT[2] + SOUFFLE[1], MONT[1] + SOUFFLE[2]], [.42, .72, .55], traits(), [MUR[0], MUR[2], MUR[1]]));
@@ -83,7 +84,7 @@ export default { id: 'skyrim', nom: 'Skyrim', couleur: '#8fc7e8', async construi
   aura(ile, this.couleur);
   const d = debris(ile, { n: 12 });
   await respire(); lucioles(ile, { n: 36, couleur: '#a8fff0', taille: .09, haut: 2.4 });
-  return { ile, groupe: G, maj(t) { d(t); bete.maj(t); vane.maj(t); meca.maj(t); noir.maj(t); sf.maj(t); vol(t); bat.position.y = -.32 + .035 * Math.sin(t * .9); bat.rotation.set(.025 * Math.sin(t * .7), .26 + .02 * Math.sin(t * .31), .018 * Math.sin(t * .8 + 1)); }, vues: { halle: { cible: [-6.6, 4.4, -7], dist: 24, az: 12, el: 17 }, dragon: { cible: [5.0, 5.6, -7.1], dist: 17, az: -12, el: 15 }, montagne: { cible: [13.4, 4.4, -6], dist: 22, az: -12, el: 20 }, hameau: { cible: [-13.8, .9, 6], dist: 15, az: 8, el: 27 }, horloge: { cible: [4.6, .9, 4.8], dist: 12.5, az: -8, el: 30 }, mur: { cible: [-5.4, 1, 8.4], dist: 15, az: 4, el: 28 }, camps: { cible: [2.6, .8, 10.4], dist: 9, az: 6, el: 28 }, caravane: { cible: [10.6, .8, 4.6], dist: 9.5, az: -8, el: 27 } } };
+  return { ile, groupe: G, maj(t) { d(t); bete.maj(t); grimpeur.maj(t); vane.maj(t); meca.maj(t); noir.maj(t); sf.maj(t); vol(t); bat.position.y = -.32 + .035 * Math.sin(t * .9); bat.rotation.set(.025 * Math.sin(t * .7), .26 + .02 * Math.sin(t * .31), .018 * Math.sin(t * .8 + 1)); }, vues: { halle: { cible: [-6.6, 4.4, -7], dist: 24, az: 12, el: 17 }, dragon: { cible: [5.0, 5.6, -7.1], dist: 17, az: -12, el: 15 }, montagne: { cible: [13.4, 4.4, -6], dist: 22, az: -12, el: 20 }, cheval: { cible: [10.2, 4.4, -5.4], dist: 8.5, az: -6, el: 14 }, hameau: { cible: [-13.8, .9, 6], dist: 15, az: 8, el: 27 }, horloge: { cible: [4.6, .9, 4.8], dist: 12.5, az: -8, el: 30 }, mur: { cible: [-5.4, 1, 8.4], dist: 15, az: 4, el: 28 }, camps: { cible: [2.6, .8, 10.4], dist: 9, az: 6, el: 28 }, caravane: { cible: [10.6, .8, 4.6], dist: 9.5, az: -8, el: 27 } } };
 } };
 /* Rien ne pousse sur les bâtiments ni les chemins */
 async function reserves(ile) {
