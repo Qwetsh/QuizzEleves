@@ -55,6 +55,7 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); mobile(vil.message(), VILLE);
   await respire(); mobile(vil.gaufre(), VILLE, 1.7, .68, 2.5);
   await respire(); mobile(vil.cendres(), VILLE, 0, .1, 3.4);
+  await respire(); mobile(vil.braises(), VILLE, 0, .06, 0);
   await respire(); mobile(vil.ombre(), [-20.6, .4, .1, .35]);
   await respire(); k.dans(-12.2, H(-12.2, 11.5) - .05, 11.5, -.3, .85, () => vil.horloge(k)); mobile(vil.balancier(), [-12.2, 11.5, H(-12.2, 11.5) - .05, -.3], 0, 1.03, .14);
   await respire(); mobile(vil.levitation(), [-12.9, 11.75, H(-12.9, 11.75), 0]);
