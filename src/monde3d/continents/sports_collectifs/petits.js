@@ -1,0 +1,8 @@
+/* PETITS OUVRAGES partagés : tableau de marque sur pieds, gradin de bois. */
+import { THREE, C, tige, atan2, abs, allege } from './communs.js';
+export function marque(k, c1, c2) { for (const s of [-1, 1]) { tige(k, 'bois', C.noyer, [s * .72, -.1, 0], [s * .72, 1.18, 0], .04, .035, 6); k.boite('lisse', s < 0 ? c1 : c2, .74, .54, .03, s * .5, .56, .065); } k.boite('lisse', C.nuit, 1.86, .68, .1, 0, .5, 0); k.boite('lisse', C.creme, 1.96, .05, .1, 0, 1.17, -.005); k.boite('lisse', C.creme, 1.96, .05, .14, 0, .48, 0); k.boite('lisse', C.creme, .04, .5, .03, 0, .59, .07); }
+/* Gradin : rangs de bancs ; le public regarde vers +z */
+export function gradin(k, foule, l, rangs = 3, c = C.orange, teintes = null, plein = .82) {
+  const M = k.M.at(-1), v = new THREE.Vector3(), ry = atan2(M.elements[8], M.elements[0]); for (let i = 0; i < rangs; i++) { const z = .28 - i * .27, y = .16 + i * .19; k.boite('planches', '#c48a4e', l, .03, .27, 0, y - .1, z); k.boite('bois', i % 2 ? C.creme : c, l - .06, .035, .13, 0, y + .01, z - .02); for (const s of [-1, 0, 1]) k.boite('bois', C.noyer, .06, y - .05, .2, s * (l / 2 - .08), -.05, z); for (let x = -l / 2 + .16; x < l / 2 - .1; x += allege() ? .33 : .235) if (foule.r() < plein) { v.set(x, y + .045, z - .02).applyMatrix4(M); foule.assoir(v.x, v.y, v.z, ry, { teintes }); } }
+  const zb = .28 - rangs * .27 + .1, h = .16 + rangs * .19 + .12; for (const s of [-1, 1]) { tige(k, 'metal', C.acier, [s * l / 2, 0, zb], [s * l / 2, h, zb], .02, .02, 5); tige(k, 'metal', C.acier, [s * l / 2, h, zb], [s * l / 2, .3, .38], .016, .016, 5); } tige(k, 'metal', C.acier, [-l / 2, h, zb], [l / 2, h, zb], .016, .016, 5);
+}

@@ -1,0 +1,36 @@
+/* LE CAFÉ DE LA CHANSON : devanture de bois, auvent rayé, piano droit, accordéon, contrebasse, guitare et une voix ; petites tables rondes.
+   Repère : milieu de la terrasse ; la maison est au fond (-z). */
+import { THREE, Kit, M, une, geo, revG, barre, perche, disque, extrude, plan, tourne, feuillage, ampoules, nappe, mobile, TOUT, micro, pied, tabouret, allege, PI, TAU, sin, cos, mix, abs, max, reverbere } from './communs.js';
+import { perso, musicien } from './corps.js';
+import { accordeon, soufflet, pianoDroit, contrebasse, tenue } from './instruments.js';
+import { tous } from './rock.js';
+const Z = -1.55, L = 4.4, Hm = 1.63;
+export function maison(k) {
+  k.boite('pierre', '#e2cdd8', L + .3, .14, 1.5, 0, -.06, Z - .55); k.boite('platre', '#fbe3c4', L, Hm, 1.2, 0, .06, Z - .65); k.boite('bois', '#2c6f74', L + .04, .95, .08, 0, .06, Z - .03);
+  for (const [x, l, v] of [[-1.5, .95, 1], [0, .72, 0], [1.5, .95, 1]]) { k.boite('bois', '#1f5459', l + .12, 1.16, .06, x, .1, Z + .01); if (v) { k.boite('lumineux', '#ffd998', l, .66, .02, x, .5, Z + .045); for (let i = 1; i < 3; i++) k.boite('bois', '#1f5459', .03, .66, .03, x - l / 2 + l * i / 3, .5, Z + .06); k.boite('bois', '#e8b04a', l + .02, .03, .04, x, .47, Z + .06); k.boite('bois', '#2c8086', l - .1, .26, .03, x, .16, Z + .045); } else { k.boite('bois', '#c23f55', l - .1, 1.02, .03, x, .1, Z + .04); k.boite('lumineux', '#ffd998', l - .3, .5, .02, x, .55, Z + .06); k.boule('metal', M.or, .03, x + .24, .5, Z + .09, { n: 6 }); } }
+  /* auvent rayé, lambrequin */
+  const n = 16; for (let i = 0; i < n; i++) { const x0 = -L / 2 + i * L / n, x1 = x0 + L / n, c = i % 2 ? '#fff0dc' : '#d6405e'; k.add('tissu', geo([x0, 1.62, Z + .02, x0, 1.3, Z + .85, x1, 1.3, Z + .85, x0, 1.62, Z + .02, x1, 1.3, Z + .85, x1, 1.62, Z + .02]), c); k.add('tissu', une('mp-lamb2', () => { const P = []; for (let i = 0; i < 6; i++) { const a = PI + i / 6 * PI, b = PI + (i + 1) / 6 * PI; P.push(0, 0, 0, cos(a) * .5, sin(a) * .5, 0, cos(b) * .5, sin(b) * .5, 0); } return geo(P); }), c, { x: (x0 + x1) / 2, y: 1.3, z: Z + .852, sx: L / n, sy: .22 }); }
+  /* toit d'ardoise bas, lucarne, cheminée ; une note de fer forgé à la place du nom */
+  k.boite('platre', '#f4d3b0', L + .12, .1, 1.34, 0, Hm + .04, Z - .65); k.prisme('ardoise', '#6a63a0', 1.5, .4, L + .1, 0, Hm + .14, Z - .65, PI / 2); k.boite('brique', '#c07f78', .28, .42, .26, 1.6, Hm + .3, Z - .85);
+}
+const table = (k, x, z, c = M.creme) => { k.cyl('metal', '#2c6f74', .15, .16, .02, 12, x, 0, z); perche(k, '#2c6f74', [x, .01, z], [x, .4, z], .02, .02, 'metal', 5); k.cyl('lisse', c, .25, .25, .03, 20, x, .4, z); k.cyl('lisse', '#d6405e', .235, .235, .006, 20, x, .43, z); for (const [u, v] of [[-.09, .04], [.09, -.05]]) { k.cyl('lisse', '#fff', .04, .03, .05, 8, x + u, .436, z + v); k.cyl('lisse', '#fff', .06, .06, .008, 10, x + u, .434, z + v); } k.cyl('lisse', M.turq, .025, .03, .07, 7, x, .435, z + .1); k.boule('lisse', M.rose, .035, x, .53, z + .1, { n: 6 }); };
+const chaise = (k, x, z, ry) => k.dans(x, 0, z, ry, 1, () => { k.cyl('bois', M.bois, .115, .115, .025, 12, 0, .24, 0); for (const u of [-1, 1]) { perche(k, '#8c2350', [u * .08, 0, .08], [u * .08, .25, .08], .013, .013, 'bois', 4); perche(k, '#8c2350', [u * .09, 0, -.09], [u * .1, .52, -.12], .013, .013, 'bois', 4); } k.boite('bois', '#8c2350', .2, .09, .02, 0, .44, -.12); });
+export function terrasse(k) {
+  const T = [[-1.55, 1.15], [1.45, 1.5], [.0, 1.88]]; for (const [x, z] of T) table(k, x, z); const qui = [[-1.55, 1.15, .9, 0, 'chapeau', '#8fdcb4'], [-1.55, 1.15, -2.2, 3, 'chignon', '#ff9fc6'], [1.45, 1.5, 2.3, 5, 'court', '#ffc548'], [1.45, 1.5, -.9, 1, 'long', '#8d5ae0'], [0, 1.88, 1.75, 4, 'carre', '#27b8bd'], [0, 1.88, -1.5, 2, 'bonnet', '#fbf2e2']];
+  qui.forEach(([x, z, a, p, co, h], i) => { const X = x + sin(a) * .42, W = z + cos(a) * .42, ry = a + PI; chaise(k, X, W, ry); perso(k, X, .02, W, ry + (i % 2 ? .5 : -.4), { s: .92, assis: true, bassin: [0, .3, 0], pd: [-.06, .05, .2], pg: [.06, .05, .2], peau: p, chev: (i * 2 + 1) % 7, coiffe: co, couvre: ['#fff0dc', '#d6405e'][i % 2], haut: h, regard: [i % 2 ? -.6 : .6, .1, 1], md: i % 3 ? [-.1, .44, .2] : [-.05, .5, .2], mg: i % 3 === 1 ? [.05, .5, .2] : [.1, .44, .2] }); });
+  for (const v of [-1, 1]) { k.boite('bois', '#2c6f74', .34, .3, .34, v * 1.98, 0, -.55); feuillage(k, '#4f8f3a', .26, v * 1.98, .55, -.55, v + 3, { leger: true, sy: 1.25 }); }
+  ampoules(k, [-2.1, 1.85, Z + .1], [-1.9, 1.75, 2.0], { creux: .3, n: 9 }); ampoules(k, [2.1, 1.85, Z + .1], [1.95, 1.75, 2.0], { creux: .3, n: 9 }); for (const v of [-1, 1]) perche(k, '#1f5459', [v * 1.93, 0, 2.0], [v * 1.93, 1.78, 2.0], .025, .02, 'metal', 6);
+  k.cyl('planches', M.boisC, 1.55, 1.6, .1, 32, 0, 0, -.12);
+  k.dans(-1.0, .1, -.55, .62, 1.02, () => { pianoDroit(k); tabouret(k, 0, 0, .42, .29, '#8c2350'); }); k.dans(.98, .1, -.62, -.25, 1.05, () => { k.pousse(.02, .4, .2, 0, 1, -.1, .1); contrebasse(k, 1.05); k.tire(); }); pied(k, .12, .1, .62, .8, { c: '#4a4364' });
+}
+export function vie(k) { const L = [], b = [], o = .15, S = 1.05;
+  L.push(musicien(k, .1, .1, .3, 0, { s: S, peau: 3, coiffe: 'chignon', chev: 3, haut: '#d6405e', robe: true, chante: true, md: [-.22, .47, .16], mg: [.22, .55, .14] }, { danse: .08, vit: 1.5, saut: .004 }));
+  k.dans(-1.0, .1, -.55, .62, 1.02, () => L.push(musicien(k, 0, 0, .42, PI, { s: 1, assis: true, bassin: [0, .32, 0], peau: 4, coiffe: 'carre', chev: 5, lunettes: '#2b2540', haut: '#fbf2e2', bas: '#2b2540', pd: [-.05, .05, .22], pg: [.05, .05, .2], md: [-.15, .4, .3], mg: [.13, .4, .3] }, { danse: .06, vit: 1.5, saut: .001 })));
+  k.dans(.98, .1, -.62, -.25, 1.05, () => L.push(musicien(k, -.17, 0, -.03, .16, { s: 1.05, peau: 5, coiffe: 'crane', barbe: true, chev: 3, haut: '#3f6fd8', md: [.05, .34, .27], cd: [-1, -.3, .1], mg: [.19, .77, .2], cg: [1, -.4, .2], pd: [-.1, .03, .0], pg: [.02, .03, -.05] }, { danse: .03, vit: 1.5, saut: .001 })));
+  /* accordéoniste : le côté des basses (sa main gauche) tire et pousse le soufflet */
+  k.dans(-.62, .1, .68, .35, 1.08, () => { const A = [0, .37, .15]; L.push(musicien(k, 0, 0, 0, 0, { s: 1, peau: 0, coiffe: 'casquette', couvre: '#4c3180', chev: 5, haut: '#fbf2e2', bas: '#4c3180', md: [-.13, .48, .23], cd: [-1, -.6, 0], sans: 'g', tient: q => { q.pousse(...A, 0, 1); q.pousse(0, 0, 0); accordeon(q, o, '#c23f55', 'droite'); q.tire(); q.tire(); } }, { danse: .02, vit: 1.5, saut: 0 }));
+    const s = mobile(k, 0, 0, 0, q => { q.pousse(...A); soufflet(q, o, '#4c3180'); q.tire(); }, { fondre: TOUT, vif: true }), g = mobile(k, 0, 0, 0, q => { q.pousse(...A); accordeon(q, o, '#c23f55', 'gauche'); q.tire(); bras_(q, o); }, { fondre: TOUT, vif: true }), x0 = g.position.clone(), dir = new THREE.Vector3(1, 0, 0).applyQuaternion(g.quaternion); L.push({ groupe: tous([{ groupe: s }, { groupe: g }]), maj: t => { const e = .5 + .5 * sin(t * 1.5), d = -.045 + .09 * e; s.scale.x = 1.08 * (o + d) / o; g.position.copy(x0).addScaledVector(dir, 1.08 * d); } }); });
+  return { groupe: tous(L), maj(t) { for (const m of L) m.maj(t); } };
+}
+import { bras, PEAUX } from './corps.js';
+const bras_ = (q, o) => bras(q, [.098, .535, .006], [o + .085, .47, .16], [1, -.6, -.2], '#fbf2e2', PEAUX[0]);

@@ -1,0 +1,39 @@
+/* LE BASKET, 5 contre 5 : parquet de 28 × 15 m, ligne à trois points à 6,75 m du centre du panier (droite à 6,60 m de l'axe près des coins), raquette de 4,90 × 5,80 m.
+   Deux attaques : un tir à trois points, une double-pas. Rôles : 0 meneuse, 1 et 2 ailiers, 3 et 4 intérieurs (4 remet en jeu). */
+import { trait, rect, cadre, arcSol, secteur, tige, filet, socle, abri, C, PI, TAU, sin, cos, max, min, hypot, sqrt, mix, borne, lisse, floor } from './communs.js';
+import { Partie } from './partie.js'; import { equipe, arbitre } from './equipes.js'; import { ballon } from './ballons.js';
+export const BASKET = { L: 28, l: 15, panier: 1.575, anneau: 3.05, trois: 6.75, bord3: 6.6, raquette: [5.8, 4.9], lancer: 1.8, planche: 1.2, joueurs: 5 }, EB = .272, SB = .56, YA = BASKET.anneau * EB;
+export function parquet(k) {
+  const e = EB, X = BASKET.L / 2 * e, Z = BASKET.l / 2 * e, W = '#fdf8ea', w = .028, y = .022, B = BASKET, xp = X - B.panier * e;
+  socle(k, C.miel2, 2 * X + 1.0, 2 * Z + .72, 0, 'bois'); rect(k, 'lisse', '#0f7f7c', 0, 0, 2 * X + .84, 2 * Z + .56, .006); const n = 22; for (let i = 0; i < n; i++) rect(k, 'planches', i % 2 ? '#e0a75c' : '#d99c50', -X + (i + .5) * 2 * X / n, 0, 2 * X / n, 2 * Z, .012);
+  for (const s of [-1, 1]) { const x = s * (X - B.raquette[0] * e / 2), zr = B.raquette[1] / 2 * e; rect(k, 'lisse', C.orange2, x, 0, B.raquette[0] * e, 2 * zr, .016); secteur(k, 'lisse', '#e88a4a', s * (X - B.raquette[0] * e), 0, 0, B.lancer * e, s > 0 ? PI / 2 : -PI / 2, s > 0 ? PI * 1.5 : PI / 2, .016, 14); }
+  secteur(k, 'lisse', '#e88a4a', 0, 0, 0, B.lancer * e, 0, TAU, .016, 26); cadre(k, W, 0, 0, 2 * X, 2 * Z, w, y); trait(k, W, 0, -Z, 0, Z, w, y); arcSol(k, W, 0, 0, B.lancer * e, 0, TAU, w, y, 26);
+  for (const s of [-1, 1]) { const zr = B.raquette[1] / 2 * e, xl = s * (X - B.raquette[0] * e), P = s * xp, a = Math.asin(B.bord3 / B.trois), xd = P - s * cos(a) * B.trois * e; // xd : où l'arc rejoint la droite
+    trait(k, W, xl, -zr - w / 2, xl, zr + w / 2, w, y); for (const q of [-1, 1]) { trait(k, W, s * X, q * zr, xl, q * zr, w, y); trait(k, W, s * X, q * B.bord3 * e, xd, q * B.bord3 * e, w, y); }
+    arcSol(k, W, P, 0, B.trois * e, s > 0 ? PI - a : -a, s > 0 ? PI + a : a, w, y, 26); arcSol(k, W, xl, 0, B.lancer * e, s > 0 ? PI / 2 : -PI / 2, s > 0 ? PI * 1.5 : PI / 2, w, y, 14); arcSol(k, W, P, 0, 1.25 * e, s > 0 ? PI / 2 : -PI / 2, s > 0 ? PI * 1.5 : PI / 2, w, y, 9); k.dans(s * X, 0, 0, s > 0 ? -PI / 2 : PI / 2, 1, () => panier(k)); }
+}
+/* Panier : la ligne de fond passe par l'origine, le terrain est vers +z */
+function panier(k) {
+  const e = EB, zf = BASKET.planche * e, zp = BASKET.panier * e, y = YA, r = .1; k.boite('lisse', C.marine, .3, .22, .42, 0, 0, -.42); k.boite('lisse', C.orange, .32, .04, .44, 0, .22, -.42); tige(k, 'lisse', C.marine, [0, .2, -.42], [0, y + .1, -.2], .042, .036, 8); tige(k, 'lisse', C.marine, [0, y + .1, -.2], [0, y + .1, zf - .03], .036, .03, 8); tige(k, 'lisse', C.marine, [0, y * .6, -.3], [0, y + .02, zf - .03], .022, .022, 6);
+  k.boite('lisse', '#fbf8f0', .56, .33, .028, 0, y - .05, zf - .02); cadreV(k, C.marine, .56, .33, 0, y - .05, zf, .018); cadreV(k, C.orange2, .19, .14, 0, y + .01, zf, .016); k.boite('lisse', C.orange, .05, .03, zp - zf - r + .02, 0, y - .015, (zf + zp - r) / 2); k.tore('lisse', '#ff5a14', r, .013, 0, y, zp, { rx: PI / 2, n: 18 });
+  filet(k, '#ffffff', (u, v) => { const a = u * TAU, q = r * (1 - .42 * v); return [cos(a + v * .5) * q, y - .01 - v * .17, zp + sin(a + v * .5) * q]; }, 10, 4, .009);
+}
+export const cadreV = (k, c, l, h, x, y, z, w) => { for (const s of [0, h - w]) k.boite('lisse', c, l, w, .006, x, y + s, z); for (const s of [-1, 1]) k.boite('lisse', c, w, h, .006, x + s * (l - w) / 2, y, z); };
+/* ---------- Le jeu ---------- */
+const D = [[-9, .6], [-5, 5], [-5, -5], [-1, 3], [-14.9, 1.6]], F = [[2.4, .4], [1, 4.5], [1, -4.5], [5, 1.5], [7, -1]].map(([x, z]) => [-x, -z]), PX = 14 - 1.575;
+const PLACE = [[4.6, .2], [7, 5.4], [6, -5.2], [9.7, 3.7], [9.3, -3.4]];
+const attaque = (r, t) => { const [x, z] = PLACE[r]; return [x + .5 * sin(t * .9 + r * 2), z + .4 * cos(t * .8 + r)]; };
+const defense = (r, t, c) => { const [x, z] = c.vu(r, t - .22), [bx, bz] = c.lente(t), l = hypot(PX - x, z) || 1, k = min(.55, 1.5 / l); let X = x + (PX - x) * k, Z = z - z * k; X = max(X, borne(bx + 1.2, -4, 6)); return [X + (bx - X) * .06, Z + (bz - Z) * .1]; };
+const M = { garde: 'mains', y: .62 * SB }, fin = t => [[t + .25, -1, PX, 0, null, { y: .5 }], [t + .55, -1, PX + .2, -.3, null, { vol: .09 }], [t + 1.2, -1, 13.6, -1.2], [t + 1.8, 9, 14.3, -1.5, 'ramasse', { garde: 'mains' }]], debut = [[0, 4, -14.6, 1.5, null, M], [.95, 4, -14.4, 1.4, 'passeM', { vol: .06 }], [1.45, 0, -10.2, .7, 'recoit', { garde: 'dribble' }]], bras = (t, L) => L.map(([r, d = 0]) => [t + d, r, 'contre']);
+export const TROIS = { T: 14.4, D, F, attaque, defense, debut: [1.3, 5.2], fin: [11.6, 14], touches: [...debut, [5.6, 0, 5, 0, 'passeM', { vol: .06 }], [6.1, 1, 7.3, 5.5, 'recoit', { garde: 'mains' }], [7, 1, 7.4, 5.3, 'passeM', { vol: .05 }], [7.45, 3, 9.8, 3.6, 'recoit', { garde: 'mains' }], [8.3, 3, 9.7, 3.5, 'passeM', { vol: .1 }], [8.95, 2, 5.8, -4.7, 'recoit', { garde: 'mains' }], [9.9, 2, 5.8, -4.7, 'tirB', { vol: .62 }], [10.95, -1, PX, 0, null, { y: YA }], ...fin(10.95), [14.4, 9, 14.6, -1.5, null, M]],
+  gestes: [[9.98, 7, 'contre'], [11.4, 2, 'deuxbras']], points: [[11, 3]] };
+export const DOUBLE = { T: 14.4, D, F, attaque, defense, debut: [1.3, 5.2], fin: [11.3, 14], touches: [...debut, [5.2, 0, 4.7, -1.4, 'passeM', { vol: .06 }], [5.75, 2, 6.4, -5.2, 'recoit', { garde: 'dribble' }], [7.1, 2, 8.3, -5.6, 'passeM', { vol: .04 }], [7.5, 4, 9.4, -3.5, 'recoit', { garde: 'mains' }], [8.3, 4, 9.3, -3.3, 'passeM', { vol: .05 }], [8.75, 0, 8.4, .5, 'recoit', { garde: 'dribble' }], [9.75, 0, 11.5, .7, 'double', { vol: .1 }], [10.15, -1, PX, 0, null, { y: YA }], ...fin(10.15), [14.4, 9, 14.6, -1.5, null, M]],
+  courses: { 0: [[7.6, 5, .8], [8.75, 8.1, .6]] }, gestes: [[9.8, 8, 'contre'], [10.9, 0, 'tape'], [10.9, 3, 'tape']], points: [[10.2, 2]] };
+export const SUITE_B = [TROIS, DOUBLE, DOUBLE, TROIS];
+/* Chronomètre des tirs : vingt-quatre secondes, remis à zéro quand la balle change de camp */
+export const chrono24 = P => { const c = P.suite[P.i], t1 = c.points[0][0]; return P.d < 1.45 || P.d > t1 ? 24 : 24 - floor(P.d - 1.45); };
+export function match(k, E, A, lieu, T) {
+  const eq = [equipe(E, 5, SB, { maillot: '#f7f3e8', short: C.sarcelle, bas: '#f7f3e8', foulard: C.sarcelle, haut: [-.04, 0, .02, .06, .08] }, 3, false), equipe(E, 5, SB, { maillot: C.grenat, short: C.grenat, bas: '#f7f3e8', foulard: '#f7f3e8', haut: [-.05, .02, 0, .08, .05] }, 11, false)], J = [arbitre(E, SB * .97, 2, '#8d8a94'), arbitre(E, SB * .95, 6, '#8d8a94')];
+  const P = new Partie({ e: EB, s: SB, lieu: [lieu[0], lieu[1], lieu[2] + .02, lieu[3]], equipes: eq, suite: SUITE_B, attente: ['pret', 'garde'], tau: 1.1, seuil: 2.4, vmax: 6, foulee: .8, rb: .05, cycles: 6 }), B = ballon(k, 'basket', P.rb); let L; k.dans(lieu[0], lieu[2], lieu[1], lieu[3], 1, () => { const d = (x, y, h, c) => [-1, 1].map(s => A.poser(k, x + s * h * .36, y, T.z, h, c)); L = [d(T.x - 1.0, T.y, .5, '#fff3d0'), d(T.x + 1.0, T.y, .5, '#fff3d0'), d(T.x, T.y - .02, .4, '#ff7a3a')]; });
+  return Object.assign(t => { P.maj(t); B.suivre(P.bal); A.nombre(L[0], P.points[0]); A.nombre(L[1], P.points[1]); A.nombre(L[2], chrono24(P)); const g = P.suite[P.i].points[0][0]; J.forEach((p, i) => { P.accompagner(p, u => { const [n, d] = P.quand(u), f = P.films[n], q = n % 2 ? -1 : 1, b = f.lente(d - .2), w = max(0, 1 - min(d, P.suite[n].T - d) / 2.2), v = w * w * (3 - 2 * w); return i ? [mix(q * borne(b[0] + 5, -13, 13), 0, v), -6.9] : [mix(q * borne(b[0] - 5, -12, 9), -1, v), 6.9]; }, t); }); if (P.d > g - 1.2 && P.d < g + 2) P.geste(J[1], 'bras', P.d - g + .2); }, { P, eq, objets: [B.o] });
+}

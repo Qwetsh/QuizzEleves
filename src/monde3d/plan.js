@@ -26,34 +26,35 @@ export const MODELES = [
   'xxe_siecle', 'geologie_mineraux', 'ecologie_environnement',
   'physique', 'chimie', 'gastronomie_cuisine',
   'epoque_moderne', 'revolutions_xixe', 'villes_monuments',
+  'skyrim', 'film_horreur', 'jeux_de_societe',
+  'religions_mythologies', 'sports_collectifs', 'mers_deserts_reperes',
+  'bd_comics_manga', 'musique_populaire', 'informatique_numerique',
 ];
-const [, M, , G, L, J] = MODELES;
-const [X, K, S, O, T] = ['maths_logique', 'langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
-const [N, F, Z, V, E] = ['animaux', 'cinema', 'prehistoire_antiquite', 'xxe_siecle', 'ecologie_environnement'];
+const [, M, , G, L] = MODELES;
+const [K, S, O, T] = ['langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
+const [F, V, E] = ['cinema', 'xxe_siecle', 'ecologie_environnement'];
 const [H, Q, B, R, U] = ['physique', 'gastronomie_cuisine', 'epoque_moderne', 'revolutions_xixe', 'villes_monuments'];
+const [C, P] = ['sports_collectifs', 'musique_populaire'];
 
 // Pour un thème sans île 3D : les îles qui lui ressemblent, de la plus proche à la
 // plus lointaine. Les clés sont celles des continents peints (cont-<thème>).
 const PROCHES = {
   // sciences
-  informatique_numerique: [J, V], inventions_technologies: [R, H],
+  inventions_technologies: [R, H],
   // histoire
   monde_contemporain: [V, O],
   // géographie
   pays_capitales: [U, G], drapeaux_symboles: [K, U],
-  mers_deserts_reperes: [G, N],
   // arts et lettres
-  photographie_arts_visuels: [T, F], musique_classique_opera: [B, T],
+  photographie_arts_visuels: [T, F], musique_classique_opera: [B, P],
   architecture_design: [U, T], harrypotter: [L, M],
   // divertissement
-  film_horreur: [F, M], series_tv: [F, V], tele_celebrites: [F, V],
-  bd_comics_manga: [L, T], musique_populaire: [V, T], jeux_de_societe: [J, X],
-  skyrim: [M, G],
+  series_tv: [F, V], tele_celebrites: [P, F],
   // sport
-  cyclisme: [S, E], sports_mecaniques: [S, H], tennis_raquettes: [S, J], sports_collectifs: [S, J],
+  cyclisme: [S, E], sports_mecaniques: [S, H], tennis_raquettes: [C, S],
   // société
   economie_marques_logos: [O, V],
-  religions_mythologies: [Z, M], fetes_traditions_symboles: [Q, K],
+  fetes_traditions_symboles: [Q, K],
 };
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours ; les

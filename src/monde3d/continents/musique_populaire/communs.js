@@ -1,0 +1,71 @@
+/* Outils communs de l'île « Musique populaire » : couleurs, notes, lueurs, petites formes. Le modelage général vient de Villes et monuments. y = bas des objets. */
+import { THREE, Kit, une, geo, revG, barre, perche, tourne, nappe, ancre, coul, allege, seg, hasard, mix, lisse, borne, PI, TAU, sin, cos, hypot, atan2, max, min, round, abs, sqrt } from '../villes_monuments/communs.js';
+import { memoire } from '../../socle/memoire.js';
+import { mat } from '../../socle/index.js';
+import { respire } from '../../socle/respire.js';
+export * from '../villes_monuments/communs.js';
+export { mat };
+export const M = {
+  violet: '#7d47d8', violet2: '#a873ff', lilas: '#c9a8f5', prune: '#4c3180', nuit: '#372b5c', rose: '#ff62a8', rose2: '#ff9fc6', peche: '#ffb383', or: '#ffc548', creme: '#fff0dc', ivoire: '#fbf2e2', turq: '#27b8bd', sarcelle: '#1c8792', menthe: '#8fdcb4',
+  corail: '#f2664f', rouge: '#d23a3a', bordeaux: '#8c2338', bleu: '#3f6fd8', vert: '#4f9e4c', bois: '#b8743e', boisF: '#7a4728', boisC: '#d9a262', erable: '#ecc68a', palissandre: '#54301f', cuivre: '#d98448', laiton: '#eab54c', argent: '#d9dde8', gris: '#8d88a0', noir: '#2b2540', peau: '#f3e6cc'
+};
+/* Repère quelconque : (p = origine, X, Y, Z = axes unitaires) */
+export function repere(k, p, X, Y, Z, f, s = 1) { const m = new THREE.Matrix4().makeBasis(X, Y, Z); m.scale(new THREE.Vector3(s, s, s)); m.setPosition(...p); k.M.push(k.M.at(-1).clone().multiply(m)); f(k); return k.tire(); }
+export const ici = (k, [x, z, y, ry = 0], f, s = 1) => k.dans(x, y, z, ry, s, () => f(k));
+/* Groupe animé posé dans le repère courant : f(q) modèle dans un kit neuf */
+export function mobile(k, x, y, z, f, { ry = 0, fondre = null, vif = false, ombre = true, graine = 3 } = {}) { const g = ancre(k, x, y, z, ry), q = new Kit(graine); q.eclat = k.eclat; if (fondre) q.fondre(fondre); f(q); g.add(q.groupe({ ombre })); if (vif) g.userData.vif = true; return g; }
+export const TOUT = { tissu: 'lisse', metal: 'lisse', bois: 'lisse', planches: 'lisse', platre: 'lisse', chaume: 'lisse' };
+/* Couleur d'une gradation : L = [[t, couleur], …] */
+export function degrade(L, t) { t = borne(t); for (let i = 0; i + 1 < L.length; i++) if (t <= L[i + 1][0]) return coul(L[i][1]).clone().lerp(coul(L[i + 1][1]), (t - L[i][0]) / (L[i + 1][0] - L[i][0] || 1)); return coul(L.at(-1)[1]).clone(); }
+/* Rectangle, disque, anneau plats posés face à +z (x, y au centre) */
+export const carreG = () => une('mp-carre', () => geo([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, -.5, 0, .5, .5, 0, -.5, .5, 0]));
+export const plan = (k, m, c, l, h, x, y, z, t = {}) => k.add(m, carreG(), c, { ...t, x, y, z, sx: l, sy: h });
+export const disque = (k, m, c, r, x, y, z, t = {}, n = 24) => { n = seg(n); return k.add(m, une('mp-disque' + n, () => new THREE.CircleGeometry(1, n).toNonIndexed()), c, { ...t, x, y, z, sx: r, sy: r }); };
+export const anneauG = (r0, r1, n = 32, a0 = 0, a = TAU) => une(['mp-ann', r0.toFixed(3), r1.toFixed(3), n, a0.toFixed(2), a.toFixed(2)].join(), () => new THREE.RingGeometry(r0, r1, seg(n), 1, a0, a).toNonIndexed());
+/* Contour adouci par une courbe fermée */
+export const adouci = (L, n = 4) => new THREE.CatmullRomCurve3(L.map(p => new THREE.Vector3(p[0], p[1], 0)), true, 'catmullrom', .5).getPoints(L.length * (allege() ? 2 : n)).slice(0, -1).map(p => [p.x, p.y]);
+export const extrude = (cle, pts, e, bord = 0, bs = 2, trous = []) => une('mp-ex' + cle, () => { const s = new THREE.Shape(pts().map(p => new THREE.Vector2(...p))); for (const t of trous) s.holes.push(new THREE.Path(t.map(p => new THREE.Vector2(...p)))); return new THREE.ExtrudeGeometry(s, { depth: e - 2 * bord, bevelEnabled: bord > 0, bevelSize: bord, bevelOffset: -bord, bevelThickness: bord, bevelSegments: allege() ? 1 : bs, curveSegments: 10 }).translate(0, 0, -(e - 2 * bord) / 2); });
+export const roundBox = (l, h, r, n = 5) => { const P = []; for (const [sx, sy, a] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) for (let i = 0; i <= n; i++) { const t = (a + 90 * i / n) * PI / 180; P.push([sx * (l / 2 - r) + cos(t) * r, sy * (h / 2 - r) + sin(t) * r]); } return P; };
+export const etoile = (n = 5, R = .5, r = .21) => Array.from({ length: n * 2 }, (_, i) => { const a = PI / 2 + i * PI / n, d = i % 2 ? r : R; return [cos(a) * d, sin(a) * d]; });
+/* ---------- Notes de musique, écrites juste : tête ovale penchée, hampe à droite qui monte, crochet à droite de la hampe ---------- */
+const teteN = (k, c, x, y, creuse) => k.add('lisse', une('mp-tete', () => new THREE.SphereGeometry(1, 10, 7).toNonIndexed()), c, { x, y, z: 0, rz: .38, sx: .17, sy: .118, sz: .07 });
+const crochet = (k, c, x, y) => k.add('lisse', extrude('crochet', () => [[0, 0], [.02, -.13], [.13, -.27], [.2, -.4], [.17, -.58], [.13, -.62], [.155, -.45], [.08, -.33], [0, -.25]], .06), c, { x, y });
+export const noteG = (type = 'croche', c = '#ffffff') => { const k = new Kit(1); k.varie = 0; noteK(k, type, c); const g = k.lots.lisse; return geo(g.p, g.n); };
+export function noteK(k, type, c) { // hauteur ≈ 1, tête centrée en x = 0
+  if (type === 'deux') { for (const x of [-.28, .28]) { teteN(k, c, x, .12); k.boite('lisse', c, .035, .78, .05, x + .15, .14, 0); } k.add('lisse', extrude('ligature', () => [[-.15, .83], [.4475, .93], [.4475, 1.06], [-.15, .96]], .06), c); return; }
+  teteN(k, c, 0, .12); k.boite('lisse', c, .035, .82, .05, .15, .14, 0); if (type !== 'noire') crochet(k, c, .15, .96); if (type === 'double') crochet(k, c, .15, .78);
+}
+/* ---------- Lueur douce, additive : cônes de lumière et halos. Une seule matière, sans programme nouveau ---------- */
+const G = memoire({});
+export const matLueur = () => G.lueur ||= new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+/* Cône de lumière de rayon r0 (haut) à r1 (bas) sur la longueur l, vers -y ; il s'éteint vers le bas */
+export function coneLueur(c, r0, r1, l, force = .34) { const n = allege() ? 8 : 14, P = [], C = [], q = coul(c), v = (r, y, i, f) => { P.push(cos(i / n * TAU) * r, y, sin(i / n * TAU) * r); C.push(q.r * f, q.g * f, q.b * f); }; for (let i = 0; i < n; i++) { v(r0, 0, i, force); v(r1, -l, i, 0); v(r1, -l, i + 1, 0); v(r0, 0, i, force); v(r1, -l, i + 1, 0); v(r0, 0, i + 1, force); } const g = geo(P); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); const o = new THREE.Mesh(g, matLueur()); o.name = 'lueur'; o.renderOrder = 3; return o; }
+/* ---------- Matériel de scène ---------- */
+/* Haut-parleur : saladier, cône et cache-noyau, face à +z */
+export const hautParleur = (k, r, x, y, z, c = M.nuit, c2 = '#6f6390') => { const n = r > .24 ? 18 : 11; k.dans(x, y, z, 0, r, () => { k.add('lisse', une('mp-hp' + n, () => revG([[1.0, 0], [1.02, .07], [.9, .09], [.84, .03], [.3, -.1], [0, -.1]], n).rotateX(PI / 2)), c); k.add('lisse', une('mp-hp2' + n, () => revG([[.8, .032], [.32, -.07], [.3, -.06]], n).rotateX(PI / 2)), c2); k.boule('lisse', M.or, .27, 0, 0, -.07, { n: n > 12 ? 10 : 6, sz: .6 }); }); };
+/* Enceinte : caisse, haut-parleurs de bas en haut (grave, médium, aigu) */
+export function enceinte(k, l, h, p, x, y, z, ry = 0, { c = M.nuit, bord = null, hp = [[0, .32, .34], [0, .78, .16]], rx = 0 } = {}) { k.pousse(x, y, z, ry, 1, rx); k.boite('lisse', c, l, h, p); if (bord) { for (const v of [-1, 1]) k.boite('lisse', bord, .035, h, .02, v * (l / 2 - .02), 0, p / 2); for (const v of [0, 1]) k.boite('lisse', bord, l, .035, .02, 0, v * (h - .035), p / 2); } for (const [u, v, r] of hp) hautParleur(k, r * min(l, h), u * l, v * h, p / 2 + .005, '#241c3a'); k.tire(); }
+/* Retour de scène : coin posé au sol, haut-parleur tourné vers le musicien (vers -z) */
+export const retour = (k, x, y, z, ry = 0, s = 1) => k.dans(x, y, z, ry, s, () => { k.add('lisse', extrude('retour', () => [[-.15, 0], [.15, 0], [.12, .2], [-.05, .25]], .42), M.nuit, { ry: PI / 2 }); k.pousse(0, .13, -.135, PI, 1, -.62); hautParleur(k, .1, 0, 0, .02, '#241c3a'); k.tire(); });
+/* Câble souple posé au sol ou qui pend : points [[x, y, z], …] */
+export const cable = (k, c, pts, r = .02, n = 20) => k.tube('lisse', c, pts, r, n, 5);
+/* Treillis carré de scène entre deux points, 4 membrures et diagonales */
+export function treillis(k, a, b, e = .22, c = M.lilas, r = .022, pas = null) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), l = A.distanceTo(B), Y = B.clone().sub(A).normalize(), X = abs(Y.y) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0); const Z = X.clone().cross(Y).normalize(); X.crossVectors(Y, Z).normalize(); repere(k, a, X, Y, Z, () => { const h = e / 2, C = [[h, h], [h, -h], [-h, -h], [-h, h]], n = max(1, round(l / (pas ?? e * (allege() ? 2.6 : 1.5)))); for (const [u, v] of C) perche(k, c, [u, 0, v], [u, l, v], r, r, 'metal', 5); for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const [u, v] = C[j], [p, q] = C[(j + 1) % 4], y0 = l * i / n, y1 = l * (i + 1) / n; perche(k, c, i % 2 ? [u, y0, v] : [p, y0, q], i % 2 ? [p, y1, q] : [u, y1, v], r * .7, r * .7, 'metal', 4); } }); }
+/* Projecteur de scène, lyre et lentille ; il éclaire vers -y puis on l'incline */
+export const projecteur = (k, c, x, y, z, rx = 0, rz = 0, s = 1) => { k.pousse(x, y, z, 0, s, rx, rz); k.cyl('metal', M.nuit, .1, .12, .26, 10, 0, -.16, 0); k.cyl('lumineux', c, .1, .1, .02, 10, 0, -.175, 0); k.boite('metal', M.nuit, .28, .03, .05, 0, .1, 0); for (const v of [-1, 1]) k.boite('metal', M.nuit, .02, .16, .05, v * .13, -.04, 0); k.tire(); };
+/* Pied de micro, avec ou sans perche ; rend la position du micro */
+export function pied(k, x, y, z, h = .52, { perche: p = 0, ry = 0, c = '#4a4364' } = {}) { k.pousse(x, y, z, ry); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + .5; perche(k, c, [0, .05, 0], [cos(a) * .12, .008, sin(a) * .12], .009, .009, 'metal', 4); } perche(k, c, [0, .03, 0], [0, h, 0], .009, .009, 'metal', 5); let t = [0, h, 0]; if (p) { t = [0, h + .06, -p]; perche(k, c, [0, h - .04, p * .5], t, .007, .007, 'metal', 4); } k.tire(); micro(k, x + (p ? -sin(ry) * p : 0), y + t[1], z + (p ? -cos(ry) * p : 0), ry, -.9); }
+export const micro = (k, x, y, z, ry = 0, rx = -.9, s = 1) => { k.pousse(x, y, z, ry, s, rx); k.cyl('lisse', '#3a3454', .016, .011, .09, 6, 0, -.08, 0); k.boule('metal', M.argent, .024, 0, .022, 0, { n: 7 }); k.tire(); };
+/* Tabouret rond */
+export const tabouret = (k, x, y, z, h = .3, c = M.bordeaux) => { k.cyl('lisse', c, .1, .1, .045, 12, x, y + h - .045, z); for (let i = 0; i < 3; i++) { const a = i * TAU / 3 + .4; perche(k, M.gris, [x, y + h - .05, z], [x + cos(a) * .1, y, z + sin(a) * .1], .01, .01, 'metal', 4); } };
+/* Fanions en guirlande entre deux points : triangles pendus, couleurs alternées */
+export function guirlande(k, a, b, C, { creux = .35, n = null, t = .16 } = {}) { const l = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), N = n ?? round(l / (t * 1.35)), at = u => [mix(a[0], b[0], u), mix(a[1], b[1], u) - creux * 4 * u * (1 - u), mix(a[2], b[2], u)], P = []; k.tube('lisse', M.creme, [0, .17, .33, .5, .67, .83, 1].map(at), .008, 12, 4); const ry = atan2(-(b[2] - a[2]), b[0] - a[0]); for (let i = 0; i < N; i++) { const p = at((i + .5) / N); k.add('tissu', une('mp-fanion', () => geo([-.5, 0, 0, 0, -1, 0, .5, 0, 0])), C[i % C.length], { x: p[0], y: p[1], z: p[2], ry, sx: t, sy: t * 1.25 }); } }
+/* Guirlande d'ampoules chaudes */
+export function ampoules(k, a, b, { creux = .4, n = 10, c = '#ffd58a', r = .035 } = {}) { const at = u => [mix(a[0], b[0], u), mix(a[1], b[1], u) - creux * 4 * u * (1 - u), mix(a[2], b[2], u)]; k.tube('lisse', M.nuit, [0, .17, .33, .5, .67, .83, 1].map(at), .008, 12, 4); for (let i = 0; i < n; i++) { const p = at((i + .5) / n); k.boule('lumineux', c, r, p[0], p[1] - r * 1.3, p[2], { n: 6 }); } }
+/* LA TROUPE : toutes les pièces rigides qui bougent (musiciens, bras, cymbales…) réunies en une seule peau par matière ; chaque pièce suit son groupe, qui lui sert d'os. Une centaine d'ordres de dessin devient deux ou trois. */
+export async function troupe(G) {
+  G.updateMatrixWorld(true); const lots = new Map(); await respire(); G.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.userData.seul) return; let v = false; for (let p = o; p; p = p.parent) if (p.userData.vif) v = true; const g = o.geometry.attributes; if (!v || o.geometry.index || !g.normal || !g.color || g.color.itemSize !== 3) return; for (const m of ['lisse', 'metal']) if (o.material === mat(m)) (lots.get(m) || lots.set(m, []).get(m)).push(o); });
+  await respire(); for (const [m, L] of lots) { await respire(); if (L.length < 3) continue; const os = [], n = L.reduce((a, o) => a + o.geometry.attributes.position.count, 0), P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3), I = new Uint16Array(n * 4), W = new Uint8Array(n * 4); let k = 0;
+    for (const o of L) { await respire(); const { position, normal, color } = o.geometry.attributes, i = os.length; P.set(position.array, k * 3); N.set(normal.array, k * 3); C.set(color.array, k * 3); for (let j = 0; j < position.count; j++) { I[(k + j) * 4] = i; W[(k + j) * 4] = 255; } k += position.count; const h = new THREE.Object3D(); h.position.copy(o.position); h.quaternion.copy(o.quaternion); h.scale.copy(o.scale); o.parent.add(h); for (const e of [...o.children]) h.add(e); o.removeFromParent(); os.push(h); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(I, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(W, 4, true)); const c = new THREE.Vector3(0, 3, 0), s = new THREE.SkinnedMesh(g, mat(m)); g.boundingSphere = new THREE.Sphere(c, 32); g.boundingBox = new THREE.Box3(new THREE.Vector3(-22, -1, -14), new THREE.Vector3(22, 11, 14)); s.boundingSphere = g.boundingSphere.clone(); s.boundingBox = g.boundingBox.clone(); s.bind(new THREE.Skeleton(os, os.map(() => new THREE.Matrix4())), new THREE.Matrix4()); s.raycast = () => {}; s.frustumCulled = false; s.castShadow = s.receiveShadow = true; s.userData.vif = true; s.name = 'troupe-' + m; G.add(s); }
+}

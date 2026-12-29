@@ -1,0 +1,53 @@
+/* LE LABYRINTHE DE CNOSSOS, vu du ciel : cinq couronnes de couloirs autour d'une chambre ronde. C'est un arbre couvrant tiré au hasard stable : de l'entrée au centre
+   il n'existe qu'un seul chemin, celui du fil d'Ariane (vérifié par captures/.tmp/religions_mythologies/verif.mjs). Repère : le centre, l'entrée est côté route (-z). */
+import { THREE, Kit, mobile, P, PI, TAU, sin, cos, hypot, max, min, mix, lisse, coul, allege, hasard, rev, anneau, barre, perche, tuyau, poser, sculpter, ell, seg3, chaine, globe, D, garde, tronc, grec, contourLisse, amphore, ancre } from './outils.js';
+export const R0 = 1.02, E = .53, COURONNES = [12, 24, 24, 24, 24], NC = COURONNES.length, RX = R0 + E * NC;
+const cle = (i, j) => i * 100 + j; // case : couronne i (0 = près du centre), secteur j ; -1 = la chambre du centre
+const voisins = ([i, j]) => { const n = COURONNES[i], L = [[i, (j + 1) % n], [i, (j + n - 1) % n]]; if (i > 0) L.push([i - 1, COURONNES[i - 1] < n ? j >> 1 : j]); if (i + 1 < NC) { if (COURONNES[i + 1] > n) L.push([i + 1, j * 2], [i + 1, j * 2 + 1]); else L.push([i + 1, j]); } return L; };
+export function plan(graine = 11) {
+  const r = hasard(graine), ouv = new Set(), porte = r() * COURONNES[0] | 0, lien = (a, b) => [a, b].sort((x, y) => x - y).join(), vu = new Set([cle(0, porte)]), pile = [[0, porte]];
+  while (pile.length) { const c = pile.at(-1), L = voisins(c).filter(v => !vu.has(cle(...v))); if (!L.length) { pile.pop(); continue; } const v = L[r() * L.length | 0]; vu.add(cle(...v)); ouv.add(lien(cle(...c), cle(...v))); pile.push(v); }
+  const ouvert = (a, b) => ouv.has(lien(cle(...a), cle(...b))), entree = [NC - 1, 18]; // secteur 18 sur 24 : plein nord, face à la route
+  const pere = new Map([[cle(...entree), null]]), file = [entree]; while (file.length) { const c = file.shift(); for (const v of voisins(c)) if (!pere.has(cle(...v)) && ouvert(c, v)) { pere.set(cle(...v), c); file.push(v); } } const chemin = []; for (let c = [0, porte]; c; c = pere.get(cle(...c))) chemin.unshift(c);
+  return { ouvert, ouv, porte, entree, chemin, voisins, cases: COURONNES.reduce((a, b) => a + b), vus: vu.size };
+}
+export const GRAINE = 23;
+const milieu = ([i, j]) => { const a = (j + .5) / COURONNES[i] * TAU, R = R0 + (i + .5) * E; return [cos(a) * R, sin(a) * R, a, R]; };
+/* La ligne du fil : le long des couloirs, on suit les cercles, pas les cordes */
+export function ligne({ chemin, entree }) { const L = [], a0 = (entree[1] + .5) / 24 * TAU, ajoute = (a, R) => L.push([cos(a) * R, sin(a) * R]); ajoute(a0, RX + .75); ajoute(a0, RX + .1); let [, , a, R] = milieu(chemin[0]); ajoute(a, R); for (const c of chemin.slice(1)) { const [, , b, S] = milieu(c); let d = b - a; while (d > PI) d -= TAU; while (d < -PI) d += TAU; for (let q = 1; q <= 4; q++) ajoute(a + d * q / 4, mix(R, S, q / 4)); a = a + d; R = S; } ajoute(a, R0 - .12); return L; }
+/* Tracé des murs : arcs [rayon, début, fin] et cloisons [angle, r0, r1] */
+export function murs({ ouvert, porte, entree }) {
+  const arcs = [], cloisons = []; for (let i = 0; i <= NC; i++) { const n = i === 0 ? COURONNES[0] : COURONNES[min(i, NC - 1)], R = R0 + i * E; let d = -1; const plein = j => { j = (j + n) % n; if (i === 0) return j !== porte; if (i === NC) return j !== entree[1]; const m = COURONNES[i - 1], a = [i - 1, m < n ? j >> 1 : j]; return !ouvert(a, [i, j]); }; let s = 0; while (s < n && plein(s)) s++; for (let q = 1; q <= n; q++) { const j = s + q, p = plein(j) && q < n + 0; if (p && d < 0) d = j; if (!p && d >= 0) { arcs.push([R, d / n * TAU, j / n * TAU]); d = -1; } } }
+  COURONNES.forEach((n, i) => { for (let j = 0; j < n; j++) if (!ouvert([i, j], [i, (j + 1) % n])) cloisons.push([(j + 1) / n * TAU, R0 + i * E, R0 + (i + 1) * E]); }); return { arcs, cloisons };
+}
+export function labyrinthe(k) {
+  const L = plan(GRAINE), { arcs, cloisons } = murs(L), H = .27, w = .065, m = '#ecc6b2', cap = P.marbre; rev(k, 'lisse', '#a05a74', [[RX + .12, -.1], [RX + .12, .035], [0, .035]], 60); rev(k, 'marbre', P.marbre, [[RX + .42, -.1], [RX + .42, .06], [RX + .1, .06], [RX + .1, 0]], 60);
+  const prof = [[-w, .02], [w, .02], [w, H], [-w, H], [-w, .02]], haut = [[-w - .03, H - .01], [w + .03, H - .01], [w + .03, H + .055], [-w - .03, H + .055], [-w - .03, H - .01]];
+  for (const [R, a, b] of arcs) { const q = R > RX - .01, n = max(3, Math.ceil((b - a) / TAU * (q ? 72 : 60) * (.5 + R / 6))); anneau(k, 'platre', q ? '#e2a994' : m, R, R, prof, a - .012 / R, b + .012 / R, n, { bouts: true }); anneau(k, 'lisse', cap, R, R, haut, a - .03 / R, b + .03 / R, n, { bouts: true }); }
+  for (const [a, r, s] of cloisons) { const c = (r + s) / 2; k.boite('platre', m, s - r, H, w * 2, cos(a) * c, .02, sin(a) * c, -a); k.boite('lisse', cap, s - r + .02, .065, w * 2 + .06, cos(a) * c, H - .01, sin(a) * c, -a); }
+  /* frise de vagues crétoises sur le mur extérieur */ const nv = allege() ? 120 : 288, onde = (y, h, f) => Array.from({ length: nv + 1 }, (_, i) => { const a = (18.5 / 24 + .022 + i / nv * .956) * TAU; return [cos(a) * (RX + .082), y + h * sin(a * f), sin(a) * (RX + .082)]; }); k.tube('lisse', '#c9402f', onde(.165, .05, 40), .017, nv, 4); k.tube('lisse', '#3f78c8', onde(.09, 0, 1), .012, 90, 4); k.tube('lisse', '#3f78c8', onde(.24, 0, 1), .012, 90, 4);
+  const F = ligne(L); k.tube('lisse', '#ff2f3c', F.map(([x, z]) => [x, .2, z]), .036, allege() ? 200 : 300, 5);
+  /* la chambre : mosaïque et banc */ k.cyl('lisse', '#f3dfc6', R0 - .1, R0 - .1, .02, 36, 0, .03, 0); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; k.boite('lisse', i % 2 ? '#c4574a' : '#e0a848', .2, .012, .1, cos(a) * .74, .046, sin(a) * .74, -a); } return F;
+}
+/* L'entrée : deux colonnes crétoises rouges, plus minces en bas qu'en haut, et les cornes de consécration */
+export function porteCretoise(k) {
+  k.dans(cos(18.5 / 24 * TAU) * (RX + .28), .0, sin(18.5 / 24 * TAU) * (RX + .28), -18.5 / 24 * TAU + PI / 2 + PI, 1, () => { k.boite('marbre', P.marbre, 1.5, .1, .56, 0, 0, 0);
+    for (const v of [-1, 1]) { k.cyl('lisse', '#2f2638', .13, .15, .06, 12, v * .5, .1, 0); k.cyl('lisse', '#d2402f', .135, .095, .8, 14, v * .5, .16, 0); k.tour('lisse', '#2f2638', [[.12, .95], [.19, 1.0], [.2, 1.05], [.15, 1.1]], 14, v * .5, 0, 0); k.boite('lisse', '#f0b84a', .4, .07, .4, v * .5, 1.1, 0); }
+    k.boite('platre', '#f0dcc0', 1.6, .2, .4, 0, 1.17, 0); for (let i = 0; i < 9; i++) k.cyl('lisse', i % 2 ? '#3f78c8' : '#d2402f', .065, .065, .42, 10, -.64 + i * .16, 1.06, 0, { rx: PI / 2 }); k.boite('platre', '#fbf0dc', 1.7, .07, .48, 0, 1.37, 0);
+    const c = [[-.36, 0], [.36, 0], [.42, .3], [.4, .42], [.32, .22], [.2, .1], [0, .07], [-.2, .1], [-.32, .22], [-.4, .42], [-.42, .3]]; k.plaque('platre', '#fff4e2', c, .16, 0, 1.44, 0); });
+}
+/* Le Minotaure, assis sur son banc, le menton dans la main : il réfléchit. */
+export function minotaure(k) {
+  const f = '#9a5f3e', cl = '#dcae86', tu = '#f0c05a', so = '#4a3028', o = { c: f, k: .06 }, t = { c: tu, k: .05 };
+  k.boite('marbre', P.marbre2, .66, .3, .46, 0, .02, -.1); k.boite('marbre', P.marbre, .76, .07, .54, 0, .3, -.1);
+  poser(k, 'lisse', garde('rm-minotaure', () => sculpter({ min: [-.5, -.02, -.42], max: [.5, 1.5, .72], pas: .032, flou: .004, F: [ell(0, .48, -.04, .22, .16, .19, t), seg3([0, .55, -.03], [0, .82, .03], .19, .22, t), seg3([0, .86, .03], [0, .98, .08], .23, .16, o), ell(0, 1.16, .16, .145, .15, .15, o), seg3([0, 1.13, .26], [0, 1.03, .4], .105, .09, { c: cl, k: .04 }), ell(0, 1.29, .15, .1, .07, .09, { c: so, k: .04 }), ...D(q => [seg3([q * .12, .92, .02], [q * .27, .88, .03], .12, .1, o), ell(q * .215, 1.18, .1, .1, .04, .055, { c: f, k: .03, rz: q * -.25 }), ...chaine([[q * .1, .46, .04, .125], [q * .16, .47, .4, .1]], t), ...chaine([[q * .16, .45, .42, .085], [q * .17, .14, .38, .06]], o), ell(q * .17, .06, .42, .075, .06, .1, { c: so, k: .03 })]),
+    ...chaine([[.28, .88, .04, .095], [.22, .56, .36, .07], [.07, .88, .42, .062]], o), ell(.05, .92, .42, .075, .06, .06, { c: cl, k: .03 }), ...chaine([[-.28, .88, .04, .095], [-.34, .58, .16, .072], [-.17, .56, .42, .06]], o), ell(-.15, .57, .44, .07, .045, .065, { c: cl, k: .03 }), ...chaine([[.1, .42, -.24, .035], [.3, .2, -.3, .028], [.42, .12, -.1, .028]], o), ell(.44, .13, -.04, .05, .05, .07, { c: so, k: .03 })] })));
+  for (const v of [-1, 1]) { poser(k, 'lisse', garde('rm-corne' + v, () => tuyau([[v * .09, 1.28, .12], [v * .23, 1.32, .12], [v * .3, 1.42, .16], [v * .27, 1.54, .2]], u => .048 * (1 - u) ** .7 + .006, { n: 12, rad: 7, teinte: u => u < .7 ? '#fbeccb' : '#6a4a3a' }))); k.boule('lisse', '#ffffff', .032, v * .075, 1.19, .275, { n: 8, sz: .6 }); k.boule('lisse', '#2a1a18', .02, v * .078, 1.196, .295, { n: 6 }); barre(k, 'lisse', so, [v * .04, 1.255, .285], [v * .115, 1.245, .26], .02); k.boule('lisse', '#4a2a24', .017, v * .04, 1.05, .485, { n: 5 }); }
+  k.tore('metal', P.or, .038, .009, 0, 1.0, .49, { n: 12 }); k.cyl('lisse', '#c4573a', .225, .22, .04, 14, 0, .62, -.02, { sz: .95 }); k.boule('metal', P.or, .035, 0, .64, .2, { n: 7 });
+  perche(k, '#6f9a4a', [-.16, .58, .5], [-.2, .84, .56], .009); for (let i = 0; i < 7; i++) k.boule('lisse', '#ffffff', .028, -.2 + cos(i * .9) * .042, .86 + sin(i * .9) * .042, .575, { n: 5, sz: .4 }); k.boule('lisse', '#ffd23f', .024, -.2, .86, .585, { n: 6 }); // il a cueilli une marguerite
+}
+export function ariane(k) { const a = 18.5 / 24 * TAU, x = cos(a) * (RX + .95) + .75, z = sin(a) * (RX + .95); grec(k, x, .02, z, -.5, { c: '#ff9a84', c2: P.or, manteau: '#fbf3e2', p: 0, ch: 1, g: 'montre', d: 'pousse' }); k.boule('lisse', '#ff2f3c', .085, x - .12, .4, z + .26, { n: 10 }); k.tube('lisse', '#ff2f3c', [[x - .12, .36, z + .3], [x - .5, .24, z + .12], [cos(a) * (RX + .75), .2, sin(a) * (RX + .75)]], .03, 14, 5); amphore(k, x + .5, 0, z + .1, .75); }
+/* Thésée suit le fil jusqu'à la chambre, s'arrête, puis revient : la preuve que l'on retrouve son chemin */
+export function thesee(k, F) {
+  const g = ancre(k), q = mobile(7), pas = [0]; grec(q, 0, 0, 0, 0, { s: .6, c: '#3f78c8', manteau: '#fbf3e2', p: 1, ch: 0, d: 'pousse' }); const o = q.groupe(); o.userData.vif = true; g.add(o); for (let i = 1; i < F.length; i++) pas.push(pas[i - 1] + hypot(F[i][0] - F[i - 1][0], F[i][1] - F[i - 1][1])); const T = pas.at(-1) - .15, cy = 2 * T + 6, maj = t => { let s = t * .5 % cy, v = 1; if (s > T) { if (s < T + 4) s = T; else { s = 2 * T + 4 - s; v = -1; if (s < 0) s = 0; } } let i = 1; while (i < pas.length - 1 && pas[i] < s) i++; const f = (s - pas[i - 1]) / (pas[i] - pas[i - 1] || 1), A = F[i - 1], B = F[i]; o.position.set(mix(A[0], B[0], f), .045 + .018 * Math.abs(sin(t * 5)), mix(A[1], B[1], f)); o.rotation.y = Math.atan2((B[0] - A[0]) * v, (B[1] - A[1]) * v); }; maj(0); return { groupe: g, maj };
+}

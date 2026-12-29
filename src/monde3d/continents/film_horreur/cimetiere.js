@@ -1,0 +1,56 @@
+/* LE CIMETIÈRE AUX FANTÔMES : grille de fer, crypte, stèles sans nom ni symbole religieux. Les fantômes sont gentils ; l'un d'eux n'est qu'un drap au bout d'une canne à pêche. */
+import { THREE, C, Kit, Souffle, fantome, geo, rev, gradins, perche, grille, pilier, lanterne, citrouille, marches, archivolte, vitre, baie, crete, ancre, technicien, machineFumee, corbeau, feuillage, hach, lisse, PI, TAU, sin, cos } from './communs.js';
+export const L2 = 3.45, P2 = 2.95; // demi-largeur, demi-profondeur de l'enclos
+export function enclos(k, H) { // la porte est au fond (z = -P2), vers la route ; H(x, z) = altitude dans ce repère
+  const g = .62; for (const [a, b] of [[[-L2, -P2], [-g, -P2]], [[g, -P2], [L2, -P2]], [[-L2, -P2], [-L2, P2 - .7]], [[L2, -P2], [L2, -1.1]], [[L2, .3], [L2, P2 - .7]], [[-L2, P2 - .7], [-2.2, P2]], [[-2.2, P2], [2.2, P2]], [[2.2, P2], [L2, P2 - .7]]]) grille(k, a, b, H, { h: .66 });
+  for (const [x, z, l] of [[-L2, -P2, 1], [L2, -P2, 1], [-L2, P2 - .7, 0], [L2, P2 - .7, 0], [-2.2, P2, 0], [2.2, P2, 0], [L2, -1.1, 0], [L2, .3, 0]]) pilier(k, x, H(x, z) - .1, z, .78, { lum: l ? C.lilas : null, s: .3 });
+  for (const v of [-1, 1]) { pilier(k, v * .74, H(v * .74, -P2) - .1, -P2, 1.2, { lum: C.lilas, s: .34 }); grille(k, [v * .57, -P2 + .02], [v * .82, -P2 + .62], H, { h: .95, poteau: false, pas: .13 }); }
+  const y = H(0, -P2) + 1.35, A = Array.from({ length: 13 }, (_, i) => { const a = PI * i / 12; return [-cos(a) * .72, y + sin(a) * .5, -P2]; }); k.tube('metal', C.fer, A, .03, 20, 6); k.tube('metal', C.fer, A.map(p => [p[0] * .82, p[1] - .1, p[2]]), .018, 20, 5); for (let i = 2; i < 11; i++) k.cone('metal', C.fer, .024, .14, 4, A[i][0], A[i][1] + .02, -P2, { rz: -A[i][0] * .9 }); k.plaque('metal', C.fer, [[0, .1], [.12, .2], [.34, .17], [.3, .06], [.2, .07], [.12, -.02], [0, .02], [-.12, -.02], [-.2, .07], [-.3, .06], [-.34, .17], [-.12, .2]], .03, 0, y + .14, -P2); // une chauve-souris de fer
+}
+/* Motifs gravés, volontairement neutres et drôles : 0 chauve-souris, 1 os, 2 feuille, 3 spirale, 4 toile d'araignée dans un coin */
+export function motif(k, m, x, y, z, s = 1, c = '#5a5080') {
+  k.pousse(x, y, z, 0, s);
+  if (m === 0) k.plaque('lisse', c, [[0, .05], [.03, .09], [.045, .055], [.1, .095], [.2, .07], [.17, -.01], [.12, .0], [.09, -.045], [.045, -.02], [0, -.075], [-.045, -.02], [-.09, -.045], [-.12, .0], [-.17, -.01], [-.2, .07], [-.1, .095], [-.045, .055], [-.03, .09]], .02);
+  else if (m === 1) { k.boite('lisse', c, .2, .045, .02, .011, -.02, 0, 0, 0, .5); for (const v of [-1, 1]) for (const w of [-1, 1]) k.boule('lisse', c, .036, v * .096 - w * .017, v * .052 + w * .03, 0, { n: 8, sz: .35 }); }
+  else if (m === 2) { k.plaque('lisse', c, [[-.12, -.11], [-.05, -.11], [.05, -.07], [.1, .02], [.115, .13], [.01, .1], [-.07, .04], [-.1, -.04]], .02); k.tube('lisse', '#d6cfe8', [[-.15, -.15, .012], [-.02, -.02, .014], [.08, .09, .012]], .008, 6, 4); }
+  else if (m === 3) k.tube('lisse', c, Array.from({ length: 22 }, (_, i) => { const a = i * .62, r = .014 + i * .0052; return [cos(a) * r, sin(a) * r, 0]; }), .013, 44, 5);
+  else { const o = [-.15, .12], at = (a, r) => [o[0] + cos(a) * r, o[1] - sin(a) * r, 0], A = [0, .4, .8, 1.2, PI / 2]; for (const a of A) perche(k, c, at(a, 0), at(a, .28), .008, .008, 'lisse', 4); for (const r of [.1, .18, .26]) for (let i = 0; i < 4; i++) { const p = at(A[i], r), q = at(A[i + 1], r), b = at((A[i] + A[i + 1]) / 2, r * .88); perche(k, c, p, b, .007, .007, 'lisse', 4); perche(k, c, b, q, .007, .007, 'lisse', 4); } k.boule('lisse', c, .026, .07, -.1, 0, { n: 8, sz: .5 }); }
+  k.tire();
+}
+/* Stèles : cinq formes simples, chacune avec son motif */
+export function stele(k, x, y, z, v, s = 1, ry = 0, rz = 0, m = 0) {
+  const g = ['#b3adc8', '#9d97b8', '#a6b3c4', '#b8a8c0'][v % 4]; k.pousse(x, y - .05, z, ry, s, hach(x, z) * .1 - .05, rz); k.boite('pierre', C.pierre2, .56, .14, .3);
+  if (v % 5 === 0) { k.plaque('lisse', g, [[-.2, 0], [.2, 0], [.2, .42], [.16, .54], [.08, .61], [0, .63], [-.08, .61], [-.16, .54], [-.2, .42]], .13, 0, .12, 0, { bord: .02 }); motif(k, m, 0, .5, .09, .92); }
+  else if (v % 5 === 1) { k.boite('lisse', g, .4, .5, .13, 0, .12); k.prisme('lisse', g, .5, .2, .2, 0, .62, 0); motif(k, m, 0, .42, .075, .95); }
+  else if (v % 5 === 2) { gradins(k, 'lisse', g, [[.2, .2, 0], [.2, .2, .1], [.13, .13, .14], [.085, .085, .92], [0, 0, 1.08]], 0, .12, 0); }
+  else if (v % 5 === 3) { k.boite('lisse', g, .34, .34, .22, 0, .12); rev(k, 'lisse', g, [[.05, 0], [.13, .1], [.15, .2], [.1, .29], [.14, .32], [.05, .38], [.03, .43]], 12, 0, .46, 0); }
+  else { k.plaque('lisse', g, [[-.24, 0], [.24, 0], [.24, .5], [.13, .47], [0, .62], [-.13, .47], [-.24, .5]], .13, 0, .12, 0, { bord: .015 }); motif(k, m, 0, .4, .085, 1.05); }
+  k.tire();
+}
+export function tombes(k, H) {
+  const T = [[-2.75, -1.9, 0, 3], [-1.85, -2.05, 4, 0], [-2.8, -.7, 2], [-1.75, -.75, 1, 2], [-2.8, .6, 3], [-1.7, .5, 0, 1], [-2.75, 1.65, 4, 4], [-1.65, 1.85, 1, 3], [-.75, 2.15, 0, 0], [1.7, -2.05, 3], [2.7, -1.95, 1, 1], [1.65, 2.3, 2], [.75, 2.4, 4, 2]]; T.forEach(([x, z, v, m], i) => { stele(k, x, H(x, z), z, v, .95 + .25 * hach(i, 2), .3 * (hach(i, 4) - .5), .22 * (hach(i, 5) - .5), m); if (i % 3 === 0) { const m = ['#4f9a8a', '#5a6ab0'][i % 2]; feuillage(k, m, .16, x + .3, H(x, z) + .08, z + .12, i, { leger: true }); } });
+  for (const [x, z, a] of [[-2.8, 1.15, 0], [-1.75, -.28, 1], [2.7, -1.5, 0]]) k.boite('lisse', '#8f89a8', .46, .1, .8, x, H(x, z) - .02, z + .06, a * .06); // dalles
+  citrouille(k, -1.15, H(-1.15, -2.3), -2.35, .2, 2.9 + PI, { v: 0 }); citrouille(k, 1.1, H(1.1, -2.4), -2.35, .17, .2, { v: 2 }); corbeau(k, -1.75, H(-1.75, -.75) + .88, -.75, .5, 1.1); corbeau(k, 1.65, H(1.65, 2.3) + 1.2, 2.3, -.4, 1.05);
+}
+/* La crypte : petit temple de pierre, porte entrouverte sur une lumière verte */
+export function crypte(k) {
+  const g = '#aaa4c4'; k.boite('pierre', C.pierre2, 2.3, .22, 2.1, 0, -.08, 0); k.boite('pierre', g, 1.7, 1.15, 1.5, 0, .12, -.15); marches(k, 'pierre', C.pierre, 1.0, .1, .3, 2, .2); k.pousse(0, 0, 1.0); marches(k, 'pierre', C.pierre, 1.0, .14, .34, 2, .15); k.tire();
+  baie(k, 'pierre', g, 1.7, 1.15, .16, { lo: .62, hs: .56, type: 'ogive' }, 0, .12, .76); vitre(k, 'lumineux', C.acide, .62, .56, 'ogive', 0, .13, .63); archivolte(k, 'lisse', C.moulure, .62, .56, 'ogive', .07, .05, 0, .12, .77); k.pousse(-.31, .13, .7, -.85); k.plaque('bois', '#5a3a62', [[0, 0], [.6, 0], [.6, .56], [.45, .86], [.3, 1.0], [0, .6]], .05); for (const y of [.2, .55]) k.boite('metal', C.fer, .5, .05, .07, .27, y, 0); k.tire();
+  for (const v of [-1, 1]) { rev(k, 'lisse', C.moulure, [[.13, 0], [.13, .06], [.095, .1], [.08, 1.0], [.1, 1.04], [.14, 1.12], [.14, 1.18]], 12, v * .72, .12, .98); lanterne(k, v * .72, .45, 1.13, .62, C.lilas, 1.7); for (const z of [-.7, .1]) { k.boite('lisse', C.moulure, .06, .62, .3, v * .86, .4, z); k.boite('lumineux', C.lilas, .02, .5, .2, v * .895, .46, z); } }
+  k.boite('lisse', C.moulure, 2.0, .12, 2.15, 0, 1.28, .05); k.plaque('lisse', g, [[-.95, 0], [.95, 0], [0, .62]], .14, 0, 1.4, 1.02); motif(k, 0, 0, 1.6, 1.105, 1.7, C.or); k.prisme('ardoise', C.ardoise, 2.2, .78, 2.1, 0, 1.38, -.05); crete(k, [0, 2.14, -1.0], [0, 2.14, .95], .14, .15); for (const v of [-1, 1]) { rev(k, 'lisse', C.moulure, [[.05, 0], [.1, .08], [.07, .2], [.02, .28]], 8, v * .95, 1.4, 1.02); }
+}
+/* Le trou au milieu des tombes : une échelle, une pelle… et la machine à fumée de l'équipe */
+export function coulisse(k, H) { const x = 2.55, z = 1.05, y = H(x, z); k.boite('terre', '#3a2f52', .8, .06, 1.1, x, y - .03, z); for (const [a, b, r] of [[-.62, .2, .24], [-.6, -.25, .2], [-.55, .55, .18]]) k.roc('terre', '#7a6390', r, x + a, y + .02, z + b, 3 + a * 5, { sy: .6 }); for (const v of [-1, 1]) perche(k, C.boisC, [x + .1 + v * .13, y - .02, z - .2], [x + .1 + v * .13, y + .72, z - .62], .02); for (let i = 0; i < 4; i++) perche(k, C.boisC, [x - .03, y + .12 + i * .16, z - .28 - i * .09], [x + .23, y + .12 + i * .16, z - .28 - i * .09], .015); machineFumee(k, x + .12, y, z + .28, 2.6, .9); }
+export const TROU = [2.55, 1.05];
+/* Fantômes : [x, z, orientation, teinte, manière] ; chacun flotte et tourne un peu */
+export const FANTOMES = [{ p: [-2.2, .1], ry: .5, o: { ph: .4, bras: 2 }, coiffe: 'melon', c: '#dff8f0' }, { p: [-.9, 1.1], ry: .2, o: { ph: 1.7, bouche: 'sourire' }, coiffe: 'noeud', c: '#f3e4ff', s: .8 }, { p: [2.15, -1.0], ry: -.5, o: { ph: 2.9, bouche: 'sourire', bras: 2 }, coiffe: 'lampion', c: '#d8f4ff' }, { p: [.1, 2.45], ry: .1, o: { ph: 4.1 }, coiffe: 'livre', c: '#e6ffe2', s: .72 }];
+export function fantomes(k) {
+  return FANTOMES.map((f, i) => { const g = ancre(k, f.p[0], .25, f.p[1], f.ry), q = new Kit(20 + i), S = new Souffle(), F = (geo, c, t, o) => S.forme(q, geo, c, t, o), noeud = (x, y, z, s, c) => { for (const v of [-1, 1]) F(new THREE.ConeGeometry(.6, 1, 4), c, { x: x + v * .5 * s, y, z, rz: v * PI / 2, sx: s, sy: s, sz: s * .45 }); S.boule(q, c, s * .3, x, y, z + .01, { n: 6 }); }; fantome(q, S, { ...f.o, c: f.c });
+    if (f.coiffe === 'melon') { F(new THREE.CylinderGeometry(.21, .21, .025, 16), '#3b3152', { y: .985, z: -.02, rz: .1 }); F(new THREE.SphereGeometry(.145, 14, 8, 0, TAU, 0, PI / 2), '#3b3152', { y: .99, z: -.02, rz: .1 }); F(new THREE.CylinderGeometry(.148, .148, .035, 14), '#c22a42', { y: 1.01, z: -.02, rz: .1 }); noeud(0, .52, .29, .13, '#c22a42'); } else if (f.coiffe === 'noeud') noeud(.1, 1.0, .04, .17, '#ff7aa8');
+    else if (f.coiffe === 'lampion') { F(new THREE.TorusGeometry(.05, .01, 4, 10), '#3b3152', { x: .5, y: .84, z: .24 }); for (const y of [.6, .8]) F(new THREE.CylinderGeometry(.08, .1, .035, 8), '#3b3152', { x: .5, y, z: .24 }); F(new THREE.CylinderGeometry(.08, .08, .18, 8), '#ffd34a', { x: .5, y: .7, z: .24 }, { lueur: 1.4 }); }
+    else { q.pousse(0, .42, .34, 0, 1, .5); for (const v of [-1, 1]) { F(new THREE.BoxGeometry(.2, .02, .26), '#c22a42', { x: v * .1, rz: v * .18 }); F(new THREE.BoxGeometry(.18, .02, .23), '#fff6e4', { x: v * .095, y: .022, rz: v * .18 }); } q.tire(); }
+    g.scale.multiplyScalar(1.12 * (f.s || 1)); const m = S.maille(); g.add(m); const o = g.position.clone(), r = g.rotation.y; return { groupe: g, maj: t => { g.position.set(o.x + .3 * sin(t * .31 + i * 2), o.y + .1 * sin(t * .9 + i * 1.7), o.z + .16 * sin(t * .23 + i)); g.rotation.y = r + .28 * sin(t * .37 + i * 3); } }; });
+}
+/* Le faux : un drap que quelqu'un promène au bout d'une canne à pêche, depuis l'autre côté de la grille */
+export function pecheur(k, H) { const x = -4.05, z = 1.35, y = H(x, z); technicien(k, x, y, z, 1.45, { p: 1, d: 'pousse', g: 'pousse', chapeau: '#3b3152' }); perche(k, C.boisC, [x + .12, y + .42, z], [x + 1.62, y + 2.15, z + .12], .026, .012); return [x + 1.62, y + 2.15, z + .12]; }
+export function drap(k, b) { const g = ancre(k, b[0], b[1], b[2]), q = new Kit(31), S = new Souffle(); S.forme(q, new THREE.CylinderGeometry(.006, .006, .5, 4), '#efe6f8', { y: -.25 }); S.forme(q, new THREE.CylinderGeometry(.014, .014, .4, 5), '#b7a08c', { y: -.5, rz: PI / 2 }); q.pousse(0, -1.52, 0, .25); fantome(q, S, { ph: 5.2, c: '#fff2dc', bouche: 'rond', bras: 0, joues: null, lueur: .08 }); q.tire(); g.add(S.maille()); return { groupe: g, maj: t => { g.rotation.z = .1 * sin(t * 1.1); g.rotation.x = .07 * sin(t * .83 + 1); } }; }

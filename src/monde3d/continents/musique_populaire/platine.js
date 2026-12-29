@@ -1,0 +1,55 @@
+/* LA PLATINE VINYLE GÉANTE. Le disque tourne à 33 tours 1/3 par minute, dans le sens des aiguilles d'une montre vu de dessus ; des patineurs roulent à contresens dessus et restent presque sur place.
+   Repère : centre de la platine au sol. PLATEAU = centre du disque. Le bras part du coin droit au fond, comme sur une vraie. */
+import { THREE, Kit, M, TOUT, une, geo, revG, barre, perche, tourne, disque, anneauG, extrude, roundBox, mobile, plan, mat, coul, mix, lisse, borne, allege, seg, PI, TAU, sin, cos, hypot, atan2, max, min, abs, round, rev, etoile, noteK, tabouret } from './communs.js';
+import { perso, musicien } from './corps.js';
+export const DECK = [8.0, 6.2, .62], PLATEAU = [-.95, 0], R = 2.66, PIVOT = [PLATEAU[0] + 3.15, -2.15], TOURS = 100 / 3; // tours par minute
+export const W33 = TOURS * TAU / 60;                                    // radians par seconde
+export const BRAS = hypot(PIVOT[0] - PLATEAU[0], PIVOT[1] - PLATEAU[1]) * 1.07;   // pointe un peu au-delà de l'axe, comme en vrai (230 mm pour 215)
+/* Place de la pointe pour un sillon de rayon r : intersection du cercle du bras et du sillon, du côté avant droit */
+export function pointe(r) { const dx = PIVOT[0] - PLATEAU[0], dz = PIVOT[1] - PLATEAU[1], D = hypot(dx, dz), a = (r * r - BRAS * BRAS + D * D) / (2 * D), h = Math.sqrt(max(0, r * r - a * a)), ux = dx / D, uz = dz / D; const P = [1, -1].map(s => [PLATEAU[0] + ux * a - uz * h * s, PLATEAU[1] + uz * a + ux * h * s]); return P.sort((p, q) => q[1] - p[1])[0]; }
+export const SILLON = 1.86, YD = DECK[2] + .2;                          // rayon lu ; dessus du disque
+export function socle(k) {
+  const [l, p, h] = DECK, f = (e, r) => () => roundBox(l - e, p - e, r, 5); for (const u of [-1, 1]) for (const v of [-1, 1]) { k.cyl('lisse', M.noir, .42, .36, .2, 18, u * 3.35, -.06, v * 2.5); k.cyl('metal', M.or, .44, .44, .05, 18, u * 3.35, .1, v * 2.5); }
+  k.add('bois', extrude('pl-bois', f(0, .5), .34, .04), '#a8622f', { y: .3, rx: -PI / 2 }); k.add('lisse', extrude('pl-dessus', f(.16, .45), .16, .04), '#e3d3ec', { y: h - .08, rx: -PI / 2 }); k.add('lisse', extrude('pl-filet', f(.05, .48), .03), M.or, { y: .475, rx: -PI / 2 });
+  /* plateau tournant : couronne de métal, puis feutrine */
+  const [cx, cz] = PLATEAU; rev(k, 'metal', '#e8dff0', [[R + .22, 0], [R + .24, .05], [R + .24, .1], [R + .12, .13], [0, .13]], 64, cx, h - .01, cz); k.cyl('lisse', M.rose, R + .1, R + .1, .03, 56, cx, h + .11, cz);
+  /* socle du bras, contrepoids posé derrière, repose-bras */
+  const [px, pz] = PIVOT; k.cyl('metal', '#cfc4dd', .5, .54, .12, 28, px, h, pz); k.cyl('metal', M.or, .34, .34, .06, 24, px, h + .12, pz); k.cyl('metal', M.argent, .14, .16, .42, 16, px, h + .14, pz);
+  perche(k, M.argent, [px + .1, h, pz + 1.35], [px + .1, h + .5, pz + 1.35], .035, .035, 'metal', 6); k.tore('metal', M.argent, .08, .025, px + .1, h + .55, pz + 1.35, { arc: PI, rz: PI, n: 10 });
+  /* commandes : grand bouton de mise en marche, vitesses 33 et 45, curseur de hauteur gradué, lampe */
+  k.boite('metal', '#cfc4dd', .82, .07, .62, -3.32, h - .01, 2.35); k.boite('lumineux', '#7fe8c0', .5, .02, .06, -3.32, h + .062, 2.5); k.boite('lisse', '#b7a6cc', .62, .02, .26, -3.32, h + .06, 2.24);
+  for (const [i, n] of ['33', '45'].entries()) { k.boite('lisse', i ? '#b7a6cc' : M.rose, .5, .06, .34, 2.35 + i * .62, h - .005, 2.72); chiffres(k, n, .22, 2.35 + i * .62, h + .065, 2.72, i ? M.prune : '#ffffff'); }
+  k.boite('lisse', '#5a4a72', .32, .03, 1.9, 3.35, h - .005, 1.5); k.boite('lisse', '#2b2540', .06, .02, 1.7, 3.35, h + .025, 1.5); k.boite('metal', M.argent, .3, .1, .16, 3.35, h + .03, 1.25); for (let i = 0; i < 11; i++) k.boite('lisse', i === 5 ? M.rose : M.creme, i % 5 ? .08 : .14, .012, .02, 3.08, h, .7 + i * .16); k.cyl('lisse', M.creme, .17, .19, .1, 18, -3.5, h, -2.6); k.cyl('metal', M.or, .1, .1, .05, 14, -3.5, h + .1, -2.6); k.cyl('lisse', M.creme, .13, .14, .1, 16, 3.45, h, -2.4);
+  /* deux marches et un passage pour monter */
+  for (let i = 0; i < 3; i++) { k.boite('bois', M.boisC, 1.3, .2 * (3 - i), .26, -4.0 - i * .0, 0, 0); } for (let i = 0; i < 3; i++) { k.boite('bois', i % 2 ? M.bois : M.boisC, .27, .19 * (3 - i), 1.25, -4.12 - i * .27, 0, .2); k.boite('bois', i % 2 ? M.boisC : M.bois, 1.25, .19 * (3 - i), .27, 1.6, 0, 3.22 + i * .27); }
+  /* garde-corps bas sur les côtés libres */
+  for (const [x0, z0, x1, z1] of [[-3.8, -2.9, 3.8, -2.9], [3.85, -2.7, 3.85, 2.6]]) { const n = 9; for (let i = 0; i < n; i++) perche(k, M.or, [mix(x0, x1, i / (n - 1)), h - .02, mix(z0, z1, i / (n - 1))], [mix(x0, x1, i / (n - 1)), h + .34, mix(z0, z1, i / (n - 1))], .018, .018, 'metal', 5); perche(k, M.or, [x0, h + .34, z0], [x1, h + .34, z1], .022, .022, 'metal', 6); }
+}
+const SEG = { 3: [[-.18, .4], [.18, .4], [-.02, .08], [.18, -.12], [.1, -.38], [-.2, -.36]], 4: [[.1, -.42], [.1, .42], [-.22, -.14], [.24, -.14]], 5: [[.18, .4], [-.16, .4], [-.18, .04], [.08, .08], [.18, -.16], [.06, -.4], [-.2, -.36]] };
+export function chiffres(k, txt, h, x, y, z, c) { k.pousse(x, y, z, 0, h, -PI / 2); [...txt].forEach((s, i) => { const L = SEG[s], u = (i - (txt.length - 1) / 2) * .62; for (let j = 0; j + 1 < L.length; j++) barre(k, 'lisse', c, [L[j][0] + u, L[j][1], 0], [L[j + 1][0] + u, L[j + 1][1], 0], .11, .02); }); k.tire(); }
+/* Le bras en S, posé sur le sillon : tube, coquille coudée, cellule et pointe qui touche le disque */
+export function bras(k) {
+  const [px, pz] = PIVOT, [sx, sz] = pointe(SILLON), a = atan2(sx - px, sz - pz), y = DECK[2] + .6; k.pousse(px, 0, pz, a); const L = BRAS; // +z du repère : du pivot vers la pointe
+  k.boite('metal', M.argent, .34, .2, .3, 0, y - .1, 0); for (const v of [-1, 1]) k.cyl('metal', M.or, .07, .07, .04, 12, v * .19, y - .02, 0, { rz: PI / 2 }); k.tube('metal', '#e9e3f2', [[0, y, 0], [0, y, .8], [-.1, y, 1.5], [-.12, y - .02, 2.2], [.02, y - .06, 3.0], [.05, y - .12, L - .62]], .055, allege() ? 14 : 30, 9);
+  k.cyl('metal', '#8d84a6', .2, .2, .34, 20, 0, y - .17, -.62, { rx: PI / 2 }); k.cyl('metal', M.or, .205, .205, .05, 20, 0, y - .025, -.42, { rx: PI / 2 }); perche(k, '#e9e3f2', [0, y, 0], [0, y, -.6], .05, .05, 'metal', 8);
+  k.pousse(.05, 0, L - .62, -.09); k.boite('lisse', M.noir, .24, .06, .52, 0, y - .19, .3); k.boite('lisse', M.rose, .2, .2, .34, 0, y - .37, .36); perche(k, M.argent, [.12, y - .15, .42], [.3, y - .12, .46], .018, .018, 'metal', 5); k.tire(); perche(k, M.or, [0, y - .32, L - .16], [0, YD, L], .02, .008, 'metal', 5); k.tire();
+}
+/* Reflets de la lumière sur les sillons : deux secteurs clairs opposés, qui ne tournent PAS avec le disque */
+const teinteDisque = (r, a) => { const f = max(0, cos((a - .9) * 2)) ** 14; return coul(r % .5 < .06 ? '#1d1830' : '#2c2442').clone().lerp(coul('#8f7ac8'), .75 * f); };
+export function vie(k) {
+  const G = new THREE.Group(), maj = [], [cx, cz] = PLATEAU;
+  /* disque : noir à reflets fixes (dessous), sillons et étiquette qui tournent (dessus) */
+  const n = allege() ? 40 : 96, anneaux = [.92, 1.02, 1.4, 1.43, 1.78, 1.81, 2.1, 2.13, 2.45, 2.48, R - .05, R], P = [], N = [], C = []; for (let i = 0; i + 1 < anneaux.length; i++) for (let j = 0; j < n; j++) { const r0 = anneaux[i], r1 = anneaux[i + 1], a = j / n * TAU, b = (j + 1) / n * TAU, plage = r1 - r0 < .06; for (const [r, w] of [[r0, a], [r1, b], [r1, a], [r0, a], [r0, b], [r1, b]]) { P.push(cos(w) * r, 0, sin(w) * r); N.push(0, 1, 0); const c = teinteDisque(plage ? .02 : .3, w); C.push(c.r, c.g, c.b); } }
+  const g = geo(P, N); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); const fixe = new THREE.Mesh(g, mat('lisse')); fixe.receiveShadow = true; fixe.name = 'reflets'; k.pousse(cx, YD - .004, cz); k.M.at(-1).decompose(fixe.position, fixe.quaternion, fixe.scale); k.tire(); G.add(fixe);
+  const d = mobile(k, cx, 0, cz, q => { q.varie = 0; q.cyl('lisse', '#251e3a', R, R, .06, allege() ? 40 : 96, 0, YD - .07, 0); q.cyl('lisse', M.or, .92, .92, .016, 48, 0, YD - .008, 0); q.cyl('lisse', M.rose, .86, .86, .018, 48, 0, YD - .008, 0); q.cyl('lisse', M.creme, .3, .3, .02, 28, 0, YD - .008, 0); q.cyl('metal', M.argent, .05, .06, .16, 12, 0, YD, 0);
+    q.pousse(0, YD + .013, 0, 0, 1, -PI / 2); q.pousse(-.02, .34, 0, 0, .42); noteK(q, 'croche', '#ffffff'); q.tire(); for (let i = 0; i < 5; i++) q.boite('lisse', i % 2 ? '#ffd9e8' : M.creme, .5 - .06 * abs(i - 2), .035, .01, 0, -.46 - i * .075, 0); q.tire();
+    /* rayures fines et une pastille de repère, comme celles des DJ : elles montrent que le disque tourne */
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 1.1 + (i * .37) % 1.35; q.boite('lisse', '#4a3f6b', .34, .006, .014, cos(a) * r, YD - .003, sin(a) * r, -a + PI / 2 + .1); } q.boite('lisse', '#ffd66b', .5, .008, .075, 2.3, YD - .003, 0); }, { fondre: { ...TOUT, metal: 'metal' }, vif: true });
+  G.add(d); maj.push(t => { d.rotation.y = -W33 * t; });
+  /* patineurs : ils roulent vers l'arrière du mouvement (sens inverse des aiguilles), le disque défile sous eux ; leur place dérive très lentement */
+  const TENUES = [['#ffc548', 0, 'long', 4], ['#27b8bd', 3, 'afro', 3], ['#ff9fc6', 1, 'queue', 0], ['#fbf2e2', 5, 'casquette', 1], ['#a873ff', 4, 'court', 2], ['#f2664f', 2, 'tresses', 3], ['#8fdcb4', 0, 'crane', 5]];
+  TENUES.forEach(([haut, peau, coiffe, chev], i) => { const r = i % 2 ? 2.2 : 1.42, leve = i % 3 === 0, m = mobile(k, cx, YD, cz, q => { q.pousse(r, 0, 0, PI); /* il regarde vers -z : sens inverse des aiguilles quand il est en +x */ perso(q, 0, .06, 0, 0, { s: .92, peau, coiffe, chev, haut, bas: ['#3c4f86', '#fbf2e2', '#4c3180'][i % 3], bassin: [0, .29, -.03], cou: [0, .52, .07], regard: [0, -.05, 1], pd: [-.06, .03, .1], pg: leve ? [.09, .16, -.26] : [.07, .03, -.13], md: leve ? [-.27, .55, -.02] : [-.2, .42, .16], mg: leve ? [.27, .52, .14] : [.24, .5, -.04], chauss: '#fbf2e2', couvre: '#ff62a8' }); const S = .92; for (const [u, y, z, rx] of [[-.06, .0, .1, 0], leve ? [.09, .12, -.3, .9] : [.07, 0, -.13, 0]]) { q.pousse(u * S, y * S + .012, z * S, 0, 1, rx); q.boite('lisse', '#4c3180', .05, .014, .13, 0, .025, .02); for (const a of [-.022, .022]) for (const b of [-.03, .07]) q.cyl('lisse', M.or, .016, .016, .014, 7, a, .004, b, { rz: PI / 2 }); q.tire(); } q.tire(); }, { fondre: TOUT, vif: true }); G.add(m); const a0 = i / TENUES.length * TAU + (i % 2) * .4; m.rotation.order = 'YXZ'; maj.push(t => { m.rotation.y = a0 + .1 * t + .16 * sin(t * .5 + i * 2); m.position.y = m.userData.y0 + .012 * sin(t * 2.6 + i); }); m.userData.y0 = m.position.y; });
+  return { groupe: G, maj(t) { for (const f of maj) f(t); } };
+}
+/* Ceux qui regardent, accoudés, et le bar à lunettes de fête sur le coin */
+export function spectateurs(k) { const h = DECK[2]; perso(k, 2.55, h, .55, -1.2, { s: .86, peau: 1, coiffe: 'carre', chev: 3, haut: '#8d5ae0', robe: true, md: [-.05, .66, .14], mg: [.05, .68, .14] }); perso(k, 2.95, h, .2, -1.35, { s: .86, peau: 3, coiffe: 'crane', barbe: true, haut: '#8fdcb4', mg: [.17, .8, .06] }); perso(k, 2.35, h, 2.2, -2.3, { s: .66, peau: 0, coiffe: 'queue', chev: 6, haut: '#ffc548', md: [-.16, .78, .04], mg: [.16, .78, .04] }); }
