@@ -54,6 +54,10 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); vil.velo(k, '#e0453c', -12.7, H(-12.7, 9.75), 9.75, .5); await respire(); vil.velo(k, '#4d8fe0', -16.7, H(-16.7, 9.0), 9.0, 2.5); await respire(); vil.velo(k, '#ffc548', -12.45, H(-12.45, 8.5), 8.5, -.3);
   await respire(); mobile(vil.message(), VILLE);
   await respire(); mobile(vil.gaufre(), VILLE, 1.7, .68, 2.5);
+  await respire(); mobile(vil.cendres(), VILLE, 0, .1, 3.4);
+  await respire(); mobile(vil.ombre(), [-20.6, .4, .1, .35]);
+  await respire(); k.dans(-12.2, H(-12.2, 11.5) - .05, 11.5, -.3, .85, () => vil.horloge(k)); mobile(vil.balancier(), [-12.2, 11.5, H(-12.2, 11.5) - .05, -.3], 0, 1.03, .14);
+  await respire(); mobile(vil.levitation(), [-12.9, 11.75, H(-12.9, 11.75), 0]);
   await respire(); mobile(vil.envers(), ENVERS);
   /* --- la table ronde et l'épée --- */
   await respire(); ici(k, TABLE, tab.table);
@@ -113,7 +117,8 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
     second: { cible: [-2.8, 6.1, -7.0], dist: 10, az: 0, el: 8 },
     trone: { cible: [14.0, 2.2, -4.6], dist: 15, az: -10, el: 18 },
     porte: { cible: [-13.6, 2.0, -5.0], dist: 15.5, az: 6, el: 18 },
-    ville: { cible: [-15.0, 1.2, 7.0], dist: 13, az: 4, el: 26 },
+    ville: { cible: [-16.2, 3.0, 6.4], dist: 21, az: 8, el: 20 },
+    bande: { cible: [-14.7, 1.0, 8.9], dist: 9, az: 6, el: 24 },
     envers: { cible: [-14.9, -4.6, 12.1], dist: 10.5, az: -6, el: 4 },
     table: { cible: [-7.0, .8, 6.6], dist: 12, az: 6, el: 34 },
     epee: { cible: [1.0, .9, 10.7], dist: 8.5, az: -12, el: 22 },
