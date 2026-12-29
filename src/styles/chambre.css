@@ -215,8 +215,8 @@
 .ch-bas .ch-it small { font-size: 15px; color: #d9ccff; white-space: normal; }
 .ch-bas .ch-it--sel { background: #f4c93f !important; color: #2a1045 !important; }
 .ch-bas .ch-it--sel small { color: #4a2a60 !important; }
-.ch-bas .ch-trio { padding: 0; gap: 10px; margin: 0; }
-.ch-bas .ch-trio button { flex: 1; font-size: 16px; text-align: center !important; padding: 14px 4px; border-radius: 12px; background: rgba(28, 12, 60, .9); }
+.ch-bas .ch-trio { flex-wrap: wrap; padding: 0; gap: 10px; margin: 0; }
+.ch-bas .ch-trio button { flex: 1 1 28%; font-size: 16px; text-align: center !important; padding: 14px 4px; border-radius: 12px; background: rgba(28, 12, 60, .9); }
 .ch-bas .ch-bots, .ch-bas .ch-code, .ch-bas .ch-credits { width: auto; font-size: 17px; margin: 0; padding: 12px 16px; border-radius: 12px; background: rgba(28, 12, 60, .9); gap: 10px; }
 .ch-bas .ch-credits p { margin-bottom: 8px; }
 .ch-bas .ch-bots button { width: 44px; height: 44px; font-size: 20px; line-height: 44px; border-radius: 8px; }

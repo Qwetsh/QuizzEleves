@@ -17,9 +17,10 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /**
  * @param {HTMLElement} hote  cadre du plateau (le canvas s'y glisse en premier)
  * `atelier` : monde déjà en route ou fini (preparation.js) ; sans lui, tout se fabrique ici.
+ * `promenade` : une île seule que l'on visite (plan.js, planSeul) ; glisser la fait tourner, contempler(k) mène à ses points de vue
  * @returns la scène prête, ou null si `vivant()` est devenu faux pendant la fabrication
  */
-export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes: attendues = [], avance = () => {}, vivant = () => true, surCase = () => {}, surPerte = () => {}, surLenteur = () => {}, traduire = (c) => c, langue, hoteMenus = hote, premiers = [], atelier = null }) {
+export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes: attendues = [], avance = () => {}, vivant = () => true, surCase = () => {}, surPerte = () => {}, surLenteur = () => {}, traduire = (c) => c, langue, hoteMenus = hote, premiers = [], atelier = null, promenade = false }) {
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const F = atelier || fabriquer({ board, plan, couleurDe, leger, premiers, equipes: attendues, L: hote.clientWidth, H: hote.clientHeight });
   F.presser({ avance, vivant }); F.poser(hote); const { R } = F; const el = R.rendu.domElement;
@@ -42,7 +43,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
 
   /* --- caméra --- */
   const milieu = (plan.gauche + plan.droite) / 2; const large = plan.droite - plan.gauche;
-  const aspect = () => L / H; const format = () => Math.max(1, 1.65 / aspect()); const plusLoin = () => Math.max(420, ((large + 50) / 2 / TAN / aspect()) * 1.15);
+  const aspect = () => L / H; const format = () => Math.max(1, 1.65 / aspect()); const plusLoin = () => (promenade ? 130 * etroit() : Math.max(420, ((large + 50) / 2 / TAN / aspect()) * 1.15)); const etroit = () => Math.max(1, 1.5 / aspect()); const plusPres = promenade ? 6 : 9;
   const cam = { c: V(milieu, 0, 0), d: 330, az: 0, el: 44 }; const but = { c: cam.c.clone(), d: 330, az: 0, el: 44 }; let vitesse = 2.4; let libre = 0; let dec = 0; let decBut = 0; // dec : part de l'écran cédée à droite (parchemin d'une question)
   const vers = (c, d, az, e, v = 2.4) => { but.c.copy(c); but.d = d; but.az = az; but.el = e; vitesse = v; };
   const regards = new Map();
@@ -53,6 +54,13 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
     const P = ids.filter((i) => M.cases[i]).map(M.lieu); for (const c of M.continents) if (iles.includes(c.info.cle)) P.push(c.centre.clone().add(V(-19, 0, 0)), c.centre.clone().add(V(19, 0, 0))); if (!P.length) return; const b = new THREE.Box3().setFromPoints(P); const c = b.getCenter(V()); const s = b.getSize(V());
     vers(c, Math.max(34 * format(), ((s.x + 16) / 2 / TAN) / aspect(), (s.z * 0.8 + s.y + 15) / 2 / TAN), 0, 48, v);
   }
+  /* Promenade : toute l'île (k = -1) ou l'un de ses points de vue. La caméra prend un peu de recul en route, puis se balance doucement. */
+  const vues = () => Object.values(M.continents[0]?.vues || {}); let elan = 0; let houle = 0;
+  function contempler(k, v = 1.5) {
+    const o = M.continents[0].centre; const q = vues()[k]; const a = q ? q.az || 0 : 0; cam.az -= 360 * Math.round((cam.az - a) / 360); // par le plus court chemin
+    if (q) vers(V(...q.cible).add(o), q.dist * etroit(), a, q.el, v); else vers(o.clone().add(V(0, 1.6, 0)), Math.max(24 / TAN / aspect(), 13 / TAN), a, 25, v);
+  }
+  function limiter() { const o = promenade && M.continents[0].centre; but.c.x = o ? borne(but.c.x, o.x - 24, o.x + 24) : borne(but.c.x, plan.gauche - 15, plan.droite + 15); but.c.z = o ? borne(but.c.z, o.z - 16, o.z + 16) : borne(but.c.z, -55, 55); }
   /* Regard prêté : un effet frappe une équipe hors du champ, ou une météo passe. La caméra y va, puis revient.
      Un ordre reçu entre-temps attend son retour ; un geste du joueur reprend la main aussitôt. */
   let tenue = 0; let suivi = -1; let apres = null; let effets = null;
@@ -66,11 +74,15 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
     const b = new THREE.Box3().setFromPoints([...new Set([...ids, actif])].filter((i) => P[i]?.p).map((i) => P[i].p)); const c = b.getCenter(V()); const s = b.getSize(V()); vers(c.add(V(0, 3 + s.x * 0.05, 0)), Math.max(42 * format(), ((s.x + 22) / 2 / TAN) / aspect()), 0, 22, 3.4);
   }
   const vise = V();
+  function bercer(dt) {
+    if (!promenade || calme) return 0; const suit = libre ? 0 : 1; elan += (suit * 0.35 * cam.c.distanceTo(but.c) - elan) * (1 - Math.exp(-dt * 4));
+    houle += (suit - houle) * (1 - Math.exp(-dt * 1.2)); return houle * Math.sin(T * 0.24) * (cam.d > 40 ? 10 : 6);
+  }
   function placer(dt) {
     const k = calme ? 1 : 1 - Math.exp(-dt * vitesse); cam.c.lerp(but.c, k); for (const q of ['d', 'az', 'el']) cam[q] += (but[q] - cam[q]) * k;
-    dec += (decBut - dec) * (calme ? 1 : 1 - Math.exp(-dt * 4)); const a = (cam.az * Math.PI) / 180; const e = (cam.el * Math.PI) / 180;
+    dec += (decBut - dec) * (calme ? 1 : 1 - Math.exp(-dt * 4)); const a = ((cam.az + bercer(dt)) * Math.PI) / 180; const e = (cam.el * Math.PI) / 180; const D = cam.d + elan;
     const w = dec * TAN * aspect() * cam.d; vise.set(cam.c.x + Math.cos(a) * w, cam.c.y, cam.c.z - Math.sin(a) * w); // on regarde un peu à droite : l'équipe se retrouve à gauche
-    R.camera.position.set(vise.x + Math.sin(a) * Math.cos(e) * cam.d, vise.y + Math.sin(e) * cam.d, vise.z + Math.cos(a) * Math.cos(e) * cam.d); R.camera.lookAt(vise);
+    R.camera.position.set(vise.x + Math.sin(a) * Math.cos(e) * D, vise.y + Math.sin(e) * D, vise.z + Math.cos(a) * Math.cos(e) * D); R.camera.lookAt(vise);
     const r = cam.d > 420 ? 300 : cam.d > 200 ? 170 : cam.d > 110 ? 95 : cam.d > 50 ? 40 : 22; const g = r / 8; R.cadrer(Math.round(cam.c.x / g) * g, 0, Math.round(cam.c.z / g) * g, r);
   }
 
@@ -87,13 +99,14 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
     const q = local(e); const p = doigts.get(e.pointerId); if (!p) { survol = cibles.length ? sous(q) : null; el.style.cursor = survol ? 'pointer' : 'grab'; return; }
     const dx = q[0] - p[0]; const dy = q[1] - p[1]; if (trajet < 6) { trajet = Math.hypot(dx, dy); if (trajet < 6) return; } // en deçà de 6 pixels, c'est un clic
     reprendre(); vitesse = 9; el.style.cursor = 'grabbing';
-    if (doigts.size === 2) { p[0] = q[0]; p[1] = q[1]; const [a, b] = [...doigts.values()]; const n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) but.d = borne((but.d * ecart) / n, 9, plusLoin()); ecart = n; return; }
-    if (p[2] === 2 || e.shiftKey) { but.az -= dx * 0.25; but.el = borne(but.el + dy * 0.2, 6, 80); } else { const a = auSol(p); const b = auSol(q); if (a && b) { a.sub(b).clampLength(0, 60); but.c.add(a); but.c.x = borne(but.c.x, plan.gauche - 15, plan.droite + 15); but.c.z = borne(but.c.z, -55, 55); } }
+    const tirer = (de, a2) => { const a = auSol(de); const b = auSol(a2); if (a && b) { but.c.add(a.sub(b).clampLength(0, 60)); limiter(); } };
+    if (doigts.size === 2) { p[0] = q[0]; p[1] = q[1]; const [a, b] = [...doigts.values()]; const n = Math.hypot(a[0] - b[0], a[1] - b[1]); if (promenade) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; tirer([m[0] - dx / 2, m[1] - dy / 2], m); } if (ecart) but.d = borne((but.d * ecart) / n, plusPres, plusLoin()); ecart = n; return; }
+    if ((p[2] === 2 || e.shiftKey) !== promenade) { but.az -= dx * 0.25; but.el = borne(but.el + dy * 0.2, 6, 80); } else tirer(p, q);
     p[0] = q[0]; p[1] = q[1];
   });
   const lache = (e) => { if (e.type === 'pointerup' && doigts.size === 1 && trajet < 6) { const id = cibles.length && sous(local(e)); if (id) surCase(id); } doigts.delete(e.pointerId); ecart = 0; if (!doigts.size) el.style.cursor = 'grab'; };
   ecoute(el, 'pointerup', lache); ecoute(el, 'pointercancel', lache); ecoute(el, 'pointerleave', () => { survol = null; });
-  const approcher = (k, p) => { reprendre(); vitesse = 6; but.d = borne(but.d * k, 9, plusLoin()); if (p && k < 1) but.c.lerp(p, (1 - k) * 0.9); };
+  const approcher = (k, p) => { reprendre(); vitesse = 6; but.d = borne(but.d * k, plusPres, plusLoin()); if (p && k < 1) but.c.lerp(p, (1 - k) * 0.9); if (promenade) limiter(); };
   ecoute(el, 'wheel', (e) => { e.preventDefault(); approcher(Math.exp(borne(e.deltaY, -120, 120) * 0.0016), auSol(local(e))); }, { passive: false });
 
   /* --- anneaux posés sur les cases à désigner --- */
@@ -209,14 +222,15 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
     equipes, deplacer, ancrer, poserPieges, poserCristaux, ensemble: (v) => { reprendre(); ensemble(v); }, approcher, fermer,
     suivre(id, v) { if (tenue > 0) { apres = () => { libre = 0; suivre(id, v); }; return; } libre = 0; suivre(id, v); }, cadrerSur(ids, iles) { if (tenue > 0) { apres = () => { libre = 0; cadrerSur(ids, iles); }; return; } libre = 0; cadrerSur(ids, iles); },
     activer(i) { actif = i; },
+    contempler(k, v) { libre = 0; contempler(k, v); }, get vues() { return vues().length; },
     /** k : part de l'écran cachée à droite (0 à 1) ; le sujet se recentre dans ce qui reste. */
     decaler(k) { decBut = k; },
     designer(ids, g) { cibles = ids; genre = g; survol = null; },
     /** Première image, puis l'approche vers l'équipe qui joue. */
     async demarrer(id) {
-      ensemble(9); Object.assign(cam, { d: but.d, az: but.az, el: but.el }); cam.c.copy(but.c); placer(0.016);
+      if (promenade) contempler(-1); else ensemble(9); Object.assign(cam, promenade ? { d: but.d * 1.7, az: but.az - 38, el: but.el + 14 } : { d: but.d, az: but.az, el: but.el }); cam.c.copy(but.c); placer(0.016);
       F.cuire(() => R.rendu.compile(R.scene, R.camera)); await R.prets(); if (ferme) return false; // pions compris
-      image(0.016); image(0.016); suivante = requestAnimationFrame(boucle); suivre(id, 1.1); return true;
+      image(0.016); image(0.016); suivante = requestAnimationFrame(boucle); if (promenade) contempler(-1, 0.9); else suivre(id, 1.1); return true;
     },
     /** Pour les essais automatiques. */
     essai: { R, M, A, cam, but, P, image, saute(n = 4) { Object.assign(cam, { d: but.d, az: but.az, el: but.el }); cam.c.copy(but.c); manuel = true; for (let i = 0; i < n; i++) image(0.03); }, libre() { manuel = false; } },

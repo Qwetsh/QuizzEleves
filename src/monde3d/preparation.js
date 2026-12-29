@@ -42,6 +42,8 @@ export function reserver(sujets, leger, nbSections) {
   if (!enReserve(leger)) ouvrir(null, leger, { reserve: true });
   enCours?.atelier.garnir(modeles);
 }
+/** « Explorer » : la cassette est choisie, on ne fabrique que son île. */
+export function reserverIle(modele, leger) { if (!enReserve(leger)) ouvrir(null, leger, { reserve: true }); enCours?.atelier.garnir([modele]); }
 /** Le plateau est connu : lance ou termine sa fabrication (sans effet si elle est déjà en route). */
 export function preparer(s, leger) {
   const cle = signature(s.board); if (!cle || (enCours?.cle === cle && enCours.leger === leger)) return;

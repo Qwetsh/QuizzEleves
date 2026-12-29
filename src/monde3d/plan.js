@@ -211,6 +211,21 @@ export function planifier(board, themeDe = (i) => i.sujet) {
   return { places, iles, gauche: Math.min(...X), droite: Math.max(...X) };
 }
 
+/**
+ * « Explorer » : une île seule, sans départ ni arrivée, avec les cases de sa route.
+ * Les bords du plan laissent la place au navire, qui fait le tour de l'île (page/monde.js).
+ */
+export function planSeul(modele, nb = 5) {
+  const cases = Array.from({ length: nb }, (_, k) => `s0v0_${modele}_${k}`);
+  const board = Object.fromEntries(cases.map((id, k) => [id, { x: k, y: 0, type: 'normal', subject: modele, next: cases.slice(k + 1, k + 2) }]));
+  const ile = { cle: '0.0', section: 0, voie: 0, sujet: modele, theme: modele, modele, exact: true, cases, detours: [], x: 0, y: 0, z: 0, cote: 1 };
+  const places = Object.fromEntries(cases.map((id, k) => {
+    const t = nb > 1 ? 0.07 + (0.86 * k) / (nb - 1) : 0.5;
+    return [id, { x: LONG_ILE * (t - 0.5), y: 0, z: 0, ile: ile.cle, t }];
+  }));
+  return { board, plan: { places, iles: [ile], gauche: -55, droite: 55 } };
+}
+
 /* ----------------------------------------------------------------- voies */
 
 // Où mène un embranchement : la voie d'une île, la fin courte ou longue, ou rien.

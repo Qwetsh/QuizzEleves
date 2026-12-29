@@ -26,6 +26,12 @@ export function avancerDuel(sujet) {
   const { affichage } = useUiStore.getState(); if (affichage !== 'classique') enFond((a) => a.anticiperDuel(sujet, affichage === 'allege'));
 }
 
+/** « Explorer » : la cassette est en main, puis en place (`poser`) : son île se prépare. */
+export function avancerIle(modele, poser = false) {
+  const { affichage } = useUiStore.getState(); if (affichage === 'classique') return; const leger = affichage === 'allege';
+  if (poser) charger().then((p) => { if (!useUiStore.getState().visite) p.reserverIle(modele, leger); }).catch(() => {}); else enFond((a) => a.anticiperIle(modele, leger));
+}
+
 /** Fabrique d'avance ce que l'on connaît du monde avant le tirage du plateau. */
 export function useReserve(actif, sujets) {
   const affichage = useUiStore((s) => s.affichage); const nbSections = useGameStore((s) => s.boardParams?.nbSections);
@@ -44,6 +50,7 @@ export default function AvancePlateau() {
   const board = useGameStore((s) => s.board);
   const affichage = useUiStore((s) => s.affichage);
   const sujets = useUiStore((s) => s.sujetsPoses);
+  const visite = useUiStore((s) => !!s.visite); // une île se visite : un seul monde à la fois
   const voulu = affichage !== 'classique';
 
   useEffect(() => {
@@ -54,7 +61,7 @@ export default function AvancePlateau() {
 
   // Devant le menu, la partie à reprendre passe avant la réserve
   const reprise = phase === 'home' && voulu && !!sauvegarde();
-  useReserve(phase !== 'game' && phase !== 'powerSelect' && !reprise, sujets);
+  useReserve(phase !== 'game' && phase !== 'powerSelect' && !reprise && !visite, sujets);
 
   useEffect(() => { if (!voulu) abandonner(); }, [voulu]);
   useEffect(() => {

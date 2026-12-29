@@ -11,5 +11,7 @@ export function anticiperPartie(s, leger) {
   const plan = planDe(s.board, s.boardSpace, signature(s.board)); if (plan) anticiper(plan.iles.map((i) => i.modele), ilotsDe(plan, s.board), leger);
 }
 export const modelesDe = (sujets, nbSections) => modelesProbables(sujets.map((s) => (continentDe(s).img || s).replace(/^cont-/, '')), nbSections);
+/** « Explorer » : une île seule. */
+export function anticiperIle(modele, leger) { anticiper([modele], [], leger); }
 /** Un duel du menu : deux îles, d'après son thème (devStartFight). */
 export function anticiperDuel(sujet, leger) { anticiper(modelesDe([sujet, sujet], 1), Array.from({ length: 6 }, (_, i) => [i + 1, RAYON.ilot]), leger); }

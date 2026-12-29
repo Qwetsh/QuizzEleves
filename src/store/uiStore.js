@@ -27,6 +27,9 @@ export const useUiStore = create((set, get) => ({
   // Duels lancés depuis le menu : on y revient après chacun.
   duelsLibres: false,
   setDuelsLibres: (v) => set({ duelsLibres: !!v }),
+  // « Explorer » : les îles de la cassette que l'on visite ([{ modele, nom }]), ou null.
+  visite: null,
+  setVisite: (iles) => set({ visite: iles?.length ? iles : null }),
   // Le Monde 3D ou son tableau de bord a échoué : on est revenu au classique, un avis le dit.
   panne3d: false,
   setPanne3d: (v) => { if (v) get().setAffichage('classique'); set({ panne3d: !!v }); },

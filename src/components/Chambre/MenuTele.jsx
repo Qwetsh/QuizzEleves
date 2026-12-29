@@ -4,8 +4,8 @@
 //   · Solo (contre 1-3 bots IA — difficulté choisie ici)
 //   · Multi local (écran tactile OU écran + téléphones-manettes)
 //   · Multi en ligne (héberger / rejoindre par code)
-// Plus les entrées hors-jeu : voir les thèmes (exploration), réglages de partie,
-// crédits — et REPRENDRE si une partie sauvegardée existe.
+// Plus les entrées hors-jeu : explorer un continent en 3D, voir les thèmes, réglages
+// de partie, crédits — et REPRENDRE si une partie sauvegardée existe.
 //
 // L'écran choisit le mode (connectionMode + phoneController) puis ouvre la console
 // des cassettes via openConsole(intent) : c'est la caméra qui recule.
@@ -158,6 +158,7 @@ export default function MenuTele({ actif }) {
         <Ligne label="Multi local" sub="Autour du même écran" onClick={() => (OFFLINE ? play('board', false) : aller('local'))} />
         {!OFFLINE && <Ligne label="Multi en ligne" sub="Chacun chez soi" onClick={() => aller('online')} />}
         <div className="ch-trio">
+          <button type="button" onClick={() => openConsole('explore')}>Explorer</button>
           <button type="button" onClick={() => openConsole('browse')}>Thèmes</button>
           <button type="button" onClick={() => setDuels(true)}>Duels</button>
           <button type="button" onClick={() => openConsole('settings')}>Réglages</button>

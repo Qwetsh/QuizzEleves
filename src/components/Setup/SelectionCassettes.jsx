@@ -35,6 +35,8 @@ import Magneto from '../Chambre/Magneto';
 import VolK7 from '../Chambre/VolK7';
 import { K7Tenue, enPlace } from '../Chambre/K7';
 import { imageIle } from '../Chambre/images';
+import { ilesDe } from '../Chambre/visite';
+import { avancerIle } from '../Game/AvancePlateau';
 import { prechauffe } from '../Pouvoirs/planches';
 import { Picto } from '../Menu/Picto';
 import { useScene } from '../Menu/useScene';
@@ -98,6 +100,8 @@ const CONSOLE_TABS = [
 
 const chargeSalle = () => import('../Attente/SalleAttente');
 const SalleAttente = lazy(chargeSalle);
+const chargeVisite = () => import('../Chambre/Explorer');
+const Explorer = lazy(chargeVisite);
 
 const TOOLS_UNLOCK_KEY = 'quete_tools_unlock';
 const TOOLS_CODE = '54150';
@@ -150,6 +154,9 @@ const k7Voie = (v) => {
   const t = themeById(v.themeId);
   return t ? k7De(t, t.domain) : { id: v.themeId, label: v.label, rayon: v.domain, tout: false };
 };
+// « Explorer » : les thèmes dont le continent 3D n'existe pas encore.
+const sansIle = (it) => (ilesDe(it).length ? null : 'Bientôt');
+const INVITE_EXPLORER = ['Explorer', 'Choisis une cassette : on entre dans son continent'];
 const rectSimple = (r) => ({ left: r.left, top: r.top, width: r.width, height: r.height });
 
 // Les cassettes restent dans le Curioscope quand on passe par l'accueil ou qu'une
@@ -234,8 +241,11 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // Manette téléphone : choisi sur la page d'accueil (avec le mode de jeu).
   const phoneController = useGameStore((s) => s.phoneController);
   // Intention d'ouverture depuis l'accueil : 'play' (composer + lancer),
-  // 'browse' (thèmes seulement), 'settings' (réglages seulement).
+  // 'browse' (thèmes seulement), 'explore' (une cassette ouvre son continent en 3D),
+  // 'settings' (réglages seulement).
   const homeIntent = useGameStore((s) => s.homeIntent);
+  const explorer = main && homeIntent === 'explore';
+  useEffect(() => { if (explorer) chargeVisite().catch(() => {}); }, [explorer]);
   const soloConfig = useGameStore((s) => s.soloConfig);
   const phoneMode = connectionMode === 'phone';
   useEffect(() => { if (main && phoneMode) chargeSalle().catch(() => {}); }, [main, phoneMode]); // prête avant qu'on y entre
@@ -248,6 +258,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // Composition : en ligne, restaurée depuis le store (aller-retour lobby ↔
   // console sans perdre les cassettes insérées) ; sinon state local pur.
   const [slots, setSlots] = useState(() => {
+    if (explorer) return []; // la composition d'une partie reste en mémoire, à part
     if (onlineMode) return useGameStore.getState().onlineCompose.slots || [];
     return main ? memoire.slots.map((v) => (v && themeById(v.themeId) ? v : null)) : [];
   });
@@ -278,7 +289,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // Copie toujours fraîche des voies, lue par les gestes (deux cassettes lâchées
   // coup sur coup ne doivent jamais viser la même voie).
   const slotsRef = useRef(slots);
-  const poser = (next) => { slotsRef.current = next; setSlots(next); if (main && !onlineMode) memoire.slots = next; };
+  const poser = (next) => { slotsRef.current = next; setSlots(next); if (main && !onlineMode && !explorer) memoire.slots = next; };
   useEffect(() => { if (main) memoire.rayon = rayon; }, [main, rayon]);
   const timers = useRef({});
   const voiesCount = Math.max(3, Math.min(6, voies || 6));
@@ -335,8 +346,26 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     gresiller(480);
     clearTimeout(timers.current.neuve);
     timers.current.neuve = setTimeout(() => setNeuve(null), 1600);
-  }, [gresiller]);
+    if (!explorer) return;
+    avancerIle(ilesDe(themeById(v.themeId))[0].modele, true);
+    clearTimeout(timers.current.visite);
+    timers.current.visite = setTimeout(() => partir.current(v), 1000); // le temps de voir son île
+  }, [gresiller, explorer]);
   const envoler = (vol) => setVols((cur) => [...cur, { ...vol, cle: `${vol.genre}_${vol.k7.id}_${Math.random().toString(36).slice(2, 7)}` }]);
+
+  // « Explorer » : la cassette en place, on plonge dans son continent. Au retour, elle ressort toute seule.
+  const visite = useUiStore((s) => s.visite);
+  const setVisite = useUiStore((s) => s.setVisite);
+  const partir = useRef(() => {});
+  partir.current = (v) => {
+    if (quitte || !slotsRef.current.some((x) => x?.uid === v.uid)) return; // éjectée, ou reparti à l'accueil
+    plonger(() => setVisite(ilesDe(themeById(v.themeId))));
+  };
+  const revenir = () => {
+    const i = slotsRef.current.findIndex(Boolean);
+    setVisite(null);
+    if (i >= 0) eject(i, 350);
+  };
 
   // Insère le thème `id` dans la voie `idx`, en partant de `de` (rectangle écran).
   const inserer = (id, idx, de) => {
@@ -344,6 +373,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     // Anti-doublon : un thème déjà dans le Curioscope ne peut pas l'être une 2e fois
     // (garde ici = couvre toucher ET glisser, quel que soit le chemin d'entrée).
     if (!t || slotsRef.current[idx] || slotsRef.current.some((v) => v && v.themeId === id)) return;
+    if (explorer && slotsRef.current.some(Boolean)) return; // une seule cassette à la fois
     const next = slotsRef.current.slice();
     next[idx] = makeVoie(t);
     poser(next);
@@ -446,6 +476,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
 
   const prendre = (it, e) => {
     if (e.button || geste.current) return;
+    if (explorer) avancerIle(ilesDe(it)[0].modele);
     geste.current = { id: it.id, k7: k7De(it, rayon), pid: e.pointerId, x: e.clientX, y: e.clientY, rect: rectSimple(e.currentTarget.getBoundingClientRect()) };
   };
   const toucher = (it, e) => {
@@ -457,7 +488,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const loaded = slots.filter(Boolean);
   // Une cassette posée : l'écran suivant (choix des pouvoirs) se charge déjà.
   const pose = loaded.length > 0;
-  useEffect(() => { if (main && pose) prechauffe(); }, [main, pose]);
+  useEffect(() => { if (main && pose && !explorer) prechauffe(); }, [main, pose, explorer]);
   const hasScolaire = loaded.some((v) => v.domain === 'scolaire'); // cycle utile seulement si scolaire chargé
 
   // Sélection courante → format buildPerimeter (thème + sous-thèmes exclus).
@@ -479,7 +510,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const setSujetsPoses = useUiStore((s) => s.setSujetsPoses);
   useEffect(() => {
     if (!main || !liveData) return;
-    const l = loaded.length && levels.length ? perimeterFor(levels).voies || [] : []; const avant = useUiStore.getState().sujetsPoses;
+    const l = loaded.length && levels.length && !explorer ? perimeterFor(levels).voies || [] : []; const avant = useUiStore.getState().sujetsPoses;
     if (l.join('|') !== avant.join('|')) setSujetsPoses(l);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [main, liveData, slots, useBrevet, levels, nbVoies]);
@@ -626,7 +657,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   }, [onlineMode, sessionCode, composeMode, slots, excluded, surpriseCount, englishMode, surpriseGroups]);
 
   // ---------- vues dérivées ----------
-  const title = genTitle();
+  const title = explorer ? null : genTitle();
   const auHasard = onlineMode && composeMode === 'surprise';
   // Lancement possible : ≥1 voie posée (composer), ou ≥1 thème non exclu dans le
   // tirage (surprise en ligne).
@@ -661,7 +692,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const fenetreOuverte = showLaunch || sujetsDe >= 0;
   const echap = useRef(() => {});
   echap.current = () => {
-    if (fenetreOuverte || quitte || plonge || !main) return; // les fenêtres gèrent leur propre Échap
+    if (fenetreOuverte || quitte || plonge || visite || !main) return; // les fenêtres gèrent leur propre Échap
     if (vue === 'themes' && tiroir) setTiroir(null);
     else if (tab !== 'themes' && homeIntent !== 'settings') setTab('themes');
     else sortir();
@@ -720,7 +751,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
 
   const etagere = (
     <Etagere domaines={domaines} rayon={rayon} setRayon={setRayon} tiroir={tiroir} setTiroir={setTiroir} items={items} k7De={(it) => k7De(it, rayon)}
-      parties={parties} etroit={etroit} onPrendre={prendre} onToucher={toucher}>
+      marque={explorer ? sansIle : undefined} parties={parties} etroit={etroit} onPrendre={prendre} onToucher={toucher}>
       <NordlysShelf unlocked={nordlys.unlocked} />
     </Etagere>
   );
@@ -732,7 +763,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
 
       {/* ============ LA CHAMBRE : télé, Curioscope, étagère ============ */}
       {etat !== 'devant' && (
-        <Dans lieu="ecran"><Archipel voies={slots.filter((v, i) => v && !enVol(i))} neuve={neuve} titre={title} /></Dans>
+        <Dans lieu="ecran"><Archipel voies={slots.filter((v, i) => v && !enVol(i))} neuve={neuve} titre={title} invite={explorer ? INVITE_EXPLORER : undefined} /></Dans>
       )}
       <Dans lieu="magneto">
         <Magneto slots={slots} enVol={enVol} visee={visee} posee={posee} action={quitte ? null : touche}
@@ -787,6 +818,8 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
           <SalleAttente getPerimeter={() => (loaded.length ? perimeterFor(levels) : null)} onRetour={() => setTab('themes')} />
         </Suspense>
       )}
+
+      {explorer && visite && <Suspense fallback={null}><Explorer iles={visite} onFermer={revenir} /></Suspense>}
 
       {/* La cassette tenue et celles en vol suivent l'écran. */}
       {prise && <K7Tenue refMain={mainRef} k7={prise.k7} largeur={geste.current?.rect.width} placer={placerPrise} />}

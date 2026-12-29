@@ -4,7 +4,7 @@ import { THREE, Kit, PI, sin, cos, abs, max, min, mix, lisse, borne, coul, alleg
 import { sculpter, ell, seg3, chaine, boule, poser, tuyau } from '../corps_humain_sante/sculpt.js';
 import { montagne } from './plan.js';
 const R = { robe: '#bfa27c', clair: '#eadcc0', ombre: '#8a6c4e', crin: '#f3e6c8', raie: '#33241f', sabot: '#2b2422', cuir: '#6a3520', cuirF: '#3f2016', tapis: '#2f6f8f', tapis2: '#f0c35a' };
-const E = 1.3, V3 = (x, y, z) => new THREE.Vector3(x, y, z), sol = (x, z) => V3(x, montagne(x, z), z), BAS = sol(9.95, -5.4), HAUT = sol(11.05, -5.5); // l'arête ouest, qu'il grimpe de profil
+const E = 1.3, V3 = (x, y, z) => new THREE.Vector3(x, y, z), sol = (x, z) => V3(x, montagne(x, z), z), BAS = sol(11.12, -3.28), HAUT = sol(11.92, -3.95); // la face basse, au pied de l'escalier : plus haut, le parchemin du jeu lui cacherait les lunettes
 const pelage = () => { const a = coul(R.robe), b = coul(R.clair), c = coul(R.ombre), t = new THREE.Color(); return (x, y, z, n) => t.copy(a).lerp(b, .75 * lisse(-.1, -.8, n[1])).lerp(c, .55 * lisse(.35, .95, n[1])); };
 function corps() {
   const F = [ell(.02, .76, 0, .4, .235, .215, { k: .1 }), ell(.33, .79, 0, .19, .24, .19, { k: .1 }), ell(-.33, .82, 0, .24, .235, .215, { k: .1 }), seg3([.34, .88, 0], [.52, 1.02, 0], .17, .135, { k: .1 }), ell(-.02, .64, 0, .32, .17, .2, { k: .1 })];
@@ -51,14 +51,14 @@ export function cheval() {
   tete.position.set(.47, .96, 0); B.add(tete); const kq = new Kit(8); for (const [c, z, l] of [[R.raie, 0, 1], [R.crin, .035, .92], [R.crin, -.035, .92], [R.raie, .02, .8]]) tronc(kq, c, [[0, 0, z * .4], [-.12, .05, z], [-.3 * l, .05, z * 1.6], [-.52 * l, -.02, z * 1.5], [-.72 * l, -.1, z * .5]], .062, .01, { n: 10, cotes: 7, matiere: 'lisse' }); queue.add(kq.groupe()); queue.position.set(-.55, .92, 0); B.add(queue);
   const [haute, basse] = pattes(); B.add(haute, basse); G.add(B); const UN = V3(1, 1, 1), M4 = new THREE.Matrix4(), O = V3(), QT = new THREE.Quaternion();
   /* repère de la paroi : e1 vers le haut, e3 vers le vide */
-  const e1 = HAUT.clone().sub(BAS).normalize(), e3 = V3(-1, 0, .42); e3.addScaledVector(e1, -e3.dot(e1)).normalize(); const cote = e1.clone().cross(e3); G.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(e1, e3, cote));
+  const e1 = HAUT.clone().sub(BAS).normalize(), e3 = V3(-1, 0, .52); e3.addScaledVector(e1, -e3.dot(e1)).normalize(); const cote = e1.clone().cross(e3); G.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(e1, e3, cote));
   /* la roche sous chaque ligne de sabots, mesurée une fois : écart à la ligne, le long de la montée */
   const NT = 90, A0 = -1.2, A1 = 4.6, p = V3(), T = [-1, 1].map(v => Float32Array.from({ length: NT + 1 }, (_, i) => { const a = mix(A0, A1, i / NT); let lo = -1.1, hi = 1.3; for (let j = 0; j < 16; j++) { const m = (lo + hi) / 2; p.copy(BAS).addScaledVector(e1, a).addScaledVector(cote, v * .13 * E).addScaledVector(e3, m); montagne(p.x, p.z) > p.y ? lo = m : hi = m; } return hi; })), roche = (v, a) => { const u = borne((a - A0) / (A1 - A0)) * NT, i = min(NT - 1, u | 0), t = T[v > 0 ? 1 : 0]; return mix(t[i], t[i + 1], u - i); };
   const assise = a => { let s = 0, m = -9; for (let i = -5; i <= 5; i++) { const q = max(roche(1, a + i * .13), roche(-1, a + i * .13)); s += q; m = max(m, q); } return mix(s / 11, m, .55); };
-  const D = V3(), Q = V3(0, -1, 0), CYCLE = 22, FOULEE = .26;
+  const D = V3(), Q = V3(0, -1, 0), CYCLE = 22, FOULEE = .22;
   const maj = t => {
     /* il grimpe, s'arrête pour frimer, puis glisse un peu et repart */
-    const c = (t + 5) % CYCLE, s = c < 12 ? lisse(0, 12, c) : c < 18 ? 1 : 1 - lisse(18, 20.4, c), monte = lisse(.2, 1.2, c) * (1 - lisse(10.8, 12, c)), frime = lisse(12.2, 13.6, c) * (1 - lisse(16.8, 18, c)), glisse = lisse(18, 18.5, c) * (1 - lisse(20, 20.8, c)), a = 1.0 + 1.0 * s, ph = (c < 12 ? lisse(0, 12, c) : 1) * 2; // deux foulées par montée : les sabots posés ne patinent pas
+    const c = (t + 5) % CYCLE, s = c < 12 ? lisse(0, 12, c) : c < 18 ? 1 : 1 - lisse(18, 20.4, c), monte = lisse(.2, 1.2, c) * (1 - lisse(10.8, 12, c)), frime = lisse(12.2, 13.6, c) * (1 - lisse(16.8, 18, c)), glisse = lisse(18, 18.5, c) * (1 - lisse(20, 20.8, c)), a = .95 + .85 * s, ph = (c < 12 ? lisse(0, 12, c) : 1) * 2; // deux foulées par montée : les sabots posés ne patinent pas
     const haut = assise(a) + .012 * sin(t * 2.2) + .03 * monte * abs(sin(ph * 2 * PI)) - .05 * glisse, tr = (assise(a + .5) - assise(a - .5)) * .7; G.position.copy(BAS).addScaledVector(e1, a).addScaledVector(e3, haut); G.scale.setScalar(E); B.rotation.set(.035 * monte * sin(ph * 2 * PI), 0, Math.atan2(tr, 1) + .02 * sin(t * 1.1)); B.position.set(.015 * glisse * sin(t * 31), 0, 0);
     BASE.forEach((_, i) => { const [x, y, z, av] = BASE[i], f = (ph + PHASE[i]) % 1, vol = f < .32 ? f / .32 : 0, pas = f < .32 ? -.5 + vol : .5 - (f - .32) / .68, X = x + (av ? .1 : -.04) + pas * FOULEE * mix(.35, 1, monte) + .05 * glisse * sin(t * 24 + i * 1.7), Y = (roche(z, a + X * E) - haut) / E + .13 * sin(vol * PI) * monte + .02;
       const cr = cos(B.rotation.z), sr = sin(B.rotation.z), dx0 = X * cr + Y * sr, dy0 = -X * sr + Y * cr; let dx = dx0 - x, dy = dy0 - y, d = Math.hypot(dx, dy); const dm = LA + LB - .012; if (d > dm) { dx *= dm / d; dy *= dm / d; d = dm; } if (d < .2) { dx *= .2 / d; dy *= .2 / d; d = .2; }
