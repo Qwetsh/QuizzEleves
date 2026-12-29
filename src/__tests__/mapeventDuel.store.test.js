@@ -72,21 +72,18 @@ describe('duel « lieu → événement » multi-surface (showFight.mapevent)', (
 
   it('mauvais choix : le camp est verrouillé (manche figée) puis relevé après la minuterie', () => {
     startMapeventDuel('phone');
-    // Provoque un VERROU : on tente un choix ; s'il tombe pile sur le bon
-    // (reveal), on enchaîne la manche suivante et on retente (borné) — jusqu'à
-    // toucher un choix faux qui verrouille. Une manche a 3 choix faux sur 4.
-    let locked = false;
-    for (let attempt = 0; attempt < 8 && !locked; attempt++) {
-      const mv = S().showFight.mapevent;
-      S().mapeventAnswer('attacker', mv.choices[0].id); // toujours le 1er choix
-      const st = S().showFight.mapevent;
-      if (st.reveal) { vi.advanceTimersByTime(MAPEVENT_REVEAL_MS); continue; }
-      locked = st.locked.attacker;
-    }
-    expect(locked).toBe(true);
+    // Provoque un VERROU à coup sûr : le lieu de la cible donne son événement,
+    // on joue donc un choix qui en porte un AUTRE (rien n'est laissé au hasard).
+    const mv = S().showFight.mapevent;
+    const bon = LOTR_EVENTS.find((e) => e.place === mv.target.place).event;
+    const faux = mv.choices.filter((c) => c.event !== bon);
+    expect(faux).toHaveLength(3);
+    S().mapeventAnswer('attacker', faux[0].id);
+    expect(S().showFight.mapevent.reveal).toBeNull();
+    expect(S().showFight.mapevent.locked.attacker).toBe(true);
     // Un camp verrouillé ne peut plus répondre tant que le verrou tient.
     const lockedRound = S().showFight.mapevent.roundNo;
-    S().mapeventAnswer('attacker', S().showFight.mapevent.choices[1].id);
+    S().mapeventAnswer('attacker', faux[1].id);
     expect(S().showFight.mapevent.roundNo).toBe(lockedRound); // rien n'a bougé
     expect(S().showFight.mapevent.reveal).toBeNull();
     vi.advanceTimersByTime(MAPEVENT_WRONG_HOLD_MS);

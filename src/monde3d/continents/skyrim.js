@@ -7,6 +7,8 @@ import { HALLE, PARVIS, PERCHOIR, MONT, LAC, ARCHE, RUS, RUISSEAU, SOURCE, AUBER
 import { terrasses, escalier, parvis, murs, toit, porche, lanterne, girouette, tentures } from './skyrim/halle.js';
 import { dragon, perchoir } from './skyrim/dragon.js';
 import { cheval } from './skyrim/cheval.js';
+import { attelage } from './skyrim/attelage.js';
+import { corpsNu } from './skyrim/equide.js';
 import { massif, escalierDuVent, cascadeGelee, refuge, lanterneDePierre } from './skyrim/montagne.js';
 import { navire, quai, hangar, cabane, sechoir, arche } from './skyrim/port.js';
 import { auberge, forge, soufflet, grenier, chaumine, chevre, cour, cloture } from './skyrim/village.js';
@@ -66,7 +68,7 @@ export default { id: 'skyrim', nom: 'Skyrim', couleur: '#8fc7e8', async construi
   await farces(k, H);
   await respire(); await fleursBleues(k, H, [[11.0, 10.15, 1.0, 1], [7.75, 9.75, .85, 2], [10.55, 11.35, .9, 3], [8.1, 10.9, .75, 4], [11.7, 8.2, .7, 5], [-17.9, -4.55, .9, 2], [-13.0, -3.35, .8, 4]]);
   /* --- les clins d'œil --- */
-  const p = (x, z) => [x, H(x, z), z]; k.dans(...p(-.1, 5.6), .3, 1, surcharge); await plainte(k, p); await respire(); k.dans(...p(-3.1, 10.75), -.06, 1, charrette); k.dans(...p(-5.75, 11.9), .05, 1, vent); k.dans(...p(-2.05, 12.0), .05, 1, gourmand); k.dans(...p(.2, 7.6), .55, 1, messager); await meule(k, H); await juges(k, p); const colosse = geant(k, H); G.add(colosse.groupe);
+  corpsNu(); await respire(); const trait = attelage(), p = (x, z) => [x, H(x, z), z]; k.dans(...p(-.1, 5.6), .3, 1, surcharge); await plainte(k, p); await respire(); k.dans(...p(-3.2, 10.75), -.06, 1, q => charrette(q, trait)); k.dans(...p(-5.75, 11.9), .05, 1, vent); k.dans(...p(-2.05, 12.0), .05, 1, gourmand); k.dans(...p(.2, 7.6), .55, 1, messager); await meule(k, H); await juges(k, p); const colosse = geant(k, H); G.add(colosse.groupe, trait.groupe);
   await lanternes(ile, k);
   /* --- ce qui bouge --- */
   const bete = dragon(); await respire(); bete.groupe.position.set(PERCHOIR[0], PERCHOIR[2] + HP, PERCHOIR[1]); bete.groupe.rotation.y = PERCHOIR[3]; const grimpeur = cheval(); G.add(bete.groupe, grimpeur.groupe);
@@ -87,7 +89,7 @@ export default { id: 'skyrim', nom: 'Skyrim', couleur: '#8fc7e8', async construi
   aura(ile, this.couleur);
   const d = debris(ile, { n: 12 });
   await respire(); lucioles(ile, { n: 36, couleur: '#a8fff0', taille: .09, haut: 2.4 });
-  return { ile, groupe: G, maj(t) { d(t); bete.maj(t); grimpeur.maj(t); vane.maj(t); meca.maj(t); noir.maj(t); sf.maj(t); colosse.maj(t); vol(t); bat.position.y = -.32 + .035 * Math.sin(t * .9); bat.rotation.set(.025 * Math.sin(t * .7), .26 + .02 * Math.sin(t * .31), .018 * Math.sin(t * .8 + 1)); }, vues: { halle: { cible: [-6.6, 4.4, -7], dist: 24, az: 12, el: 17 }, dragon: { cible: [5.0, 5.6, -7.1], dist: 17, az: -12, el: 15 }, montagne: { cible: [13.4, 4.4, -6], dist: 22, az: -12, el: 20 }, cheval: { cible: [11.1, 3.75, -3.4], dist: 10, az: -6, el: 16 }, hameau: { cible: [-13.8, .9, 6], dist: 15, az: 8, el: 27 }, horloge: { cible: [4.6, .9, 4.8], dist: 12.5, az: -8, el: 30 }, mur: { cible: [-5.4, 1, 8.4], dist: 15, az: 4, el: 28 }, camps: { cible: [2.6, .8, 10.4], dist: 9, az: 6, el: 28 }, caravane: { cible: [10.6, .8, 4.6], dist: 9.5, az: -8, el: 27 }, geant: { cible: [14.2, 1.6, 7.9], dist: 11, az: -4, el: 25 }, puits: { cible: [-11.9, 1.0, 8.6], dist: 7.5, az: 4, el: 30 }, charrette: { cible: [-2.4, .9, 10.9], dist: 7, az: 2, el: 25 }, vent: { cible: [-5.9, .6, 11.8], dist: 5.5, az: 4, el: 22 } } };
+  return { ile, groupe: G, maj(t) { d(t); bete.maj(t); grimpeur.maj(t); trait.maj(t); vane.maj(t); meca.maj(t); noir.maj(t); sf.maj(t); colosse.maj(t); vol(t); bat.position.y = -.32 + .035 * Math.sin(t * .9); bat.rotation.set(.025 * Math.sin(t * .7), .26 + .02 * Math.sin(t * .31), .018 * Math.sin(t * .8 + 1)); }, vues: { halle: { cible: [-6.6, 4.4, -7], dist: 24, az: 12, el: 17 }, dragon: { cible: [5.0, 5.6, -7.1], dist: 17, az: -12, el: 15 }, montagne: { cible: [13.4, 4.4, -6], dist: 22, az: -12, el: 20 }, cheval: { cible: [11.1, 3.75, -3.4], dist: 10, az: -6, el: 16 }, hameau: { cible: [-13.8, .9, 6], dist: 15, az: 8, el: 27 }, horloge: { cible: [4.6, .9, 4.8], dist: 12.5, az: -8, el: 30 }, mur: { cible: [-5.4, 1, 8.4], dist: 15, az: 4, el: 28 }, camps: { cible: [2.6, .8, 10.4], dist: 9, az: 6, el: 28 }, caravane: { cible: [10.6, .8, 4.6], dist: 9.5, az: -8, el: 27 }, geant: { cible: [14.2, 1.6, 7.9], dist: 11, az: -4, el: 25 }, puits: { cible: [-11.9, 1.0, 8.6], dist: 7.5, az: 4, el: 30 }, charrette: { cible: [-2.4, .9, 10.9], dist: 7, az: 2, el: 25 }, vent: { cible: [-5.9, .6, 11.8], dist: 5.5, az: 4, el: 22 } } };
 } };
 /* Rien ne pousse sur les bâtiments ni les chemins */
 async function reserves(ile) {
