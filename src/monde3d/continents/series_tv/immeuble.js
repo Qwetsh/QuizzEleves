@@ -2,7 +2,7 @@
    Repère : y = 0 au trottoir, le fond des pièces à z = FOND, chaque étage s'arrête un peu plus en arrière que celui du dessous : vues d'en haut, les six pièces restent visibles. */
 import { THREE, PI, TAU, sin, cos, abs, max, min, mix, barre, perche, rev, une, geo, K, eclat, neon, mobile, allege, lisse, garde } from './outils.js';
 export const FOND = -1.55, ETAGES = [.42, 2.72, 5.02, 7.3], AVANT = [1.5, .92, .34, -.24], LX = 3.2, CX = 2.94, CAGE = 1.24, DEMI = 4.7; // CX : centre d'un appartement ; CAGE : demi-largeur de la cage
-const MURS = [['#cfd5dc', '#ffc9a0'], ['#cdb6f2', '#a8d8c8'], ['#5f8a72', '#5a4478']], PLINTHE = [['#8d95a5', '#c87a55'], ['#8a68c4', '#5fa08c'], ['#3f6250', '#3a2a55']], SOLS = [['#8c93a6', '#d99a62'], ['#c98a55', '#b98052'], ['#8a5638', '#6a4450']];
+const MURS = [['#a56349', '#f3a5bb'], ['#cdb6f2', '#a8d8c8'], ['#c7c7af', '#e1d3b9']], PLINTHE = [['#8b523b', '#c87a55'], ['#8a68c4', '#5fa08c'], ['#8e735a', '#a58c64']], SOLS = [['#ac7859', '#d99a62'], ['#c98a55', '#b98052'], ['#a87852', '#a78c67']];
 export function gros(k) { // murs, planchers, corniches
   const Z0 = FOND - .16, prof = [[-Z0, 0], [-AVANT[0] - .1, 0]]; k.boite('pierre', '#c9b6c0', DEMI * 2 + .5, .34, AVANT[0] - Z0 + .5, 0, 0, (AVANT[0] + Z0) / 2);
   /* pignons de brique, en gradins */

@@ -1,6 +1,6 @@
 /* LE PLAN DE L'ÎLE, une ville-studio : chaque coin est le décor d'une série, avec l'envers du décor.
-   Au fond, de gauche à droite : la porte des étoiles, la montagne de scénario, l'immeuble en coupe et sa télé géante, la soucoupe à vache, le trône de télécommandes devant son mur de glace.
-   Devant : la petite ville étrange (et sa jumelle à l'envers sous l'île), le baquet du chasseur, la table ronde, l'épée, le spectateur, l'île des naufragés, la cabine, la téléportation, le berceau, le plateau du café, la loge du méchant.
+   Au fond, de gauche à droite : la porte des étoiles, le plateau du détective, l'immeuble en coupe et sa télé géante, la soucoupe à vache, le trône de télécommandes devant son mur de glace.
+   Devant : la petite ville étrange (et sa jumelle à l'envers sous l'île), le baquet du chasseur, la table ronde, l'épée, le camping-car, l'île des naufragés, la cabine, la téléportation, le berceau, le plateau du café, le plateau gothique.
    Emplacements [x, z, altitude, rotation]. */
 import { lisse, fbm, borne, distPolyligne, lisserPoints } from '../../socle/index.js';
 export const IMMEUBLE = [-2.8, -7.0, .12, 0], FONTAINE = [-2.8, -2.35, .12, 0], PORTE = [-15.9, -6.0, .15, .14], SCENARIO = [-10.5, -5.4, .15, .12], SOUCOUPE = [7.0, -7.4, .15, 0], TRONE = [14.4, -4.5, .3, -.14];

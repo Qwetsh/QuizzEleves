@@ -5,6 +5,8 @@ import { Kit, Voiles, Bassins, ici, sansOmbre } from './series_tv/outils.js';
 import { IMMEUBLE, FONTAINE, PORTE, SCENARIO, SOUCOUPE, TRONE, VILLE, VOISINE, TABLE, EPEE, CANAPE, CABINE, SAS, BAQUET, BERCEAU, PLATEAU, LOGE, LINGE, BRANCARD, ENVERS, LAC, RUISSEAU, PLATS, relief, sol } from './series_tv/plan.js';
 import * as imm from './series_tv/immeuble.js';
 import * as app from './series_tv/appartements.js';
+import * as sitcom from './series_tv/sitcoms.js';
+import * as clins from './series_tv/clinsDoeil.js';
 import * as tro from './series_tv/trone.js';
 import * as por from './series_tv/porte.js';
 import * as vil from './series_tv/ville.js';
@@ -22,15 +24,15 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   /* --- l'immeuble --- */
   await respire(); ici(k, IMMEUBLE, imm.gros);
   await respire(); ici(k, IMMEUBLE, imm.tele);
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'colocs', app.colocs));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'savants', app.savants));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'enquete', app.enquete));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'bureau', app.bureau));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'famille', app.famille));
-  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'manoir', app.manoir));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'friends', (a, z) => { app.colocs(a, z); sitcom.amis(a); }));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'bigbang', (a, z) => { app.savants(a, z); sitcom.bigbang(a); }));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'seinfeld', sitcom.seinfeld));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'himym', sitcom.himym));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'simpsons', (a, z) => { app.famille(a, z); sitcom.simpsons(a); }));
+  await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'malcolm', sitcom.malcolm));
   await respire(); ici(k, IMMEUBLE, app.cage);
   await respire(); ici(k, IMMEUBLE, app.demenageurs);
-  await respire(); { const [px, py] = app.PIECES.bureau, [qx, qy] = app.PIECES.famille, [mx, my, mz] = app.PIECES.manoir; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(app.gelee(), IMMEUBLE, px - .98, py + .6, .34); await respire(); mobile(app.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(app.main(), IMMEUBLE, mx, my + .02, mz - .12); await respire(); mobile(app.pivot(), IMMEUBLE, .02, imm.ETAGES[0] + .62, -.12); }
+  await respire(); { const [qx, qy] = app.PIECES.simpsons; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(app.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(app.pivot(), IMMEUBLE, .02, imm.ETAGES[0] + .62, -.12); }
   /* --- le trône --- */
   await respire(); ici(k, TRONE, tro.trone);
   await respire(); ici(k, TRONE, q => tro.mur(q, H, TRONE));
@@ -69,12 +71,11 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); ici(k, PLATEAU, pla.cafe);
   await respire(); mobile(pla.perchiste(), PLATEAU, -2.75, 0, 1.95, 1.95);
   await respire(); mobile(pla.camera(), PLATEAU);
-  await respire(); ici(k, LOGE, pla.loge);
-  await respire(); mobile(pla.mechant(), LOGE, -.12, 0, 1.55, -2.1);
+  await respire(); ici(k, LOGE, q => sitcom.studio(q, app.manoir, '#5a4478', '#735061'), .85);
+  await respire(); { const o = app.main(); o.groupe.scale.multiplyScalar(.85); mobile(o, LOGE, 0, .055, .96); }
   /* --- les petites scènes --- */
-  await respire(); ici(k, SCENARIO, pet.scenario);
-  await respire(); mobile(pet.feuilles(), SCENARIO);
-  await respire(); ici(k, CANAPE, pet.spectateur);
+  await respire(); ici(k, SCENARIO, q => sitcom.studio(q, app.enquete, '#647f70', '#9c6f4a'), .83);
+  await respire(); ici(k, CANAPE, clins.campingCar);
   await respire(); ici(k, CABINE, pet.cabine);
   await respire(); ici(k, SAS, pet.sas);
   await respire(); mobile(pet.chaussure(), SAS);
@@ -83,10 +84,12 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); ici(k, BAQUET, pet.bain);
   await respire(); mobile(pet.piece(), BAQUET);
   await respire(); ici(k, LINGE, q => pet.linge(q, V));
-  await respire(); ici(k, BRANCARD, pet.flaneur);
-  await respire(); mobile(pet.brancard(), BRANCARD);
+  await respire(); ici(k, BRANCARD, q => sitcom.studio(q, app.bureau, '#cfd5dc', '#a8a0a8'), .72);
+  await respire(); { const o = app.gelee(); o.groupe.scale.multiplyScalar(.72); mobile(o, BRANCARD, -.98 * .72, .6 * .72, .34 * .72); }
   await respire(); ici(k, FONTAINE, q => pet.fontaine(q, B));
   await respire(); mobile(pet.danseurs(), FONTAINE);
+  /* Les clins d'œil sont des accessoires, hors de la route des socles. */
+  await respire(); clins.exterieurs(k, ile);
   await respire(); vie.regie(k, H);
   await respire(); vie.fondVert(k, H);
   await respire(); mobile(vie.ventilateur(), [-5.6, 12.1, H(-5.6, 12.1), .05], -1.75, .0, .55);
@@ -104,7 +107,15 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   const d = debris(ile, { n: 12 });
   await respire(); lucioles(ile, { n: 34, couleur: '#ffd0f0', taille: .09, haut: 2.4 });
   return { ile, groupe: G, maj(t) { d(t); for (const m of M) m.maj(t); }, vues: {
-    immeuble: { cible: [-2.8, 4.6, -6.5], dist: 21, az: 0, el: 14 },
+    immeuble: { cible: [-2.8, 5.7, -6.5], dist: 28, az: 0, el: 12 },
+    friends: { cible: [-5.74, 3.65, -7.0], dist: 6.7, az: 0, el: 12 },
+    bigbang: { cible: [.14, 3.65, -7.0], dist: 6.7, az: 0, el: 12 },
+    himym: { cible: [-5.74, 1.5, -6.75], dist: 7.3, az: 0, el: 15 },
+    simpsons: { cible: [.14, 1.5, -6.75], dist: 7.3, az: 0, el: 15 },
+    seinfeld: { cible: [-5.74, 6.05, -7.35], dist: 6.7, az: 0, el: 10 },
+    malcolm: { cible: [.14, 6.05, -7.35], dist: 6.7, az: 0, el: 10 },
+    sherlock: { cible: [-10.5, 1.05, -5.4], dist: 6.8, az: 5, el: 20 },
+    office: { cible: [6.1, .95, -4.15], dist: 6.2, az: 0, el: 19 },
     trone: { cible: [14.0, 2.2, -4.6], dist: 15, az: -10, el: 18 },
     porte: { cible: [-13.6, 2.0, -5.0], dist: 15.5, az: 6, el: 18 },
     ville: { cible: [-15.0, 1.2, 7.0], dist: 13, az: 4, el: 26 },
@@ -114,6 +125,7 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
     fond_vert: { cible: [-5.6, .9, 12.1], dist: 7, az: 8, el: 18 },
     naufrages: { cible: [6.4, .9, 8.9], dist: 10, az: -8, el: 28 },
     soucoupe: { cible: [7.0, 2.9, -6.4], dist: 14, az: 6, el: 12 },
+    camping_car: { cible: [.1, .8, 3.9], dist: 6.8, az: -8, el: 25 },
     cabine: { cible: [9.3, .9, 3.0], dist: 8.2, az: -8, el: 24 },
     plateau: { cible: [13.8, 1.0, 6.6], dist: 10, az: -6, el: 24 },
     loge: { cible: [18.4, 1.0, 4.8], dist: 7.5, az: 22, el: 18 } } };
