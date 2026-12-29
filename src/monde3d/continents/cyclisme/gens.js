@@ -1,0 +1,21 @@
+/* LES GENS DE L'ÉTAPE : le corps commun des habitants (sports_mecaniques/gens.js), habillé pour un jour de course : maillots, cuissards, casques à arceaux, casquettes, bobs, tenue de homard… */
+import { THREE, PI, TAU, sin, cos, abs, max, min, hypot, coul, poser, geo, une, tuyau, perche, calotte, fut, K, D2 } from './outils.js';
+import { perso, chapeaux } from '../sports_mecaniques/gens.js';
+import { piece, NOIR } from './velo.js';
+export { chapeaux, objets } from '../sports_mecaniques/gens.js';
+export const g = perso;
+/* Couvre-chefs du cycliste (repère de la tête : rayon 1, face vers +z) */
+export const casq = c => k => { poser(k, 'lisse', piece('casque'), { ry: -PI / 2 }, c); };
+export const casquette = (c, haut = 0) => k => { k.dome('lisse', c, 1.13, 0, .2, -.05, { n: 13, sy: .92 }); k.boule('lisse', c, 1, 0, .34, 1.02, { n: 9, sx: .58, sy: .06, sz: .46, rx: haut ? -.7 : .1 });  };
+export const bob = (c, c2 = '#ffffff') => k => { k.tour('lisse', c, [[1.52, .02], [1.5, .06], [1.06, .34], [1.02, .8], [.9, 1.0], [0, 1.06]], 16, 0, .1, -.05); k.cyl('lisse', c2, 1.05, 1.08, .14, 16, 0, .48, -.05); };
+/* Dessins sur le maillot (repère du dos : y = .58, z = -.09) */
+const PR = [[.42, .104, .086], [.5, .1, .08], [.585, .113, .084], [.645, .112, .076], [.69, .074, .054]], tour_ = (y, a, e) => { let i = 0; while (i < 3 && PR[i + 1][0] < y) i++; const p = PR[i], q = PR[i + 1], u = (y - p[0]) / (q[0] - p[0]), A = p[1] + (q[1] - p[1]) * u + e, B = p[2] + (q[2] - p[2]) * u + e; return [sin(a) * A, y - .58, cos(a) * B + .09]; };
+export const pois = (c = K.pois) => k => { const P = []; for (let j = 0; j < 6; j++) for (let i = 0; i < 9; i++) { const y = .45 + j * .042, a = (i + (j % 2) / 2) / 9 * TAU, [x, yy, z] = tour_(y, a, .004), n = [sin(a), cos(a)]; for (let s = 0; s < 6; s++) { const u = s / 6 * TAU, w = (s + 1) / 6 * TAU, r = .014, pt = t => [x + n[1] * cos(t) * r, yy + sin(t) * r, z - n[0] * cos(t) * r]; P.push(x + n[0] * .001, yy, z + n[1] * .001, ...pt(u), ...pt(w)); } } k.add('lisse', geo(P), c); };
+const bandeau = (c, y0 = .53, y1 = .585) => k => { const P = [], n = 14; for (let i = 0; i < n; i++) { const a = i / n * TAU, b = (i + 1) / n * TAU, A = tour_(y0, a, .006), B = tour_(y0, b, .006), C = tour_(y1, b, .006), D = tour_(y1, a, .006); P.push(...A, ...B, ...C, ...A, ...C, ...D); } k.add('lisse', geo(P), c); };
+/* Tenue complète de coureur : c maillot, c2 bande, motif 'pois' */
+export const coureur = (c, { c2 = null, motif = null, casque = c, tete = 'casque', ...o } = {}) => ({ haut: { t: 'tshirt', c }, bas: { t: 'short', c: NOIR }, pieds: '#f6f4ee', chapeau: tete === 'casque' ? casq(casque) : tete === 'casquette' ? casquette(casque) : undefined, tifs: 0, dos: motif === 'pois' ? pois() : c2 ? bandeau(c2) : undefined, ...o });
+/* Costume de homard : tête à longues antennes, plastron annelé, queue en éventail, pinces en guise de mains */
+const RH = '#f0432e', RF = '#c62a24', CR = '#ffd9b8';
+export const teteHomard = k => { k.boule('lisse', RH, 1.2, 0, .1, -.12, { n: 16, sy: 1.06, sz: 1.0 }); k.add('lisse', une('cy-hv', () => calotte(-.62, .62, -.72, .34, 9, 6)), CR, { sx: 1.0, sy: 1.0, sz: 1.12 }); for (const v of D2) { k.cyl('lisse', RH, .09, .12, .5, 8, v * .5, 1.05, .2, { rz: -v * .25 }); k.boule('lisse', '#fffdf4', .26, v * .62, 1.62, .24, { n: 10 }); k.boule('lisse', '#1d1a24', .13, v * .6, 1.64, .44, { n: 8 }); k.add('lisse', tuyau([[v * .25, 1.1, .4], [v * .5, 1.9, .7], [v * 1.1, 2.5, .3], [v * 1.7, 2.6, -.5]], u => .06 - .04 * u, { n: 10, rad: 5 }), RF); } };
+export const pince = k => { k.boule('lisse', RH, 1, 0, .05, 0, { n: 10, sx: .062, sy: .085, sz: .045 }); k.add('lisse', tuyau([[-.02, .1, 0], [-.055, .16, 0], [-.035, .22, 0]], u => .032 - .022 * u, { n: 5, rad: 6 }), RH); k.add('lisse', tuyau([[.03, .1, 0], [.055, .15, 0], [.02, .205, 0]], u => .024 - .017 * u, { n: 5, rad: 6 }), RF); };
+export const queueHomard = k => { for (let i = 0; i < 4; i++) k.boule('lisse', i % 2 ? RF : RH, 1, 0, -.06 - i * .062, -.0 - i * .03 - i * i * .012, { n: 9, sx: .085 - i * .008, sy: .05, sz: .06 }); for (const a of [-.7, -.35, 0, .35, .7]) k.boule('lisse', a ? RH : RF, 1, sin(a) * .09, -.33, -.3 - cos(a) * .05, { n: 7, sx: .034, sy: .016, sz: .075, ry: a }); };

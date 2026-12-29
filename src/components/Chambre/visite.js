@@ -1,6 +1,5 @@
 // « Explorer » : les continents 3D qu'ouvre une cassette, dans l'ordre de ses thèmes.
-// Un thème sans île à lui prend celle de son parent, comme sur le plateau ; un thème
-// dont l'île n'est pas encore faite en 3D n'ouvre rien.
+// Un thème sans île à lui prend celle de son parent, comme sur le plateau.
 import { THEMES } from '../../data/themes';
 import { continentDe } from '../../logic/mapComposer';
 import { MODELES } from '../../monde3d/plan';

@@ -1,0 +1,22 @@
+/* LE PLAN DE L'ÎLE, chantier permanent d'un architecte géant. Au fond, de gauche à droite : le mur de briques qui tombent, la tour de tous les styles et sa grue, la maison à l'envers, la galerie des chaises géantes,
+   l'escalier sans fin, la maison qui se promène, la tour calée par un livre. Devant : la porte ronde, les trois cochons, le jardin des structures et son ruisseau de robinet, la maquette et son chat, la table de l'architecte, la cabane perchée.
+   Emplacements [x, z, altitude, rotation]. */
+import { lisse, fbm, distPolyligne, lisserPoints } from '../../socle/index.js';
+export const TOUR = [-13.0, -6.5, .25, 0], GRUE = [-8.1, -9.3, .3, 0], ENVERS = [-7.0, -5.0, .2, .3], GALERIE = [1.0, -8.0, .28, 0], MEUBLE = [-2.0, -3.7, .16, .15], ESCALIER = [6.0, -1.9, .16, .5], MAISON = [13.3, -7.2, .22, 0], FOSSE = [8.7, -4.9, .18, .1], PENCHEE = [19.0, -4.5, .25, 0],
+  BRIQUES = [-18.3, -2.7, .2, .22], COLLINE = [-18.4, 4.2, .2, .3], COCHONS = [-15.2, 7.2, .2, 0], ROBINET = [-4.2, 1.35, .14, 0], ARC = [-9.5, 3.7, .16, .1], OGIVE = [-9.0, 7.6, .16, .2], PONT = [-4.35, 6.5, .16, 0], COUPOLE = [.2, 4.5, .16, 0], PORTEAFAUX = [-10.9, 10.3, .2, -2.3],
+  MAQUETTE = [2.5, 8.9, .18, 0], TABLE = [10.3, 6.5, .16, 0], ARBRE = [16.6, 7.4, .28, 0], IGLOO = [19.8, 1.7, .25, -.4], CHAMPIGNON = [12.6, 10.9, .2, 0], PARVIS = [-13.0, -2.6, .2, 0], RUBAN = [-1.1, 11.6, .16, 0], TAUPE = [-7.7, 11.3, .16, .2];
+export const RUISSEAU = [[-4.2, 2.5, .0], [-4.9, 4.4, -.02], [-4.0, 6.6, -.04], [-4.4, 9.4, -.06], [-4.6, 12.2, -.08], [-4.7, 15, -.12]];
+export const CHEMINS = [ // [points, largeur]
+  [[[-13.4, .6], [-13.2, -.8], [-13.0, -2.6]], 2.2], [[[-6.6, -2.4], [-6.8, -3.2], [-7.0, -4.2]], 1.1], [[[1.2, .4], [1.4, -1.6], [1.2, -3.4], [1.0, -5.0]], 1.7], [[[8.8, 1.2], [9.0, -.6], [8.8, -2.6], [8.7, -3.8]], 1.2], [[[13.4, -1.4], [13.4, -3.0], [13.3, -4.6]], 1.6],
+  [[[-15.6, 2.1], [-15.4, 3.6], [-15.2, 5.6]], 1.5], [[[-11.6, .4], [-11.6, 2.4], [-11.4, 4.8], [-10.9, 7.0], [-10.8, 9.2]], 1.2], [[[-11.2, 6.2], [-9.4, 6.0], [-7.6, 6.5]], 1.2], [[[-1.2, 6.5], [.4, 6.7], [2.4, 6.3], [4.6, 5.0], [5.2, 3.2]], 1.2], [[[-1.6, -.6], [-1.6, 1.2], [-1.0, 3.0], [-.6, 6.4]], 1.1], [[[14.0, -.6], [15.2, 1.4], [15.9, 3.6], [16.2, 6.0]], 1.2], [[[4.8, 5.2], [5.2, 7.6], [5.2, 10.2], [8.0, 11.0], [11.4, 10.9]], 1.0]
+].map(([p, l]) => { const q = lisserPoints(p, 14), X = q.map(a => a[0]), Z = q.map(a => a[1]); return { p: q, l, b: [Math.min(...X) - 1, Math.max(...X) + 1, Math.min(...Z) - 1, Math.max(...Z) + 1] }; });
+export const rond = (x, z, a, b, r, m = .3) => 1 - lisse(r, r + m, Math.hypot(x - a, z - b)), oval = (x, z, a, b, u, v) => Math.hypot((x - a) / u, (z - b) / v);
+/* La colline de la porte ronde, coupée net devant sa façade */
+export function relief(x, z) { return .02 + .45 * (fbm(x * .15 + 4, z * .15 + 9, 2) - .42) + .7 * lisse(-9.8, -12.6, z) * (.6 + .4 * Math.sin(x * .5)) + .25 * lisse(16, 19, Math.abs(x)); }
+export const PLATS = [[...TOUR, 3.8], [...GRUE, 1.5], [...ENVERS, 1.9], [-3.2, -7.8, .28, 0, 3], [1, -8, .28, 0, 3.4], [5, -7.8, .28, 0, 3], [...MEUBLE, 1.7], [...ESCALIER, 2.2], [...MAISON, 4.4], [...FOSSE, 1.5], [...PENCHEE, 1.5], [...BRIQUES, 1.9], [...COLLINE, 1.6], [-16.6, 7.0, .2, 0, 2], [-13.6, 7.4, .2, 0, 2], [...ARC, 1.7], [...OGIVE, 1.5], [...COUPOLE, 1.7], [...PORTEAFAUX, 1.5], [...MAQUETTE, 2.6], [8, 6.5, .16, 0, 3], [12.4, 6.5, .16, 0, 3], [...ARBRE, 1.8], [...IGLOO, 1.6], [...CHAMPIGNON, 1.1], [...PARVIS, 2.2], [...RUBAN, 1.9]].map(([x, z, h, , r]) => ({ x, z, h, r, marge: 1.1, reserve: false }));
+export function sol(x, z) {
+  let d = 0; for (const { p, l, b } of CHEMINS) if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) d = Math.max(d, 1 - lisse(l * .5 - .1, l * .5 + .12, distPolyligne(p, x, z)[0] + .12 * (fbm(x * 2, z * 2, 2) - .5)));
+  d = Math.max(d, rond(x, z, TOUR[0], TOUR[1], 3.7), rond(x, z, PARVIS[0], PARVIS[1], 1.9), 1 - lisse(.94, 1.02, oval(x, z, GALERIE[0], -7.3, 6.9, 2.9)), rond(x, z, ESCALIER[0], ESCALIER[1], 2.1), rond(x, z, PENCHEE[0], PENCHEE[1], 1.35), 1 - lisse(.94, 1.03, oval(x, z, MAQUETTE[0], MAQUETTE[1], 2.9, 2.2)));
+  const neige = rond(x, z, IGLOO[0], IGLOO[1], 1.7, .5), terre = Math.max(.85 * (1 - lisse(.88, 1.03, oval(x, z, MAISON[0], MAISON[1], 4.2, 2.7))), rond(x, z, COCHONS[0], COCHONS[1], 2.4, .8) * .7, rond(x, z, GRUE[0], GRUE[1], 1.3, .5), rond(x, z, BRIQUES[0], BRIQUES[1], 1.7, .5) * .8, rond(x, z, FOSSE[0], FOSSE[1], 1.5, .4));
+  return { dalle: 1.5 * d * (1 - neige), neige: 1.7 * neige, terre: terre * (1 - d), roche: 0 };
+}

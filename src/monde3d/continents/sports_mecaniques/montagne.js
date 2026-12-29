@@ -1,0 +1,35 @@
+/* LA MONTAGNE DU RALLYE : terre ocre et sapins en bas, roche, neige en haut ; la route en épingles taillée dans la pente, d'un tunnel à l'autre. */
+import { THREE, PI, TAU, sin, cos, abs, max, min, hypot, mix, lisse, borne, fbm, hach, hasard, geo, coul, allege, ruban, barre, perche, poser, K, D2 } from './outils.js';
+import { montagne, RALLYE as R } from './plan.js';
+export function massif(k) {
+  const pas = allege() ? .27 : .15, X0 = 7.9, Z0 = -11.95, nx = Math.ceil(12.6 / pas), nz = Math.ceil(9.8 / pas), pts = [], S = { roche: [[], []], neige: [[], []], terre: [[], []] }, C = { a: coul('#b3958a'), b: coul('#6c5a70'), t: coul('#c08a52'), t2: coul('#a87446'), v: coul('#7d9a48'), w: coul('#f6f9ff'), w2: coul('#d3e0f6'), r: coul('#d2a068'), r2: coul('#e6edf8') }, c = new THREE.Color(), U = new THREE.Vector3(), V = new THREE.Vector3();
+  for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = X0 + (i + .45 * (hach(i, j, 1) - .5)) * pas, z = Z0 + (j + .45 * (hach(i, j, 2) - .5)) * pas; pts.push([x, montagne(x, z), z]); }
+  const face = (A, B, D, id) => { const hm = (A[1] + B[1] + D[1]) / 3; if (max(A[1], B[1], D[1]) < .05) return; U.set(B[0] - A[0], B[1] - A[1], B[2] - A[2]); V.set(D[0] - A[0], D[1] - A[1], D[2] - A[2]); U.cross(V).normalize(); const X = (A[0] + B[0] + D[0]) / 3, Z = (A[2] + B[2] + D[2]) / 3, [d, s] = R.dist(X, Z), n = fbm(X * .8 + 3, Z * .8, 3) - .5, neige = lisse(3.0, 4.3, hm + 2.4 * n) * lisse(.3, .62, U.y + .3 * lisse(5.2, 7.2, hm)); let L;
+    if (d < .5) { L = hm > 4.2 ? S.neige : S.terre; c.copy(hm > 4.2 ? C.r2 : C.r).multiplyScalar(.94 + .1 * hach(id, 1)); } else if (neige > .5) { L = S.neige; c.copy(C.w2).lerp(C.w, lisse(.5, .95, U.y)); } else if (U.y > .74 && hm < 3.4 + 2 * n) { L = S.terre; c.copy(C.t).lerp(C.v, lisse(-.1, .1, n + .05)).multiplyScalar(.9 + .16 * hach(id, 2)); } else { L = S.roche; c.copy(C.b).lerp(C.a, borne(.25 + .55 * U.y + .35 * hach(id, 3) - .1)).lerp(C.t2, .5 * lisse(2.4, .4, hm)); }
+    for (const P of [A, B, D]) { L[0].push(P[0], P[1] - (P[1] < .03 ? .3 : 0), P[2]); L[1].push(c.r, c.g, c.b); } };
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const q = j * (nx + 1) + i, A = pts[q], B = pts[q + 1], D = pts[q + nx + 1], E = pts[q + nx + 2]; if (abs(A[1] - E[1]) < abs(B[1] - D[1])) { face(A, D, E, q); face(A, E, B, q + .5); } else { face(A, D, B, q); face(B, D, E, q + .5); } }
+  for (const [m, [P, Q]] of Object.entries(S)) if (P.length) { const g = geo(P); g.setAttribute('color', new THREE.Float32BufferAttribute(Q, 3)); poser(k, m, g); }
+}
+/* La route : ornières, bourrelets de neige en haut, bornes rouges et blanches au bord du vide */
+export function route(k) {
+  const L = R.L, haut = s => R.at(s).y > 4.2; ruban(k, 'terre', R, .3, L - .3, -.44, .44, .0, (i, s) => haut(s) ? '#e9eff9' : i % 2 ? '#cf9c62' : '#c7945b', .16); for (const v of [-.2, .16]) ruban(k, 'terre', R, .3, L - .3, v - .05, v + .07, .012, (i, s) => haut(s) ? '#c3d0e6' : '#9c6c44', .16);
+  const r = hasard(8); for (let s = .9; s < L - .8; s += .62) { const p = R.at(s), dehors = montagne(p.x - p.tz * .9, p.z + p.tx * .9) < montagne(p.x + p.tz * .9, p.z - p.tx * .9) ? 1 : -1, [x, y, z] = R.pt(s, dehors * .54); if (haut(s)) { k.boule('neige', '#f4f8ff', .085, x, y + .02, z, { n: 6, sx: 1.6 }); } k.cyl('lisse', K.blanc, .03, .035, .28, 6, x, y - .02, z); k.cyl('lisse', K.rouge, .032, .032, .07, 6, x, y + .17, z); }
+}
+/* Bouche de tunnel en pierre ; sens = +1 si l'on y entre */
+export function tunnel(k, s, sens, neige) { const p = R.at(s); k.dans(p.x, p.y - .02, p.z, Math.atan2(sens * p.tx, sens * p.tz) + PI, 1, () => { // +z local : vers la route
+  const n = 9; k.cyl('lisse', '#1a1420', .5, .5, .06, 18, 0, .4, -.1, { rx: PI / 2 }); k.boite('lisse', '#1a1420', 1, .46, .06, 0, -.05, -.1); for (let i = 0; i <= n; i++) { const a = PI * i / n; k.dans(cos(a) * .56, .42 + sin(a) * .56, .02, 0, 1, () => k.boite('pierre', i % 2 ? '#c9b4a4' : '#b39a8c', .2, .2, .4, 0, -.1, 0, 0, 0, a - PI / 2)); } for (const v of D2) for (let i = 0; i < 2; i++) k.boite('pierre', i % 2 ? '#c9b4a4' : '#b39a8c', .22, .24, .4, v * .57, -.06 + i * .24, .02);
+  for (const [x, y, z, r] of [[0, .72, -.7, .8], [-.62, .45, -.62, .62], [.66, .42, -.6, .66]]) k.roc('roche', neige ? '#a89a9e' : '#a87c62', r, x, y, z, r * 9 | 0, { sy: .85 }); if (neige) for (const [x, y, r] of [[0, 1.12, .42], [-.5, .86, .3], [.52, .84, .32]]) k.boule('neige', '#f6f9ff', r, x, y, -.12, { n: 9, sy: .34 }); }); }
+import { MOTOS } from './plan.js';
+import { chaussee, vibreurs } from './circuit.js';
+import { foule } from './divers.js';
+import { chapeaux, objets } from './gens.js';
+export function pisteMotos(k) { chaussee(k, MOTOS, { c: '#4f5872', gomme: '#434a62', larg: .2 }); vibreurs(k, MOTOS, MOTOS.largeur / 2, .15, .3, .034, K.vert, K.blanc, .28); }
+/* Trois groupes de spectateurs au bord des épingles ; ils bondissent quand une voiture arrive */
+export function balcons(k) { for (const [x, z, y, v] of BALCONS) { k.boite('lisse', '#c98f55', .86, .07, 1.15, x, y - .09, z); for (let i = 0; i < 4; i++) k.fins.boite('lisse', '#a9713c', .87, .075, .02, x, y - .09, z - .42 + i * .28); for (const w of D2) { barre(k, 'lisse', '#8a5a34', [x + v * .34, y - .06, z + w * .5], [x - v * .3, y - .9, z + w * .4], .07); perche(k, '#8a5a34', [x + v * .4, y - .05, z + w * .54], [x + v * .4, y + .42, z + w * .54], .03, .03, 'lisse', 5); } barre(k, 'lisse', '#c98f55', [x + v * .4, y + .4, z - .54], [x + v * .4, y + .4, z + .54], .05); } }
+export const BALCONS = [[18.42, -5.5, 3.12, 1], [9.42, -6.75, 4.98, -1]];
+export function foules({ H_RAL, P_RAL }, H) { const vers = s => { let a = 0, b = H_RAL.T; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; H_RAL.s(m) < s ? a = m : b = m; } const T = P_RAL / 2; return t => { const u = (((t - a + T / 2) % T) + T) % T; return u - T / 2; }; };
+  const p = (c, ch, h, d, g, o = {}) => ({ haut: { t: 'pull', c }, ch, humeur: h, d, g, ...o }), L = [
+    { s: R.dist(12.2, -3.4)[1], lieu: [12.75, -2.2], recul: [0, .2], gens: [[-.6, 0, PI - .5, p(K.jaune, 1, 'rire', 'haut', 'haut', { tient: objets.drapeau([K.orange, K.violet]) })], [0, .05, PI, p(K.cyan, 3, 'oh', 'leve', 'leve', { corps: 'f', coif: 'queue', p: 2 })], [.55, 0, PI + .4, p('#ff8fb8', 0, 'oh', 'tete', 'leve', { chapeau: chapeaux.bonnet(K.rouge, K.blanc) })]] },
+    { s: R.dist(17.55, -5.6)[1], lieu: [18.3, -5.5], recul: [.18, 0], y: 3.1, gens: [[0, -.35, -PI / 2, p(K.orange, 2, 'rire', 'haut', 'leve', { p: 3 })], [.05, .2, -PI / 2 - .2, p('#5b7fe0', 5, 'oh', 'leve', 'haut', { chapeau: chapeaux.bonnet(K.bleu, K.blanc) })]] },
+    { s: R.dist(10.4, -6.7)[1], lieu: [9.55, -6.75], recul: [-.18, 0], y: 4.96, gens: [[0, -.25, PI / 2, p(K.rouge, 1, 'rire', 'haut', 'haut', { chapeau: chapeaux.bonnet(K.jaune, K.rouge) })], [-.05, .3, PI / 2 + .2, p('#8fd8c8', 4, 'oh', 'leve', 'tete', { corps: 'f', p: 1, coif: 'long' })]] }];
+  return L.map(o => { const y = o.y ?? H(...o.lieu) - .01; if (!o.y) for (const q of o.gens) q[3].y = H(o.lieu[0] + q[0], o.lieu[1] + q[1]) - H(...o.lieu); const f = foule(o, vers(o.s)); f.lieu = [o.lieu[0], o.lieu[1], y, 0]; return f; }); }

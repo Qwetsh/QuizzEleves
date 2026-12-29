@@ -46,7 +46,7 @@ describe('plan du monde 3D', () => {
   it('chaque voie passe du même côté que sur le plateau peint', () => {
     for (let k = 0; k < 20; k++) { const { nodes } = composeSpaceBoard(reglages[4]); const { iles } = planifier(nodes); for (const i of iles) { const y = i.cases.reduce((s, id) => s + nodes[id].y, 0) / i.cases.length; expect(Math.sign(y - nodes[`jin_${i.section}`].y)).toBe(Math.sign(i.z)); } }
   });
-  it('un thème garde son île ; les autres prennent la plus proche, jamais deux fois la même dans une étape', () => {
+  it('un thème garde son île ; jamais deux fois la même dans une étape', () => {
     for (const t of Object.keys(CONTINENT_DIMS)) for (const u of Object.keys(CONTINENT_DIMS)) {
       if (t === u) continue;
       const [a, b] = choisirModeles([{ theme: t, section: 0 }, { theme: u, section: 0 }]);
@@ -56,10 +56,15 @@ describe('plan du monde 3D', () => {
     expect(choisirModeles([{ theme: 'animaux', section: 0 }])[0].modele).toBe('animaux');
     expect(choisirModeles([{ theme: 'physique', section: 0 }])[0].modele).toBe('physique');
     expect(choisirModeles([{ theme: 'epoque_moderne', section: 0 }])[0].modele).toBe('epoque_moderne');
-    expect(choisirModeles([{ theme: 'inventions_technologies', section: 0 }])[0].modele).toBe('revolutions_xixe');
+    expect(choisirModeles([{ theme: 'inventions_technologies', section: 0 }])[0].modele).toBe('inventions_technologies');
     expect(choisirModeles([{ theme: 'film_horreur', section: 0 }])[0].modele).toBe('film_horreur');
-    expect(choisirModeles([{ theme: 'series_tv', section: 0 }])[0].modele).toBe('cinema');
-    expect(choisirModeles([{ theme: 'tennis_raquettes', section: 0 }])[0].modele).toBe('sports_collectifs');
+    expect(choisirModeles([{ theme: 'series_tv', section: 0 }])[0].modele).toBe('series_tv');
+    expect(choisirModeles([{ theme: 'tennis_raquettes', section: 0 }])[0].modele).toBe('tennis_raquettes');
+  });
+  it('les 48 continents peints ont tous leur île', () => { expect([...MODELES].sort()).toEqual(Object.keys(CONTINENT_DIMS).sort()); });
+  it('un thème inconnu prend une île libre', () => {
+    const [a, b, c] = choisirModeles([{ theme: undefined, section: 0 }, { theme: MODELES[0], section: 0 }, { theme: 'inconnu', section: 0 }]);
+    expect(b.modele).toBe(MODELES[0]); expect(MODELES).toContain(a.modele); expect(new Set([a.modele, b.modele, c.modele]).size).toBe(3);
   });
   it('chaque île a son thème, son fichier et sa vignette', () => {
     expect(new Set(MODELES).size).toBe(MODELES.length);

@@ -29,36 +29,15 @@ export const MODELES = [
   'skyrim', 'film_horreur', 'jeux_de_societe',
   'religions_mythologies', 'sports_collectifs', 'mers_deserts_reperes',
   'bd_comics_manga', 'musique_populaire', 'informatique_numerique',
+  'harrypotter', 'series_tv', 'pays_capitales',
+  'tele_celebrites', 'inventions_technologies', 'sports_mecaniques',
+  'fetes_traditions_symboles', 'drapeaux_symboles', 'monde_contemporain',
+  'architecture_design', 'photographie_arts_visuels', 'musique_classique_opera',
+  'cyclisme', 'tennis_raquettes', 'economie_marques_logos',
 ];
-const [, M, , G, L] = MODELES;
-const [K, S, O, T] = ['langues_expressions', 'athletisme_jo', 'politique_institutions', 'peinture_sculpture'];
-const [F, V, E] = ['cinema', 'xxe_siecle', 'ecologie_environnement'];
-const [H, Q, B, R, U] = ['physique', 'gastronomie_cuisine', 'epoque_moderne', 'revolutions_xixe', 'villes_monuments'];
-const [C, P] = ['sports_collectifs', 'musique_populaire'];
 
-// Pour un thème sans île 3D : les îles qui lui ressemblent, de la plus proche à la
-// plus lointaine. Les clés sont celles des continents peints (cont-<thème>).
-const PROCHES = {
-  // sciences
-  inventions_technologies: [R, H],
-  // histoire
-  monde_contemporain: [V, O],
-  // géographie
-  pays_capitales: [U, G], drapeaux_symboles: [K, U],
-  // arts et lettres
-  photographie_arts_visuels: [T, F], musique_classique_opera: [B, P],
-  architecture_design: [U, T], harrypotter: [L, M],
-  // divertissement
-  series_tv: [F, V], tele_celebrites: [P, F],
-  // sport
-  cyclisme: [S, E], sports_mecaniques: [S, H], tennis_raquettes: [C, S],
-  // société
-  economie_marques_logos: [O, V],
-  fetes_traditions_symboles: [Q, K],
-};
-
-// Donne une île à chaque continent. Un thème qui a SON île la garde toujours ; les
-// autres prennent la plus proche, en évitant de répéter la même île.
+// Donne une île à chaque continent. Un thème qui a SON île la garde toujours (les 48
+// continents peints en ont une) ; un thème inconnu prend une île libre, sans répéter.
 export function choisirModeles(iles) {
   const usages = Object.fromEntries(MODELES.map((m) => [m, 0]));
   for (const i of iles) {
@@ -66,12 +45,10 @@ export function choisirModeles(iles) {
   }
   for (const i of iles) {
     if (i.modele) continue;
-    const proches = PROCHES[i.theme] || [];
     const voisines = iles.filter((v) => v !== i && v.section === i.section).map((v) => v.modele);
     let mieux = null; let prix = Infinity;
     MODELES.forEach((m, rang) => {
-      const k = proches.indexOf(m);
-      const p = (k < 0 ? 4 + rang * 0.01 : k) + usages[m] * 1.5 + (voisines.includes(m) ? 10 : 0);
+      const p = rang * 0.01 + usages[m] * 1.5 + (voisines.includes(m) ? 10 : 0);
       if (p < prix) { prix = p; mieux = m; }
     });
     i.modele = mieux; i.exact = false; usages[mieux] += 1;
