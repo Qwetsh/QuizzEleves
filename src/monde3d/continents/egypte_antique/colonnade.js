@@ -1,0 +1,22 @@
+/* LA COLONNADE QU'ON REPEINT. Six colonnes en papyrus ; de gauche à droite, le chantier avance : les premières éclatent de couleurs, les dernières attendent, pierre nue. Un peintre sur l'échafaudage, un autre assis sur l'architrave, un apprenti à qui le pot de bleu est tombé sur la tête, et les pattes bleues d'un chat qui a traversé. */
+import { E, PI, sin, cos, mix, colonne, gorge, frise, disqueAile, perche, rev, jarre, une, hach } from './base.js';
+import { quidam, homme, femme, fouta, pose, scene, T } from './gens.js';
+import { chat } from './betes.js';
+const X = [-2.1, -.7, .7, 2.1], PEINT = [[1, 1], [1, 1], [1, .5], [1, 0]];
+export const pot = (k, x, y, z, c, s = 1) => { const f = k.fins || k; rev(f, 'lisse', E.cuite, [[.07 * s, 0], [.09 * s, .12 * s], [.08 * s, .12 * s], [0, .1 * s]], 9, x, y, z); f.cyl('lisse', c, .078 * s, .078 * s, .012, 9, x, y + .105 * s, z); };
+export function colonnade(k) {
+  const f = k.fins; k.boite('lisse', E.calc2, 5.2, .26, 3.7, 0, -.18, 0); X.forEach((x, i) => { for (const r of [0, 1]) colonne(k, x, .08, r ? 1.25 : -1.25, 3.1, .27, { peint: PEINT[i][r] }); });
+  for (const z of [-1.25, 1.25]) { const c = 1.5; k.boite('lisse', E.calc, 5.0, .4, .5, 0, 3.18, z); if (z > 0) { f.boite('lisse', E.lapis, 3.1, .3, .02, -.93, 3.23, z + .255); frise(k, 3.0, 3.3, z + .27, .15, [E.or, E.rouge, E.or, E.turq], { x: -.93, pas: .16 }); } void c; } for (const x of [-2.1, .0, 2.1]) k.boite('lisse', E.calc2, .4, .3, 2.2, x, 3.24, 0); k.dans(0, 3.58, 1.25, 0, 1, () => gorge(k, 5.0, .5, 0, .3)); k.dans(0, 3.58, -1.25, 0, 1, () => gorge(k, 5.0, .5, 0, .3)); disqueAile(k, -.93, 3.39, 1.56, .5);
+  for (let i = 0; i < 7; i++) f.boite('lisse', i % 2 ? E.lapis : E.rouge, .12, .1, 2.0, -1.9 + i * .3, 3.58, 0);
+  /* échafaudage au droit de la colonne à demi peinte */
+  for (const a of [-.62, .62]) for (const z of [1.72, 2.3]) perche(k, E.boisC, [.75 + a, 0, z], [.75 + a, 2.35, z], .035, .03, 'bois', 6); for (const y of [.75, 1.45]) { for (const z of [1.72, 2.3]) perche(f, E.boisC, [.05, y, z], [1.45, y, z], .02, .02, 'lisse', 5); } k.boite('bois', E.boisC, 1.5, .05, .72, .75, 1.45, 2.0); perche(f, E.boisC, [.13, .1, 2.3], [1.37, 1.4, 2.3], .016, .016, 'lisse', 5); for (let i = 0; i < 6; i++) f.boite('lisse', E.bois, .02, .02, .3, 1.55, .2 + i * .24, 2.0); for (const z of [1.86, 2.14]) perche(f, E.bois, [1.62, 0, z], [1.52, 1.6, z], .02, .02, 'lisse', 5); pot(f, 1.25, 1.5, 2.15, E.turq); pot(f, .3, 1.5, 2.2, E.rouge);
+  for (const [x, z, c] of [[2.0, 2.05, E.or], [2.28, 2.15, E.vert], [2.15, 2.38, E.rouge], [-.35, 2.2, E.lapis]]) pot(k, x, .0, z, c, 1.2);
+  /* flaque bleue et empreintes de pattes */
+  f.cyl('lisse', E.lapis, .26, .26, .014, 14, -.95, .075, 2.1, { sx: 1.3 }); for (let i = 0; i < 8; i++) f.cyl('lisse', E.lapis, .032, .032, .012, 6, -1.25 - i * .13, .078, 2.1 + (i % 2) * .09 - .02 * i); f.pousse(-2.4, .08, 1.95, PI, 1.25); chat(f, 'marche', 'blanc'); for (const [x, z] of [[.18, .05], [.05, -.05], [-.16, .05], [-.09, -.05]]) f.boule('lisse', E.lapis, .03, x, .025, z, { n: 6 }); f.tire();
+}
+export const peintres = k => scene(k, [
+  [.55, 1.5, 1.98, PI + .1, homme({ p: 1, tete: q => fouta(q, E.lin, E.lapis), tient: T.pinceau, porte: q => pot(q, 0, -.06, .02, E.lapis) }), t => pose('leve', { md: [-.06, .34 + .14 * sin(t * 2), .26], od: { d: [0, .5, 1] }, mg: [.17, .12, .2], t: [0, -.25 - .1 * sin(t * 2)] })],
+  [1.75, 3.88, 1.35, .2, homme({ p: 3, coif: 'court', bouche: 'rit', tient: T.pain }), t => pose('assis', { md: [-.07, .2 + .1 * Math.max(0, sin(t * 1.1)), .22], pd: [-.08, -.14, .18 + .05 * sin(t * 2)], pg: [.08, -.14, .18 - .05 * sin(t * 2)], t: [-.3, .35] })],
+  [-1.0, .08, 2.12, .3, { ...homme({ p: 4, bouche: 'oh', yeux: 'ronds', tete: q => { q.dome('lisse', E.lapis, 1.16, 0, .16, -.08, { n: 14, sy: .95 }); for (const [a, l] of [[-.6, .8], [.1, .5], [.8, 1.0], [1.7, .7]]) q.boule('lisse', E.lapis, .13, sin(a) * 1.02, .2 - l * .5, cos(a) * 1.0 - .08, { n: 7, sy: 2.8 }); rev(q, 'lisse', E.cuite, [[1.0, .9], [1.15, 1.9], [1.0, 1.95], [.2, 1.9]], 12, .1, 0, -.1, { rz: -.2 }); } }) }, t => pose('debout', { md: [-.24, .1 + .02 * sin(t * 3), .12], mg: [.24, .1 + .02 * sin(t * 3 + 1), .12], t: [.25 * sin(t * .9), .1], h: .34 })],
+  [2.25, 0, 2.75, -2.6, homme({ p: 0, long: true, col: true, porte: T.rouleau, bouche: 'moue', sourcils: .6 }), t => pose('montre', { md: [-.16, .42 + .03 * sin(t * 2.4), .26], mg: [.13, .1, .2], t: [.1 * sin(t * .7), -.35] })]]);
+void quidam; void femme; void mix; void jarre; void une; void hach;

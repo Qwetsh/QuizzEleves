@@ -1,0 +1,22 @@
+/* LE SPHINX, EN COULEURS. Visage rouge, némès d'or et de lapis, collier de faïence : il regarde le soleil se lever, de l'autre côté du fleuve. Un peintre finit son sourcil au bout d'une échelle, et un chat tient exactement la même pose à ses pieds. */
+import { THREE, E, PI, sin, cos, abs, max, mix, lisse, garde, coul, sculpter, ell, chaine, bille, poser, fbm, frise, gorge, figure, tore, perche, jarre, ancre, rev, disqueAile } from './base.js';
+import { teteRoyale } from './temple.js';
+import { quidam, acteur, homme, femme, fouta, pose, T } from './gens.js';
+import { chat } from './betes.js';
+import { fumee } from '../../socle/index.js';
+/* corps de lion couché, tête vers -x, posé sur son socle */
+const corpsG = () => garde('eg-sphinx', () => { const c = new THREE.Color(), a = coul('#e8a84c'), b = coul('#c67f34'), d = coul('#fff0cf'), L = [ell(.35, .72, 0, 1.75, .62, .68, { k: .2 }), ell(-1.15, .95, 0, .72, .82, .68, { k: .25 }), ...chaine([[-1.3, 1.4, 0, .5], [-1.4, 1.85, 0, .4]], { k: .2 }), ...chaine([[1.95, .45, .1, .12], [2.2, .3, .5, .11], [1.6, .18, .92, .11], [1.0, .16, .95, .14]], { k: .06 })]; for (const v of [-1, 1]) L.push(ell(1.35, .55, v * .5, .72, .58, .34, { k: .14 }), ell(.95, .16, v * .8, .6, .18, .18, { k: .1 }), ...chaine([[-1.2, .42, v * .55, .3], [-1.9, .24, v * .52, .24], [-2.95, .2, v * .5, .2]], { k: .1 }), ell(-3.05, .17, v * .5, .26, .19, .24, { k: .08 })); return sculpter({ min: [-3.5, -.05, -1.2], max: [2.4, 2.3, 1.2], pas: .115, F: L, leger: 1.5, flou: .02, relief: (x, y, z, q) => x < -2.98 && y < .4 ? q + .03 * max(0, cos(z * 38)) : q, teinte: (x, y, z) => c.copy(a).lerp(b, .55 * lisse(.45, .65, fbm(x * 1.4, y * 1.4 + z, 2))).lerp(d, lisse(-2.95, -3.1, x) * .8) }); });
+export function sphinx(k) {
+  const f = k.fins; k.boite('lisse', '#e0a868', 5.9, 1.5, 2.3, -.4, -1.65, 0); /* fondation : au bord de l'île, le socle s'appuie sur la roche */ k.boite('lisse', E.calc2, 6.2, .34, 2.5, -.4, -.2, 0); frise(k, 6.1, .02, 1.252, .1, undefined, { x: -.4 }); k.pousse(0, .14, 0); poser(k, 'lisse', corpsG());
+  /* plastron, bracelets */
+  for (const v of [-1, 1]) for (const [i, c] of [E.or, E.lapis, E.or].entries()) k.cyl('lisse', c, .245, .25, .09, 14, -2.3 - i * .09, .23, v * .515, { rz: PI / 2 });
+  [E.turq, E.or, E.rouge, E.or, E.lapis].forEach((c, i) => rev(k, 'lisse', c, [[.86 - i * .075, 1.12 + i * .13], [.78 - i * .075, 1.25 + i * .13]], 22, -1.27, 0, 0, { a0: PI + .15, a1: 2 * PI - .15, sz: .95 }));
+  k.pousse(-1.55, 2.55, 0, -PI / 2, .76); teteRoyale(k, '#c4522c'); k.tire(); k.tire();
+  /* la stèle entre les pattes, sans une ligne d'écriture : deux petits sphinx dos à dos */
+  k.dans(-2.45, .14, 0, -PI / 2, 1, () => { k.plaque('lisse', E.granit, [[-.26, 0], [.26, 0], [.26, .7], [.16, .84], [0, .88], [-.16, .84], [-.26, .7]], .1); disqueAile(k, 0, .68, .055, .23); figure(f, .11, .1, .05, .42, { sens: -1, e: .02 }); figure(f, -.11, .1, .05, .42, { sens: 1, couronne: 'disque', tete: 'faucon', e: .02 }); });
+  f.pousse(-2.45, 0, 1.85, PI, 1.6); chat(f, 'miche', 'fauve', { collier: E.lapis }); f.tire();
+  for (const [x, z, c] of [[-.7, 1.5, E.lapis], [-.35, 1.62, E.rouge], [-.95, 1.75, E.or]]) { rev(f, 'lisse', E.cuite, [[.09, 0], [.11, .14], [.1, .14], [0, .12]], 9, x, 0, z); f.cyl('lisse', c, .098, .098, .012, 9, x, .125, z); } quidam(k, -.25, 0, 1.95, -2.3, pose('hanches', { t: [-.2, -.45] }), femme({ p: 3, g: E.rouge, bouche: 'oh' }));
+  for (const v of [-1, 1]) { perche(k, E.boisC, [-1.25 + v * .16, 0, 1.75], [-1.45 + v * .14, 2.55, .82], .025, .022, 'bois', 6); } for (let i = 1; i < 11; i++) { const u = i / 11.5; perche(f, E.boisC, [-1.41 + .01 * u - .2 * u, 2.55 * u, mix(1.75, .82, u)], [-1.09 - .21 * u, 2.55 * u, mix(1.75, .82, u)], .016, .016, 'lisse', 5); }
+}
+export function peintre(k) { const G = ancre(k), a = acteur(homme({ p: 0, tete: q => fouta(q), tient: T.pinceau, porte: q => { rev(q, 'lisse', E.cuite, [[.05, -.1], [.065, 0], [.055, 0], [0, -.01]], 8); } }), { s: 1 }); a.g.position.set(-1.4, 1.56, 1.24); a.g.rotation.y = PI + .1; G.add(a.g); fumee(G, -3.2, .75, -.95, { n: 6, taille: .22, monte: 1.2, opacite: .3, couleur: '#fff4e0' }); return { groupe: G, maj(t) { const s = sin(t * 2.1); a.place(pose('leve', { md: [-.08 + .07 * s, .5 + .02 * cos(t * 4.2), .24], od: { d: [.1 * s, .5, 1] }, mg: [.16, .2, .2], pd: [-.06, .045, .02], pg: [.06, .3, .08], t: [.08 * s, -.35] })); } }; }
+void THREE; void bille; void jarre; void gorge; void tore;

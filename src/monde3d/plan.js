@@ -37,7 +37,7 @@ export const PEINTES = [
   'cyclisme', 'tennis_raquettes', 'economie_marques_logos',
 ];
 // Les îles de sous-thèmes, en 3D seulement : sur le plateau peint, ils jouent sur le continent de leur parent.
-export const SOUS_ILES = ['film_sf_fantastique', 'vikings', 'livre_aventure', 'film_western_guerre', 'livre_sf_fantasy'];
+export const SOUS_ILES = ['film_sf_fantastique', 'vikings', 'livre_aventure', 'film_western_guerre', 'livre_sf_fantasy', 'egypte_antique'];
 export const MODELES = [...PEINTES, ...SOUS_ILES];
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours (les 48
