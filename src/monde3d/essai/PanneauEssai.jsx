@@ -26,6 +26,8 @@ const ILES = [
   [['harrypotter', 'Harry Potter', 'francais'], ['series_tv', 'Séries télé', 'anglais'], ['pays_capitales', 'Pays et capitales', 'geographie'], ['tele_celebrites', 'Télé et célébrités', 'histoire'], ['inventions_technologies', 'Inventions', 'maths'], ['sports_mecaniques', 'Sports mécaniques', 'svt']],
   [['fetes_traditions_symboles', 'Fêtes et traditions', 'anglais'], ['drapeaux_symboles', 'Drapeaux', 'geographie'], ['monde_contemporain', 'Monde contemporain', 'histoire'], ['architecture_design', 'Architecture', 'maths'], ['photographie_arts_visuels', 'Photographie', 'francais'], ['musique_classique_opera', 'Musique classique', 'svt']],
   [['cyclisme', 'Cyclisme', 'svt'], ['tennis_raquettes', 'Tennis', 'anglais'], ['economie_marques_logos', 'Économie', 'maths'], ['harrypotter', 'Harry Potter', 'francais'], ['pays_capitales', 'Pays et capitales', 'geographie'], ['tele_celebrites', 'Télé et célébrités', 'histoire']],
+  [['film_sf_fantastique', 'Films de science-fiction', 'francais'], ['livre_aventure', 'Romans d’aventure', 'anglais'], ['vikings', 'Vikings', 'histoire'], ['film_western_guerre', 'Westerns et films de guerre', 'geographie'], ['livre_sf_fantasy', 'Romans de fantasy et SF', 'maths'], ['egypte_antique', 'Égypte antique', 'svt']],
+  [['film_animation', 'Films d’animation', 'francais'], ['livre_jeunesse', 'Contes et livres jeunesse', 'anglais'], ['rome_antique', 'Rome antique', 'histoire'], ['film_muet_age_or', 'Cinéma muet et âge d’or', 'geographie'], ['histoire_ages', 'À travers les âges', 'maths'], ['livre_epopees', 'Épopées et mythes', 'svt']],
 ];
 const NOM = Object.fromEntries(ILES.flat().map(([id, nom]) => [id, nom]));
 const EQUIPES = [['Les Rouges', '#d63a3a', '🦊'], ['Les Bleus', '#2f7fd6', '🐋'], ['Les Verts', '#2f9d5a', '🐸'], ['Les Ors', '#e0a02f', '🦁'], ['Les Violets', '#8a4fc9', '🦄'], ['Les Roses', '#d6559b', '🌸']];
@@ -138,7 +140,7 @@ export default function PanneauEssai() {
             <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} onClick={fait(() => changer(g))}>{persos(g)}</button>)}</div>
           </>)}
           <h3>{enJeu ? 'Recommencer une partie' : 'Préparer une partie'}</h3>
-          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Le deuxième lot', 'Le troisième lot', 'Le quatrième lot', 'Le cinquième lot', 'Le sixième lot', 'Le septième lot', 'Le huitième lot', 'Le neuvième lot'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
+          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Le deuxième lot', 'Le troisième lot', 'Le quatrième lot', 'Le cinquième lot', 'Le sixième lot', 'Le septième lot', 'Le huitième lot', 'Le neuvième lot', 'Films, livres, histoire (1)', 'Films, livres, histoire (2)'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
           <div className="grille trois">{[['beau', 'Beau'], ['allege', 'Allégé'], ['classique', 'Classique']].map(([k, n]) => <button type="button" key={k} aria-pressed={choix === k} onClick={() => setChoix(k)}>{n}</button>)}</div>
           {!enJeu && <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} aria-pressed={groupe === g} onClick={() => setGroupe(g)}>{persos(g)}</button>)}</div>}
           <button type="button" className="go" onClick={fait(() => lancer(lot, groupe, choix))}>Lancer la partie</button>
