@@ -1,0 +1,31 @@
+/* Outils de l'île « À travers les âges » : ceux des « Vikings » (lot sans ombre, petites formes, peau commune des pièces mobiles, coques, feux, tonneaux), plus la palette de l'île, les galeries rondes de la tour, les livres, les tapis et quelques petites choses. */
+export * from '../vikings/base.js';
+export { amphore, panier, natte, etoileG, boucle, plage, frise } from '../egypte_antique/base.js';
+import { THREE, geo, PI, TAU, sin, cos, max, round, mix, lisse, tore, fonce, revG } from '../vikings/base.js';
+export { revG };
+/* Rose de Jaipur, or, lapis, turquoise, ivoire : cinq couleurs que tous les siècles ont aimées */
+export const H = { or: '#ffc330', orF: '#c98a24', rose: '#f58a94', roseF: '#c95a72', corail: '#ff6a4d', rouge: '#d93a35', rougeF: '#992630', lapis: '#2b59cc', lapisF: '#1c3787', ciel: '#7cc8f4', turq: '#19bdb3', turqF: '#0f8280', vert: '#45a85a', vertF: '#23684a', jade: '#5fc39a', ivoire: '#fff3da', marbre: '#fdf4e4', marbre2: '#e2d3c4', sable: '#f2cf8c', banco: '#d99a5c', bancoF: '#b0713e', brique: '#c96a45', bois: '#99643a', boisC: '#cb9558', boisF: '#5a3826', fer: '#8d96a8', ferF: '#454a5e', fonte: '#2f5f58', noir: '#241f2c', nuit: '#26306e', violet: '#7f4fb4', papier: '#fff6df', encre: '#33304a', argent: '#dfe5ee', cuir: '#8a5433', peauO: '#f6ecd8', glace: '#cfeefb' };
+/* Point d'une galerie ronde : angle a (0 à l'est, PI/2 devant), rayon r → [x, z, ry], la face tournée vers le dehors */
+export const rond = (a, r) => [cos(a) * r, sin(a) * r, PI / 2 - a];
+/* Anneau plein : dessus à y, de r0 à r1, entre deux angles */
+export function anneauG(r0, r1, a0, a1, n, haut, ep) { // haut(u) : altitude du dessus à la fraction u ; bande de l'extérieur, du dessus, du dessous et de l'intérieur
+  const P = [], pt = (r, u, y) => { const a = mix(a0, a1, u); return [cos(a) * r, haut(u) + y, sin(a) * r]; }, q = (a, b, c, d) => P.push(...a, ...b, ...c, ...a, ...c, ...d), s = a1 > a0;
+  for (let i = 0; i < n; i++) { const u = i / n, v = (i + 1) / n, Q = (A, B, C, D) => (s ? q(A, B, C, D) : q(D, C, B, A)); Q(pt(r0, u, 0), pt(r0, v, 0), pt(r1, v, 0), pt(r1, u, 0)); Q(pt(r1, u, 0), pt(r1, v, 0), pt(r1, v, -ep), pt(r1, u, -ep)); Q(pt(r1, u, -ep), pt(r1, v, -ep), pt(r0, v, -ep), pt(r0, u, -ep)); Q(pt(r0, u, -ep), pt(r0, v, -ep), pt(r0, v, 0), pt(r0, u, 0)); }
+  return geo(P);
+}
+/* Livre ouvert ou fermé, pile de livres, rouleau */
+export const livre = (k, x, y, z, ry, c = H.rouge, s = 1, ouvert = false) => (k.fins || k).dans(x, y, z, ry, s, q => { if (!ouvert) { q.boite('lisse', c, .2, .05, .26, 0, 0, 0); q.boite('lisse', H.papier, .19, .034, .262, .008, .008, 0); return; } for (const v of [-1, 1]) { q.boite('lisse', c, .19, .015, .27, v * .095, 0, 0); q.boite('lisse', H.papier, .175, .03, .25, v * .092, .012, 0, 0, 0, v * .1); for (let i = 0; i < 4; i++) q.boite('lisse', '#8a7a78', .12, .004, .012, v * .092, .048 + .0 * i, -.08 + i * .05, 0, 0, v * .1); } });
+export const pile = (k, x, y, z, n, g = 1) => { for (let i = 0; i < n; i++) livre(k, x + .02 * sin(i * 3 + g), y + i * .05, z, .5 * sin(i * 2.3 + g), [H.rouge, H.lapis, H.or, H.vert, H.violet, H.turq][(i * 5 + g) % 6]); };
+export const rouleau = (k, x, y, z, ry, l = .3, c = H.papier, rz = 0) => { const f = k.fins || k; f.pousse(x, y, z, ry, 1, 0, rz); f.cyl('lisse', c, .035, .035, l, 8, 0, -l / 2, 0, { rz: PI / 2, y: 0 }); f.tire(); };
+/* Tapis rectangulaire à bordures et losanges */
+export function tapis(k, x, y, z, l, p, ry, C = [H.rouge, H.or, H.lapis]) { const f = k.fins || k; f.dans(x, y, z, ry, 1, () => { f.boite('lisse', C[0], l, .02, p, 0, 0, 0); f.boite('lisse', C[1], l * .92, .024, p * .84, 0, 0, 0); f.boite('lisse', C[0], l * .87, .028, p * .74, 0, 0, 0); const n = max(2, round(l / (p * .62))); for (let i = 0; i < n; i++) { const X = (i + .5 - n / 2) * l * .84 / n; f.cyl('lisse', C[2], p * .3, p * .3, .03, 4, X, .002, 0, { ry: PI / 4 * 0 }); f.cyl('lisse', C[1], p * .15, p * .15, .034, 4, X, .002, 0); } for (const v of [-1, 1]) for (let i = 0, m = round(p / .07); i < m; i++) f.boite('lisse', H.ivoire, .07, .012, .025, v * (l / 2 + .03), 0, (i + .5 - m / 2) * p / m); }); }
+/* Astrolabe : disque de laiton, araignée, alidade ; face vers +z */
+export function astrolabe(k, r = .3) { const f = k.fins || k; f.cyl('lisse', H.orF, r, r, r * .14, 26, 0, -r * .07, 0, { rx: PI / 2 }); f.cyl('lisse', H.or, r * .8, r * .8, r * .16, 26, 0, -r * .08, 0, { rx: PI / 2 }); for (let i = 0; i < 24; i++) { const a = i / 24 * TAU; f.boite('lisse', H.ivoire, r * .03, i % 6 ? r * .08 : r * .15, .01, sin(a) * r * .9, cos(a) * r * .9 - r * .05, r * .075, 0, 0, -a); } tore(f, 'lisse', H.lapis, r * .5, r * .035, 0, r * .18, r * .1, { n: 20, f: 4 }); tore(f, 'lisse', H.lapis, r * .72, r * .03, 0, 0, r * .1, { n: 24, f: 4 }); for (let i = 0; i < 7; i++) { const a = i * .9 + .3; f.cone('lisse', H.rouge, r * .05, r * .22, 4, cos(a) * r * .5, sin(a) * r * .5 + r * .1, r * .11, { rz: a }); } tore(f, 'lisse', H.orF, r * .14, r * .04, 0, r * 1.14, 0, { n: 12, f: 4 }); f.boule('lisse', H.rouge, r * .08, 0, 0, r * .13, { n: 7 }); }
+export const alidade = (q, r = .3) => { q.boite('lisse', H.ivoire, r * 1.9, r * .1, r * .05, 0, -r * .05, r * .14); for (const v of [-1, 1]) q.boite('lisse', H.rouge, r * .05, r * .16, r * .14, v * r * .8, -r * .08, r * .18); };
+/* Roue dentée, dans le plan xy */
+export const engrenage = (q, c, r, e = .06, n = 14, m = 'lisse') => { q.cyl(m, c, r * .88, r * .88, e, 20, 0, -e / 2, 0, { rx: PI / 2 }); for (let i = 0; i < n; i++) { const a = i / n * TAU; q.boite(m, c, r * .2, r * .24, e, cos(a) * r * .95, sin(a) * r * .95 - r * .12, 0, 0, 0, a + PI / 2); } q.cyl(m, fonce(c, .6), r * .5, r * .5, e * 1.15, 14, 0, -e * .575, 0, { rx: PI / 2 }); q.cyl(m, c, r * .16, r * .16, e * 1.7, 8, 0, -e * .85, 0, { rx: PI / 2 }); for (let i = 0; i < 3; i++) q.boite(m, c, r * 1.02, r * .13, e * 1.3, 0, -r * .065, 0, 0, 0, i * PI / 3); };
+/* Un nœud de groupes « vif » : tout ce qui est dedans sera repris par la troupe */
+export const vif = (parent = null, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.userData.vif = true; g.position.set(x, y, z); if (parent) parent.add(g); return g; };
+export const lumiere = (k, e, f) => { const a = k.eclat; k.eclat = e; f(k); k.eclat = a; };
+
+export { halos } from '../film_sf_fantastique/communs.js';
