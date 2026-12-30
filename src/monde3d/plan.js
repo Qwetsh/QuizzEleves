@@ -17,7 +17,8 @@ const COTE = 22;             // écart d'une île à l'axe du plateau
 
 /* ------------------------------------------------------------------ îles */
 
-export const MODELES = [
+// Les îles des thèmes qui ont aussi un continent peint (plateau classique)
+export const PEINTES = [
   'plantes_botanique', 'moyen_age', 'astronomie_espace',
   'geographie_physique', 'litterature_auteurs', 'jeux_video',
   'politique_institutions', 'maths_logique', 'langues_expressions',
@@ -35,9 +36,12 @@ export const MODELES = [
   'architecture_design', 'photographie_arts_visuels', 'musique_classique_opera',
   'cyclisme', 'tennis_raquettes', 'economie_marques_logos',
 ];
+// Les îles de sous-thèmes, en 3D seulement : sur le plateau peint, ils jouent sur le continent de leur parent.
+export const SOUS_ILES = ['film_sf_fantastique', 'vikings', 'livre_aventure'];
+export const MODELES = [...PEINTES, ...SOUS_ILES];
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours (les 48
-// continents peints en ont une) ; un thème inconnu prend une île libre, sans répéter.
+// continents peints en ont une) ; un thème inconnu prend une île libre parmi elles, sans répéter.
 export function choisirModeles(iles) {
   const usages = Object.fromEntries(MODELES.map((m) => [m, 0]));
   for (const i of iles) {
@@ -47,7 +51,7 @@ export function choisirModeles(iles) {
     if (i.modele) continue;
     const voisines = iles.filter((v) => v !== i && v.section === i.section).map((v) => v.modele);
     let mieux = null; let prix = Infinity;
-    MODELES.forEach((m, rang) => {
+    PEINTES.forEach((m, rang) => {
       const p = rang * 0.01 + usages[m] * 1.5 + (voisines.includes(m) ? 10 : 0);
       if (p < prix) { prix = p; mieux = m; }
     });

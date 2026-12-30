@@ -4,13 +4,15 @@
 import { useMemo } from 'react';
 import { useGameStore } from '../store/gameStore';
 import { CONTINENTS } from '../data/maps/espace.js';
-import { planifier, signature } from './plan';
+import { ileDe } from '../logic/mapComposer.js';
+import { planifier, signature, SOUS_ILES } from './plan';
 
 let garde = { cle: null, plan: null };
 export function planDe(board, boardSpace, cle = signature(board)) {
   if (!board) return null;
   if (garde.cle === cle) return garde.plan;
-  const theme = (i) => (boardSpace?.layers?.find((l) => l.s === i.section && l.v === i.voie)?.img || CONTINENTS[i.sujet]?.img || i.sujet).replace(/^cont-/, '');
+  const peint = (i) => (boardSpace?.layers?.find((l) => l.s === i.section && l.v === i.voie)?.img || CONTINENTS[i.sujet]?.img || i.sujet).replace(/^cont-/, '');
+  const theme = (i) => { const k = ileDe(i.sujet); return SOUS_ILES.includes(k) ? k : peint(i); }; // l'île du sous-thème d'abord, sinon celle du continent peint
   garde = { cle, plan: planifier(board, theme) };
   return garde.plan;
 }

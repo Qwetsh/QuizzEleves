@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Photo d'une île</title>
+<style>html,body{margin:0;height:100%;background:#9ec7e8}#monde{position:fixed;inset:0}</style>
+<div id="monde"></div>
+<script type="module">
+// Ouvre une île seule et s'arrête : scripts/iles/photo.mjs la cadre et la photographie.
+import { planSeul } from '/src/monde3d/plan.js';
+import { ouvrirScene } from '/src/monde3d/page/scene.js';
+const ile = new URLSearchParams(location.search).get('ile');
+try {
+  const { board, plan } = planSeul(ile); const t = performance.now();
+  const S = await ouvrirScene(document.getElementById('monde'), { board, plan, couleurDe: () => null, leger: new URLSearchParams(location.search).has('leger'), promenade: true, vivant: () => true });
+  await S.demarrer(); window.__duree = Math.round(performance.now() - t); window.__ile = S;
+} catch (e) { window.__panne = String(e?.stack || e); }
+</script>

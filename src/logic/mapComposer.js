@@ -30,6 +30,7 @@ import { SUBJECT_KEYS } from '../data/subjects.js';
 import { THEMES } from '../data/themes.js';
 import { distributeEvents } from './boardGenerator.js';
 import { CONTINENT, CONTINENTS, SOCLE_KEYS, ILOT_KEYS } from '../data/maps/espace.js';
+import { SOUS_ILES } from '../monde3d/plan.js';
 
 // Espacement horizontal des îlots couloir (unités viewBox = pixels d'asset)
 const ILOT_GAP = 185;
@@ -110,6 +111,20 @@ export function continentDe(subj) {
     node = node.parentKey ? THEMES[node.parentKey] : null;
   }
   return CONTINENT;
+}
+
+// Île 3D d'un thème : la première trouvée en remontant l'arbre, qu'elle soit propre à un
+// sous-thème (SOUS_ILES) ou celle d'un continent peint. Rien trouvé : undefined.
+export function ileDe(subj) {
+  let node = THEMES[subj] || Object.values(THEMES).find((t) => t.subjectKey === subj) || { key: subj };
+  for (let guard = 0; node && guard < 8; guard++) {
+    for (const k of [node.key, node.subjectKey]) {
+      if (SOUS_ILES.includes(k)) return k;
+      if (k && CONTINENTS[k]) return CONTINENTS[k].img.replace(/^cont-/, '');
+    }
+    node = node.parentKey ? THEMES[node.parentKey] : null;
+  }
+  return undefined;
 }
 
 export function composeSpaceBoard(params) {

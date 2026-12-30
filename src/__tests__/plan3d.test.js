@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { composeSpaceBoard } from '../logic/mapComposer';
 import { generateBoard } from '../logic/boardGenerator';
 import { CONTINENT_DIMS } from '../data/maps/continentsGen';
-import { planifier, choisirModeles, signature, voieDe, MODELES } from '../monde3d/plan';
+import { planifier, choisirModeles, signature, voieDe, MODELES, PEINTES, SOUS_ILES } from '../monde3d/plan';
 import { ILES } from '../monde3d/hud/images';
 
 const reglages = [];
@@ -61,14 +61,15 @@ describe('plan du monde 3D', () => {
     expect(choisirModeles([{ theme: 'series_tv', section: 0 }])[0].modele).toBe('series_tv');
     expect(choisirModeles([{ theme: 'tennis_raquettes', section: 0 }])[0].modele).toBe('tennis_raquettes');
   });
-  it('les 48 continents peints ont tous leur île', () => { expect([...MODELES].sort()).toEqual(Object.keys(CONTINENT_DIMS).sort()); });
+  it('les 48 continents peints ont tous leur île', () => { expect([...PEINTES].sort()).toEqual(Object.keys(CONTINENT_DIMS).sort()); });
   it('un thème inconnu prend une île libre', () => {
     const [a, b, c] = choisirModeles([{ theme: undefined, section: 0 }, { theme: MODELES[0], section: 0 }, { theme: 'inconnu', section: 0 }]);
-    expect(b.modele).toBe(MODELES[0]); expect(MODELES).toContain(a.modele); expect(new Set([a.modele, b.modele, c.modele]).size).toBe(3);
+    expect(b.modele).toBe(MODELES[0]); expect(PEINTES).toContain(a.modele); expect(new Set([a.modele, b.modele, c.modele]).size).toBe(3);
   });
   it('chaque île a son thème, son fichier et sa vignette', () => {
     expect(new Set(MODELES).size).toBe(MODELES.length);
-    for (const m of MODELES) { expect(CONTINENT_DIMS[m], m).toBeTruthy(); expect(existsSync(`src/monde3d/continents/${m}.js`), m).toBe(true); expect(ILES[m], m).toBeTruthy(); }
+    for (const m of SOUS_ILES) expect(CONTINENT_DIMS[m], m).toBeUndefined();
+    for (const m of MODELES) { expect(existsSync(`src/monde3d/continents/${m}.js`), m).toBe(true); expect(ILES[m], m).toBeTruthy(); }
   });
   it('poser un piège ne change pas la signature', () => {
     const { nodes } = composeSpaceBoard(reglages[0]); const avant = signature(nodes);

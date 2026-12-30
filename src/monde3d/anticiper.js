@@ -1,7 +1,7 @@
 // Bien avant d'ouvrir le plateau : l'équipe d'arrière-plan (page/equipe.js) calcule les îles que l'on
 // va sans doute demander. Rien de lourd n'est chargé dans la page, qui reste libre ; l'atelier
 // (page/atelier.js) retrouvera ces calculs en commandant les mêmes îles.
-import { continentDe } from '../logic/mapComposer';
+import { ileDe } from '../logic/mapComposer';
 import { ilotsDe, modelesProbables, signature, RAYON } from './plan';
 import { planDe } from './usePlan';
 import { anticiper } from './page/equipe';
@@ -10,7 +10,7 @@ import { anticiper } from './page/equipe';
 export function anticiperPartie(s, leger) {
   const plan = planDe(s.board, s.boardSpace, signature(s.board)); if (plan) anticiper(plan.iles.map((i) => i.modele), ilotsDe(plan, s.board), leger);
 }
-export const modelesDe = (sujets, nbSections) => modelesProbables(sujets.map((s) => (continentDe(s).img || s).replace(/^cont-/, '')), nbSections);
+export const modelesDe = (sujets, nbSections) => modelesProbables(sujets.map((s) => ileDe(s) || s), nbSections);
 /** « Explorer » : une île seule. */
 export function anticiperIle(modele, leger) { anticiper([modele], [], leger); }
 /** Un duel du menu : deux îles, d'après son thème (devStartFight). */
