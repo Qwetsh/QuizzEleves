@@ -1,18 +1,19 @@
-/* CONTINENT « ARTS » : un grand musée dont le toit est un chevalet, et autour de lui la peinture, la sculpture, la musique, la danse, la photo. */
-import { THREE, Kit, creerIle, modele, gazon, fleurs, eaux, nenuphars, semer, aura, fumee, lucioles, debris, lisse, distPolyligne, hasard, feuillage, tronc } from '../socle/index.js';
+/* CONTINENT « ARTS » : un grand musée dont le toit est un chevalet (on y peint une nuit étoilée), et autour de lui les tableaux et les statues qu'on reconnaît de loin, sortis de leur cadre :
+   la grande vague, le cri, les montres molles, le monsieur à la pomme, les carreaux rouges, jaunes et bleus, les boîtes de soupe, la toile aux coulures, le pont aux nymphéas ; le penseur, la déesse sans bras, l'homme qui marche, le chien en ballons, la victoire ailée. */
+import { THREE, Kit, creerIle, modele, gazon, fleurs, eaux, nenuphars, semer, aura, lucioles, debris, lisse, distPolyligne, hasard, feuillage, tronc } from '../socle/index.js';
 import { allege, PI, TAU, sin, cos, BLANC, BLANC2, OUTREMER, VERMILLON, JAUNE, EMERAUDE, VIOLET, OR, finir, bx, chevalet, tournee } from './peinture_sculpture/communs.js';
 import { musee, toileVivante, potTour } from './peinture_sculpture/musee.js';
-import { palette, gouttes, cercle, toupie, tubes, pluie, cadre } from './peinture_sculpture/places.js';
-import { conque, violon, archet, clavier, portee, boite, danseuse } from './peinture_sculpture/musique.js';
-import { chantier, sculpteur, charge, STATUES, mobile } from './peinture_sculpture/sculpture.js';
-import { atelier, potier, appareil } from './peinture_sculpture/ateliers.js';
+import { palette, gouttes, cercle, toupie, tubes, pluie } from './peinture_sculpture/places.js';
+import { vague, cri, crieur, montres, melon, pomme, averse, carreaux, soupes, coulures } from './peinture_sculpture/oeuvres.js';
+import { chantier, sculpteur, charge, STATUES, victoire, mobile } from './peinture_sculpture/sculpture.js';
+import { atelier } from './peinture_sculpture/ateliers.js';
 import { pont, bateau, rive } from './peinture_sculpture/etang.js';
 import { respire } from '../socle/respire.js';
 /* Où se trouve chaque lieu : [x, z, rayon à plat, altitude] */
-const M = [4.4, -7.7, 6.2, 1.05], POT = [13.1, -7.3, 1.9, .5], CON = [-12.7, -6.6, 3.6, .55], VIO = [-17.6, -5.6, 1.1, .5], DAN = [-5.6, -7.3, 1.9, .3], PAL = [-4.3, 5.1, 3.6, .12], CER = [4.4, 7.9, 2.8, .15], CHA = [-16.7, 5.7, 2.3, .2], APP = [18.3, 4.1, 2.0, .2], ATE = [17.2, -5.1, 2.7, .3], POTIER = [20.1, -3.4, 1, .2], MOB = [-20, -2.4, .9, .15], ET = { x: 11.6, z: 6.3 }, CAD = [.4, 11.9, 1.4, .1];
+const M = [4.4, -7.7, 6.2, 1.05], POT = [13.1, -7.3, 1.9, .5], VAG = [-12.7, -6.6, 3.6, .55], VIC = [-17.6, -5.6, 1.2, .5], SOU = [-5.6, -7.3, 1.9, .3], PAL = [-4.3, 5.1, 3.6, .12], CER = [4.4, 7.9, 2.8, .15], CHA = [-16.7, 5.7, 2.3, .2], MON = [18.3, 4.1, 2.0, .2], ATE = [17.2, -5.1, 2.7, .3], MEL = [20.4, -3.2, 1.4, .2], MOB = [-20, -2.4, .9, .15], ET = { x: 11.6, z: 6.3 }, CRI = [.4, 11.7, 2.3, .1], COU = [9.6, -3.3, 2.2, .15];
 const REVERBERES = [[-14.9, OUTREMER, 1], [-9.6, VERMILLON, 1], [-7.4, EMERAUDE, -1], [-2.5, JAUNE, 1], [.6, OUTREMER, -1], [8.4, VERMILLON, 1], [11.2, VIOLET, -1], [15.4, JAUNE, -1]];
 /* Massifs en coups de pinceau : [x, z, longueur, angle, courbure, couleurs] */
-const COUPS = [[-9.2, -3.6, 2.7, .1, .3, 0], [-9.4, -3.0, 2.3, .1, .3, 1], [-2.2, -3.6, 2.0, .3, -.3, 2], [-2.4, -3.0, 1.6, .3, -.3, 3], [9.2, -3.9, 3.4, .16, .3, 1], [9.4, -3.3, 2.9, .16, .3, 0], [9.6, -2.7, 2.2, .16, .3, 4], [-8.9, 2.0, 2.2, -.2, .3, 3], [-8.7, 2.6, 1.8, -.2, .3, 4], [12.9, 1.0, 3.3, .32, .3, 0], [12.7, 1.65, 2.8, .32, .3, 2], [-16.2, 2.9, 1.8, .1, .2, 1]];
+const COUPS = [[-9.2, -3.6, 2.7, .1, .3, 0], [-9.4, -3.0, 2.3, .1, .3, 1], [-2.2, -3.6, 2.0, .3, -.3, 2], [-2.4, -3.0, 1.6, .3, -.3, 3], [-8.9, 2.0, 2.2, -.2, .3, 3], [-8.7, 2.6, 1.8, -.2, .3, 4], [12.9, 1.0, 3.3, .32, .3, 0], [12.7, 1.65, 2.8, .32, .3, 2], [-16.2, 2.9, 1.8, .1, .2, 1]];
 /* Nappes de fleurs : longs rubans qui suivent le bord, comme des courbes de tableau. [points, demi-largeur, couleurs] */
 const RUBANS = [
   [[[-6.4, 12.0], [-2.2, 13.0], [3, 13.2], [8, 12.4], [12.2, 10.6]], .62, 0], [[[-5.9, 10.9], [-3.4, 11.7], [-1.4, 12.0]], .36, 1], [[[2.3, 12.2], [6, 11.9], [9.6, 10.9], [12, 9.5]], .4, 1], [[[-5.6, 10.0], [-3.6, 10.7], [-1.6, 10.9]], .3, 4], [[[7.9, 10.9], [9.8, 9.9], [11.4, 9.1]], .34, 2],
@@ -22,26 +23,26 @@ const RUBANS = [
 const HAIES = [
   [[[-16.4, -4.6], [-15.7, -3.7], [-14.6, -3.0]], .72, ['#8fc04a', '#7fb040', '#ffd65a']], [[[-10.8, -2.9], [-9.7, -4.4], [-8.7, -5.4]], .72, ['#8fc04a', '#7fb040', '#ffd65a']], [[[-6.0, 9.1], [-4.4, 9.35], [-2.8, 9.1]], .62, ['#ff7a5a', '#ff9468', '#8fc04a']],
   [[[-19.4, 3.4], [-19.1, 4.6], [-18.6, 7.0]], .8, ['#8fc04a', '#6f92ee', '#7fa4f6']], [[[18.0, 6.4], [17.4, 7.4]], .7, ['#8fc04a', '#ff8a6a', '#ff7a5a']], [[[-7.4, 12.2], [-6.9, 11.4], [-6.7, 10.6]], .85, ['#7fb040', '#8fc04a', '#ffe08a']], [[[13.1, 10.6], [12.7, 9.8]], .85, ['#7fb040', '#6f92ee']],
-  [[[-1.6, 12.5], [-1.5, 12.0]], .8, ['#8fc04a']], [[[2.35, 12.7], [2.3, 12.1]], .8, ['#8fc04a']], [[[-3.4, -9.6], [-7.6, -9.4]], .95, ['#8fc04a', '#7fb040']], [[[-15.2, -9.0], [-10.4, -10.2]], .95, ['#7fb040', '#8fc04a', '#ff8a6a']]];
+  [[[-2.5, 12.5], [-2.4, 11.9]], .8, ['#8fc04a']], [[[3.3, 12.6], [3.2, 12.0]], .8, ['#8fc04a']], [[[-3.4, -9.6], [-7.6, -9.4]], .95, ['#8fc04a', '#7fb040']], [[[-15.2, -9.0], [-10.4, -10.2]], .95, ['#7fb040', '#8fc04a', '#ff8a6a']]];
 /* Arbres en fleurs, blancs ou dorés (0, 1), et quelques verts (2), groupés sur les bords : [x, z, taille, teinte] */
-const FLEURIS = [[-17.5, 8.1, .74, 0], [-16.1, 9.3, .68, 1], [-14.7, 10.0, .6, 0], [-19.2, -4.2, .9, 0], [-17.9, -7.6, .9, 1], [17.2, 7.0, .72, 0], [16.0, 7.9, .66, 1], [20.2, 2.4, .8, 1], [-10.1, -9.4, .9, 0], [-6.3, -10.4, .85, 1], [-2.4, -9.3, .75, 0], [16.4, -7.9, .95, 2], [17.7, -7.6, .85, 0], [-14.4, -9.0, .85, 1]];
+const FLEURIS = [[-17.5, 8.1, .74, 0], [-16.1, 9.3, .68, 1], [-14.7, 10.0, .6, 0], [-19.2, -4.2, .9, 0], [-17.9, -7.6, .9, 1], [15.9, 8.0, .66, 1], [20.2, 2.4, .8, 1], [-10.1, -9.4, .9, 0], [-6.3, -10.4, .85, 1], [-2.4, -9.3, .75, 0], [16.4, -7.9, .95, 2], [17.7, -7.6, .85, 0], [-14.4, -9.0, .85, 1]];
 const BANCS = [[-7.7, -4.3, .12], [.9, 3.1, -2.3], [10.2, 3.1, 2.8], [7.1, 10.1, -2.25]];
-const JARDIN = [[-13.4, 4.3, .2, 0], [-11.6, 7.4, -.2, 1], [-13.9, 8.2, .3, 2], [-10.5, 4.3, -.2, 3]];
+const JARDIN = [[-13.5, 4.3, .25, 0], [-10.5, 4.2, -.2, 1], [-10.3, 7.8, .1, 2], [-14.0, 8.3, .25, 3]];
 const SENTIERS = [[[4.4, 2.1], [4.4, -2.6]], [[-12.7, .4], [-12.7, -2.4]], [[-5.6, -2.2], [-5.6, -5.4]], [[-4.6, -2.2], [-4.4, 2.2]], [[2, 1.4], [3.2, 4], [4, 5.2]], [[-13, .8], [-12.4, 3], [-12.3, 6], [-12.4, 9]], [[-12.4, 5.4], [-14.6, 5.6]], [[13.1, -1.2], [13.1, -5]], [[14.4, -1.4], [15.6, -3.2], [18.8, -3.2]], [[10, .4], [8.6, 2.6], [8, 4.8]], [[17, -1.4], [17.6, 1], [18, 2.2]], [[-8.5, 7.4], [-10.6, 6.2], [-12.3, 6]], [[-1.4, 7.8], [.4, 10.8]], [[.4, 10.8], [3.4, 10.9]], [[-18.6, .8], [-19.6, -1.4]], [[-3.6, -7.2], [-2.6, -7]]];
 export default { id: 'peinture_sculpture', nom: 'Arts', couleur: '#ff9a6b', async construire() {
   const sentier = (x, z) => Math.min(...SENTIERS.map(p => distPolyligne(p, x, z)[0])), rond = ([a, b, r], x, z, m = .4) => 1 - lisse(r - m, r + m, Math.hypot(x - a, z - b));
   await respire(); const ile = await creerIle({ graine: 23, rx: 22, rz: 14, bosses: .4, palette: { herbe: '#5f9433', herbe2: '#a3b23e', roche: '#cfc4bd', roche2: '#8d83a8', dalle: '#e2dccf', pave: '#ddd0b6', terre: '#a98a68', cristal: '#ff9a6b', mousse: '#6f9a40' }, relief: (x, z) => .9 * Math.exp(-((x + 9) ** 2 / 9 + (z + 10.5) ** 2 / 5)) + .7 * Math.exp(-((x - 10) ** 2 + (z + 11) ** 2) / 6),
-    plats: [[4.4, -7.7, 6, .15], [9.2, -8.4, 2, .15], [-.4, -8.4, 2, .15], [POT[0], POT[1], 1.9, .4], CON, VIO, DAN, PAL, CER, CHA, APP, ATE, POTIER, MOB, CAD].map(([x, z, r, h]) => ({ x, z, r, h, marge: 1.2 })),
+    plats: [[4.4, -7.7, 6, .15], [9.2, -8.4, 2, .15], [-.4, -8.4, 2, .15], [POT[0], POT[1], 1.9, .4], VAG, VIC, SOU, PAL, CER, CHA, MON, ATE, MEL, MOB, CRI, COU].map(([x, z, r, h]) => ({ x, z, r, h, marge: 1.2 })),
     lacs: [{ x: ET.x, z: ET.z, rx: 3.1, rz: 2.15, y: .05, creux: .8 }], rivieres: [{ largeur: 1.25, creux: .7, pts: [[12.6, 7.4, .02], [13.5, 9, 0], [14.4, 11.6, -.1]] }],
-    sol: (x, z) => { const s = lisse(.62, .4, sentier(x, z)); return { dalle: Math.max(1.6 * s, 1.5 * lisse(3.4, 2.6, Math.abs(x - 4.4)) * lisse(-.6, -1.4, z) * lisse(-6, -5, z), 1.3 * rond([DAN[0], DAN[1], 2.1], x, z), 1.3 * rond([POT[0], POT[1], 2.2], x, z), 1.3 * rond([17.2, -4.3, 2.6], x, z), 1.2 * rond([CHA[0], CHA[1], 2.6], x, z), 1.2 * rond([CER[0], CER[1], 3.1], x, z, .25)), terre: .5 * lisse(.95, .5, sentier(x, z)) }; } });
-  await respire(); ile.reserver(M[0], -2.6, 2.4); for (const [x, z] of JARDIN) ile.reserver(x, z, .85); ile.reserver(8.2, 4.4, 1); ile.reserver(-12.5, -1.6, 1); for (const [x, z] of BANCS) ile.reserver(x, z, .6); ile.reserver(-9.2, 5.7, .5);
+    sol: (x, z) => { const s = lisse(.62, .4, sentier(x, z)); return { dalle: Math.max(1.6 * s, 1.5 * lisse(3.4, 2.6, Math.abs(x - 4.4)) * lisse(-.6, -1.4, z) * lisse(-6, -5, z), 1.3 * rond([SOU[0], SOU[1], 2.1], x, z), 1.3 * rond([POT[0], POT[1], 2.2], x, z), 1.3 * rond([17.2, -4.3, 2.6], x, z), 1.2 * rond([CHA[0], CHA[1], 2.6], x, z), 1.2 * rond([CER[0], CER[1], 3.1], x, z, .25)), terre: .5 * lisse(.95, .5, sentier(x, z)) }; } });
+  await respire(); ile.reserver(M[0], -2.6, 2.4); for (const [x, z] of JARDIN) ile.reserver(x, z, 1.05); ile.reserver(8.2, 4.4, 1); ile.reserver(-12.5, -1.6, 1); for (const [x, z] of BANCS) ile.reserver(x, z, .6); ile.reserver(-9.2, 5.7, .5);
   const libre0 = ile.libre; ile.libre = (x, z, r = .5) => sentier(x, z) > .3 + r * .8 && libre0(x, z, r); // les sentiers restent dégagés
   const g = ile.groupe, k = new Kit(7), kv = new Kit(8), y = (x, z) => ile.hauteur(x, z), ici = ([x, z, , h], ry, f) => k.dans(x, h, z, ry, 1, f); k.eclat = 1.5;
   /* --- monuments --- */
-  k.dans(M[0], M[3], M[1], 0, 1, () => { kv.pousse(M[0], M[3], M[1]); musee(k, kv); kv.tire(); }); ici(POT, -.12, () => potTour(k)); ici(CON, .12, () => conque(k)); clavier(k, -12.55, -2.55 + 1.75, 1.7, .235, y(-12.6, -2), .06);
-  ici(VIO, .3, () => { k.cyl('marbre', BLANC2, 1.05, 1.15, .3, 28, 0, -.16); k.cyl('marbre', BLANC, .85, .9, .28, 28, 0, .14); k.pousse(0, .5, 0, 0, 1, -.1); violon(k, 2.5); k.tire(); k.pousse(.75, .42, .32, 0, 1, -.12, .16); archet(k, 3.3); k.tire(); }); ici(DAN, .05, () => boite(k)); ici(PAL, 0, () => palette(k)); cercle(k, ile, CER[0], CER[3], CER[1]); tubes(k, ile); ici(CAD, -.05, () => cadre(k)); ici(CHA, .3, () => chantier(k));
-  for (const [x, z, ry, i] of JARDIN) k.dans(x, y(x, z) - .02, z, ry, 1, () => STATUES[i](k)); ici(APP, -.5, () => appareil(k));
-  await respire(); for (const [x, z, ry, o] of [[15.35, -5.15, .1, { porte: VERMILLON, q: 0, h: 1.8, l: 1.65 }], [17.2, -5.4, 0, { porte: JAUNE, q: 1, h: 2.25, l: 1.6, hv: 1.35, mur: '#e2d3bd', cote: -1 }], [18.95, -5.1, -.16, { porte: EMERAUDE, q: 2, h: 1.65, l: 1.55, mur: '#cfd6de' }]]) { k.pousse(x, ATE[3], z, ry); kv.pousse(x, ATE[3], z, ry); atelier(k, kv, o); k.tire(); kv.tire(); } await respire(); ici(POTIER, -.35, () => potier(k));
+  k.dans(M[0], M[3], M[1], 0, 1, () => { kv.pousse(M[0], M[3], M[1]); musee(k, kv); kv.tire(); }); ici(POT, -.12, () => potTour(k)); ici(VAG, .1, () => vague(k)); for (let i = 0; i < 3; i++) { const z = -2 - i * .42; k.boite('marbre', i % 2 ? BLANC2 : BLANC, 1.9, .18, .44, -12.65, y(-12.65, z) - .07, z); }
+  ici(VIC, .35, () => victoire(k)); ici(SOU, .05, () => soupes(k)); ici(PAL, 0, () => palette(k)); cercle(k, ile, CER[0], CER[3], CER[1]); tubes(k, ile); ici(CRI, 0, () => cri(k)); ici(CHA, .3, () => chantier(k)); ici(COU, .12, () => coulures(k));
+  for (const [x, z, ry, i] of JARDIN) k.dans(x, y(x, z) - .02, z, ry, 1, () => STATUES[i](k)); ici(MON, -.35, () => montres(k));
+  await respire(); for (const [x, z, ry, o] of [[15.15, -5.15, .1, { porte: VERMILLON, q: 0, h: 1.8, l: 1.65 }], [17.15, -5.3, 0, null], [19.1, -5.1, -.16, { porte: EMERAUDE, q: 2, h: 1.65, l: 1.55, mur: '#cfd6de' }]]) { k.pousse(x, ATE[3], z, ry); kv.pousse(x, ATE[3], z, ry); if (o) atelier(k, kv, o); else carreaux(k); k.tire(); kv.tire(); } await respire(); k.dans(MEL[0], MEL[3], MEL[1], -.3, 1.15, () => melon(k));
   k.dans(13.75, .1, 8.6, -.3, 1, () => pont(k, 3.9, .85)); k.dans(8.2, y(8.2, 4.4), 4.4, 0, 1, () => rive(k));
   /* --- mobilier : réverbères en forme de pinceau, bancs --- */
   const zr = x => 2.3 * sin(TAU * x / 22) * (1 - .55 * Math.abs(x / 22) ** 4); await respire(); for (const [x0, c, s] of REVERBERES) { const p = (zr(x0 + .1) - zr(x0 - .1)) / .2, n = 1 / Math.hypot(1, p), x = x0 + p * n * 1.62 * s, z = zr(x0) - n * 1.62 * s; ile.reserver(x, z, .35);
@@ -64,15 +65,18 @@ export default { id: 'peinture_sculpture', nom: 'Arts', couleur: '#ff9a6b', asyn
   await respire(); eaux(ile, { couleur: '#3aa6c8', fond: '#14507a' }); nenuphars(ile, { n: 30, couleur: '#f58ab4' });
   fleurs(ile, { n: 380, couleurs: ['#ff4a2a', '#ff4a2a', '#ffd84a', '#ff5a34', '#ffffff', '#5a78f0'], s: [.8, 1.35] }); await gazon(ile, { n: 12000, h: .27 });
   /* --- vie --- */
-  await respire(); const mt = toileVivante(g, M[0], M[3], M[1]), mg = gouttes(g, PAL[0], PAL[3], PAL[1], 0), mp = pluie(g, ile), mo = portee(g), mm = mobile(g, MOB[0], MOB[3], MOB[1]);
-  const to = toupie(); to.position.set(CER[0], CER[3], CER[1]); g.add(to); const da = danseuse(); da.position.set(DAN[0], DAN[3] + 1.12, DAN[1] + .15); g.add(da);
+  await respire(); const mt = toileVivante(g, M[0], M[3], M[1]), mg = gouttes(g, PAL[0], PAL[3], PAL[1], 0), mp = pluie(g, ile), mm = mobile(g, MOB[0], MOB[3], MOB[1]);
+  const to = toupie(); to.position.set(CER[0], CER[3], CER[1]); g.add(to);
   const sc = sculpteur(); sc.g.position.set(CHA[0] - .1, CHA[3] + .14, CHA[1] + 1.35); sc.g.rotation.y = PI + .3; g.add(sc.g); const ch = charge(); ch.position.set(CHA[0] + cos(.3) * -2.15 + sin(.3) * -.72, CHA[3] + 3.34, CHA[1] - sin(.3) * -2.15 + cos(.3) * -.72); g.add(ch);
-  const ba = bateau(); g.add(ba); fumee(g, POTIER[0], POTIER[3] + 2.5, POTIER[1], { n: 14, taille: .8 });
+  /* celui qui hurle tremble sur sa passerelle ; la pomme flotte devant le visage du monsieur ; les petits messieurs montent et descendent dans le ciel */
+  const cr = crieur(); cr.position.set(CRI[0] - .1, CRI[3] + .5, CRI[1] + 1.05); cr.scale.setScalar(1.35); g.add(cr); const po = pomme(); po.scale.setScalar(1.15); g.add(po); const av = averse(); g.add(av);
+  const ba = bateau(); g.add(ba);
   aura(ile, this.couleur, { force: 1.05 }); lucioles(ile, { n: 70 }); const md = debris(ile, { n: 6 });
   function maj(t) {
-    md(t); mt(t); mg(t); mp(t); mo(t); mm(t); sc.frappe(t); to.rotation.y = t * .5; da.rotation.y = -t * .8; da.position.y = DAN[3] + 1.12 + .02 * sin(t * 1.6); ch.rotation.set(.05 * sin(t * .9), .4 * sin(t * .3), .06 * sin(t * .7));
+    md(t); mt(t); mg(t); mp(t); mm(t); sc.frappe(t); to.rotation.y = t * .5; ch.rotation.set(.05 * sin(t * .9), .4 * sin(t * .3), .06 * sin(t * .7));
+    cr.rotation.set(0, .12 * sin(t * .7), .05 * sin(t * 2.3)); cr.scale.set(1.35 * (1 + .035 * sin(t * 9)), 1.35 * (1 - .025 * sin(t * 9)), 1.35); po.position.set(MEL[0] - sin(.3) * .4, MEL[3] + 2.66 + .05 * sin(t * 1.3), MEL[1] + cos(.3) * .4); po.rotation.y = .4 * sin(t * .5); av.position.set(17.3, ATE[3] + 4.7 + .3 * sin(t * .45), -5);
     ba.position.set(10.6 + .5 * sin(t * .11), -.05 + .025 * sin(t * 1.1), 6.1 + .25 * cos(t * .13)); ba.rotation.set(.03 * sin(t * .9), .25 + .12 * sin(t * .1), .025 * sin(t * 1.3));
   } await respire(); maj(0);
   const V = (cible, dist, az, el) => ({ cible, dist, az, el });
-  return { ile, groupe: g, maj, vues: { musee: V([4.6, 4.8, -7.5], 20, -10, 16), palette: V([-4.3, .6, 5.1], 12, 12, 36), musique: V([-13.6, 2.4, -6], 14, 14, 20), etang: V([11.8, .6, 6.6], 11, 5, 28) } };
+  return { ile, groupe: g, maj, vues: { musee: V([4.6, 4.8, -7.5], 20, -10, 16), vague: V([-12.4, 2.6, -6.4], 14, 8, 16), cri: V([.4, 1.9, 11.7], 10, 4, 10), statues: V([-12.4, 1.5, 6.2], 12, 8, 22), montres: V([18.3, 1.4, 4.1], 9, -14, 20), melon: V([18.2, 3.4, -4.6], 14, -12, 12), etang: V([11.8, .6, 6.6], 11, 5, 28) } };
 } };
