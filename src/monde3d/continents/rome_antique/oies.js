@@ -1,0 +1,22 @@
+/* LES OIES DU CAPITOLE (390 av. J.-C.). La nuit, des Gaulois escaladent le rocher ; les chiens dorment, la sentinelle ronfle. Heureusement, les oies de Junon ont le sommeil léger. Le premier grimpeur supplie qu'on se taise. */
+import { R, PI, TAU, sin, cos, abs, max, mix, lisse, caillou, colonne, pan, fronton, perche, barre, corde, rev, mobile, vif, rocher, tour, bond, gradins, echelle } from './base.js';
+import { scene, quidam, pose, homme, soldat, cape, PEAUX } from './gens.js';
+import { oie } from './betes.js';
+const gaulois = (o = {}) => ({ p: 0, c: '#5f8a4a', manche: 'longue', bas: '#b8763a', long: true, pieds: R.cuir, cv: 'blond', coif: 'long', barbe: 'bacchantes', ...o, dos: q => { cape(q, o.k || '#a83a3a', .5); for (let i = 0; i < 3; i++) q.boite('lisse', '#e8c860', .3, .02, .012, 0, .1 - i * .14, -.155 - i * .012, 0, .1); q.boite('lisse', R.cuir, .25, .03, .2, 0, 0, 0); } });
+export function capitole(k) { // origine sur le plateau, falaise vers +z
+  const f = k.fins; for (let j = 0; j < 4; j++) for (let i = 0; i < 11; i++) { const a = -1.5 + i * .3, s = .4 + .08 * ((i * 3 + j) % 3), r = 1.78 + .1 * j + .08 * ((i + j) % 2); caillou(j % 2 ? f : k, ['#c98a66', '#b87858', '#d69c74'][(i + j * 2) % 3], s, sin(a + .12 * (j % 2)) * r * 1.12, -.36 - j * .44, cos(a + .12 * (j % 2)) * r, i + j * 3, { sz: .8 }); }
+  /* petit temple de Junon, peint */
+  k.dans(-.15, 0, -.95, 0, 1, () => { gradins(k, 'lisse', R.trav, [[1.05, .75, -.1], [1.05, .75, .1], [.95, .65, .1], [.95, .65, .2], [0, 0, .2]]); k.boite('lisse', R.rouge, 1.3, .92, .7, 0, .2, -.2); f.boite('lisse', '#5a2a2a', .34, .66, .03, 0, .2, .16); for (const x of [-.72, -.26, .26, .72]) colonne(k, x, .2, .45, .95, .055, { bas: R.bleu, chap: R.or }); k.boite('lisse', R.marbre, 1.75, .1, 1.3, 0, 1.15, 0); fronton(k, 1.75, .42, 1.3, 0, 1.25, 0, R.bleu); for (const v of [-1, 1]) pan(k, [v * .92, 1.24, v * .68], [v * .92, 1.24, -v * .68], [0, 1.72, -v * .68], [0, 1.72, v * .68], 9); f.boule('lisse', R.or, .1, 0, 1.42, .67, { n: 8, sz: .4 }); });
+}
+export const dormeur = k => { quidam(k, 1.0, 0, -.35, .35, { h: .11, pen: -.1, pd: [-.1, .045, .32], pg: [.09, .045, .34], md: [-.12, .06, .16], mg: [.12, .06, .16], t: [.2, .42, .25] }, soldat({ p: 1, yeux: 'dort', bouche: 'oh', crete: R.rouge })); k.fins.cyl('lisse', R.boisC, .014, .014, 1.2, 5, 1.2, -.57, .25, { rz: PI / 2 - .1, ry: .5 }); };
+export function alerte(k) {
+  const L = [[-1.05, 0, .85, -.9], [-.4, 0, 1.3, -1.4], [.25, 0, 1.25, -1.7], [.8, 0, 1.0, -2.1], [-.5, 0, .55, -.6]];
+  return scene(k, [
+    /* le premier grimpeur : tête et bras au-dessus du bord */
+    [-.1, -.62, 2.42, PI, gaulois({ bouche: 'oh', yeux: 'ronds', sourcils: .8 }), t => ({ h: .35, pen: .1, pd: [-.08, .1, .02], pg: [.09, .22, .04], md: [-.02, .36, .13 + .012 * sin(t * 8)], mg: [.17, .42, .2], od: { d: [0, 1, 0] }, t: [.25 * sin(t * 1.4), -.1] })],
+    [.85, -1.25, 2.5, PI + .25, gaulois({ c: '#d08a3a', bas: '#4a6a9a', k: '#3a6a4a', cv: 'roux', bouche: 'serre' }), (t, g) => { const u = .5 + .5 * sin(t * 1.3); g.position.y = -1.25 + .14 * u; return { h: .36, pen: .12, pd: [-.09, .05 + .12 * u, .05], pg: [.09, .17 - .12 * u, .05], md: [-.12, .5 - .12 * u, .16], mg: [.12, .38 + .12 * u, .16], t: [0, -.5] }; }],
+    [-1.15, -1.74, 2.75, .5, gaulois({ c: '#8a4a8a', bas: '#7a6a3a', k: '#c8862a', cv: 'chatain', coif: 'tresses', bouche: 'moue', sourcils: .8 }), t => pose('debout', { md: [-.02, .33, .14], mg: [.2, .26 + .04 * sin(t * 4), .1], t: [.35 * sin(t * .9), .02] })]
+  ], G => { const O = L.map(([x, y, z, ry], i) => { const g = vif(G); g.add(mobile(q => q.dans(0, 0, 0, 0, 1.25, () => oie(q)))); g.position.set(x, y, z); const c = mobile(q => { for (let j = 0; j < 3; j++) { const a = -.5 + j * .5; perche(q, '#fff6d8', [.52 + .1 * cos(a), .56 + .1 * sin(a), 0], [.66 + .1 * cos(a), .56 + .24 * sin(a), 0], .012, .012, 'lisse', 4); } }); g.add(c); return [g, y, ry, i, c]; }); return t => { for (const [g, y, ry, i, c] of O) { const h = lisse(-.1, .5, sin(t * 2.4 + i * 1.7)); g.position.y = y + .14 * bond(t, 7, i) * h; g.rotation.set(0, ry + .25 * sin(t * 3 + i), .12 * h * sin(t * 11 + i)); c.scale.setScalar(h > .45 ? .8 + .25 * h : 1e-4); } }; });
+}
+export const cordes = k => { for (const x of [-.72, .62]) corde(k.fins, [x, .03, 1.5], [x + .1, -1.5, 2.36], -.2, R.boisC, .016); };
+void TAU; void abs; void max; void mix; void barre; void rev; void rocher; void tour; void echelle; void homme; void PEAUX;

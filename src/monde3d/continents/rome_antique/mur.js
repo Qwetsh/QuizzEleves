@@ -1,0 +1,25 @@
+/* LE MUR D'HADRIEN, tout au bout de l'Empire, sur son propre rocher et sous son propre nuage. Le légionnaire de Syrie grelotte ; un colis arrive : des chaussettes. (Une tablette trouvée à Vindolanda en annonce vraiment l'envoi.) */
+import { THREE, R, PI, sin, cos, abs, max, mix, lisse, rocher, caillou, mobile, vif, feux, perche, tore, fonce, ancre, bond } from './base.js';
+import { scene, quidam, pose, soldat, cape, pilum, homme, T } from './gens.js';
+import { mouton } from '../vikings/betes.js';
+export function ilot(k) {
+  const f = k.fins, p = '#8d93a4', p2 = '#a5abb8'; k.fins.add('roche', rocher(4, 2), '#7d8a72', { y: -1.35, sx: 3.5, sy: 1.75, sz: 1.95 }); k.fins.add('roche', rocher(2, 2), '#6d7a68', { x: 1.6, y: -1.2, z: .2, sx: 1.4, sy: 1.0, sz: 1.1 }); k.fins.boule('lisse', '#7fa05c', 1, 0, -.32, .1, { n: 20, sx: 2.85, sy: .45, sz: 1.5 });
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 13; i++) k.fins.boite('lisse', (i * 3 + j * 5) % 4 ? (i + j) % 2 ? p : p2 : '#7b8194', .4, .26, .55, -2.45 + i * .4 + (j % 2) * .1, -.1 + j * .255, -.42, 0, 0, .02 * ((i + j) % 3 - 1)); k.boite('lisse', '#b8bec9', 5.4, .06, .72, 0, .92, -.42); for (let i = 0; i < 10; i++) k.boite('lisse', i % 2 ? p : p2, .3, .24, .14, -2.4 + i * .54, .98, -.7);
+  /* tour de guet */
+  k.boite('lisse', p, 1.3, 1.95, 1.0, -1.35, 0, -.5); for (let i = 0; i < 9; i++) f.boite('lisse', p2, .3, .16, .02, -1.8 + (i % 3) * .42, .3 + (i / 3 | 0) * .5, .01); f.boite('lisse', '#2a2230', .3, .55, .03, -1.35, .02, .005); f.boite('lisse', '#2a2230', .16, .3, .03, -1.35, 1.3, .005); k.boite('lisse', '#b8bec9', 1.45, .08, 1.15, -1.35, 1.95, -.5); for (const x of [-1.9, -1.35, -.8]) k.boite('lisse', p2, .26, .24, .14, x, 2.03, .0);
+  for (let i = 0; i < 9; i++) f.boule('lisse', '#fafcff', .1 + .05 * (i % 3), -2.2 + i * .55, .95, -.3 - .1 * (i % 2), { n: 7, sy: .35 }); k.dans(1.75, .06, .62, 2.6, .8, () => mouton(k.fins));
+  /* chaussettes à sécher */
+  perche(f, R.bois, [.65, 0, .72], [.65, .95, .72], .03, .025, 'lisse', 5); perche(f, R.bois, [2.2, 0, .3], [2.2, .95, .3], .03, .025, 'lisse', 5); perche(f, R.boisC, [.65, .92, .72], [2.2, .92, .3], .008, .008, 'lisse', 3); for (let i = 0; i < 6; i++) { const u = .14 + i * .145, x = mix(.65, 2.2, u), z = mix(.72, .3, u), c = [R.rouge, R.rouge, R.ocre, R.ocre, R.bleu, R.bleu][i]; f.boite('lisse', c, .075, .2, .05, x, .71, z, .26); f.boite('lisse', c, .13, .07, .055, x + .03, .68, z, .26); f.boite('lisse', R.lin, .08, .035, .055, x, .87, z, .26); }
+}
+export const feuMur = k => feux([[...k.monde(-.35, .1, .72), .42]]);
+export const garnison = k => scene(k, [
+  [-1.35, 2.03, -.45, 0, soldat({ p: 3, cv: 'noir', bouche: 'serre', yeux: 'plisses', c: '#3f6aa8', tient: pilum, plus: q => cape(q, '#3f6aa8') }), t => pose('debout', { bx: .006 * sin(t * 31), md: [-.17, .16, .12], od: { d: [0, 1, 0] }, mg: [.0, .15, .15], t: [.5 * sin(t * .5), .1, .03 * sin(t * 29)] })],
+  [.1, .12, .62, -1.0, soldat({ p: 2, cv: 'noir', bouche: 'rit', yeux: 'joie', chaussettes: R.rouge, plus: q => cape(q, R.rougeF) }), t => pose('leve', { h: .35 + .02 * bond(t, 6), md: [-.2, .44 + .03 * sin(t * 6), .08], mg: [.18, .42 - .03 * sin(t * 6), .1], od: { d: [0, 1, 0] }, t: [0, -.05] })],
+  [-.95, .1, .78, .9, homme({ p: 0, c: '#5f8a4a', manche: 'longue', bas: '#7a5a3a', long: true, cv: 'roux', barbe: 'bacchantes', bouche: 'sourire', plus: q => cape(q, '#6a5a4a') }), t => pose('debout', { md: [-.1, .16 + .02 * sin(t * 2), .24], mg: [.1, .16 + .02 * sin(t * 2), .24], t: [.1 * sin(t), .05] })]
+], (G, A) => { for (const v of [-1, 1]) { const b = mobile(q => { q.boite('lisse', R.lin, .08, .2, .055, 0, -.02, 0); q.boite('lisse', R.lin, .14, .07, .06, .03, -.06, 0); q.boite('lisse', R.rouge, .085, .04, .06, 0, .14, 0); }); b.position.set(v * .2, .92, .1); A[1].g.add(b); } const co = mobile(q => { q.boite('lisse', '#c99a62', .3, .18, .22, 0, 0, 0); q.boite('lisse', R.boisC, .31, .02, .03, 0, .09, 0); q.boite('lisse', R.boisC, .03, .19, .23, 0, 0, 0); q.boite('lisse', R.rouge, .08, .1, .05, .06, .17, 0); }); co.position.set(-.76, .55, .94); co.rotation.y = .9; G.add(co); });
+/* Le nuage et sa pluie, rien que pour eux */
+export function averse(k) {
+  const G = ancre(k, 0, 3.75, -.1), n = vif(G); n.add(mobile(q => { for (const [x, y, z, r] of [[-1.3, 0, 0, .55], [-.6, .18, .1, .72], [.2, .22, -.05, .8], [1.0, .08, .08, .62], [1.6, -.04, 0, .42]]) q.boule('lisse', '#8f97b4', r, x, y, z, { n: 14, sy: .72 }); q.boule('lisse', '#737b9c', 1, 0, -.18, 0, { n: 14, sx: 1.9, sy: .28, sz: .6 }); }, { ombre: false }));
+  const g = Array.from({ length: 3 }, (_, j) => { const p = mobile(q => { for (let i = 0; i < 16; i++) q.boite('lisse', '#a8d4f4', .014, .22, .014, -1.7 + ((i * 7 + j * 5) % 16) * .23, ((i * 5) % 16) / 16 * 1.1, -.45 + ((i * 3 + j) % 7) * .15, 0, 0, .1); }); G.add(p); return p; }); return { groupe: G, maj(t) { n.position.x = .12 * sin(t * .3); g.forEach((p, i) => { const u = (t * 1.1 + i / 3) % 1; p.position.y = -.9 - 2.6 * u; p.scale.y = 1 - .9 * lisse(.75, 1, u); }); } };
+}
+void THREE; void cos; void abs; void max; void caillou; void tore; void fonce; void quidam; void T; void PI;

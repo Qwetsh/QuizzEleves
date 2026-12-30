@@ -1,0 +1,30 @@
+/* LA TORTUE. Douze boucliers rouges, quatre rangs, une carapace parfaite… sous une pluie de boules de neige : les enfants du village ont trouvé le point faible. Derrière, les tentes de cuir, les enseignes, la marmite et le centurion qui compte ses hommes. */
+import { THREE, avecOmbre, R, PI, sin, cos, abs, max, mix, lisse, perche, barre, mobile, vif, tour, rev, tore, pan, feux, fonce, hach, prismeTente } from './legion_outils.js';
+import { scene, quidam, pose, soldat, scutum, pilum, enfant, cape, T } from './gens.js';
+const NX = 4, NZ = 3, EX = .46, EZ = .44;
+export function camp(k) {
+  const f = k.fins; for (const [x, z, c] of [[-1.55, -.75, R.cuir], [.1, -.95, '#a8623a']]) prismeTente(k, x, z, c);
+  /* enseignes : main, disques, étendard rouge frangé */
+  for (const [x, z, t] of [[-.75, -.35, 0], [1.05, -.45, 1]]) { k.cyl('lisse', R.boisF, .022, .026, 1.75, 6, x, 0, z); if (t) { f.boite('lisse', R.or, .46, .03, .03, x, 1.5, z + .02); f.boite('lisse', R.rouge, .42, .44, .02, x, 1.06, z + .03); f.boite('lisse', R.or, .42, .05, .024, x, 1.03, z + .03); f.boule('lisse', R.or, .08, x, 1.28, z + .045, { n: 10, sz: .2 }); tore(f, 'lisse', R.or, .1, .022, x, 1.86, z, { n: 12 }); } else { for (let i = 0; i < 4; i++) f.boule('lisse', i % 2 ? R.fer : R.or, .1, x, .85 + i * .21, z + .02, { n: 10, sz: .25 }); f.boite('lisse', R.or, .1, .12, .03, x, 1.76, z); for (let i = 0; i < 4; i++) f.boite('lisse', R.or, .02, .1, .02, x - .037 + i * .025, 1.88, z); } }
+  for (let i = 0; i < 9; i++) perche(f, R.bois, [-2.35 + i * .13, 0, -1.35], [-2.35 + i * .13, .62 + .05 * (i % 2), -1.35], .045, .02, 'lisse', 5);
+  perche(f, R.bois, [-.95, 0, .05], [-.78, .5, .05], .02, .02, 'lisse', 4); perche(f, R.bois, [-.45, 0, .05], [-.62, .5, .05], .02, .02, 'lisse', 4); perche(f, R.bois, [-.95, .46, .05], [-.45, .46, .05], .018, .018, 'lisse', 4); rev(f, 'lisse', R.ferF, [[0, .16], [.12, .17], [.15, .27], [.13, .34], [0, .32]], 10, -.7, 0, .05);
+}
+export const feuCamp = k => feux([[...k.monde(-.7, .02, .05), .32]]);
+export function tortue(k) { // marche vers +x, au pas, et rentre la tête sous les tirs
+  const s = .86; return scene(k, [], G => {
+    const g = vif(G); const corps = avecOmbre(q => { const f = q; for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) f.dans((i - 1.5) * EX, .9 + .035 * ((i + j) % 2), (j - 1) * EZ, 0, 1, () => { q.pousse(0, 0, 0, PI / 2, 1, -PI / 2 + .12); scutum(q, { c: (i + j) % 2 ? R.rouge : '#b8241c' }); q.tire(); });
+      for (let i = 0; i < NX; i++) for (const v of [-1, 1]) f.dans((i - 1.5) * EX, .5, v * (NZ / 2 * EZ + .02), v > 0 ? 0 : PI, .94, () => scutum(q, {})); for (let j = 0; j < NZ; j++) f.dans(NX / 2 * EX + .02, .52, (j - 1) * EZ, PI / 2, .94, () => scutum(q, {}));
+      for (let j = 0; j < NZ; j++) { q.boule('lisse', ['#dda176', '#96613e', '#f2c4a0'][j], .085, NX / 2 * EX - .05, .93, (j - 1) * EZ + .22, { n: 8 }); } }, q => q.boite('lisse', R.rouge, NX * EX - .08, .62, NZ * EZ - .1, 0, .22, 0)); g.add(corps);
+    const J = []; for (let i = 0; i < NX; i++) for (const v of [-1, 1]) for (const p of [0, 1]) { const o = mobile(q => { q.cyl('lisse', ['#dda176', '#96613e', '#f2c4a0', '#6f4630'][i], .036, .03, .2, 5, 0, -.2, 0); q.boite('lisse', R.cuir, .13, .05, .075, .025, -.24, 0); }); o.position.set((i - 1.5) * EX + (p - .5) * .13, .24, v * (EZ * NZ / 2 - .14)); g.add(o); J.push([o, p, i]); }
+    /* boules de neige */
+    const B = Array.from({ length: 7 }, (_, i) => { const b = mobile(q => q.boule('lisse', '#ffffff', .075, 0, 0, 0, { n: 7 })); G.add(b); return [b, i]; }), E = Array.from({ length: 7 }, () => { const b = mobile(q => { for (let i = 0; i < 6; i++) q.boule('lisse', '#ffffff', .035, cos(i * 1.05) * .1, .03 * (i % 2), sin(i * 1.05) * .1, { n: 5 }); }); G.add(b); return b; });
+    return t => { const u = tour(t, 16), x = 1.2 + .4 * sin(u * 2 * PI), m = t * 4.2; g.position.set(x, .015 * abs(sin(m)), .55); g.scale.setScalar(s); for (const [o, p, i] of J) o.rotation.z = .42 * sin(m + p * PI + i * .1); for (const [b, i] of B) { const w = tour(t, 2.1, i / 7), a = [-1.25 + (i % 3) * .42, .72, 1.05 + .1 * (i % 2)], c = [x - .5 + .3 * (i % 4), .84, .3 + .2 * (i % 3)], v = lisse(0, 1, w / .55) * .35 + .65 * Math.min(1, w / .55);  b.position.set(mix(a[0], c[0], v), mix(a[1], c[1], v) + 1.1 * v * (1 - v) * 4 * .5, mix(a[2], c[2], v)); b.scale.setScalar(w < .55 ? 1 : 1e-4); const e = E[i];  e.position.set(c[0], c[1] + .1, c[2]); e.scale.setScalar(w >= .55 && w < .8 ? .6 + 5 * (w - .55) : 1e-4); } };
+  });
+}
+export const gamins = k => scene(k, [0, 1, 2].map(i => [-1.25 + i * .42, 0, 1.05 + .1 * (i % 2), 1.3, enfant({ p: [0, 3, 1][i], c: [R.ocre, R.bleu, R.vert][i], cv: ['roux', 'noir', 'blond'][i], coif: ['boucles', 'court', 'tresses'][i], femme: i === 2 }), t => { const u = tour(t, 2.1, i / 7), q = lisse(.8, .95, u) + (1 - lisse(0, .12, u)); return { h: .34 - .03 * q, pen: -.15 * q + .15 * (1 - q), pd: [-.08, .045, -.06], pg: [.08, .045, .1], md: [-.18, mix(.2, .44, q), mix(.22, -.12, q)], mg: [.2, .2, .14], t: [0, -.05] }; }]).concat([
+  /* le centurion compte, l'enseigne attend */
+  [.35, 0, -.15, .75, soldat({ p: 1, crete: R.rouge, travers: true, bouche: 'crie', barbe: 'courte', tient: q => q.cyl('lisse', R.bois, .016, .016, .5, 5, 0, -.1, 0), plus: q => cape(q, R.rouge) }), t => pose('ferme', { md: [-.12, .3 + .06 * sin(t * 3), .26], od: { d: [0, .5, 1] }, mg: [.18, .08, .1], t: [.2 * sin(t * .9), 0] })],
+  [-1.15, 0, -.1, 1.7, soldat({ p: 4, nu: true, cv: 'noir', bouche: 'oh', porte: null }), t => ({ h: .19, pen: .12, pd: [-.09, .045, .17], pg: [.09, .045, .17], md: [-.08, .14, .24 + .04 * sin(t * 3)], mg: [.1, .1, .2], od: { d: [0, -.4, 1] }, t: [.1, .1] })]
+]));
+export const sentinelle = k => { quidam(k, 1.75, 0, -.75, .5, pose('ferme', { md: [-.2, .16, .08], od: { d: [0, 1, 0] }, t: [-.5, 0] }), soldat({ p: 5, tient: pilum, crete: R.ocre })); k.dans(1.98, .42, -.6, .5, 1, () => scutum(k, {})); };
+void THREE; void barre; void pan; void fonce; void hach; void T; void max;

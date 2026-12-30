@@ -1,0 +1,4 @@
+/* La tente de cuir du contubernium : huit hommes, deux pans, des piquets */
+export * from './base.js';
+import { R, perche, barre, nappe, fonce } from './base.js';
+export function prismeTente(k, x, z, c) { const f = k.fins; k.dans(x, 0, z, .05, 1, () => { for (const v of [-1, 1]) for (const inv of [false, true]) k.add('lisse', nappe((u, w) => [(w - .5) * 1.15, .86 - .78 * u - .05 * Math.sin(w * Math.PI) * (1 - u), v * .52 * u], 4, 6, inv), inv ? fonce(c, .6) : c); perche(k, R.boisF, [-.62, .87, 0], [.62, .87, 0], .025, .025, 'lisse', 5); for (const v of [-1, 1]) { k.boite('lisse', R.boisF, .05, .86, .05, v * .56, 0, 0); for (const w of [-1, 1]) barre(f, 'lisse', R.boisC, [v * .5, .1, w * .5], [v * .56, 0, w * .72], .012); } for (let i = -2; i < 3; i++) f.boite('lisse', fonce(c, 1.25), .02, .02, .02, i * .2, .5, .27); }); }
