@@ -1,5 +1,5 @@
-/* PLACE DE LA FONTAINE et allée des étoiles : dalles bleu nuit, étoiles d'or sans nom, bassins en gradins, jets. */
-import { THREE, U, hasard, PI, TAU, sin, cos, bx, barre, perle, anneau, etoile, disque, dalle, mix, zr, CREME, CREME2, IVOIRE, BORDEAUX, BORDEAUX2, OR, ORF, NUIT, NUIT2, NOIR, BOISC } from './communs.js';
+/* PLACE DE LA FONTAINE et allée des étoiles : dalles bleu nuit, étoiles d'or sans nom, bassins en gradins, jets ; dans le grand bassin, un aileron de requin poursuit une barque bien trop petite. */
+import { THREE, U, Kit, equipier, hasard, PI, TAU, sin, cos, bx, barre, perle, anneau, etoile, disque, dalle, mix, zr, CREME, CREME2, IVOIRE, BORDEAUX, BORDEAUX2, OR, ORF, NUIT, NUIT2, NOIR, BOISC } from './communs.js';
 const lum = (k, e, c, f) => { const a = k.eclat; k.eclat = e; f(c); k.eclat = a; };
 /* Dalle bleu nuit bordée d'or, étoile en relief, petit signe rond au centre (bobine, clap, note…) */
 export function etoileSol(k, x, y, z, ry, s = 1, i = 0) { k.dans(x, y, z, ry, s, () => { dalle(k, 'dore', ORF, [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]], .06, .03); dalle(k, 'marbre', i % 2 ? NUIT : NUIT2, [[-.46, -.46], [.46, -.46], [.46, .46], [-.46, .46]], .06, .045); k.plaque('dore', OR, etoile(.42, .175), .03, 0, .05, .03, { rx: -PI / 2 }); k.cyl('lisse', BORDEAUX, .1, .1, .02, 16, 0, .058, .0); if (i % 3 === 0) k.plaque('dore', OR, [[-.03, -.05], [.06, 0], [-.03, .05]], .012, 0, .083, 0, { rx: -PI / 2 }); else if (i % 3 === 1) anneau(k, 'dore', OR, .05, .012, 0, .082, 0, { rx: PI / 2, n: 12 }); else k.plaque('dore', OR, disque(.05, 4), .012, 0, .083, 0, { rx: -PI / 2 }); }); }
@@ -20,3 +20,12 @@ export function jets(L, taille = .055) {
 }
 /* Banc de place, dossier en éventail */
 export function banc(k, x, y, z, ry) { k.dans(x, y, z, ry, 1, () => { for (const v of [-1, 1]) { k.boite('marbre', NUIT, .12, .3, .38, v * .48, -.03, 0); barre(k, 'dore', OR, [v * .5, .28, -.16], [v * .5, .66, -.24], .04); } for (let i = 0; i < 3; i++) bx(k, 'bois', BOISC, 1.2, .045, .1, 0, .28, -.12 + i * .125); for (let i = 0; i < 2; i++) bx(k, 'bois', BOISC, 1.12, .1, .035, 0, .42 + i * .14, -.2 - i * .025); }); }
+/* L'aileron et la barque : ils tournent sans fin dans le grand bassin ; un tonneau jaune suit l'aileron au bout de son filin. (X, Y, Z) = centre du bassin, à la surface de l'eau. Rend maj(t). */
+export function requin(g, X, Y, Z, R = .97) {
+  const q = new Kit(96).simple(), en = (a, f) => q.dans(R * cos(a), 0, -R * sin(a), a - PI / 2, 1, f);
+  en(0, () => { q.plaque('lisse', '#8d99a6', [[.26, -.08], [.13, .2], [-.02, .4], [-.18, .56], [-.15, .27], [-.25, -.08]], .08, 0, 0, 0, { bord: .012 }); for (const [x, z, r] of [[.3, 0, .06], [.2, .09, .05], [.2, -.09, .05], [.05, .11, .045], [.05, -.11, .045], [-.12, .1, .04], [-.12, -.1, .04], [-.3, 0, .05]]) q.boule('lisse', '#f4f8f8', r, x, .0, z, { n: 6, sy: .5 }); });
+  en(.5, () => { q.cyl('lisse', '#f0c020', .075, .075, .17, 10, 0, -.04, 0, { rx: PI / 2 - .3 }); for (const v of [-1, 1]) q.cyl('lisse', '#3a3038', .078, .078, .02, 10, 0, .035 + v * .05, v * .05 - .0, { rx: PI / 2 - .3 }); });
+  en(-1.15, () => { q.boule('bois', '#a8703a', .3, 0, .04, 0, { n: 12, sy: .36, sz: .44 }); q.boule('lisse', '#5e3a26', .26, 0, .07, 0, { n: 10, sy: .2, sz: .4 }); bx(q, 'bois', '#c9965c', .05, .02, .22, -.08, .09, 0); bx(q, 'lisse', '#e8e2d6', .12, .1, .14, .1, .08, 0); equipier(q, -.06, .08, 0, PI / 2, { s: .37, haut: '#f0c62a', bas: '#3a4a6a', coiffe: 'casquette', cc: '#34355a', p: 0, g: 'leve', d: 'leve' }); });
+  const o = q.groupe(); o.position.set(X, Y, Z); g.add(o);
+  return t => { o.rotation.y = -t * .42; o.position.y = Y + .012 * sin(t * 2.1); };
+}
