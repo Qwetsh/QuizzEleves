@@ -20,11 +20,14 @@ export function cage(k) {
   /* deuxième étage : la cabine s'est arrêtée trop bas, on tend une main */
   k.boite('lisse', '#ffe2a6', .7, .62, .02, .55, C + .02, F + .062); k.boite('metal', '#8a6a3a', .8, .08, .06, .55, C + .64, F + .07); quidam(k, .5, C - .52, F + .3, .05, { s: P * .95, partie: 'haut', haut: { t: 'chemise', c: '#4d8fe0' }, ch: 0, coif: 'afro', p: 3, humeur: 'triste', d: 'haut', g: [-.1, .7, .2], ombre: false }); quidam(k, -.7, C + .02, -.3, .85, { s: P, corps: 'f', haut: { t: 'veste', c: '#8a55d8' }, bas: { c: '#3a3f60' }, ch: 6, coif: 'chignon', humeur: 'oh', d: [.1, .7, .3], g: 'joue' });
 }
-/* Trois déménageurs, un canapé, un angle impossible : tout le monde pousse, personne n'a mesuré */
+/* Trois déménageurs, un canapé, un escalier : il est couché sur les marches, en travers, calé entre le mur et le plafond. Personne n'a mesuré.
+   PIVOT : où il se pose (repère de l'immeuble), au milieu de sa base, sur le nez des marches ; PENTE : celle de l'escalier */
+export const PENTE = Math.atan2((ETAGES[1] - ETAGES[0]) / 9, .236), PIVOT = [-.3, ETAGES[0] + 1.2, F + .56];
 export function pivot() {
-  const s = mobile(k => { k.penche(0, 0, 0, .3, -.1, .62, () => canape(k, '#5fa8a0', 1.5, { p: .56, c2: '#74bdb4' })); }), G = new THREE.Group(); G.add(s); G.userData.vif = true; return { groupe: G, maj(t) { const T = t % 6, p = T < 3 ? sin(T * 14) * lisse(0, .6, T) * (1 - lisse(2.2, 3, T)) : 0; s.position.set(.04 * p, .03 * abs(p), 0); s.rotation.set(0, .04 * p, .05 * p); } };
+  const s = mobile(k => { k.penche(0, 0, 0, .2, -.07, PENTE, () => canape(k, '#5fa8a0', 1.4, { p: .56, c2: '#74bdb4' })); }), G = new THREE.Group(); G.add(s); G.userData.vif = true; return { groupe: G, maj(t) { const T = t % 6, p = T < 3 ? sin(T * 14) * lisse(0, .6, T) * (1 - lisse(2.2, 3, T)) : 0; s.position.set(.025 * p, .02 * abs(p), 0); s.rotation.set(0, .03 * p, .035 * p); } };
 }
-export function demenageurs(k) { const A = ETAGES[0];
-  quidam(k, -.95, A + .02, .12, 1.3, { s: P, haut: { t: 'tshirt', c: '#8a5ac8' }, bas: { c: '#54607e' }, ch: 0, coif: 'raie', humeur: 'effort', jambes: 'large', penche: .42, d: [.1, .5, .3], g: [-.1, .5, .3] }); quidam(k, .86, A + .02, -.12, -1.5, { s: P * .98, corps: 'f', haut: { t: 'pull', c: '#ffd467', c2: '#e0a030' }, bas: { c: '#4a4a70' }, ch: 1, coif: 'queue', humeur: 'effort', jambes: 'large', penche: .1, hoche: -.35, d: [.12, 1.02, .2], g: [-.12, 1.02, .2] });
+export function demenageurs(k) { const A = ETAGES[0], [px, py, pz] = PIVOT;
+  quidam(k, -.9, A + .02, pz + .7, 2.5, { s: P, haut: { t: 'tshirt', c: '#8a5ac8' }, bas: { c: '#54607e' }, ch: 0, coif: 'raie', humeur: 'effort', jambes: 'large', penche: .16, d: [.14, 1.02, .3], g: [-.14, .94, .32] }); // en bas : il pousse
+  quidam(k, px - .38, py - .12, pz - .2, .2, { s: P * .98, corps: 'f', partie: 'haut', haut: { t: 'pull', c: '#ffd467', c2: '#e0a030' }, ch: 1, coif: 'queue', humeur: 'blase', penche: .5, incline: -.15, d: [.17, .5, .36], g: [-.17, .6, .34], ombre: false }); // elle a voulu passer par-dessus : coincée derrière le dossier
   quidam(k, .5, A + .02, .98, -2.6, { s: P, haut: { t: 'chemise', c: '#a4552e' }, bas: { c: '#3f4a6a' }, ch: 0, coif: 'court', humeur: 'fache', d: 'haut', g: [-.24, .72, .26], jambes: 'large' }); k.boite('lisse', '#ffd21a', .2, .02, .12, .1, A + .02, 1.0, .4); perche(k, '#ffd21a', [.1, A + .035, 1.0], [-.5, A + .035, 1.18], .012, .012, 'lisse', 4); // le mètre ruban, sorti trop tard
 }

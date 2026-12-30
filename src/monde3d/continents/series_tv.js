@@ -33,7 +33,7 @@ export default { id: 'series_tv', nom: 'Séries télé', couleur: '#a855f7', asy
   await respire(); ici(k, IMMEUBLE, q => app.piece6(q, 'manoir', deux.manoir));
   await respire(); ici(k, IMMEUBLE, app.cage);
   await respire(); ici(k, IMMEUBLE, app.demenageurs);
-  await respire(); { const [px, py] = app.PIECES.jeu, [qx, qy] = app.PIECES.famille, [mx, my, mz] = app.PIECES.manoir; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(rez.poupee(), IMMEUBLE, px + 1.02, py + .02, -.5); await respire(); mobile(rez.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(deux.main(), IMMEUBLE, mx, my + .02, mz - .12); await respire(); mobile(app.pivot(), IMMEUBLE, .02, imm.ETAGES[0] + .62, -.12); }
+  await respire(); { const [px, py] = app.PIECES.jeu, [qx, qy] = app.PIECES.famille, [mx, my, mz] = app.PIECES.manoir; await respire(); mobile(imm.programmes(), IMMEUBLE, ...imm.TELE); await respire(); mobile(rez.poupee(), IMMEUBLE, px + 1.02, py + .02, -.5); await respire(); mobile(rez.course(), IMMEUBLE, qx, qy, 0); await respire(); mobile(deux.main(), IMMEUBLE, mx, my + .02, mz - .12); await respire(); mobile(app.pivot(), IMMEUBLE, ...app.PIVOT); }
   /* --- le trône --- */
   await respire(); ici(k, TRONE, tro.trone);
   await respire(); ici(k, TRONE, q => tro.mur(q, H, TRONE));
