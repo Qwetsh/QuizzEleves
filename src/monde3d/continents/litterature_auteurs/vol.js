@@ -1,4 +1,4 @@
-/* CE QUI VOLE : livres qui battent des couvertures, pages, chandelles, pétales. Tout est instancié. */
+/* CE QUI VOLE : livres qui battent des couvertures, pages, pétales. Tout est instancié. */
 import { THREE, Kit, mat, enrichir, hasard, hach, fbm, points, semer } from '../../socle/index.js';
 import { PI, OR, REL, ENCRE, galbe } from './pieces.js';
 const O = new THREE.Object3D(), M = new THREE.Matrix4(), Z = new THREE.Matrix4();
@@ -19,8 +19,6 @@ export function pages(parent, centre, { n = 54, graine = 9 } = {}) {
   const r = hasard(graine), m = inst(g, mat('tissu'), n, parent), L = Array.from({ length: n }, (_, i) => ({ k: i / n, a: i / n * 2 * PI * 4 + r(-.3, .3), R: r(-.5, .7), f: r(0, 9), s: r(.8, 1.35), v: r(.5, 1.2) }));
   return t => { L.forEach((l, i) => { const k = (l.k + t * .012) % 1, a = l.a + t * .2, d = 2.5 + 2.6 * Math.sin(PI * (.2 + .75 * (1 - k))) + l.R; O.position.set(centre[0] + Math.sin(a) * d * 1.1, centre[1] + 1.6 + k * 11.6 + Math.sin(t * l.v + l.f) * .25, centre[2] + Math.cos(a) * d * .95); O.rotation.set(.7 + .5 * Math.sin(t * l.v + l.f), a * 1.3 + l.f, .5 * Math.sin(t * .8 * l.v + l.f * 2), 'YXZ'); O.scale.setScalar(l.s * Math.min(1, 8 * k, 8 * (1 - k))); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; };
 }
-/* Chandelles en lévitation */
-export function chandelles(parent, L) { const k = new Kit(3); k.eclat = 2.6; k.cyl('os', '#fff1d6', .05, .055, .34, 8); k.tour('metal', OR, [[0, -.05], [.1, -.02], [.12, .02], [.06, .02]], 10); k.tour('lumineux', '#ffb552', [[0, .36], [.032, .41], [.022, .47], [0, .56]], 7); const ms = k.groupe({ ombre: false }).children.map(m => { m.updateMatrixWorld(); return inst(m.geometry, m.material, L.length, parent, false); }); return t => { L.forEach(([x, y, z, s = 1], i) => { O.position.set(x, y + .22 * Math.sin(t * .8 + i * 1.9), z); O.rotation.set(.05 * Math.sin(t + i), i, .05 * Math.cos(t * 1.1 + i)); O.scale.setScalar(s); O.updateMatrix(); for (const m of ms) m.setMatrixAt(i, O.matrix); }); for (const m of ms) m.instanceMatrix.needsUpdate = true; }; }
 /* Pétales qui tombent des arbres en fleurs : tout le mouvement est dans la carte graphique */
 export function petales(parent, arbres, { parArbre = 9 } = {}) {
   const g = new THREE.BufferGeometry(), a = .055; g.setAttribute('position', new THREE.Float32BufferAttribute([-a, 0, 0, 0, .02, a * 1.5, a, 0, 0, -a, 0, 0, a, 0, 0, 0, .02, -a * 1.1], 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Array(6).fill([0, 1, 0]).flat(), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(Array(18).fill(1), 3));
