@@ -5,6 +5,7 @@ import { perso, musicien } from './corps.js';
 import { tenue, batterie, baguette } from './instruments.js';
 import { AMPLI, GUITARE, depuis } from './plan.js';
 import { respire } from '../../socle/respire.js';
+import { moto } from './helico.js';
 const l = 3.3, h = 2.55, p = 1.15;
 export function ampli(k) {
   k.boite('pierre', '#cdb3c6', l + .7, .16, p + .5, 0, -.08, -.1); for (const u of [-1, 1]) for (const v of [-1, 1]) k.cyl('lisse', M.noir, .14, .12, .14, 10, u * (l / 2 - .3), .06, v * .35 - .1);
@@ -19,16 +20,17 @@ export function ampli(k) {
 export function scene(k) { // petit plancher, trio, assis sur l'ampli : une fan qui bat la mesure
   k.boite('planches', '#a8663a', 3.7, .16, 1.9, 0, -.02, 1.75); for (let i = 0; i < 12; i++) k.boite('lisse', i % 2 ? M.noir : M.or, 3.7 / 12, .1, .03, -1.7 + i * .309, .02, 2.71);
   k.dans(.0, .14, 1.22, 0, 1.3, () => batterie(k, { c: '#5a3bb0', double: true, face: '#8d5ae0' }));
-  for (const x of [-1.25, 1.25]) retour(k, x, .14, 2.5, 0, 1.15);
+  for (const x of [-1.62, 1.62]) retour(k, x, .14, 2.5, 0, 1.0); k.dans(.0, .14, 2.3, 0, 1.12, () => moto(k));
   perso(k, 1.05, 2.73, .3, .1, { s: .95, assis: true, bassin: [0, .05, 0], peau: 4, coiffe: 'tresses', chev: 2, haut: '#ffc548', bas: '#3c4f86', pd: [-.07, -.12, .2], pg: [.07, -.12, .2], md: [-.17, .62, .06], mg: [.14, .06, .02] });
 }
 /* Le câble de la guitare-tour : fiche dans la caisse, il descend du socle, serpente dans l'herbe et remonte à l'entrée de l'ampli. Points lus dans le repère de chaque lieu */
 export async function branchement(k, H) { const g = (u, y, v) => { const [x, z] = depuis(GUITARE, u, v); return [x, GUITARE[2] + y, z]; }, a = (u, y, v) => { const [x, z] = depuis(AMPLI, u, v); return [x, AMPLI[2] + y, z]; }, s = (P, u, v) => { const [x, z] = depuis(P, u, v); return [x, H(x, z) + .05, z]; };
   await respire(); cable(k, '#3a2a5c', [g(1.36, 1.12, .62), g(1.55, .95, .9), g(1.75, .6, 1.25), g(1.75, .5, 1.7), g(1.62, .27, 2.42), g(1.5, .24, 2.65), s(GUITARE, 1.2, 3.2), s(GUITARE, .3, 3.72), s(GUITARE, -.8, 3.55), s(GUITARE, -1.7, 3.75), s(AMPLI, 2.55, 1.75), s(AMPLI, 2.15, 1.1), a(1.95, .5, .82), a(1.72, 1.5, .82), a(1.42, 2.3, .78), a(1.28, 2.38, .56)], .05, allege() ? 44 : 96);
   await respire(); const p = g(1.28, 1.2, .52), q = g(1.36, 1.12, .62); perche(k, M.or, p, q, .06, .06, 'metal', 8); }
-export function vie(k) { const g = tenue('metal', { L: .4, c: M.rouge, angle: 30, plaque: null }), b = tenue('basse', { L: .45, c: '#2b2540', angle: 34 }), L = [
-  musicien(k, -1.2, .14, 1.95, .28, { s: 1.22, peau: 0, coiffe: 'long', chev: 0, haut: '#2f2a44', bas: '#3c4f86', manches: false, md: g.md, mg: g.mg, pd: [-.15, .03, .05], pg: [.15, .03, .0], tient: g.tient, cou: [0, .57, .05] }, { danse: .13, vit: 2.6 }),
-  musicien(k, 1.25, .14, 1.9, -.25, { s: 1.22, peau: 5, coiffe: 'afro', chev: 3, haut: '#d23a3a', bas: '#2f2a44', md: b.md, mg: b.mg, pd: [-.13, .03, 0], pg: [.13, .03, .05], tient: b.tient }, { danse: .1, vit: 2.6, ph: 1.4 }) ];
+/* à gauche, l'écolier en culotte courte, casquette et cravate, qui sautille sur un pied ; à droite, le haut-de-forme et la crinière qui cache le visage */
+export function vie(k) { const g = tenue('metal', { L: .4, c: M.rouge, angle: 30, plaque: null }), b = tenue('electrique', { L: .4, c: '#d98a2e', plaque: '#f6e7c4', angle: 38 }), L = [
+  musicien(k, -1.5, .14, 1.75, .3, { s: 1.22, peau: 0, coiffe: 'casquette', couvre: '#7a1f2e', teinte: '#6a3f24', haut: '#7a1f2e', bas: '#7a1f2e', short: true, cheville: '#fbf7ee', chauss: '#17131f', manches: true, md: g.md, mg: g.mg, pd: [-.1, .24, .22], pg: [.1, .03, -.04], genoux: [0, .3, 1], cou: [0, .57, .05], tient: q => { g.tient(q); q.boite('lisse', '#fbf7ee', .07, .12, .02, 0, .44, .084); q.boite('lisse', '#2f3d8a', .028, .15, .02, 0, .4, .092); } }, { danse: .16, vit: 5.2, saut: .05 }),
+  musicien(k, 1.5, .14, 1.75, -.3, { s: 1.22, peau: 2, coiffe: 'hautforme', couvre: '#17131f', teinte: '#17131f', haut: '#17131f', bas: '#17131f', chauss: '#17131f', md: b.md, mg: b.mg, pd: [-.15, .03, 0], pg: [.15, .03, .05], cou: [0, .565, .06], tient: b.tient }, { danse: .1, vit: 2.6, ph: 1.4 }) ];
   k.dans(0, .14, 1.22, 0, 1.3, () => { L.push(musicien(k, .02, 0, -.36, 0, { s: 1, peau: 1, coiffe: 'casquette', couvre: '#d23a3a', chev: 3, haut: '#fbf2e2', bas: '#2f2a44', pd: [-.17, .06, .25], pg: [.17, .06, .25], genoux: [0, 1, .4], cou: [0, .57, .03], md: [-.12, .48, .19], mg: [.15, .46, .2] }, { danse: .03, vit: 3.8, saut: .003, battre: { d: [3.8, .4], g: [1.9, .45, 1.2] }, outil: (q, c) => baguette(q, c === 'd' ? [-.12, .48, .17] : [.15, .46, .18], c === 'd' ? [-.2, .52, .36] : [.23, .45, .33]) })); });
   return { groupe: tous(L), maj(t) { for (const m of L) m.maj(t); } }; }
 export const tous = L => { const G = new THREE.Group(); for (const m of L) G.add(m.groupe); return G; };

@@ -21,11 +21,16 @@ export function terrasse(k) {
   for (const v of [-1, 1]) { k.boite('bois', '#2c6f74', .34, .3, .34, v * 1.98, 0, -.55); feuillage(k, '#4f8f3a', .26, v * 1.98, .55, -.55, v + 3, { leger: true, sy: 1.25 }); }
   ampoules(k, [-2.1, 1.85, Z + .1], [-1.9, 1.75, 2.0], { creux: .3, n: 9 }); ampoules(k, [2.1, 1.85, Z + .1], [1.95, 1.75, 2.0], { creux: .3, n: 9 }); for (const v of [-1, 1]) perche(k, '#1f5459', [v * 1.93, 0, 2.0], [v * 1.93, 1.78, 2.0], .025, .02, 'metal', 6);
   k.cyl('planches', M.boisC, 1.55, 1.6, .1, 32, 0, 0, -.12);
+  /* le réverbère de la chanteuse */
+  k.dans(.78, .1, .5, 0, 1, () => { k.cyl('metal', '#1f5459', .08, .11, .1, 8); perche(k, '#1f5459', [0, .08, 0], [0, 1.55, 0], .028, .022, 'metal', 6); k.boite('metal', '#1f5459', .2, .03, .2, 0, 1.55, 0); k.boite('lumineux', '#ffe2a0', .15, .2, .15, 0, 1.58, 0); k.cone('metal', '#1f5459', .16, .12, 4, 0, 1.78, 0, { ry: PI / 4 }); });
+  /* la statue : un homme assis, la tête en chou */
+  k.dans(2.25, 0, .35, -.5, 1, () => { k.boite('pierre', '#e2cdd8', .62, .42, .6, 0, 0, 0); perso(k, 0, .1, .0, 0, { s: 1.18, assis: true, bassin: [0, .3, 0], chair: '#9aa3ad', haut: '#9aa3ad', bas: '#9aa3ad', chauss: '#9aa3ad', short: true, coiffe: 'chou', pd: [-.07, .05, .26], pg: [.07, .05, .26], md: [-.1, .4, .2], mg: [.1, .4, .2] }); });
   k.dans(-1.0, .1, -.55, .62, 1.02, () => { pianoDroit(k); tabouret(k, 0, 0, .42, .29, '#8c2350'); }); k.dans(.98, .1, -.62, -.25, 1.05, () => { k.pousse(.02, .4, .2, 0, 1, -.1, .1); contrebasse(k, 1.05); k.tire(); }); pied(k, .12, .1, .62, .8, { c: '#4a4364' });
 }
 export function vie(k) { const L = [], b = [], o = .15, S = 1.05;
-  L.push(musicien(k, .1, .1, .3, 0, { s: S, peau: 3, coiffe: 'chignon', chev: 3, haut: '#d6405e', robe: true, chante: true, md: [-.22, .47, .16], mg: [.22, .55, .14] }, { danse: .08, vit: 1.5, saut: .004 }));
-  k.dans(-1.0, .1, -.55, .62, 1.02, () => L.push(musicien(k, 0, 0, .42, PI, { s: 1, assis: true, bassin: [0, .32, 0], peau: 4, coiffe: 'carre', chev: 5, lunettes: '#2b2540', haut: '#fbf2e2', bas: '#2b2540', pd: [-.05, .05, .22], pg: [.05, .05, .2], md: [-.15, .4, .3], mg: [.13, .4, .3] }, { danse: .06, vit: 1.5, saut: .001 })));
+  /* la chanteuse : toute petite, robe noire, les mains ouvertes devant elle */
+  L.push(musicien(k, .1, .1, .3, 0, { s: .95, peau: 0, coiffe: 'court', teinte: '#3a2418', haut: '#15121a', robe: true, manches: true, chauss: '#15121a', chante: true, regard: [0, .3, 1], md: [-.2, .4, .2], mg: [.2, .4, .2], cd: [-1, -.4, -.3], cg: [1, -.4, -.3] }, { danse: .06, vit: 1.5, saut: .003 }));
+  k.dans(-1.0, .1, -.55, .62, 1.02, () => L.push(musicien(k, 0, 0, .42, PI, { s: 1, assis: true, bassin: [0, .32, 0], peau: 0, coiffe: 'boucles', teinte: '#f2dc82', lunettes: '#ffffff', grosses: true, haut: '#fbf2e2', bas: '#fbf2e2', pd: [-.05, .05, .22], pg: [.05, .05, .2], md: [-.15, .4, .3], mg: [.13, .4, .3] }, { danse: .06, vit: 1.5, saut: .001 })));
   k.dans(.98, .1, -.62, -.25, 1.05, () => L.push(musicien(k, -.17, 0, -.03, .16, { s: 1.05, peau: 5, coiffe: 'crane', barbe: true, chev: 3, haut: '#3f6fd8', md: [.05, .34, .27], cd: [-1, -.3, .1], mg: [.19, .77, .2], cg: [1, -.4, .2], pd: [-.1, .03, .0], pg: [.02, .03, -.05] }, { danse: .03, vit: 1.5, saut: .001 })));
   /* accordéoniste : le côté des basses (sa main gauche) tire et pousse le soufflet */
   k.dans(-.62, .1, .68, .35, 1.08, () => { const A = [0, .37, .15]; L.push(musicien(k, 0, 0, 0, 0, { s: 1, peau: 0, coiffe: 'casquette', couvre: '#4c3180', chev: 5, haut: '#fbf2e2', bas: '#4c3180', md: [-.13, .48, .23], cd: [-1, -.6, 0], sans: 'g', tient: q => { q.pousse(...A, 0, 1); q.pousse(0, 0, 0); accordeon(q, o, '#c23f55', 'droite'); q.tire(); q.tire(); } }, { danse: .02, vit: 1.5, saut: 0 }));
