@@ -1,16 +1,18 @@
 /* BD, COMICS ET MANGAS : une planche de bande dessinée devenue un pays. Tout est cerné d'encre ; la route et les gouttières de papier séparent les cases,
-   et chaque case a son style : ligne claire, super-héros, manga en noir et blanc, gaulois, Far West, science-fiction. Aucun mot, aucun personnage existant.
+   et chaque case a son style : ligne claire, super-héros, manga en noir et blanc, gaulois, Far West, science-fiction.
+   Les clins d'œil sont francs et se lisent de loin, à égalité entre franco-belge, comics et manga : silhouettes, couleurs, grands accessoires.
+   Aucun mot, aucun titre, aucun logo, aucun visage de personne réelle.
    Le plan est dans bd_comics_manga/plan.js, un fichier par lieu à côté. */
 import { creerIle, eaux, aura, debris, gazon, fleurs, cailloux, lucioles, fumee } from '../socle/index.js';
 import { Kit, Bassins, B, ici, placer } from './bd_comics_manga/communs.js';
 import { PLANCHE, PARVIS, FESTIVAL, VILLE, RUE, MANGA, GAULOIS, TABLE, PRESSE, ENCRIER, OUEST, ESPACE, FEUILLE, KIOSQUE, RIVIERE, PLATS, relief, sol, depuis } from './bd_comics_manga/plan.js';
-import { gauche, droite, pages, reliure, espace, fusee, main, jungle, queue, mer, bateau, lignes, impact, nuit, robot, tete, bois, autrice, Y0 } from './bd_comics_manga/planche.js';
+import { gauche, droite, pages, reliure, espace, fusee, main, jungle, queue, mer, bateau, lignes, impact, nuit, tisseur, robot, tete, bois, autrice, Y0 } from './bd_comics_manga/planche.js';
 import { rues, grandeTour, tours, proue, nuage, heroine, vieDeRue, kiosque } from './bd_comics_manga/ville.js';
-import { maisonAuChat, chat, gargote, baguettes, ecole, ruelle, velo, lecture, petales, volumes, bambous } from './bd_comics_manga/manga.js';
+import { maisonAuChat, chat, gargote, baguettes, ecole, ruelle, velo, lecture, petales, volumes, bambous, dragon } from './bd_comics_manga/manga.js';
 import { facades, terrasse, bacs, enquete, mobilier, paperasse } from './bd_comics_manga/rue.js';
 import { tapis, planchette, outils, encrier, pontRegle, imprimerie, vieImprimerie } from './bd_comics_manga/table.js';
-import { maisons, palissade, marmite, menhirs, sanglier, harpe, banquet } from './bd_comics_manga/village.js';
-import { saloon, prison, lessive, plaine, virevoltant } from './bd_comics_manga/ouest.js';
+import { maisons, palissade, marmite, menhirs, sanglier, harpe, banquet, barde } from './bd_comics_manga/village.js';
+import { saloon, prison, bagnards, plaine, virevoltant } from './bd_comics_manga/ouest.js';
 import { sol as solRose, vaisseau, rencontre, planete } from './bd_comics_manga/espace.js';
 import { scene, lecteurs } from './bd_comics_manga/festival.js';
 import { marge, gouttieres, aplats, surAplat, coins, grandeFeuille, avions, nuages, bulles, BULLES, arbres, buissons, lampes, reserves } from './bd_comics_manga/abords.js';
@@ -53,7 +55,7 @@ export default { id: 'bd_comics_manga', nom: 'BD, comics et mangas', couleur: '#
   ici(k, ECOLE, ecole);
   ici(k, RUELLE, ruelle);
   await respire(); k.dans(-13.1, H(-13.1, 9.4) + .04, 9.4, .1, 1, () => volumes(k));
-  await respire(); k.dans(-15.4, H(-15.4, 6.3), 6.3, .2, .8, () => bambous(k));
+  await respire(); k.dans(-15.8, H(-15.8, 6.25), 6.25, .2, .8, () => bambous(k));
   await respire(); k.dans(-10.15, H(-10.15, 5.5), 5.5, -.35, 1, () => lecture(k, -1));
   await respire(); k.dans(-9.85, H(-9.85, -3.2), -3.2, -.25, 1, () => lecture(k, 1, B.papier));
   /* --- le village gaulois --- */
@@ -64,6 +66,7 @@ export default { id: 'bd_comics_manga', nom: 'BD, comics et mangas', couleur: '#
   ici(k, GAULOIS, sanglier);
   ici(k, GAULOIS, banquet);
   await harpe(k, -8.35, .62, 10.85);
+  await respire(); k.dans(-8.72, H(-8.72, 10.5) - .02, 10.5, .2, 1, () => barde(k));
   /* --- la table du dessinateur, l'imprimerie --- */
   ici(k, TABLE, tapis);
   ici(k, TABLE, planchette);
@@ -75,7 +78,7 @@ export default { id: 'bd_comics_manga', nom: 'BD, comics et mangas', couleur: '#
   /* --- le Far West, la science-fiction --- */
   ici(k, OUEST, saloon);
   ici(k, OUEST, prison);
-  ici(k, OUEST, lessive);
+  ici(k, OUEST, bagnards);
   ici(k, OUEST, plaine);
   ici(k, ESPACE, solRose);
   ici(k, ESPACE, vaisseau);
@@ -90,8 +93,8 @@ export default { id: 'bd_comics_manga', nom: 'BD, comics et mangas', couleur: '#
   await buissons(k, ile);
   /* --- ce qui bouge --- */
   const mobiles = [];
-  await respire(); mobiles.push(placer(k, PLANCHE, q => dans(q, gauche, fusee), GRAND), placer(k, PLANCHE, q => dans(q, gauche, queue), GRAND), placer(k, PLANCHE, q => dans(q, gauche, bateau), GRAND), placer(k, PLANCHE, q => dans(q, droite, impact), GRAND), placer(k, PLANCHE, q => dans(q, droite, tete), GRAND));
-  await respire(); mobiles.push(placer(k, VILLE, nuage), placer(k, VILLE, heroine), placer(k, CHAT, chat), placer(k, BOL, baguettes), placer(k, RUELLE, velo));
+  await respire(); mobiles.push(placer(k, PLANCHE, q => dans(q, gauche, fusee), GRAND), placer(k, PLANCHE, q => dans(q, gauche, queue), GRAND), placer(k, PLANCHE, q => dans(q, gauche, bateau), GRAND), placer(k, PLANCHE, q => dans(q, droite, impact), GRAND), placer(k, PLANCHE, q => dans(q, droite, tete), GRAND), placer(k, PLANCHE, q => dans(q, droite, tisseur), GRAND));
+  await respire(); mobiles.push(placer(k, VILLE, nuage), placer(k, VILLE, heroine), placer(k, CHAT, chat), placer(k, BOL, baguettes), placer(k, RUELLE, velo), placer(k, MANGA, dragon));
   await respire(); mobiles.push(placer(k, RUE, paperasse), placer(k, PRESSE, vieImprimerie, .88), placer(k, OUEST, virevoltant), planete(k, PLANETE), petales(ile, [[-19.7, 2.2, 1.8], [-10.9, 2.35, 1.7], [-10.4, 9, 1.9], [-15.3, 8.65, 1.8]]));
   await respire(); mobiles.push(bulles(k, BULLES[0], 0), bulles(k, BULLES[1], 1), bulles(k, BULLES[2], 2));
   mobiles.push(avions(k), nuages(k));
@@ -107,7 +110,7 @@ export default { id: 'bd_comics_manga', nom: 'BD, comics et mangas', couleur: '#
   aura(ile, this.couleur);
   const d = debris(ile, { n: 12 });
   await respire(); lucioles(ile, { n: 30, couleur: '#ffd0ea', taille: .09, haut: 2.4 });
-  return { ile, groupe: G, maj(t) { d(t); for (const m of mobiles) m.maj(t); }, vues: { planche: { cible: [-1.2, 5.0, -6.6], dist: 23, az: 4, el: 14 }, ville: { cible: [14.2, 4.2, -6.2], dist: 23, az: -12, el: 18 }, manga: { cible: [-14.7, 1.2, 5.4], dist: 15, az: 6, el: 26 }, rue: { cible: [-14.4, 1.8, -5.0], dist: 15, az: 8, el: 20 }, table: { cible: [3.0, .7, 7.4], dist: 15, az: 4, el: 38 }, gaulois: { cible: [-5.6, .8, 8.6], dist: 12, az: 4, el: 32 }, ouest: { cible: [12.0, .8, 7.6], dist: 12, az: -8, el: 26 }, espace: { cible: [17.6, 1.2, 5.9], dist: 11.5, az: -14, el: 24 } } };
+  return { ile, groupe: G, maj(t) { d(t); for (const m of mobiles) m.maj(t); }, vues: { planche: { cible: [-1.2, 5.0, -6.6], dist: 23, az: 4, el: 14 }, ville: { cible: [14.2, 4.2, -6.2], dist: 23, az: -12, el: 18 }, manga: { cible: [-14.7, 4.1, 5.4], dist: 18.5, az: 6, el: 15 }, rue: { cible: [-14.4, 1.8, -5.0], dist: 15, az: 8, el: 20 }, table: { cible: [3.0, .7, 7.4], dist: 15, az: 4, el: 38 }, gaulois: { cible: [-5.6, .8, 8.6], dist: 12, az: 4, el: 32 }, ouest: { cible: [12.0, .8, 7.6], dist: 12, az: -8, el: 26 }, espace: { cible: [17.6, 1.2, 5.9], dist: 11.5, az: -14, el: 24 } } };
 } };
 const GRAND = 1.08, horsCase = (x, z) => !surAplat(x, z);
 const CHAT = [-17.2, 5.0, .12, .1], BOL = [-13.95, 4.9, .12, 0], ECOLE = [-11.75, 4.0, .12, -.12], RUELLE = [-13.75, 7.35, .1, -.03], PLANETE = [21.6, 2.35, 7.4];

@@ -1,6 +1,7 @@
-/* LE PARVIS : petite scène du festival (cinq costumes faits maison, un photographe) et lecteurs assis au pied de la planche. */
+/* LE PARVIS : petite scène du festival (cinq costumes faits maison, un photographe) et lecteurs assis au pied de la planche ;
+   quelques petits êtres bleus sont descendus de leur case jusqu'aux champignons du parvis. */
 import { B, E, perche, perso, forme, extrude, bouleG, geo, nappe, PI, TAU, sin, cos } from './communs.js';
-import { champignon } from './planche.js';
+import { champignon, lutin } from './planche.js';
 export function scene(k) {
   k.trait = .03; k.boite('lisse', B.rose, 3.4, .24, 1.3, 0, 0, 0); k.boite('lisse', B.papier, 3.2, .06, 1.1, 0, .23, 0); k.trait = .02; for (const s of [-1, 1]) perche(k, B.brun, [s * 1.55, .2, -.45], [s * 1.55, 1.55, -.45], .04, .035, 'lisse', 6);
   const C = [B.jaune, B.cyan, B.rose, B.vert, B.orange]; k.avec(.01, () => { for (let i = 0; i < 9; i++) { const u = (i + .5) / 9, x = -1.55 + 3.1 * u, y = 1.52 - .22 * 4 * u * (1 - u); k.add('lisse', geo([x - .13, y, -.45, x, y - .24, -.44, x + .13, y, -.45, x + .13, y, -.45, x, y - .24, -.46, x - .13, y, -.45]), C[i % 5], { trait: 0 }); } });
@@ -15,5 +16,5 @@ export function scene(k) {
 export function lecteurs(k) { // trois lecteurs, une pile d'albums, des champignons échappés de leur case
   k.trait = .018; const album = (x, y, z, ry, c) => k.boite('lisse', c, .36, .045, .27, x, y, z, ry); [B.rose, B.cyan, B.jaune, B.vert, B.orange, B.violet].forEach((c, i) => album(1.75 + .03 * sin(i * 3), i * .05, .75, .3 * sin(i * 5), c));
   for (const [x, z, ry, o] of [[1.35, 1.0, 2.7, { p: 0, haut: B.jaune, bas: B.bleu, chev: '#c4622c', coupe: 'couettes' }], [2.35, 1.05, -2.8, { p: 3, haut: B.rose, bas: '#5a4a7a', chev: E, coupe: 'afro' }], [2.6, .2, -2.3, { p: 5, haut: B.vert, bas: B.brun, chev: E, coupe: 'court' }]]) perso(k, x, -.16, z, ry, { s: .84, j: 'assis', d: 'devant', g: 'devant', ...o, plus: q => { q.boite('lisse', B.rouge, .32, .02, .22, 0, .46, .3, 0, .5); q.boite('lisse', B.blanc, .28, .025, .19, 0, .472, .3, 0, .5); } });
-  k.trait = .026; for (const [x, z, h, c, p] of [[4.6, -1.5, .95, B.rouge, true], [5.35, -1.3, .62, B.orange, false], [3.95, -1.35, .55, B.rose, false], [5.3, -.7, .4, '#8a5fe0', false]]) champignon(k, x, -.02, z, h, c, { porte: p }); k.trait = 0;
+  k.trait = .026; for (const [x, z, h, c, p] of [[4.6, -1.5, .95, B.rouge, true], [5.35, -1.3, .62, B.orange, false], [3.95, -1.35, .55, B.rose, false], [5.3, -.7, .4, '#8a5fe0', false]]) champignon(k, x, -.02, z, h, c, { porte: p }); for (const [x, z, ry, o] of [[4.15, -.9, .3, { d: 'leve' }], [4.95, -.75, -.2, { chef: true, s: .56, g: 'hanche' }], [5.75, -1.0, -.5, { j: 'marche' }], [3.55, -.85, .6, {}]]) lutin(k, x, -.02, z, ry, o); k.trait = 0;
 }
