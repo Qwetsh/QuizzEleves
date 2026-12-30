@@ -1,0 +1,16 @@
+/* LE PLAN DE L'ÎLE : un quartier entier qui s'est envolé. Au milieu, la maison aux ballons ; ses bouquets de secours soulèvent aussi les bords, et l'île repose sur des nuages d'été.
+   La route est bordée d'une frise de statuettes, une pose par image : c'est le petit coureur (course.js). Emplacements [x, z, altitude, rotation]. Derrière, les hautes silhouettes ; devant, les scènes basses. */
+import { lisse, fbm, distPolyligne, lisserPoints } from '../../socle/index.js';
+export const CHATEAU = [-16.6, -4.9, .3, .5], ROBOT = [-11.9, -5.4, .2, .1], ARRET = [-6.0, -7.5, .22, 0], MAISON = [1.5, -7.2, .16, 0], TIRE = [2.7, -2.6, .14, 0], BAINS = [11.6, -8.7, .3, 0], GLACE = [18.0, -5.5, .45, -.2],
+  VAPEUR = [-17.0, 5.9, .06, 0], ROCHER = [-10.9, 7.3, .2, 0], CUISINE = [-4.3, 1.75, .14, 0], LAGON = [-3.4, 8.1, 0, 0], PATE = [1.7, 5.0, .16, 0], CHAMBRE = [5.7, 10.3, .16, 0], CARROSSE = [8.1, 4.5, .16, 0], TAMBOUR = [1.75, 9.6, .16, 0], SINGE = [-7.5, 12.3, .1, 0], MOTO = [11.0, 10.9, .12, .3], MARAIS = [13.0, 6.4, .1, 0], GEANT = [16.9, 4.3, .2, -.2];
+export const zRoute = x => 2.3 * Math.sin(Math.PI * x / 11) * (1 - .55 * Math.abs(x / 22) ** 4);
+export const LACS = [{ x: 11.9, z: -4.55, rx: 5.0, rz: 1.35, y: 0, creux: .6 }, { x: LAGON[0], z: LAGON[1], rx: 3.9, rz: 3.0, y: .02, creux: .7 }, { x: 12.2, z: 8.7, rx: 2.0, rz: .95, y: -.02, creux: .5 }];
+/* Sentiers, plus étroits que la route */
+export const SENTIERS = [[[-15.4, .8], [-15.6, -1.4]], [[-11.8, -.9], [-11.8, -3.4]], [[1.9, 0], [2.0, -3.6]], [[11.7, -1.6], [11.7, -3.2]], [[17.0, -2.6], [17.3, -3.8]], [[-10.6, 1.4], [-10.4, 4.4]], [[5.6, 3.4], [6.2, 5.2], [6.3, 7.6]], [[12.4, .4], [12.9, 3.4]]].map(p => lisserPoints(p, 8));
+const rond = (x, z, a, b, r, m = .5) => 1 - lisse(r - m, r + m, Math.hypot(x - a, z - b));
+export const relief = (x, z) => .05 + .4 * (fbm(x * .15 + 7, z * .15 + 2, 2) - .45) + .7 * Math.exp(-((x + 6.6) ** 2 / 5 + (z + 11) ** 2 / 2)) + .5 * Math.exp(-((x - 18.4) ** 2 + (z + 6.8) ** 2) / 4);
+export const PLATS = [[...CHATEAU, 3], [...ROBOT, 1.9], [...ARRET, 2.6], [...MAISON, 3], [...TIRE, 1.6], [...BAINS, 2.9], [...GLACE, 2.3], [...VAPEUR, 2.4], [...ROCHER, 3.6], [...CUISINE, 1.8], [...PATE, 1.4], [...CHAMBRE, 2.7], [...CARROSSE, 1.5], [...TAMBOUR, 1.1], [...MOTO, 1.1], [MARAIS[0], MARAIS[1] - .6, .1, 0, 2.2], [...GEANT, 2]].map(([x, z, h, , r]) => ({ x, z, h, r, marge: 1, reserve: false }));
+export function sol(x, z) {
+  const s = Math.min(...SENTIERS.map(p => distPolyligne(p, x, z)[0])), neige = rond(x, z, GLACE[0], GLACE[1], 3.1, .5), savane = rond(x, z, ROCHER[0] - .1, ROCHER[1] - .2, 4.0, .9), nuit = rond(x, z, BAINS[0], BAINS[1] + .3, 3.8, .5), trou = rond(x, z, MAISON[0], MAISON[1], 2.5, .35), vase = rond(x, z, MARAIS[0], MARAIS[1], 3.3, .8), bois = rond(x, z, ARRET[0], ARRET[1], 3.2, .8), rouille = rond(x, z, ROBOT[0], ROBOT[1] - .4, 2.2, .5), plage = rond(x, z, LAGON[0], LAGON[1], 4.5, .4), net = Math.max(neige, savane, nuit, trou, vase, rouille);
+  return { neige: 2 * neige, sable: Math.max(1.7 * savane, 1.1 * plage * (1 - savane)), dalle: 1.5 * nuit, terre: Math.max(2 * trou, 1.4 * rouille, 1.3 * lisse(.6, .38, s) * (1 - net)), foret: Math.max(1.5 * vase, 1.2 * bois) };
+}
