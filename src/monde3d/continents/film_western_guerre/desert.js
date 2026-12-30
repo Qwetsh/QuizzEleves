@@ -1,0 +1,26 @@
+/* L'AUBE SUR LE DÉSERT : un officier en robe blanche lève une allumette devant son visage… la souffle, et le soleil se lève derrière la grande dune, où passe une caravane de dromadaires.
+   Repères : allumette() aux pieds de l'officier ; caravane() dans le repère de l'île. */
+import { PI, sin, barre, perle, acteur, equipier, trajet, lisse, halos, LAITON, CUIR } from './communs.js';
+import { crete } from './plan.js';
+const BLANC = '#f6efe0', POIL = '#c08a52', POILF = '#8a5a34';
+export function allumette(k, T, G) {
+  const R = T.ici(k), O = acteur(T, R, { s: 1.75 }, { haut: BLANC, robe: true, veste: '#f3e8d2', peau: '#e2a878', chev: '#e2b45a', pieds: '#a8744a', plus: (q, { T: h }) => { q.dome('tissu', BLANC, .165, 0, h + .02, -.02, { n: 14, sy: .95 }); for (const v of [-1, 1]) q.boule('tissu', BLANC, .1, v * .105, h - .1, -.06, { n: 9, sy: 1.9, sx: .6 }); q.boule('tissu', BLANC, .14, 0, h - .14, -.11, { n: 10, sy: 1.6, sz: .55 }); for (const y of [.055, .09]) q.tore('lisse', LAITON, .158, .015, 0, h + y, -.02, { rx: PI / 2 - .1, n: 20 }); q.cyl('lisse', LAITON, .115, .12, .05, 12, 0, .4, 0, { sz: .8 }); barre(q, 'lisse', LAITON, [-.06, .5, .13], [.05, .32, .15], .035, 6); } }, 'gd');
+  const F = T.piece(O.corps, q => { barre(q, 'lisse', '#e9c583', [0, -.14, 0], [0, .24, 0], .026); perle(q, 'lisse', '#4a2a22', .032, 0, .25, 0, { sy: 1.4 }); }, { x: .03, y: .9, z: .33, rz: -.12 }), f = T.piece(F, q => { q.tour('lumineux', '#ff8a2a', [[.03, 0], [.075, .07], [.06, .15], [.02, .25], [0, .3]], 10); q.tour('lumineux', '#ffe48a', [[.02, .01], [.045, .07], [.03, .14], [0, .2]], 8, 0, 0, .03); }, { y: .24, eclat: 2.2 }), l = halos([[0, .12, 0, .7, '#ffb45a', 1]]); f.add(l);
+  const v = T.piece(F, q => { for (let i = 0; i < 3; i++) perle(q, 'lisse', '#e8e0ea', .03 + .012 * i, .03 * sin(i * 2), .32 + i * .11, 0); });
+  /* le soleil, dans le repère de l'île */
+  const S = T.piece(null, q => { q.boule('lumineux', '#ff6f22', 2.3, 0, 0, 0, { n: 32 }); }, { x: -17.0, y: 0, z: -10.2, eclat: 1.1 }); S.add(halos([[0, 0, 0, 4.6, '#ff9a4a', .8]]));
+  T.anime(t => {
+    const c = t % 34, brule = c < 3.6 ? 1 : 0, leve = lisse(4.2, 9, c) * lisse(34, 30, c), souffle = lisse(3.1, 3.5, c) * lisse(4.4, 3.8, c); O.d.rotation.set(-2.2, -.62, 0); O.g.rotation.set(-.35, 0, -.25); O.corps.rotation.x = .1 * souffle;
+    f.scale.set(1 + .1 * sin(t * 19), brule ? 1 + .16 * sin(t * 23) : .001, 1); l.visible = !!brule; v.scale.setScalar(!brule && c < 7 ? 1 : .001); v.position.y = brule ? 0 : .06 * (c - 3.6); S.position.y = -2.4 + 5.2 * leve; });
+}
+const patte = q => { barre(q, 'lisse', POIL, [0, .1, 0], [.0, -.42, .02], .2, 7, .1); perle(q, 'lisse', POILF, .065, 0, -.43, .02); barre(q, 'lisse', POIL, [0, -.42, .02], [0, -.9, 0], .09, 6, .075); q.boule('lisse', POILF, .085, 0, -.94, .03, { n: 7, sy: .6, sz: 1.3 }); };
+function dromadaire(q, i) {
+  q.boule('lisse', POIL, .34, 0, 1.2, 0, { n: 14, sz: 1.75 }); q.boule('lisse', POIL, .26, 0, 1.52, -.05, { n: 12, sy: 1.25, sz: 1.2 }); q.tube('lisse', POIL, [[0, 1.15, .5], [0, .98, .85], [0, 1.15, 1.12], [0, 1.6, 1.22]], .11, 14, 8); q.boule('lisse', POIL, .13, 0, 1.68, 1.3, { n: 10, sz: 1.4 }); barre(q, 'lisse', '#d9ab74', [0, 1.67, 1.36], [0, 1.6, 1.62], .17, 8, .12); for (const v of [-1, 1]) { perle(q, 'lisse', '#1c1216', .024, v * .1, 1.72, 1.38); q.cone('lisse', POIL, .035, .1, 5, v * .09, 1.78, 1.2); barre(q, 'lisse', '#a93a34', [v * .09, 1.62, 1.5], [v * .16, 1.45, .4], .018); } q.tube('lisse', POILF, [[0, 1.3, -.6], [0, 1.1, -.72], [0, .85, -.7]], .035, 6, 5);
+  q.cyl('lisse', ['#b8322c', '#2f7f8a', '#d9a53a'][i % 3], .35, .36, .5, 14, 0, 1.03, -.06, { rx: PI / 2, sy: 1 }); for (let j = -2; j < 3; j++) for (const v of [-1, 1]) perle(q, 'lisse', LAITON, .035, v * .4, 1.2, -.06 + j * .13);
+  if (i === 1) for (const v of [-1, 1]) { q.boule('lisse', '#e8d8b4', .2, v * .42, 1.32, -.05, { n: 9, sy: 1.2, sz: 1.4 }); barre(q, 'lisse', CUIR, [v * .42, 1.1, -.05], [v * .3, 1.7, -.05], .03); }
+  else q.dans(0, 1.5, -.05, 0, .95, () => { equipier(q, 0, 0, 0, 0, { assis: true, haut: i ? '#2b3350' : BLANC, bas: i ? '#2b3350' : BLANC, p: 1, coupe: 'aucun', g: 'devant', d: i ? 'devant' : 'leve', plus: (k, { T: h }) => { k.dome('lisse', i ? '#2b3350' : BLANC, .16, 0, h, -.02, { n: 12 }); k.boule('lisse', i ? '#2b3350' : BLANC, .14, 0, h - .14, -.08, { n: 9, sy: 1.5, sz: .7 }); k.tore('lisse', '#1c1a22', .15, .014, 0, h + .06, -.02, { rx: PI / 2, n: 16 }); } }); });
+}
+export function caravane(T, H) {
+  const P = [[-19.5, -5.0], [-18.6, crete(-18.6)], [-17.4, crete(-17.4)], [-15.8, crete(-15.8)], [-14.2, crete(-14.2)], [-13.0, -5.9], [-13.4, -7.2], [-15.2, -7.7], [-17.4, -7.2], [-18.9, -6.3]].map(([x, z]) => [x, 0, z]), va = trajet(P), D = [0, 1, 2, 3].map(i => { const C = T.piece(null, q => dromadaire(q, i), { s: .86, graine: 20 + i }); return [C, [[-.16, .42], [.16, .42], [-.16, -.45], [.16, -.45]].map(([x, z]) => T.piece(C, patte, { x, y: .97, z }))]; });
+  T.anime(t => D.forEach(([o, J], i) => { const u = t * .0125 - i * .088 + .3, a = va(u, o), x = a.x, z = a.z, b = va(u + .012); o.position.y = H(x, z) + .03; o.rotation.x = -Math.atan2(H(b.x, b.z) - H(x, z), Math.hypot(b.x - x, b.z - z)) * .4; o.rotation.z = .035 * sin(t * 1.9 + i); J.forEach((j, n) => { j.rotation.x = .36 * sin(t * 1.9 + i + (n % 2 ? PI : 0) + (n > 1 ? .4 : 0)); }); }));
+}
