@@ -1,0 +1,7 @@
+/* LE BALLON ROUGE : il se promène au-dessus des toits gris et des gens gris, et il reste rouge ; un petit garçon au cartable le suit partout, la main tendue vers la ficelle. (Ajouté après repeindre() : c'est la seule couleur de l'ouest.) */
+import { THREE, Kit, sin, cos, bx, marcheur, trajet, LEVE, BRUN } from './communs.js';
+export function ballon(G, T, H, P) {
+  const o = new THREE.Group(), k = new Kit(5); k.varie = 0; k.boule('laque', '#ff1a22', .42, 0, .95, 0, { n: 28, sy: 1.14 }); k.cone('laque', '#e01018', .06, .09, 8, 0, .42, 0); k.tube('lisse', '#fff6ea', [[0, .44, 0], [.04, .1, .02], [-.03, -.3, 0], [.02, -.75, .02]], .007, 14, 4); const g = k.groupe(); g.traverse(m => { if (m.isMesh) m.userData.fidele = true; }); o.add(g); o.userData.vif = true; G.add(o);
+  const tr = trajet(P.map(([x, z]) => [x, 0, z]), true), e = marcheur(T, null, { s: .78 }, { haut: '#8a8a98', bas: '#5a5a68', p: 2, ch: 1, coiffe: 'beret', cc: '#3a3a48', plus: q => { bx(q, 'lisse', BRUN, .26, .22, .1, 0, .44, -.15); } }), a = new THREE.Vector3();
+  return t => { a.copy(tr(t * .017)); o.position.set(a.x + .15 * sin(t * .7), H(a.x, a.z) + 1.75 + .22 * sin(t * .9), a.z + .12 * cos(t * .8)); o.rotation.set(.1 * sin(t * .9), 0, .12 * sin(t * 1.1)); const b = tr(t * .017 - .013, e.corps); e.corps.position.y = H(b.x, b.z) + .04 * Math.abs(sin(t * 6)); e.marche(t * 6, .7); e.d.rotation.set(LEVE + .5 + .15 * sin(t * 2), 0, .1); };
+}
