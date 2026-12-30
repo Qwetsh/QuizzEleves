@@ -1,19 +1,38 @@
-/* LE MOTEL de bord de route : cinq portes, une enseigne au néon sans un mot (flèche, oreiller, clé), et l'escalier qui monte à la maison de la colline.
+/* LE MOTEL de bord de route : ses portes, une enseigne au néon sans un mot (flèche, oreiller, clé), et l'escalier qui monte à la maison de la colline.
+   La première chambre montre sa salle de bain : le rideau de douche, et l'ombre qui lève le bras derrière (elle tient une brosse à dos).
    Dans la chambre du haut, un fauteuil se balance. Les corbeaux du voisinage prennent leur place sur les fils, un par un. */
 import { C, fenetre, oeil, carreau, epi, perche, barre, lanterne, corbeau, ancre, mobile, hach, mix, lisse, PI, sin, cos, TAU } from './communs.js';
 import { bardage } from './manoir.js';
 const T = '#6fb8b2', T2 = '#4d918f', CR = '#f4e8d4', RO = '#e0567a';
 export function motel(k) { // repère : façade vers +z, 5,6 × 1,7
   k.boite('lisse', '#b9b0cc', 6.0, .1, 2.9, 0, -.02, .15); k.boite('platre', CR, 5.6, 1.22, 1.5, 0, .06, -.4); k.boite('platre', T, 5.64, .42, 1.54, 0, .06, -.4); k.boite('lisse', T2, 6.2, .1, 2.5, .05, 1.3, .0); k.boite('lisse', RO, 6.24, .06, .06, .05, 1.32, 1.24); k.boite('lisse', '#a99cc4', 5.9, .1, 2.2, .05, 1.38, 0); for (let i = 0; i < 9; i++) k.boite('lisse', '#8f82ae', .05, .04, 2.2, -2.7 + i * .68, 1.47, 0);
-  for (let i = 0; i < 6; i++) { const x = -2.75 + i * 1.12; k.cyl('metal', CR, .03, .03, 1.24, 6, x, .06, 1.1); k.boite('metal', CR, .2, .03, .03, x, 1.2, 1.1); }
-  for (let i = 0; i < 4; i++) { const x = -2.35 + i * 1.12; k.boite('lisse', C.moulure, .46, .94, .05, x, .08, .36); k.boite('lisse', [RO, C.ardoise, '#ffb52e', T2][i], .38, .88, .06, x, .08, .375); k.boule('metal', C.or, .022, x + .14, .5, .42, { n: 5 }); k.boite('lisse', CR, .1, .08, .02, x, .74, .41); fenetre(k, .36, .4, x + .55, .5, .36, 0, { c: i === 2 ? C.acide : C.jaune, cadre: CR, fronton: false, cx: 1, cy: 0, rideau: RO }); lanterne(k, x + .3, .88, .42, .42, C.jaune, 1.5); k.boite('metal', C.gris, .26, .14, .14, x + .55, .22, .4); }
+  for (let i = 0; i < 6; i++) { if (i === 1) continue; const x = -2.75 + i * 1.12; k.cyl('metal', CR, .03, .03, 1.24, 6, x, .06, 1.1); k.boite('metal', CR, .2, .03, .03, x, 1.2, 1.1); }
+  for (let i = 1; i < 4; i++) { const x = -2.35 + i * 1.12; k.boite('lisse', C.moulure, .46, .94, .05, x, .08, .36); k.boite('lisse', [RO, C.ardoise, '#ffb52e', T2][i], .38, .88, .06, x, .08, .375); k.boule('metal', C.or, .022, x + .14, .5, .42, { n: 5 }); k.boite('lisse', CR, .1, .08, .02, x, .74, .41); fenetre(k, .36, .4, x + .55, .5, .36, 0, { c: i === 2 ? C.acide : C.jaune, cadre: CR, fronton: false, cx: 1, cy: 0, rideau: RO }); lanterne(k, x + .3, .88, .42, .42, C.jaune, 1.5); k.boite('metal', C.gris, .26, .14, .14, x + .55, .22, .4); }
   /* la réception, plus haute, tout en vitres */
   k.pousse(2.35, 0, .1); k.boite('platre', T, 1.5, 1.7, 1.7, 0, .06, -.2); k.boite('lisse', RO, 1.75, .1, 2.0, 0, 1.76, -.1); k.boite('lisse', CR, 1.6, .08, 1.8, 0, 1.86, -.1); carreau(k, C.jaune, 1.15, .82, -.1, .52, .665, 0, 1.35); for (let i = 0; i < 4; i++) k.boite('lisse', CR, .035, .86, .05, -.67 + i * .383, .5, .68); k.boite('lisse', CR, 1.24, .05, .08, -.1, .48, .7); k.boite('lisse', C.sombre, .5, .06, .3, -.1, .44, .75); k.tire();
   k.boite('metal', '#8fd0e8', .42, .8, .34, 1.42, .08, .55); k.boite('neige', C.neige, .3, .2, .02, 1.42, .55, .73); // machine à glace
   /* toit : climatiseurs, antenne râteau */
   k.boite('metal', C.gris, .5, .28, .4, -1.2, 1.46, -.4); k.cyl('metal', '#6b6684', .14, .14, .04, 10, -1.2, 1.74, -.4); perche(k, C.gris, [.4, 1.46, -.6], [.4, 2.3, -.6], .014); for (let i = 0; i < 4; i++) perche(k, C.gris, [.4 - .22 + i * .03, 2.28, -.75 + i * .1], [.4 + .22 - i * .03, 2.28, -.75 + i * .1], .008);
   /* places de parking et voiture */
-  for (let i = 0; i < 5; i++) k.boite('lisse', '#efe9f6', .06, .02, 1.05, -2.9 + i * 1.12, .03, 2.1); k.dans(-1.75, .05, 2.1, PI / 2 + .04, 1, () => break50(k, '#c22a42', CR)); velo(k, 1.6, .06, 1.75);
+  for (let i = 0; i < 5; i++) k.boite('lisse', '#efe9f6', .06, .02, 1.05, -2.9 + i * 1.12, .03, 2.1); k.dans(-.08, .05, 2.1, PI / 2 + .04, 1, () => break50(k, '#c22a42', CR)); velo(k, 1.6, .06, 1.75);
+}
+/* La salle de bain de la première chambre, grande ouverte : faïence éclairée, baignoire, rideau rayé qui ondule, pomme de douche, canard */
+const BX = -2.1, BY = .1, BW = 1.26, BH = 1.1, BZ = .36;
+export function bain(k, S) {
+  carreau(k, '#b9efe0', BW, BH, BX, BY, BZ + .012, 0, 1.05); for (let i = 1; i < 8; i++) k.boite('lisse', '#effcf6', .012, BH, .01, BX - BW / 2 + i * BW / 8, BY, BZ + .014); for (let j = 1; j < 7; j++) k.boite('lisse', '#effcf6', BW, .012, .01, BX, BY + j * BH / 7, BZ + .014);
+  for (const v of [-1, 1]) k.boite('lisse', CR, .07, BH + .1, .2, BX + v * (BW / 2 + .035), BY - .05, BZ + .08); k.boite('lisse', RO, BW + .16, .08, .22, BX, BY + BH, BZ + .09); k.boite('lisse', CR, BW + .2, .07, .26, BX, BY - .07, BZ + .1);
+  k.boite('lisse', '#ffffff', BW - .08, .25, .13, BX, BY, BZ + .1); k.boite('lisse', '#ffffff', BW - .02, .045, .17, BX, BY + .24, BZ + .1);
+  const x0 = BX - BW / 2 + .05, lw = .8, y1 = BY + BH - .11, hh = .72; k.cyl('metal', C.gris, .013, .013, BW - .04, 6, BX, y1 + .02 - (BW - .04) / 2, BZ + .11, { rz: PI / 2 }); for (let i = 0; i < 9; i++) k.tore('metal', C.or, .022, .006, x0 + (i + .5) * lw / 9, y1 + .012, BZ + .11, { n: 8, ry: PI / 2 });
+  S.pose(k, (u, v) => [x0 + v * lw, y1 - u * hh, BZ + .11 + .02 * sin(v * 42)], 5, 28, (u, v) => (v * 14 | 0) % 2 ? '#ffffff' : '#6fc3e0', u => .2 * u, 2, .85);
+  const px = BX + BW / 2 - .1, py = BY + BH - .16; perche(k, C.gris, [px + .06, py - .5, BZ + .03], [px + .06, py + .04, BZ + .03], .014); perche(k, C.gris, [px + .06, py + .04, BZ + .03], [px - .06, py, BZ + .1], .014); k.cone('metal', C.gris, .055, .06, 8, px - .09, py - .06, BZ + .12, { rz: -.5 });
+  const e = k.eclat; k.eclat = 1.3; for (let i = 0; i < 5; i++) k.boite('lumineux', '#bfeaff', .008, .13, .008, px - .1 - .035 * i, py - .22 - .05 * (i % 2) - .06 * i, BZ + .13 + .005 * i, 0, 0, -.35); k.eclat = e;
+  k.boule('lisse', '#ffd21e', .045, BX + .36, BY + .32, BZ + .13, { n: 8, sx: 1.25 }); k.boule('lisse', '#ffd21e', .03, BX + .395, BY + .375, BZ + .13, { n: 7 }); k.cone('lisse', '#ff8a1f', .014, .03, 5, BX + .43, BY + .36, BZ + .13, { rz: -PI / 2 });
+}
+/* L'ombre sur le rideau : un chignon, un bras levé qui s'abat… et frotte. Le manche se termine par une brosse. */
+export function ombre(k) {
+  const g = ancre(k, BX - .22, BY + .2, BZ + .155), q = mobile(8), b = mobile(9), n = '#33263f'; q.plaque('lisse', n, [[-.13, 0], [.13, 0], [.12, .27], [.14, .37], [.06, .43], [-.06, .43], [-.14, .37], [-.12, .27]], .012); q.boule('lisse', n, .082, 0, .51, 0, { n: 12, sz: .08 }); q.boule('lisse', n, .044, -.075, .585, 0, { n: 9, sz: .1 });
+  b.plaque('lisse', n, [[-.035, -.03], [.035, -.04], [.2, .15], [.2, .23], [.14, .22]], .012); b.plaque('lisse', n, [[.15, .17], [.19, .15], [.31, .4], [.27, .42]], .012); b.plaque('lisse', n, [[.24, .38], [.36, .33], [.38, .39], [.36, .4], [.37, .43], [.34, .42], [.34, .45], [.31, .43], [.3, .46], [.27, .45]], .012);
+  const o = q.groupe({ ombre: false }), a = b.groupe({ ombre: false }); a.position.set(.09, .35, .004); g.add(o, a); g.scale.multiplyScalar(1.02); return { groupe: g, maj: t => { const u = t * .2 % 1; a.rotation.z = u < .55 ? .5 - .75 * Math.abs(sin(t * 3.4)) : .5 * lisse(.55, .7, u); } };
 }
 const velo = (k, x, y, z) => { for (const v of [-1, 1]) k.tore('lisse', C.noir, .17, .018, x + v * .25, y + .18, z, { n: 16 }); barre(k, 'metal', C.jaune, [x - .25, y + .18, z], [x + .12, y + .42, z], .03); barre(k, 'metal', C.jaune, [x - .08, y + .42, z], [x - .02, y + .16, z], .03); barre(k, 'metal', C.jaune, [x + .25, y + .18, z], [x + .15, y + .5, z], .03); k.boite('lisse', C.noir, .14, .035, .07, x - .1, y + .42, z); barre(k, 'metal', C.gris, [x + .15, y + .5, z - .1], [x + .15, y + .5, z + .1], .025); };
 /* Break des années cinquante, panneaux de bois : avant vers +x */
