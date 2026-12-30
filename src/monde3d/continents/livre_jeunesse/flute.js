@@ -1,0 +1,22 @@
+/* LE JOUEUR DE FLÛTE DE HAMELIN (Grimm) mène les rats au satin ; et LES MUSICIENS DE BRÊME : l'âne, le chien, le chat et le coq, l'un sur l'autre, donnent le concert à une fenêtre dont le brigand s'enfuit. */
+import { THREE, J, DEUX, PI, TAU, sin, cos, abs, max, mix, lisse, hach, ancre, joueur, piece, perche, tore, rev, fonce, COIFFES, capeL, allege, nappe, pic } from './base.js';
+import { rat, coq } from './betes.js';
+import { canide } from '../livre_aventure/betes.js';
+import { ane, chat } from '../fetes_traditions_symboles/betes.js';
+import { FLUTE, vague, NIVEAU, rive } from './mer_outils.js';
+export function flute(k) {
+  const G = ancre(k), N = allege() ? 12 : 17, P = [[-3.9, -1.9], [-2.9, -.7], [-1.9, .35], [-.7, .75], [.35, 1.0], [1.2, 1.35], [1.9, 2.2], [2.5, 3.2]].map(([x, z]) => new THREE.Vector3(x, 0, z)), cu = new THREE.CatmullRomCurve3(P), p = new THREE.Vector3(), v = new THREE.Vector3(), C = ['#8a7a86', '#a58c7c', '#6f6678', '#c4b0a0'];
+  const JO = joueur(G, { p: 0, cv: 'roux', coif: 'couronne', barbe: 'courte', c: '#e8404a', manche: 'longue', cm: '#ffc64a', bas: '#ffc64a', long: 1, pieds: '#e8404a', bouche: 'oh', yeux: 'joie', dos: capeL('#3f9a6a', .5, .26, .9), surtete: q => { rev(q, 'lisse', '#3f9a6a', [[0, .48], [1.25, .4], [1.5, .75], [1.3, .7], [.98, .6]], 16, 0, 0, -.08); pic(q, 'lisse', '#3f9a6a', .98, 1.3, 13, 0, .56, -.1); q.tube('lisse', J.rouge, [[.7, .8, -.1], [1.1, 1.5, -.4], [1.2, 2.1, -1.0]], .11, 8, 6); }, tient: q => { q.pousse(.0, .0, .02, 0, 1, 0, 0); perche(q, J.boisC, [0, -.36, 0], [0, .16, 0], .026, .018, 'lisse', 8); perche(q, J.or, [0, -.37, 0], [0, -.42, 0], .032, .042, 'lisse', 8); for (let i = 0; i < 4; i++) q.boule('lisse', J.boisF, .009, 0, -.05 - i * .06, .024, { n: 4 }); q.tire(); } }, .15, 0, -.1, .9, 1.7);
+  const R = Array.from({ length: N }, (_, i) => { const m = piece(G, q => rat(q, C[i % 4])); m.scale.setScalar(.95 + .3 * hach(i, 3)); return m; });
+  const NO = [0, 1, 2].map(i => piece(G, q => { q.boule('lisse', [J.rose, J.or, J.bleu][i], .085, 0, 0, 0, { n: 8, sx: 1.25, rz: .4 }); perche(q, [J.rose, J.or, J.bleu][i], [.09, .02, 0], [.09, .42, 0], .016, .016, 'lisse', 5); if (i) q.boite('lisse', [J.rose, J.or, J.bleu][i], .16, .06, .02, .17, .36, 0, 0, 0, -.35); }));
+  return { groupe: G, maj(t) {
+    const w = t * 2.6; JO.g.position.y = .03 * abs(sin(w)); JO.g.rotation.y = .9 + .3 * sin(t * .6); JO.place({ h: .345, pen: .06, ro: .05 * sin(w), md: [-.045, .33 + .008 * sin(t * 9), .2], od: { d: [.18, .5, -.75], n: [0, 1, .4] }, mg: [.07, .24 + .008 * sin(t * 7), .27], pd: [-.07, .045 + .08 * max(0, sin(w)), .02], pg: [.07, .045 + .08 * max(0, -sin(w)), .02], t: [.1 * sin(t), .12] });
+    R.forEach((m, i) => { const u = (i / N + t * .028) % 1; cu.getPointAt(u, p); cu.getTangentAt(u, v); const s = (hach(i, 1) - .5) * .55, x = p.x + v.z * s, z = p.z - v.x * s, d = rive(FLUTE[0] + x, FLUTE[1] + z), eau = lisse(.15, -.25, d), sort = lisse(0, .05, u) * (1 - lisse(.93, 1, u)); m.position.set(x, mix(.05 * abs(sin(t * 9 + i * 2)), NIVEAU - FLUTE[2] - .05, eau) - .3 * (1 - sort), z); m.rotation.set(-.12 * eau, Math.atan2(v.x, v.z) + .22 * sin(t * 9 + i * 2), 0, 'YXZ'); });
+    NO.forEach((m, i) => { const u = (t * .3 + i / 3) % 1, s = sin(u * PI) ** .5; m.scale.setScalar(max(.01, s)); m.position.set(.75 + .5 * u + .15 * sin(t * 2 + i), 1.6 + 1.0 * u, .35 + .2 * sin(i * 2)); m.rotation.z = .3 * sin(t * 2 + i); }); } };
+}
+export function breme(k) {
+  const G = ancre(k), f = k.fins, P = new THREE.Group(); G.add(P); P.position.set(-.35, 0, 0); P.rotation.y = -.62;
+  const A1 = piece(P, q => ane(q, 0, 0, 0, 0, 1.25), { ombre: true }), CH = new THREE.Group(); P.add(CH); piece(CH, q => { q.pousse(0, 0, 0, PI / 2, 1.0); canide(q, 'ljc', ['#c98a4a', '#f4e0c0']); for (const v of DEUX) for (const z of [.2, -.28]) perche(q, '#c98a4a', [v * .09, .42, z], [v * .1, .03, z + .03], .05, .036, 'lisse', 6); q.tire(); }, { ombre: true }); CH.position.set(-.02, .8, 0);
+  const MI = piece(CH, q => chat(q, 0, 0, 0, 0, .95, { c: '#8a8898' })); MI.position.set(-.08, .62, 0); const CO = piece(CH, q => { q.pousse(0, 0, 0, PI / 2, .95); coq(q); q.tire(); }); CO.position.set(-.12, 1.02, 0);
+  return { groupe: G, A1, maj(t) { const h = lisse(.2, .8, sin(t * 1.4)); CH.rotation.z = .04 * sin(t * 1.4); CH.position.y = .8 + .02 * h; MI.rotation.z = .06 * sin(t * 1.4 + 1); CO.rotation.z = .22 * h; CO.position.y = 1.02 + .06 * h; A1.rotation.z = .02 * sin(t * 1.4); } };
+}

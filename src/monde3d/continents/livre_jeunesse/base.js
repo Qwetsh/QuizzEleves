@@ -1,0 +1,33 @@
+/* Outils de l'île « Contes et livres jeunesse » : ceux de « Fantasy et science-fiction » (kit, sculpture, habitants articulés, livres, capes), plus la palette de la chambre, les coussins, les boutons, les arbres-pompons et les coiffes de conte. */
+export * from '../livre_sf_fantasy/base.js';
+import { THREE, une, allege, PI, TAU, sin, cos, abs, max, min, mix, lisse, hasard, perche, barre, rev, tore, fonce, nappe } from '../livre_sf_fantasy/base.js';
+export const J = { rose: '#ff8fb8', roseC: '#ffc9dc', roseF: '#d94f8a', corail: '#ff7a5c', rouge: '#e8404a', rougeF: '#a82a3c', beurre: '#ffe08a', or: '#ffc64a', orF: '#c98a30', menthe: '#8fdcb0', vert: '#5fb85a', vertF: '#2f8050', vertC: '#a8dc70', ciel: '#8fd0f5', bleu: '#3f8fe0', bleuF: '#27508f', lilas: '#c3a0ee', violet: '#8a5fd0', creme: '#fff3dc', blanc: '#fffdf8', bois: '#c98c54', boisC: '#e4b57a', boisF: '#7d4f34', choco: '#6b3a24', chocoC: '#9a5a38', noir: '#2a2230', gris: '#9a96ac', epice: '#c9783a', epiceF: '#9a5426', pierre: '#e2d6e8', pierreF: '#a99ac0' };
+/* Cône posé par sa base et incliné autour d'elle */
+const cone0 = n => une('lj-pic' + n, () => new THREE.ConeGeometry(1, 1, n).translate(0, .5, 0));
+export const pic = (k, m, c, r, h, n, x, y, z, t = {}) => k.add(m, cone0(n), c, { x, y, z, rx: t.rx || 0, ry: t.ry || 0, rz: t.rz || 0, sx: r * (t.sx ?? 1), sy: h * (t.sy ?? 1), sz: r * (t.sz ?? 1) });
+/* Étoffe mince à deux faces, dans la matière des pièces mobiles */
+export const double = (k, c, f, nu, nv) => { k.add('lisse', nappe(f, nu, nv), c); k.add('lisse', nappe(f, nu, nv, true), c); };
+export const DEUX = [-1, 1], TAS = ['#ff8fb8', '#ffe08a', '#8fd0f5', '#c3a0ee', '#8fdcb0', '#ff9a70'];
+/* Coussin : l × h, épaisseur e, coins pincés, couché dans le plan xy ; volant autour si f */
+export function coussin(k, c, l, h, e, { volant = null, n = 14, m = 'tissu', rayures = null } = {}) {
+  const pt = (u, v, s) => { const X = 2 * u - 1, Y = 2 * v - 1, q = (1 - X ** 4) * (1 - Y ** 4), g = 1 - .09 * (1 - abs(X) ** 2) * Y * Y, w = 1 - .09 * (1 - abs(Y) ** 2) * X * X; return [X * l / 2 * w, Y * h / 2 * g, s * e / 2 * max(0, q) ** .55]; };
+  const N = rayures ? rayures.length : 1; for (const s of DEUX) for (let i = 0; i < N; i++) k.add(m, nappe((u, v) => pt((i + u) / N, v, s), max(1, Math.round(n / N)), n, s < 0), rayures ? rayures[i] : c);
+  if (volant) for (let b = 0; b < 4; b++) k.add(m, nappe((u, v) => { const t = b % 2 ? u : 1 - u, [x, y] = b < 2 ? pt(t, b ? 1 : 0, 1) : pt(b === 2 ? 0 : 1, t, 1), w = .13 * h * v, o = sin(u * 40) * .035 * h * v; return b < 2 ? [x * (1 + .06 * v), y + (b ? w : -w), o] : [x + (b === 2 ? -w : w), y * (1 + .06 * v), o]; }, allege() ? 16 : 34, 2), volant);
+}
+/* Bouton à quatre trous, à plat, dessus vers +y */
+export const bouton = (k, c, r, x, y, z, t = {}) => k.penche(x, y, z, t.rx || 0, t.ry || 0, t.rz || 0, () => { const f = k.fins || k; f.cyl('lisse', c, r, r * .95, r * .22, 18, 0, 0, 0); tore(f, 'lisse', fonce(c, 1.12), r * .86, r * .13, 0, r * .22, 0, { rx: PI / 2, n: 18 }); for (let i = 0; i < 4; i++) { const a = i * PI / 2 + PI / 4; f.cyl('lisse', fonce(c, .35), r * .12, r * .12, r * .03, 6, sin(a) * r * .32, r * .21, cos(a) * r * .32); } });
+/* Pompon de laine : boule hérissée de brins */
+const laine = (q, d) => une('lj-laine' + q + d, () => { const g = new THREE.IcosahedronGeometry(1, d).toNonIndexed(), P = g.attributes.position, N = g.attributes.normal, h = (x, y, z) => { const v = sin(Math.round(x * 900) * .127 + Math.round(y * 900) * .311 + Math.round(z * 900) * .741 + q * 5) * 437.5; return v - Math.floor(v); }; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = h(x, y, z), e = .93 + .17 * a, u = .55 * (h(y, z, x) - .5), v = .55 * (h(z, x, y) - .5), w = .55 * (a - .5), l = Math.hypot(x + u, y + v, z + w); P.setXYZ(i, x * e, y * e, z * e); N.setXYZ(i, (x + u) / l, (y + v) / l, (z + w) / l); } return g; });
+export const pompon = (k, c, r, x, y, z, q = 0, t = {}) => k.add('lisse', laine(q % 3, r < .18 ? 1 : r < .3 ? 2 : allege() ? 2 : r > .8 ? 5 : 4), c, { x, y, z, ry: q, sx: r * (t.sx ?? 1), sy: r * (t.sy ?? 1), sz: r * (t.sz ?? 1) });
+/* Bobine de fil debout */
+export const bobine = (k, c, r, h, x, y, z) => { for (const v of [0, h * .88]) k.cyl('lisse', J.boisC, r, r, h * .12, 16, x, y + v, z); k.cyl('lisse', c, r * .8, r * .8, h * .76, 16, x, y + h * .12, z); for (let i = 0; i < 6; i++) tore(k, 'lisse', fonce(c, i % 2 ? .86 : 1.1), r * .8, h * .035, x, y + h * (.2 + i * .12), z, { rx: PI / 2, n: 16 }); };
+/* Coiffes, en rayons de tête (surtete) */
+export const COIFFE = {
+  nuit: (c, c2, n = 7) => q => { tore(q, 'lisse', c2, 1.02, .17, 0, .36, -.08, { rx: PI / 2, n: 14 }); const P = u => [1.3 * u ** 1.6 * .9, .4 + 1.5 * sin(u * 2.1) * .95, -.1 - .35 * u], R = u => 1.0 * (1 - u) ** .75 + .1; for (let i = 0; i < n; i++) { const a = P(i / n), b = P((i + 1) / n); perche(q, i % 2 ? c2 : c, a, b, R(i / n), R((i + 1) / n), 'lisse', 10); } q.boule('lisse', c2, .26, ...P(1), { n: 8 }); },
+  chaperon: (c = J.rouge) => q => { q.add('tissu', nappe((u, v) => { const a = mix(.9, PI, u), b = v * TAU, p = .45 * lisse(.7, 1, u); return [sin(a) * sin(b) * 1.18, sin(a) * cos(b) * 1.24 + .06 + p, cos(a) * 1.2 - .08 - p * .7]; }, 9, 18, true), c); q.add('tissu', nappe((u, v) => { const b = v * TAU, r = mix(.93, 1.04, u); return [sin(b) * r, cos(b) * r * 1.05 + .06, .66 - .1 * u]; }, 1, 18), fonce(c, .75)); },
+  fichu: (c, c2 = J.blanc) => q => { q.dome('lisse', c, 1.09, 0, .12, -.1, { n: 13, sy: 1.02 }); q.boule('lisse', c, 1.02, 0, -.12, -.24, { n: 12, sz: .92 }); for (let i = 0; i < 9; i++) { const a = -1.3 + i * .325; q.boule('lisse', c2, .09, sin(a) * 1.04, .62, cos(a) * .92 - .1, { n: 5 }); } for (const v of DEUX) q.boule('lisse', c, .2, v * .22, -.98, .42, { n: 6, sx: 1.4, rz: v * .5 }); },
+  feuilles: (C = ['#d9702a', '#8a9a30', '#c8452c', '#e0a83a']) => q => { for (let i = 0; i < 16; i++) { const a = i * 2.4, y = .5 + .045 * i, r = 1.05 * Math.sqrt(max(.05, 1 - ((y - .1) / 1.12) ** 2)); q.boule('lisse', C[i % 4], .34, sin(a) * r, y + .08, cos(a) * r - .08, { n: 6, sy: .35, sx: .8, rx: cos(a) * .9, rz: -sin(a) * .9 }); } },
+  oreilles: (c, h = .8, r = .2, dedans = J.roseC) => q => { for (const v of DEUX) { pic(q, 'lisse', c, r * 1.6, h, 7, v * .55, .75, -.1, { rz: -v * .22 }); pic(q, 'lisse', dedans, r, h * .7, 6, v * .56, .8, .08, { rz: -v * .22 }); } }
+};
+/* Cape ou manteau jeté sur les épaules, ouvert devant */
+export const capeL = (c, l = .55, w = .3, ouvre = .7) => q => q.add('tissu', nappe((u, v) => { const a = ouvre + v * (TAU - 2 * ouvre), r = mix(.13, w, u ** .8) * (1 + .07 * u * sin(v * 34)); return [sin(a) * r * 1.05, .275 - l * u, cos(a) * r * .9]; }, 6, 22), c);
