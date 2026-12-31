@@ -23,7 +23,7 @@ import { getQuestions } from '../../data/questions';
 import { N_VOIES } from '../../logic/mapComposer';
 import {
   publishSession, subscribeIntents, fetchIntents,
-  fetchLobbyTeams, assignLobbyIndices, clearLobbyResume,
+  fetchLobbyTeams, assignLobbyIndices, clearLobbyResume, writeLobbyResume,
 } from '../../logic/sessionConfig';
 import { soundCassetteIn, soundCassetteOut } from '../../logic/sounds';
 import { OFFLINE } from '../../logic/offline';
@@ -258,10 +258,11 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const setLobbyTeams = useGameStore((s) => s.setLobbyTeams);
   const sessionCode = useGameStore((s) => s.sessionCode);
   const lobbyTeams = useGameStore((s) => s.lobbyTeams);
-  const [composeMode, setComposeMode] = useState('composer'); // 'composer' | 'surprise'
+  const [garde] = useState(() => useGameStore.getState().onlineCompose); // laissé à la visite précédente
+  const [composeMode, setComposeMode] = useState(onlineMode ? garde.mode : 'composer'); // 'composer' | 'surprise'
   const [suggestions, setSuggestions] = useState([]);         // [{uid, themeId, label, token}]
-  const [excluded, setExcluded] = useState(() => new Set());  // clés de thème bannies (surprise)
-  const [surpriseCount, setSurpriseCount] = useState(4);      // nb de voies tirées
+  const [excluded, setExcluded] = useState(() => new Set(garde.excluded));  // clés de thème bannies (surprise)
+  const [surpriseCount, setSurpriseCount] = useState(garde.count);      // nb de voies tirées
   // --- Affichage ---
   // On ouvre sur le rayon Scolaire : c'est lui qu'on voit arriver dans le film.
   const [rayonChoisi, setRayon] = useState(() => (main && memoire.rayon) || 'scolaire');
@@ -627,6 +628,14 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   };
   const dismissSuggestion = (uid) => setSuggestions((cur) => cur.filter((x) => x.uid !== uid));
   const toggleExcluded = (key) => setExcluded((cur) => { const n = new Set(cur); if (n.has(key)) n.delete(key); else n.add(key); return n; });
+
+  // Tout ce que l'hôte prépare est retenu au fur et à mesure : on le retrouve en
+  // revenant du salon, et après un rechargement de la page (« Lobby CODE » au menu).
+  useEffect(() => {
+    if (!onlineMode || !sessionCode || quitte) return;
+    useGameStore.getState().setOnlineCompose({ slots, levels, mode: composeMode, excluded: [...excluded], count: surpriseCount });
+    writeLobbyResume({ code: sessionCode, compose: useGameStore.getState().onlineCompose });
+  }, [onlineMode, sessionCode, quitte, slots, levels, composeMode, excluded, surpriseCount]);
 
   // Diffusion de l'état « compose » aux clients (voies choisies, mode, exclusions)
   // sur la MÊME ligne de session que le lobby/jeu — pas de phase:'game' ni de `v`,

@@ -21,6 +21,7 @@ const OnlineLobby = lazy(() => import('../Online/OnlineLobby'));
 
 function Scene({ live, demo }) {
   const phase = useGameStore((s) => s.phase);
+  const enLigne = useGameStore((s) => s.onlineCompose.slots);
   const { etat, etroit, plonge } = useChambre();
   const duels = useUiStore((s) => s.duelsLibres); // la page des duels est ouverte par-dessus : le menu se tait
   if (live || demo) return <SelectionCassettes live={live} />;
@@ -32,7 +33,7 @@ function Scene({ live, demo }) {
     {console_
       ? <SelectionCassettes main quitte={phase !== 'setup'} />
       : <>
-          <Dans lieu="magneto"><Magneto slots={cassettesEnPlace()} /></Dans>
+          <Dans lieu="magneto"><Magneto slots={phase === 'onlineLobby' ? enLigne : cassettesEnPlace()} /></Dans>
           {!etroit && <Dans lieu="mur"><EtagereAuRepos /></Dans>}
         </>}
     {phase === 'onlineLobby' && <Suspense fallback={null}><OnlineLobby /></Suspense>}

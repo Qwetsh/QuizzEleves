@@ -269,10 +269,10 @@ export const useGameStore = create((set, get) => ({
   openConsole: (intent = 'play') => set({ homeIntent: intent, phase: 'setup' }),
 
   // --- Lobby « jeu en ligne » (phase 'onlineLobby', écran OnlineLobby) ---
-  // La composition des thèmes vit ici (et plus seulement dans le state local de
-  // la console cassettes) : l'hôte compose depuis le lobby (bouton THÈMES →
-  // console → ✓ VALIDER → retour lobby), et le LANCER du lobby lit `perimeter`.
-  onlineCompose: { slots: [], levels: ['6e', '5e', '4e', '3e'], perimeter: null },
+  // Ce que l'hôte a préparé sur l'écran des thèmes. La console l'écrit à chaque
+  // changement et le relit à l'ouverture : rien ne se perd en repassant par le
+  // salon, ni en reprenant le salon après un rechargement (writeLobbyResume).
+  onlineCompose: { slots: [], levels: ['6e', '5e', '4e', '3e'], mode: 'composer', excluded: [], count: 4 },
   setOnlineCompose: (patch) => set({ onlineCompose: { ...get().onlineCompose, ...patch } }),
 
   // Bac a sable dev : partie simulee qui ne touche pas a la sauvegarde
