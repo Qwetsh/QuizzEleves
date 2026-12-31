@@ -1,0 +1,29 @@
+/* LE GOUFFRE DE HELM, sous la pluie : la forteresse sur son éperon de rocher au fond de la gorge, le grand mur courbe crénelé tenu par les archers elfes et les gardes du Rohan, des torches.
+   À ses pieds, les guerriers en armure noire marqués de la main blanche ; ils dressent leurs échelles, l'une bascule en arrière, et la bouche d'égout du mur saute dans un éclair de feu. Repère : pied du mur, la gorge vers -z. */
+import { PI, TAU, sin, cos, abs, bx, barre, lum, acteur, orgues, flammes, echelle, BRAISE, ROHAN } from './communs.js';
+const MUR = '#a8a294', MUR2 = '#8c8678', URUK = '#1d1b20';
+/* La main blanche peinte : paume et doigts, dans le plan xy du repère courant */
+export const mainBlanche = (q, x, y, z, s = 1, ry = 0) => { q.pousse(x, y, z, ry, s); bx(q, 'lisse', '#f4f2ea', .1, .1, .01, 0, 0, 0); for (let i = 0; i < 4; i++) bx(q, 'lisse', '#f4f2ea', .022, .07 + .015 * (i % 3 ? 1 : 0), .01, -.038 + i * .025, .1, 0); bx(q, 'lisse', '#f4f2ea', .025, .06, .01, .065, .03, 0, 0, 0, -.6); q.tire(); };
+export const uruk = (o = {}) => ({ haut: URUK, veste: '#2c2a30', bas: '#26232a', peau: '#5a4636', pieds: '#141216', coupe: 'aucun', ...o, plus: (q, { T, md }) => { q.dome('metal', '#2a282e', .15, 0, T + .02, 0, { n: 10, sy: 1.15 }); bx(q, 'metal', '#2a282e', .26, .05, .06, 0, T - .02, .1); mainBlanche(q, 0, T + .02, .155, .55); mainBlanche(q, 0, .5, -.125, 1.5, PI); if (o.pique) barre(q, 'metal', '#5a5560', [md[0], md[1] - .5, md[2]], [md[0], md[1] + 1.1, md[2] + .1], .022, 4); if (o.bouclier) { q.cyl('metal', '#2a282e', .2, .2, .04, 10, -.2, .45, .14, { rx: PI / 2 }); mainBlanche(q, -.2, .43, .17, .9); } } });
+const garde = (i) => i % 2 ? { haut: '#9a2a2a', bas: '#5a4a3a', coupe: 'long', chev: '#f2dc8a', peau: '#f2d4bc', plus: (q, { T }) => q.cone('metal', '#c9a24a', .14, .14, 8, 0, T + .08, -.01) } : { haut: ROHAN, bas: '#5a4a3a', coupe: 'long', chev: '#c08a48', plus: (q, { T }) => { q.dome('metal', '#b9b4a4', .145, 0, T + .02, 0, { n: 10, sy: 1.1 }); bx(q, 'metal', '#b9b4a4', .02, .14, .03, 0, T - .02, .14); } };
+export function gouffre(k, T) {
+  orgues(k, [[-3.4, -3.0], [3.4, -3.0], [3.3, -1.3], [2.0, -1.5], [-.8, -1.3], [-3.5, -1.1]], (x, z) => 3.3 - .25 * abs(x) + .3 * (-z - 1.3), { pas: .64, ecart: .25, c1: '#8a857a', c2: '#615c54', mousse: '#6a7a4a', graine: 12 });
+  orgues(k, [[-3.2, -1.3], [-1.6, -1.4], [-1.2, -.4], [-1.8, .5], [-3.0, .3]], 1.4, { pas: .5, ecart: .12, c1: '#8a857a', c2: '#615c54', graine: 13 });
+  /* la forteresse sur l'éperon : enceinte, donjon, haute tour */
+  k.cyl('pierre', MUR, 1.0, 1.05, .9, 16, -2.3, 1.35, -.45); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; bx(k, 'pierre', MUR2, .18, .18, .12, -2.3 + cos(a) * .98, 2.25, -.45 + sin(a) * .98, -a); }
+  k.boite('pierre', MUR, .9, 1.1, .8, -2.5, 2.25, -.7); k.cyl('pierre', MUR2, .32, .36, 1.6, 12, -2.0, 2.25, -.8); k.cone('lisse', '#5a4a3a', .42, .55, 12, -2.0, 3.85, -.8); k.cone('lisse', '#5a4a3a', .7, .45, 4, -2.5, 3.35, -.7, { ry: PI / 4 }); lum(k, 1.6, q => { for (const [x, y, z] of [[-2.0, 3.25, -.47], [-2.5, 2.9, -.29], [-2.0, 2.7, -.47]]) bx(q, 'lumineux', '#ffcc66', .08, .16, .02, x, y, z); });
+  /* le grand mur, courbe, crénelé ; la bouche d'égout au milieu */
+  const C = u => [-1.3 + 4.0 * u, -.15 + .35 * u - .7 * u * u]; for (let i = 0; i < 16; i++) { const u0 = i / 16, u1 = (i + 1) / 16, [x0, z0] = C(u0), [x1, z1] = C(u1), x = (x0 + x1) / 2, z = (z0 + z1) / 2, a = Math.atan2(z1 - z0, x1 - x0), l = Math.hypot(x1 - x0, z1 - z0) + .02; k.boite('pierre', i % 2 ? MUR : '#a09a8c', l, 1.35, .5, x, 0, z, -a); k.boite('pierre', MUR2, l, .08, .56, x, 1.35, z, -a); bx(k, 'pierre', MUR, l * .45, .2, .1, x, 1.43, z + .24, -a); }
+  const [ex, ez] = C(.5); bx(k, 'pierre', '#2a2624', .36, .32, .06, ex, 0, ez + .25);
+  /* échelles contre le mur, guerriers en noir, torches */
+  const R = T.ici(k), E = [[.2, .5], [.6, .1], [.8, .35]].map(([u, h], i) => { const [x, z] = C(u); if (i === 1) { const L = T.piece(R, q => echelle(q, [0, 0, 0], [0, 1.5, -.05], .32, '#6a4a2a'), { x, z: z + .75, ry: 0 }); return L; } echelle(k, [x, 0, z + .62], [x, 1.42, z + .3], .32, '#6a4a2a'); return null; }).filter(Boolean);
+  for (const [u, dz, h] of [[.2, .55, .7], [.82, .5, .5]]) { const [x, z] = C(u); acteur(T, R, { x, y: h, z: z + .2 + dz * (1 - h / 1.4), ry: PI }, uruk(), 'gd').g.rotation.x = -2.6; }
+  const U = []; for (let i = 0; i < 8; i++) { const [x, z] = C(.06 + i / 8 * .88); U.push(acteur(T, R, { x: x + .1 * sin(i * 3), z: z + 1.2 + (i % 3) * .55, ry: PI + .35 * sin(i * 2.3), s: 1.05 }, uruk({ pique: i % 2 === 0, bouclier: i % 3 === 1 }), 'd')); }
+  const D = []; for (let i = 0; i < 6; i++) { const [x, z] = C(.08 + i / 6 * .86); D.push(acteur(T, R, { x, y: 1.4, z: z - .02, ry: .1 * sin(i) }, garde(i), 'gd')); }
+  for (const u of [.12, .38, .62, .9]) { const [x, z] = C(u); barre(k, 'bois', '#4a3020', [x, 1.4, z + .22], [x, 1.85, z + .3], .03); lum(k, 2.2, q => q.dans(x, 1.85, z + .3, 0, 1, () => flammes(q, .07, 3, BRAISE))); }
+  /* l'éclair de la bouche d'égout */
+  const B = T.piece(R, q => lum(q, 2.6, r => { r.boule('lumineux', '#fff0a0', .3, 0, 0, 0, { n: 10 }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; r.cone('lumineux', i % 2 ? BRAISE : '#ffe07a', .1, .6, 4, cos(a) * .2, sin(a) * .2, .1, { rz: a - PI / 2 }); } }), { x: ex, y: .2, z: ez + .35 });
+  T.anime(t => { const u = t % 11 / 11; B.scale.setScalar(Math.max(.001, u > .9 ? Math.sin((u - .9) / .1 * PI) * 1.6 : 0)); E.forEach(L => { const v = t % 7 / 7; L.rotation.x = v < .5 ? -.35 + .1 * sin(t * 2) : Math.min(1.25, -.35 + (v - .5) * 7); });
+    U.forEach((a, i) => { a.d.rotation.x = -1.2 + .5 * sin(t * 3 + i); a.corps.position.y = .03 * abs(sin(t * 3 + i)); }); D.forEach((a, i) => { a.g.rotation.x = -1.6 + .2 * sin(t * 2 + i); a.d.rotation.x = -1.4 - .4 * Math.max(0, sin(t * 2.5 + i * 1.3)); }); });
+  return C;
+}

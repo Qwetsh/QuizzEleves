@@ -68,6 +68,7 @@ const TENUES = {
   film_action_aventure: { hauts: ['#f28a1e', '#1c1a22', '#c8b088', '#f4f1ea', '#d8262e'], bas: '#2e2c34', chapeau: (k, c) => { k.boule('tissu', '#7a5232', .21, 0, .835, 0, { sy: .08, sz: 1.08, n: 16 }); k.cyl('tissu', '#7a5232', .095, .125, .11, 14, 0, .84, 0); k.cyl('lisse', '#3a2418', .127, .129, .03, 14, 0, .845, 0); } },
   star_wars: { hauts: ['#e6dcc4', '#7a5436', '#e8742a', '#eef0f2'], bas: '#4a3a2c', robe: true, chapeau: (k, c) => { if (c === '#eef0f2') { for (const s of [-1, 1]) k.boule('tissu', '#3a2a20', .05, s * .125, .75, -.01, { n: 10, sy: .9 }); } else k.boule('tissu', '#6a4a30', .136, 0, .775, -.035, { sy: .95, n: 14 }); } },
   film_francais: { hauts: ['#2448c8', '#f6f3ea', '#e0303a', '#2f6a3a', '#e9b46a'], bas: '#2a3050', chapeau: (k, c) => { k.boule('tissu', '#1c1c28', .15, .02, .86, -.01, { sy: .32, n: 16 }); k.cyl('tissu', '#1c1c28', .012, .012, .04, 6, .02, .9, -.01); } },
+  seigneur_des_anneaux: { hauts: ['#7a3a22', '#3f6a3a', '#a8742a', '#3a5a7a'], bas: '#5a4630', sac: true, chapeau: (k) => { k.cyl('tissu', '#8e8d98', .22, .23, .02, 18, 0, .82, 0); k.cone('tissu', '#8e8d98', .1, .36, 12, 0, .83, -.02, { rx: -.2 }); } },
 };
 function habitant(id, r) {
   const T = TENUES[id] || TENUES.moyen_age, c = T.hauts[r() * T.hauts.length | 0], peau = PEAUX[r() * PEAUX.length | 0], poil = POILS[r() * POILS.length | 0], robe = T.robe && r() < .6, k = new Kit(r() * 1e4 | 0), g = new THREE.Group(); k.varie = .03;

@@ -1,0 +1,18 @@
+/* LA MORIA : la montagne enneigée, et à son pied la porte des nains dessinée en traits d'argent qui brillent — l'arche, les deux arbres, la couronne et les étoiles — au bord d'une mare noire.
+   De la mare sortent les longs tentacules du Guetteur ; l'un d'eux tient le porteur de l'Anneau la tête en bas et le secoue. Repère : bas de la porte, la paroi vers -z, la mare vers +z. */
+import { PI, TAU, sin, cos, bx, barre, perle, lum, acteur, HEROS, orgues } from './communs.js';
+import { piton } from '../../socle/index.js';
+import { LACS } from './plan.js';
+const ITH = '#d9ecff';
+export function montagne(k) { piton(k, 0, -.2, 0, 3.3, 7.2, { couleur: '#8d8994', couleur2: '#5c5866', neige: .85, bloc: 1.2, n: 58 }); piton(k, 2.9, -.2, .9, 1.9, 3.6, { couleur: '#8d8994', couleur2: '#5c5866', neige: .7, bloc: 1.1, n: 20 }); piton(k, -2.4, -.2, 1.3, 1.6, 2.8, { couleur: '#8d8994', couleur2: '#5c5866', neige: .5, bloc: 1.1, n: 16 }); }
+export function porte(k, T, ile, [X, Z]) {
+  orgues(k, [[-2.1, -1.5], [2.0, -1.6], [2.2, -.15], [1.2, .1], [-1.3, .1], [-2.3, -.2]], (x, z) => 2.9 - .3 * Math.abs(x) + .4 * Math.max(0, -z - .8), { pas: .6, ecart: .12, c1: '#7d7a86', c2: '#5a5764', graine: 8 });
+  bx(k, 'pierre', '#5d5a66', 1.7, 2.35, .14, 0, 0, .12); /* la porte : arche de lumière, arbres, couronne et étoiles */
+  lum(k, 2.4, q => { const arc = [[-.62, 0], [-.62, 1.4], ...Array.from({ length: 11 }, (_, i) => { const a = PI - i / 10 * PI; return [cos(a) * .62, 1.4 + sin(a) * .62 * 1.2]; }), [.62, 1.4], [.62, 0]], L = (a, b, e = .022) => barre(q, 'lumineux', ITH, [a[0], a[1], .21], [b[0], b[1], .21], e, 4);
+    for (let i = 0; i + 1 < arc.length; i++) L(arc[i], arc[i + 1], .03); for (const v of [-1, 1]) { L([v * .4, .1], [v * .4, 1.45]); for (const [y, l] of [[.7, .18], [.95, .2], [1.2, .16], [1.42, .12]]) { L([v * .4, y], [v * (.4 - l), y + .14]); L([v * .4, y], [v * (.4 + l * .6), y + .1]); } }
+    for (let i = 0; i < 5; i++) L([-.12 + i * .06, 1.75], [-.12 + i * .06 + (i % 2 ? .03 : -.03), 1.88 + (i === 2 ? .05 : 0)]); L([-.15, 1.74], [.15, 1.74]); for (const [x, y, r] of [[0, 1.25, .06], [-.25, 1.95, .03], [.25, 1.95, .03], [-.4, 1.7, .025], [.4, 1.7, .025], [0, 2.05, .03]]) perle(q, 'lumineux', '#ffffff', r, x, y, .22); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; L([cos(a) * .05, 1.25 + sin(a) * .05], [cos(a) * .16, 1.25 + sin(a) * .16], .012); } });
+  /* le Guetteur de l'eau : tentacules qui ondulent ; le plus long brandit le hobbit */
+  const R = T.ici(k), Y = ile.hauteur(LACS[0].x, LACS[0].z) - ile.hauteur(X, Z) - .1, M = [];
+  for (let j = 0; j < 9; j++) { const a = -1.25 + j * .31, base = T.noeud(R); base.position.set(sin(a) * 1.0, Y, 2.15 + cos(a) * .45 - .2); base.rotation.set(.05, a, 0); let p = base; const S = [], n = j === 4 ? 9 : 5 + (j % 3); for (let i = 0; i < n; i++) { const r = .2 * (1 - i / (n + 1.2)) + .025, s = T.piece(p, q => { barre(q, 'lisse', j % 2 ? '#4a6a36' : '#557a3e', [0, 0, 0], [0, .34, 0], r, 7, r * .8); for (const v of [-1, 1]) perle(q, 'lisse', '#d8c8a8', r * .32, v * r * .45, .17, r * .75); }, { y: i ? .32 : 0 }); S.push(s); p = s; } M.push([S, j]); if (j === 4) { const F = acteur(T, p, { y: .35, rx: PI, s: HEROS.frodon[0] }, HEROS.frodon[1], 'gd'); F.g.rotation.x = -2.6; F.d.rotation.x = -2.4; M.at(-1).push(F); } }
+  T.anime(t => { for (const [S, j, F] of M) { S.forEach((s, i) => { s.rotation.x = (j === 4 ? .02 : .1) + .1 * sin(t * 1.3 + j * 1.7 - i * .6); s.rotation.z = .1 * sin(t * .9 + j - i * .5); }); if (F) { F.corps.rotation.z = .3 * sin(t * 4); F.g.rotation.z = -.4 + .3 * sin(t * 6); F.d.rotation.z = .4 - .3 * sin(t * 6 + 1); } } });
+}
