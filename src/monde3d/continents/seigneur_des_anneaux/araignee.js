@@ -3,7 +3,7 @@
 import { PI, TAU, sin, cos, barre, perle, lum, acteur, HEROS, epee } from './communs.js';
 const AR = '#2a2220', AR2 = '#4a3a30', SOIE = '#eeeef2';
 export function araignee(k, T) {
-  for (const [x, z, r] of [[-1.6, -1.0, .7], [1.5, -1.2, .8], [-.4, -1.7, .6], [.9, -1.9, .55], [-2.1, .2, .5], [2.1, .1, .5]]) k.roc('roche', '#2c2628', r, x, r * .3, z, x * 3);
+  for (const [x, z, r] of [[-1.6, -1.0, .75], [1.5, -1.2, .85], [-2.1, .2, .5], [2.1, .1, .5]]) k.roc('roche', '#2c2628', r, x, r * .3, z, x * 3);
   for (const [a, b] of [[[-1.6, 1.0, -1.0], [1.5, 1.2, -1.2]], [[-1.6, .9, -1.0], [-.4, .2, .3]], [[1.5, 1.1, -1.2], [.4, .1, .2]], [[-.4, 1.0, -1.7], [.9, .9, -1.9]], [[-1.6, 1.0, -1.0], [-2.1, .6, .2]], [[1.5, 1.0, -1.2], [2.1, .5, .1]]]) barre(k, 'lisse', SOIE, a, b, .012, 3);
   for (let i = 0; i < 6; i++) { const r = .25 + i * .22; for (let j = 0; j < 8; j++) { const a = j / 8 * TAU, c = (j + 1) / 8 * TAU; barre(k, 'lisse', SOIE, [-1.0 + cos(a) * r * .9, 1.6 + sin(a) * r, -1.3], [-1.0 + cos(c) * r * .9, 1.6 + sin(c) * r, -1.3], .008, 3); } }
   for (let j = 0; j < 8; j++) { const a = j / 8 * TAU; barre(k, 'lisse', SOIE, [-1.0, 1.6, -1.3], [-1.0 + cos(a) * 1.3, 1.6 + sin(a) * 1.4, -1.3], .01, 3); }
