@@ -40,7 +40,7 @@ export function veste(P = {}) {
     if (BD && (y < o.longueur + .04 || (z > 0 && y < yv && Math.abs(x) < .03 && o.fente))) return BD;
     return T(x, y, z, ny);
   };
-  const g = new THREE.Group();
+  const g = new THREE.Group(); g.userData.manches = M;
   g.add(piece('tissu', sculpte(f, [-.78, o.longueur - .02, -.36, .78, 1.12, .4], .0105, { couleur: teinte, ombre: .6 })));
   const k = new Kit(61); k.varie = .03;
   if (o.ceinture) { // ceinture de cuir, boucle devant

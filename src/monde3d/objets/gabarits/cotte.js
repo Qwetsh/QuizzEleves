@@ -16,7 +16,7 @@ export function cotte(P = {}) {
   // chemise de mailles : manches courtes et bas de jupe qui dépasse sur les côtés
   const M = [1, -1].map(s => manche(s, { L: .4, a: .5, av: .1, r0: .15, r1: .15, evase: .02, plis: .6 }));
   const chemise = (x, y, z) => { let d = uni(corps(x, y, z) - .025, jupe(x, y, z, .31, .06), .07); d = Math.max(d, -.36 - y); return uni(moins(d, encolure(x, y, z), .04), Math.min(M[0].f(x, y, z), M[1].f(x, y, z)), .05); };
-  const g = new THREE.Group();
+  const g = new THREE.Group(); g.userData.manches = M;
   g.add(enMaille(sculpte(chemise, [-.78, -.4, -.36, .78, 1.04, .38], .0105, { couleur: (x, y, z, nx, ny) => { for (const m of M) { const t = m.t(x, y, z); if (t > .84 && t < 1.3) return LA; } return y < -.31 ? LA : mele(mele(MA, MB, .2 + .5 * bruit3(x * 4, y * 4, z * 4)), fois(MA, 1.15), .3 * Math.max(0, ny)); }, ombre: .55 })));
   // tabard : coque au-dessus de la chemise, droite sous la taille, fendue sur les côtés, festons
   const bas = x => o.longueur + .035 * Math.abs(Math.sin(x * 15));

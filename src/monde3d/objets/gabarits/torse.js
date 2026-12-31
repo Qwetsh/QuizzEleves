@@ -1,6 +1,6 @@
 /* TORSE : outils communs aux vêtements de la famille armures (veste, robe, tunique, cotte, haubert, brigandine, cape, châle).
    Un porteur invisible aux proportions de la cuirasse pilote : taille vers y = .25, épaules vers y = .9, poitrine vers +z.
-   corps(x,y,z) : le buste nu ; encolure : le trou du cou ; jupe(…) : cône évasé sous la taille ; manche(s, …) : manche creuse ;
+   corps(x,y,z) : le buste nu ; encolure : le trou du cou ; jupe(…) : cône évasé sous la taille ; manche(s, …) : manche creuse (rend aussi son axe P, D, L et ses rayons r0, r1 : le gabarit les garde dans g.userData.manches pour que le héros les enfile) ;
    ceinturer(f, …) : bande qui épouse la surface f, dans un plan (ceinture droite, bandoulière penchée) ; poser(k, f, p, d) : repère du kit sur la surface. */
 import { uni, moins, inter, oeuf, os2, pas01, surface, vers, mele, fois, bruit3 } from '../../menus/inventaire/sculpture.js';
 
@@ -20,7 +20,7 @@ export function manche(s, { a = .36, av = .1, L = .6, r0 = .135, r1 = .115, plis
     d -= plis * (.009 * Math.sin(t * 22 + 4 * bruit3(x * 5 + s, y * 5, z * 5)) * pas01(.2, .5, t) + .008 * (bruit3(x * 9, y * 7 + s, z * 9) - .5));
     return moins(d, os2(x, y, z, E.map((q, i) => q - D[i] * .05), E.map((q, i) => q + D[i] * .3), R1 - .028, R1 - .028), .012);   // bout creux
   };
-  return { f, P, E, D, t: (x, y, z) => ((x - P[0]) * D[0] + (y - P[1]) * D[1] + (z - P[2]) * D[2]) / L };
+  return { f, P, E, D, L, r0, r1: R1, t: (x, y, z) => ((x - P[0]) * D[0] + (y - P[1]) * D[1] + (z - P[2]) * D[2]) / L };
 }
 /* bande d'épaisseur e et de demi-largeur w qui épouse f, centrée sur le plan n·p = c */
 export const ceinturer = (f, n, c, w, e = .011, ecart = .012) => { const l = Math.hypot(...n), N = n.map(q => q / l); return (x, y, z) => inter(Math.abs(f(x, y, z) - ecart) - e, Math.abs(x * N[0] + y * N[1] + z * N[2] - c) - w, .008); };

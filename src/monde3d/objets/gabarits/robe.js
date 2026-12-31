@@ -40,7 +40,7 @@ export function robe(P = {}) {
     if (z > 0 && y < .97 && etole(x, y)) { const e = Math.abs(Math.abs(x) - .1 - .06 * pas01(.3, o.longueur, y)); return e > .042 ? BR : mele(ET, fois(ET, 1.25), .3 * Math.max(0, ny)); }
     return T(x, y, z, ny);
   };
-  const g = new THREE.Group();
+  const g = new THREE.Group(); g.userData.manches = M;
   g.add(piece('tissu', sculpte(f, [-.9, o.longueur - .04, -.62, .9, 1.06, .66], .012, { couleur: teinte, ombre: .6 })));
   const k = new Kit(71); k.varie = .03;
   if (o.ceinture) { const yc = .3, C = rgb(o.ceinture); // ceinture d'étoffe nouée, deux pans

@@ -5,6 +5,12 @@ import { ficheDe } from '../monde3d/menus/inventaire/greffe.js';
 import { TENUES, COIFFES } from '../monde3d/menus/inventaire/tenues.js';
 import { REGLAGES } from '../monde3d/menus/inventaire/reglages-heros.js';
 import { OBJETS as BOTTES3D } from '../monde3d/objets/familles/bottes.js';
+import { OBJETS as ARMURES3D } from '../monde3d/objets/familles/armures.js';
+import { OBJETS as CASQUES3D } from '../monde3d/objets/familles/coiffes-casques.js';
+import { OBJETS as COURONNES3D } from '../monde3d/objets/familles/coiffes-couronnes.js';
+import { EN3D, piece3d } from '../monde3d/menus/inventaire/vetements.js';
+
+const COIFFES3D = { ...CASQUES3D, ...COURONNES3D };
 
 const finir = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; };
 const coiffes = Object.keys(COIFFES).filter((k) => k !== 'rien'); const tenues = Object.keys(TENUES).filter((k) => k !== 'rien');
@@ -38,5 +44,18 @@ describe('héros de l’inventaire', () => {
     h.porter({ head: coiffes[0], body: tenues[0] }); h.geste('joie'); for (let t = 0; t < 6; t += 1) h.maj(t * 0.1, 0.1); sain(h); h.porter({ head: null, body: null });
     h.chausser(null); expect(jambes()).toEqual(avant); h.liberer();
   }, 30000);
+  // Les coiffes et armures du catalogue 3D se portent aussi : la coiffe sur la tête, l'armure sur le torse, ses manches sur les bras.
+  // Les armures sont partagées par tous les héros : libérer un héros ne les jette pas.
+  const coiffes3d = Object.keys(COIFFES3D), armures3d = Object.keys(ARMURES3D);
+  it.each(CHARACTERS.map((c, i) => [c.id, [coiffes3d[i % coiffes3d.length], coiffes3d[(i + 13) % coiffes3d.length]], [armures3d[i % armures3d.length], armures3d[(i + 7) % armures3d.length]]]))('%s porte %j et %j', (id, tetes, corps) => {
+    const h = finir(heros(id, '#2f8bff')), nu = sain(h), jetees = [];
+    for (let i = 0; i < 2; i += 1) {
+      const a = piece3d('body', corps[i]); expect(a).toBeTruthy(); expect(piece3d('head', tetes[i])).toBeTruthy();
+      h.porter({ head: EN3D + tetes[i], body: EN3D + corps[i] }); h.geste(i ? 'joie' : 'magie'); for (let t = 0; t < 6; t += 1) h.maj(i + t * 0.1, 0.1);
+      expect(sain(h)).toBeGreaterThan(nu); h.groupe.traverse((o) => { if (o.isSkinnedMesh && o.geometry.userData.commune) o.geometry.addEventListener('dispose', () => jetees.push(o.name)); });
+    }
+    h.porter({ head: null, body: null }); expect(sain(h)).toBe(nu); h.liberer(); expect(jetees).toEqual([]);
+  }, 60000);
+  it('pièce inconnue du catalogue : pas de volume', () => { expect(piece3d('head', 'inconnue')).toBeNull(); expect(piece3d('body', 'setNatureHead')).toBeNull(); expect(piece3d('head', 'lunettesLecture')).toMatchObject({ libre: true }); });
   it('un personnage inconnu garde l’aventurière', () => { expect(ficheDe('inconnu')).toBeUndefined(); expect(ficheDe('alien')).toBeTruthy(); });
 });

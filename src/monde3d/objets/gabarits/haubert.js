@@ -36,7 +36,7 @@ export function haubert(P = {}) {
     if (y > .8 && encolure(x, y, z) < .05) return LA;
     return mele(mele(C1, C2, .2 + .5 * bruit3(x * 4, y * 4, z * 4)), fois(C1, 1.15), .3 * Math.max(0, ny));
   };
-  const g = new THREE.Group();
+  const g = new THREE.Group(); g.userData.manches = M;
   g.add(enMaille(sculpte(f, [-.78, o.longueur - .04, -.38, .78, 1.06, .4], .0105, { couleur: teinte, ombre: .55 })));
   const k = new Kit(101); k.varie = .04;
   { const yc = .3, C = rgb(o.ceinture); // ceinture de cuir, boucle dorée

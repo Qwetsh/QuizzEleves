@@ -1,6 +1,7 @@
 /* LE PERSONNAGE DE L'ÉQUIPE EN GRAND : le pion du plateau (mêmes volumes, même visage), redressé sur le squelette de l'aventurière pour porter toutes les pièces sculptées.
    greffer(id, couleur) → { os: os à ajouter { nom: [père, x, y, z] }, monter(squelette, noms) → { groupe, porter(tenue, coiffe, pieds) }, teinte, coiffe, anime(os, t) }
-   pieds : null, ou la fonction des bottes portées (inventaire/bottes.js) qui rentre les jambes dans la paire.
+   pieds : null, ou la fonction des bottes portées (inventaire/bottes.js) qui rentre les jambes dans la paire. tenue.manches : true ou 'longues' (bras et avant-bras cachés), 'courtes' (avant-bras visibles) ; tenue.long : les cuisses s'affinent jusqu'aux genoux (par défaut, avec les manches).
+   coiffe : cache ou serre les cheveux, libre (lunettes) n'y touche pas. oeil : centre des yeux et devant du visage, dans le repère du grand corps (là où se posent les lunettes).
    Chaque os du pion devient un repère du grand corps ; un sommet partagé entre deux os est mélangé, donc coudes et genoux restent lisses. */
 import { THREE, mat } from '../../socle/index.js';
 import { FICHES } from '../../plateau/pieces/pions.js';
@@ -41,6 +42,7 @@ export function greffer(id, couleur, { C, SG, EG, PG, SD, ED, PD }) {
   const yeux = []; if (!F.os?.yeux && R.cils !== false) { const m = pion.children.find(o => o.name === 'cristal'); if (m) { const p = m.geometry.attributes.position, b = m.geometry.attributes.skinIndex; for (const s of [1, -1]) { const B = new THREE.Box3(); for (let i = 0; i < p.count; i++) if (nomsPion[b.getX(i)] === 'tete' && p.getX(i) * s > .012 && p.getZ(i) > .06 && Math.abs(p.getY(i) - Y) < .09) B.expandByPoint(tmp.fromBufferAttribute(p, i)); if (!B.isEmpty()) { const c = B.getCenter(V()), t = B.getSize(V()); yeux.push({ n: s > 0 ? 'p_oeilG' : 'p_oeilD', c, rx: t.x * .5 + .012, ry: t.y * .5 + .016, rz: t.z * .5 + .02 }); const q = tete(c.x, c.y, c.z, tmp); os[yeux.at(-1).n] = ['tete', q.x, q.y, q.z]; } } } }
 
   const dy = R.coiffeY ?? Math.min(.2, Math.max(0, ...yeux.map(o => (o.c.y + o.ry - .016 - Y) * R.tete - .035)));
+  const oeil = yeux.length ? { y: yeux.reduce((s, o) => s + C[1] + (o.c.y - Y) * R.tete, 0) / yeux.length, z: Math.max(...yeux.map(o => C[2] + (o.c.z + o.rz - .02) * R.tete)) } : null;
 
   function* monter(S, noms) { // par petites étapes : le plateau tourne pendant ce temps
     const rang = Object.fromEntries(noms.map((n, i) => [n, i])), groupe = new THREE.Group(), P = {}, a = V(), b = V(), c = V(), u = V(), w = V(), n = V(), teinte = [0, 0, 0, 0]; const e = .002;
@@ -73,7 +75,7 @@ export function greffer(id, couleur, { C, SG, EG, PG, SD, ED, PD }) {
     const cuisses = (P.jambes || []).map(o => [o.geometry, o.geometry.attributes.position, cuisse(o, false), cuisse(o, true)]);
     const poignets = (P.mains || []).map(o => { const p = o.geometry.attributes.position, q = p.clone(), v = V(), w = V(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const [A, B] = v.x > 0 ? [EG, PG] : [ED, PD], t = le(v, A, B), k = 1 - pas01(.96, 1.1, t); if (!k) continue; w.set(...A).lerp(V(...B), t); const l = v.distanceTo(w) / .07; if (l > 1) v.sub(w).multiplyScalar(1 + (1 / l - 1) * k).add(w); q.setXYZ(i, v.x, v.y, v.z); } return [o.geometry, p, q]; });
     const montre = (k, v) => { for (const o of P[k] || []) o.visible = v; };
-    return { groupe, P, tasses, teinte: teinte.slice(0, 3).map(q => q / (teinte[3] || 1)), porter(tenue, coiffe, pieds) { montre('torse', !tenue); montre('ceinture', !tenue); for (const k of ['bras', 'manche']) montre(k, !tenue?.manches); montre('nu', !coiffe); montre('natte', !(coiffe?.cache || coiffe?.serre)); for (const [g, p, q, f] of tasses) g.setAttribute('position', !coiffe ? p : coiffe.cache || coiffe.serre ? f : q); if (R.vol) baisse = tenue ? 1 : 0; for (const [g, p, q, f] of cuisses) { const b = !tenue ? p : tenue.manches ? f : q; g.setAttribute('position', pieds ? pieds(b) : b); } for (const [g, p, q] of poignets) g.setAttribute('position', tenue?.manches ? q : p); } };
+    return { groupe, P, tasses, teinte: teinte.slice(0, 3).map(q => q / (teinte[3] || 1)), porter(tenue, coiffe, pieds) { montre('torse', !tenue); montre('ceinture', !tenue); const longues = !!tenue?.manches && tenue.manches !== 'courtes'; montre('bras', !tenue?.manches); montre('manche', !longues); montre('nu', !coiffe); montre('natte', !(coiffe?.cache || coiffe?.serre)); for (const [g, p, q, f] of tasses) g.setAttribute('position', !coiffe || coiffe.libre ? p : coiffe.cache || coiffe.serre ? f : q); if (R.vol) baisse = tenue ? 1 : 0; for (const [g, p, q, f] of cuisses) { let b = !tenue ? p : (tenue.long ?? tenue.manches) ? f : q; if (tenue?.rentrer) b = tenue.rentrer(b); g.setAttribute('position', pieds ? pieds(b) : b); } for (const [g, p, q] of poignets) g.setAttribute('position', longues ? q : p); } };
   }
   const peau = R.peau ? (() => { const c = new THREE.Color(R.peau); return (K, i) => Math.abs(K.getX(i) - c.r) + Math.abs(K.getY(i) - c.g) + Math.abs(K.getZ(i) - c.b) < .09; })() : () => false;
   const ce = new THREE.Color(couleur), echarpeDe = (K, i) => { const x = K.getX(i), y = K.getY(i), z = K.getZ(i), l = Math.hypot(x, y, z) || 1, m = Math.hypot(ce.r, ce.g, ce.b) || 1; return (x * ce.r + y * ce.g + z * ce.b) / l / m > .93; };
@@ -88,7 +90,7 @@ export function greffer(id, couleur, { C, SG, EG, PG, SD, ED, PD }) {
     if (a('flamme')) { const v = .1 * Math.sin(t * 23) + .07 * Math.sin(t * 37 + 1); for (const n of ['p_flamme', 'p_petales']) o[n].position.y = os[n][2] - OS_TETE - baisse * .98; o.p_flamme.scale.set(1, 1 + v + joie * .4, 1); o.p_petales.scale.set(1, .95 - 1.3 * v, 1); o.p_petales.rotation.y = t * 1.5; }
     clin -= dt; if (clin < -.16) clin = 1.6 + 3.2 * Math.abs(Math.sin(t * 7.1)); const b = clin < 0 ? Math.sin(-clin / .16 * Math.PI) : 0, f = 1 - .93 * b; if (a('yeux')) o.p_yeux.scale.y = f; for (const y of yeux) o[y.n].scale.y = f;
   }
-  return { os, monter, anime, coiffe: R.coiffe, coiffeY: dy, reglages: R };
+  return { os, monter, anime, coiffe: R.coiffe, coiffeY: dy, oeil, reglages: R };
 }
 const le = (p, A, B) => { const d = B.map((q, i) => q - A[i]); return ((p.x - A[0]) * d[0] + (p.y - A[1]) * d[1] + (p.z - A[2]) * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2); };
 const OS_TETE = 2.3; // hauteur de l’os de la tête (heros.js)
