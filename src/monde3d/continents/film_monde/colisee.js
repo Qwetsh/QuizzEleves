@@ -1,0 +1,26 @@
+/* LE COLISÉE ET LE DUEL DU DRAGON : l'amphithéâtre de Rome, trois étages d'arcades au fond, éboulé devant comme le vrai. Dans l'arène, le petit combattant en combinaison jaune à bandes noires fait tournoyer son nunchaku
+   face au karatéka barbu en kimono blanc ; ils se tournent autour en sautillant, et un chaton, assis sur le muret, suit le combat de la tête. Repère : le centre de l'arène. */
+import { THREE, PI, TAU, sin, cos, abs, hasard, bx, barre, perle, arche, marcheur, lisse, phase, TRAVERTIN, TRAVERTIN2 } from './communs.js';
+const RX = 2.3, RZ = 1.85, N = 28, ET = .62, JAUNE = '#ffd21e';
+export function colisee(k, T) {
+  const r = hasard(12), w = TAU * Math.sqrt((RX * RX + RZ * RZ) / 2) / N + .01, trou = arche(.26, .44, 8).map(([a, b]) => [a, b + .07]), sz = RZ / RX;
+  for (let i = 0; i < N; i++) { const a = (i + .5) / N * TAU, s = sin(a), x = RX * cos(a), z = RZ * s, ry = Math.atan2(-RZ * cos(a), -RX * s), n = s < -.3 ? 4 : s < .05 ? 2 + (r() < .5 ? 1 : 0) : (r() < .65 ? 1 : 0), c = r() < .5 ? TRAVERTIN : '#d8c6a0';
+    k.pousse(x, 0, z, ry); for (let e = 0; e < Math.min(n, 3); e++) { k.plaque('platre', c, [[-w / 2, 0], [w / 2, 0], [w / 2, ET], [-w / 2, ET]], .2, 0, e * ET, 0, { trous: [trou] }); bx(k, 'platre', TRAVERTIN2, w + .02, .05, .26, 0, e * ET + ET - .05, 0); bx(k, 'platre', TRAVERTIN2, .06, ET, .26, -w / 2, e * ET, 0); }
+    if (n === 4) { k.boite('platre', c, w, .36, .2, 0, 3 * ET, 0); bx(k, 'platre', '#2a2630', .1, .14, .22, 0, 3 * ET + .12, 0); bx(k, 'platre', TRAVERTIN2, w + .03, .05, .28, 0, 3 * ET + .34, 0); }
+    if (n < 2 && s > .05) { const h = r(.15, .5); k.plaque('platre', c, [[-w / 2, 0], [w / 2, 0], [w / 2, h], [0, h + .15], [-w / 2, h * .6]], .2, 0, n * ET, 0); if (r() < .6) k.roc('platre', '#cdb894', r(.1, .18), r(-.2, .2), .05, r(.3, .6), i); } k.tire(); }
+  /* gradins au fond, muret de l'arène, sol de sable, et le dessous de l'arène qui se devine d'un côté */
+  const G = []; for (let i = 0; i < 7; i++) { const rr = 1.62 + i * .085, y = .5 + i * .2; G.push([rr, y], [rr, y + .2]); } G.push([2.18, 1.9], [2.18, 0]); G.reverse();
+  k.add('platre', new THREE.LatheGeometry(G.map(p => new THREE.Vector2(...p)), 30, PI / 2 - .35, PI + .7), '#cbb892', { sz }); k.add('platre', new THREE.LatheGeometry([[2.0, 0], [2.0, .7], [1.8, .7], [1.8, .6], [1.62, .6], [1.62, .5]].map(p => new THREE.Vector2(...p)), 30, -PI / 2 - .4, PI + .8), '#c4b08a', { sz });
+  k.tour('platre', '#d2c09a', [[1.63, 0], [1.63, .52], [1.55, .5], [1.55, 0]], 30, 0, 0, 0, { sz }); k.cyl('lisse', '#e2c48c', 1.55, 1.55, .04, 30, 0, 0, 0, { sz });
+  for (let i = 0; i < 4; i++) bx(k, 'platre', '#b9a682', .05, .14, .9, -1.2 + i * .14, 0, -.3); for (let i = 0; i < 3; i++) bx(k, 'platre', '#b9a682', .55, .14, .05, -1.0, 0, -.7 + i * .3);
+  /* le duel */
+  const R = T.ici(k), bruce = marcheur(T, R, { s: .95 }, { haut: JAUNE, bas: JAUNE, p: 3, ch: 3, pieds: '#16141c', chev: '#16141c', plus: q => { for (const v of [-1, 1]) bx(q, 'lisse', '#16141c', .025, .32, .06, v * .135, .4, 0); } });
+  bruce.j.forEach((j, i) => T.piece(j, q => bx(q, 'lisse', '#16141c', .025, .4, .06, (i ? 1 : -1) * .062, -.4, 0)));
+  const nun = T.piece(bruce.d, q => { for (const v of [-1, 1]) barre(q, 'bois', '#2a1c14', [0, 0, 0], [0, v * .16, .02], .035, 6); barre(q, 'metal', '#b9b6c2', [0, .16, .02], [0, .25, .02], .01); barre(q, 'bois', '#2a1c14', [0, .25, .02], [.05, .41, .02], .035, 6); }, { x: .05, y: -.38, z: .06 });
+  const chuck = marcheur(T, R, { s: 1.0 }, { haut: '#f4f1ea', bas: '#f4f1ea', p: 2, ch: 1, pieds: '#e8b48c', plus: (q, { T: h }) => { q.boule('lisse', '#7a4a2a', .1, 0, h - .1, .07, { n: 9, sy: .8, sz: .7 }); q.cyl('lisse', '#16141c', .125, .125, .05, 12, 0, .4, 0, { sz: .8 }); bx(q, 'lisse', '#16141c', .06, .14, .03, .07, .32, .1); q.plaque('lisse', '#d9b08c', [[-.05, 0], [.05, 0], [0, -.14]], .02, 0, .73, .1); perle(q, 'lisse', '#6a4228', .03, 0, .66, .11); } });
+  const chat = T.piece(R, q => { q.boule('lisse', '#9a9aa4', .07, 0, .07, 0, { n: 8, sz: 1.3 }); q.tube('lisse', '#9a9aa4', [[0, .06, -.08], [0, .12, -.14], [.04, .2, -.12]], .015, 6, 5); for (const v of [-1, 1]) barre(q, 'lisse', '#9a9aa4', [v * .03, 0, .05], [v * .03, .06, .05], .02); }, { x: .2, y: .52, z: 1.24 }), tete = T.piece(chat, q => { q.boule('lisse', '#a8a8b2', .05, 0, 0, 0, { n: 8 }); for (const v of [-1, 1]) { q.cone('lisse', '#a8a8b2', .02, .04, 4, v * .03, .03, 0); perle(q, 'lisse', '#8ad04a', .01, v * .02, .01, .045); } }, { y: .16, z: .05 });
+  T.anime(t => { const a = t * .3, u = phase(t, 5), coup = lisse(.7, .8, u) * lisse(1, .9, u), coup2 = lisse(.2, .3, u) * lisse(.5, .4, u);
+    bruce.corps.position.set(cos(a) * .45, .04 + .05 * abs(sin(t * 7)), sin(a) * .36); bruce.corps.rotation.y = -a - PI / 2; bruce.j[0].rotation.x = -.3 + .25 * sin(t * 7) - 1.3 * coup; bruce.j[1].rotation.x = .3 - .25 * sin(t * 7); bruce.g.rotation.set(-1.4, 0, -.3); bruce.d.rotation.set(-1.0 - .3 * sin(t * 3), 0, .4); nun.rotation.x = t * 16;
+    chuck.corps.position.set(-cos(a) * .45, .04, -sin(a) * .36); chuck.corps.rotation.y = -a + PI / 2; chuck.j[0].rotation.x = -.2 - 1.4 * coup2; chuck.j[1].rotation.x = .25; chuck.g.rotation.set(-1.3, 0, -.4); chuck.d.rotation.set(-1.5 + .4 * coup2, 0, .3);
+    tete.rotation.y = .5 * sin(a + PI / 2) - .2; tete.rotation.x = .1 * sin(t * 2); });
+}
