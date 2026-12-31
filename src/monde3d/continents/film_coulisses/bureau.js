@@ -1,0 +1,24 @@
+/* LE BUREAU DE PRÉPARATION : sur un grand tableau de liège, le story-board du film, case par case (une poursuite, un baiser, une explosion) ; la scripte y compare ses photos, le chronomètre au cou.
+   Le scénariste tape à la machine au milieu des boulettes de papier, et la réalisatrice cadre déjà la scène avec ses doigts. Repère : le milieu du bureau ; le tableau vers -z. */
+import { PI, sin, cos, bx, barre, perle, lum, equipier, acteur, disque, NOIRM, GRISM, ROUGEV, ORV } from './communs.js';
+/* une case de story-board : fond blanc, quelques traits noirs et une touche de couleur */
+const CASES = [
+  (k, z) => { bx(k, 'lisse', NOIRM, .05, .14, .01, -.06, -.08, z); perle(k, 'lisse', NOIRM, .03, -.06, .08, z); bx(k, 'lisse', NOIRM, .05, .14, .01, .08, -.08, z); perle(k, 'lisse', NOIRM, .03, .08, .08, z); bx(k, 'lisse', ROUGEV, .14, .01, .01, .01, -.1, z); },
+  (k, z) => { k.plaque('lisse', '#ffb020', [[0, 0], [.07, .12], [.03, .1], [.0, .16], [-.04, .09], [-.08, .11]], .01, 0, -.08, z); bx(k, 'lisse', NOIRM, .26, .01, .01, 0, -.1, z); },
+  (k, z) => { for (const v of [-1, 1]) { bx(k, 'lisse', NOIRM, .04, .13, .01, v * .035, -.09, z); perle(k, 'lisse', NOIRM, .03, v * .03, .07, z); } k.plaque('lisse', ROUGEV, [[0, .1], [.02, .12], [.035, .11], [0, .07], [-.035, .11], [-.02, .12]], .01, 0, .03, z); },
+  (k, z) => { bx(k, 'lisse', '#3a6ae0', .16, .05, .01, -.02, -.07, z); for (const x of [-.07, .04]) perle(k, 'lisse', NOIRM, .022, x, -.08, z); bx(k, 'lisse', NOIRM, .03, .08, .01, .1, -.07, z); perle(k, 'lisse', NOIRM, .02, .1, .04, z); for (let i = 0; i < 3; i++) bx(k, 'lisse', NOIRM, .04, .006, .01, -.15 - i * .02, -.03 - i * .02, z); }];
+export function bureau(k, T) {
+  const n = T.ici(k);
+  k.boite('planches', '#b98850', 2.8, .05, 2.2, 0, 0, 0);
+  /* le grand tableau de liège et ses huit cases */
+  k.dans(0, .05, -.75, 0, 1, () => { for (const v of [-1, 1]) { barre(k, 'bois', '#7a4a2e', [v * .85, 0, .15], [v * .82, 1.75, 0], .05); barre(k, 'bois', '#7a4a2e', [v * .85, 0, -.35], [v * .82, 1.75, 0], .05); } k.boite('bois', '#c8925a', 1.75, 1.0, .05, 0, .65, 0); for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const x = -.62 + i * .41, y = 1.38 - j * .45; k.dans(x, y, .03, 0, 1, () => { bx(k, 'lisse', '#fffaf0', .36, .32, .01, 0, -.16, 0); CASES[(i + j * 3) % 4](k, .012); perle(k, 'lisse', [ROUGEV, ORV, '#3a6ae0'][(i + j) % 3], .02, 0, .14, .01); }); } for (let i = 0; i < 3; i++) barre(k, 'lisse', ROUGEV, [-.6 + i * .41 + .15, 1.25, .045], [-.6 + (i + 1) * .41 - .15, 1.25, .045], .012, 3); });
+  /* la scripte, son chronomètre, sa photo instantanée */
+  equipier(k, .7, .05, -.15, -2.4, { haut: '#ff6aa8', bas: '#3a3a48', p: 2, ch: 5, coupe: 'boucles', tient: 'cahier', d: 'montre', plus: (q, a) => { q.tore('lisse', NOIRM, .1, .008, 0, a.T - .22, .02, { rx: PI / 2 - .3, n: 12 }); q.cyl('metal', '#e8e8f0', .045, .045, .02, 12, 0, a.T - .37, .13, { rx: PI / 2 }); q.dans(a.md[0], a.md[1] + .05, a.md[2] + .02, 0, 1, () => { bx(q, 'lisse', '#ffffff', .1, .12, .01, 0, 0, 0); bx(q, 'lisse', '#5a8ac8', .08, .08, .012, 0, .03, 0); }); } });
+  /* le scénariste à sa machine à écrire, les boulettes de papier */
+  k.dans(-.75, .05, .25, .5, 1, () => { bx(k, 'bois', '#7a4a2e', .8, .05, .5, 0, .68, 0); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) bx(k, 'bois', '#7a4a2e', .05, .68, .05, a * .35, 0, b * .2); k.boite('lisse', NOIRM, .34, .12, .26, 0, .73, .02); bx(k, 'lisse', '#3a3a44', .3, .02, .1, 0, .85, .08, 0, -.4); bx(k, 'lisse', '#fffaf0', .22, .26, .01, 0, .82, -.08, 0, .2); k.cyl('lisse', NOIRM, .035, .035, .4, 8, 0, .87 - .2, -.07, { rz: PI / 2 }); for (let i = 0; i < 3; i++) bx(k, 'lisse', '#fffaf0', .2, .015, .28, .28, .73 + i * .015, -.05, .2 * i); });
+  const sc = acteur(T, n, { x: -.95, y: .05, z: .65, ry: PI + .5 }, { assis: true, haut: '#f2efe6', bas: '#6a5a48', p: 0, ch: 4, coupe: 'court', plus: (q, a) => { for (const v of [-1, 1]) q.tore('metal', NOIRM, .035, .007, v * .05, a.T, .125, { n: 10 }); } }, 'gd'); k.cyl('bois', '#5e3a26', .16, .14, .3, 10, -.95, .05, .65);
+  T.anime(t => { sc.g.rotation.set(-1.25 + .12 * Math.max(0, sin(t * 11)), 0, .15); sc.d.rotation.set(-1.25 + .12 * Math.max(0, sin(t * 11 + 2)), 0, -.15); });
+  for (const [x, z] of [[-.3, .8], [-1.15, 1.0], [-.55, 1.05], [.1, .95], [-1.3, .2]]) k.boule('lisse', '#fffaf0', .06, x, .1, z, { n: 7, sx: 1.1, sy: .9 });
+  /* la réalisatrice qui cadre avec ses doigts */
+  equipier(k, .2, .05, .85, PI + .2, { haut: '#2a2a34', bas: '#2a2a34', p: 5, ch: 1, coupe: 'long', coiffe: 'beret', cc: ROUGEV, g: [[.2, .82, .2], [.1, 1.0, .33]], d: [[.2, .82, .2], [.1, 1.0, .33]], plus: (q, a) => { for (const [m, v] of [[a.mg, -1], [a.md, 1]]) { bx(q, 'lisse', '#e8c0a0', .015, .08, .015, m[0], m[1], m[2] + .02); bx(q, 'lisse', '#e8c0a0', .07, .015, .015, m[0] + v * .035, m[1] + (v < 0 ? .07 : 0), m[2] + .02); } q.tore('tissu', '#ffd86a', .085, .03, 0, a.T - .17, .01, { rx: PI / 2, n: 12 }); } });
+}
