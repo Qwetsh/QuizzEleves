@@ -150,7 +150,14 @@ describe('sets à 4 pièces', () => {
     expect(activeSets(porte(['t4Coiffe', 't4Armure', 't4BottesSet', 't4Acc']))[0]).toMatchObject({ size: 3, tier: 3 });
   });
 
-  it('les sets de base gardent leurs paliers 2/3 tant qu’ils n’ont pas de bottes', () => {
-    for (const s of Object.values(SETS)) expect(setTiers(s).map((t) => t.n)).toEqual([2, 3]);
+  it('les cinq sets de base ont 4 pièces et les paliers 2/4', () => {
+    for (const s of Object.values(SETS)) { expect(setSize(s)).toBe(4); expect(setTiers(s).map((t) => t.n)).toEqual([2, 4]); }
+  });
+
+  it('la remise à zéro de l’équilibrage garde la taille des sets de base', () => {
+    applyBalance({ sets: { nature: { size: 2 } } });
+    expect(setSize(SETS.nature)).toBe(2);
+    applyBalance({});
+    expect(setSize(SETS.nature)).toBe(4);
   });
 });

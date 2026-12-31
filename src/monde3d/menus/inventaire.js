@@ -17,7 +17,7 @@ const VIDE = { itemKey: null, item: null, n: 0, enchants: [], prix: 0 };
 const el = (n, c, t) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; return e; };
 const cle = q => q.place ? `equip:${q.place}` : `bag:${q.i}`, meme = (a, b) => !!a && !!b && a.i === b.i && a.place === b.place;
 /* Le volume sculpté suit l'image d'origine du jeu : si le catalogue en ligne l'a changée, on porte l'image. Les deux casques « pe » n'existent que là-bas. */
-const sculpte = k => !!(TENUES[k] || COIFFES[k]) && (/^pe/.test(k) || ITEMS[k]?.img === k);
+const sculpte = k => !!(TENUES[k] || COIFFES[k]) && (/^pe/.test(k) || [k, `obj3d-${k}`].includes(ITEMS[k]?.img));
 /* Accessoire qui pend au cou (amulette, médaillon, talisman, collier…) : chaîne et image détourée. Les autres (livre, loupe, sacoche, compas, anneau…) se posent en plaque sur la poitrine.
    Le catalogue ne dit pas la forme de l'objet : son nom ou son icône la trahit. */
 const PENDU = /amulet|pendenti|pendant|m[ée]daill|medal|talisman|collier|necklace|locket|chapelet|rosaire|rosary/i, PENDUS = ['📿', '🧿', '💠', '🪬', '🏅', '🎖️'];
