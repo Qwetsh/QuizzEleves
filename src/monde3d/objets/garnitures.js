@@ -26,8 +26,8 @@ function grille(n, m, f) {
 /* PLUME : rachis qui se courbe, vexille du haut plus large que celle du bas, bout arrondi. aPl = (t le long, v en travers -1…1, distance le long, distance en travers).
    base → bout : dégradé du calamus à la pointe ; bord : teinte des barbes au bord de la vexille. creux < 0 : les bords se rabattent vers -z. */
 const courbe = (t, W) => W * .7 * t * t, largeur = t => Math.sqrt(Math.max(0, Math.sin(Math.PI * (.06 + .94 * t)))) * (.5 + .5 * t);
-export function plumeGeo(L, W, s = 1, { base, bout, bord = null, creux = -.5, tombe = .06, bas = .55 } = {}) {
-  return grille(30, 18, (t, u) => {
+export function plumeGeo(L, W, s = 1, { base, bout, bord = null, creux = -.5, tombe = .06, bas = .55, grain = 1 } = {}) {   // grain > 1 : maillage plus lâche (le dessin des barbes, lui, reste au pixel)
+  return grille(Math.round(30 / grain), Math.round(18 / grain), (t, u) => {
     const v = u * 2 - 1, w = (v >= 0 ? W : W * bas) * largeur(t), x = t * L, y = s * (courbe(t, W) + v * w), z = creux * w * v * v + tombe * L * t * t;
     let c = mele(base, bout, Math.pow(t, 1.3)); if (bord) c = mele(c, bord, .7 * pas01(.45, 1, Math.abs(v)) * pas01(.1, .4, t));
     return [[x, y, z], c, [t, s * v, x, s * v * w]];
@@ -44,9 +44,9 @@ const LOBES = {
   // fleur à cinq pétales arrondis
   fleur: a => .28 + .72 * Math.pow(Math.abs(Math.cos(a * 2.5)), .55),
 };
-export function feuilleGeo(forme, L, { base, bord, pli = .22, courbe: cb = .3, onde = .03, coupe = 0 } = {}) {
+export function feuilleGeo(forme, L, { base, bord, pli = .22, courbe: cb = .3, onde = .03, coupe = 0, grain = 1 } = {}) {
   const R = LOBES[forme];
-  return grille(7, 96, (r, u) => {
+  return grille(Math.max(4, Math.round(7 / grain)), Math.round(96 / grain), (r, u) => {
     const a = (u * 2 - 1) * Math.PI, rr = r * R(a), X = Math.sin(a) * rr, Y = Math.cos(a) * rr;
     const z = pli * Math.abs(X) - cb * Y * Y + onde * Math.sin(a * 9) * r * r + coupe * r * r;
     return [[X * L, Y * L, z * L], mele(base, bord, .7 * r * r), [X, Y, r, a]];

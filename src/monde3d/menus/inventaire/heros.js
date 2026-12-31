@@ -1,12 +1,13 @@
 /* LE HÉROS EN GRAND. heros(id, couleur) : le personnage de l'équipe (greffe.js) ; sans personnage connu, l'aventurière ci-dessous.
    L'AVENTURIÈRE (3,15 de haut), sculptée pour cet écran : même identité que le pion (cheveux roux, écharpe rouge rayée à la couleur de l'équipe, lunettes d'aviateur, blouson de cuir).
-   heros() → teindre(couleur de l'équipe), { groupe, os, maj(t, dt), porter({ head, body, plaque }), regarder(Vector3|null), geste('joie'|'magie'|'non'), points: { head, body, feet, boots } }
-   porter n'habille que les pièces sculptées (coiffe, tenue) ; l'accessoire (feet) et les bottes (boots) se posent par inventaire.js, sur l'os du torse et sur la racine (aux pieds). */
+   heros() → teindre(couleur de l'équipe), { groupe, os, maj(t, dt), porter({ head, body, plaque }), chausser(clé | null), regarder(Vector3|null), geste('joie'|'magie'|'non'), points: { head, body, feet, boots } }
+   porter n'habille que les pièces sculptées (coiffe, tenue) ; chausser met aux pieds une paire du catalogue 3D (bottes.js) et rend faux s'il n'y en a pas.
+   L'accessoire (feet), et les bottes sans modèle 3D, se posent par inventaire.js : sur l'os du torse, et en plaque sur la racine (aux pieds). */
 import { THREE, U, mat, borne } from '../../socle/index.js'; import { corne, etoile, toile } from '../../plateau/pieces/formes.js';
 import { sculpte, surface, vers, creerCorps, meche, uni, moins, inter, oeuf, os2, pave, pas01, rgb, mele, fois, bruit3 } from './sculpture.js';
-import { M, peinture, teinter, tous } from './matieres.js'; import { TENUES, COIFFES } from './tenues.js'; import { greffer, ficheDe } from './greffe.js';
+import { M, peinture, teinter, tous } from './matieres.js'; import { TENUES, COIFFES } from './tenues.js'; import { greffer, ficheDe } from './greffe.js'; import { enfiler } from './bottes.js';
 export const C = [0, 2.66, .03], SD = [-.31, 2.07, -.01], ED = [-.69, 1.8, -.13], PD = [-.43, 1.5, .1], SG = [.31, 2.07, -.01], EG = [.5, 1.7, -.07], PG = [.66, 1.43, .17];
-const OS = { racine: [null, 0, 0, 0], bassin: ['racine', 0, 1.3, 0], torse: ['bassin', 0, 1.5, 0], tete: ['torse', 0, 2.3, -.02], meche: ['tete', .02, 2.6, -.34], meche2: ['meche', .34, 2.5, -.46], brasG: ['torse', ...SG], avantG: ['brasG', ...EG], mainG: ['avantG', ...PG], brasD: ['torse', ...SD], avantD: ['brasD', ...ED], mainD: ['avantD', ...PD], jambeG: ['bassin', .16, 1.26, 0], tibiaG: ['jambeG', .25, .7, .09], jambeD: ['bassin', -.16, 1.26, 0], tibiaD: ['jambeD', -.19, .7, .05] }, NOMS = Object.keys(OS);
+const OS = { racine: [null, 0, 0, 0], bassin: ['racine', 0, 1.3, 0], torse: ['bassin', 0, 1.5, 0], tete: ['torse', 0, 2.3, -.02], meche: ['tete', .02, 2.6, -.34], meche2: ['meche', .34, 2.5, -.46], brasG: ['torse', ...SG], avantG: ['brasG', ...EG], mainG: ['avantG', ...PG], brasD: ['torse', ...SD], avantD: ['brasD', ...ED], mainD: ['avantD', ...PD], jambeG: ['bassin', .16, 1.26, 0], tibiaG: ['jambeG', .25, .7, .09], jambeD: ['bassin', -.16, 1.26, 0], tibiaD: ['jambeD', -.19, .7, .05] }, NOMS = Object.keys(OS), TIBIAS = { G: OS.tibiaG.slice(1), D: OS.tibiaD.slice(1) };
 /* buste nu : base de tous les vêtements */
 export const tronc = (x, y, z) => { let d = uni(oeuf(x, y - 1.92, z, .285, .29, .19), oeuf(x, y - 1.53, z, .2, .27, .15), .16); d = uni(d, oeuf(x, y - 1.27, z, .255, .2, .19), .12); d = uni(d, os2(x, y, z, [-.25, 2.09, -.01], [.25, 2.09, -.01], .1, .1), .12); return uni(d, os2(x, y, z, [0, 2.1, -.03], [0, 2.36, -.02], .11, .1), .1); };
 export const osTronc = (x, y) => ['bassin', 'torse', pas01(1.34, 1.62, y)];
@@ -71,7 +72,8 @@ function echarpe(A) {
 }
 export function* heros(id = null, couleur = '#d9a441') { if (id && ficheDe(id)) return yield* personnage(id, couleur); // se sculpte par étapes (voir theatre.js)
   const { G, os, S } = armature(), corps = creerCorps(NOMS), chev = creerCorps(NOMS);
-  tete(corps); yield; const manches = habits(corps); yield; const raies = echarpe(corps); yield; cheveux(chev); yield; const gC = corps.monter(S, M); yield; const gH = chev.monter(S, M), gM = manches.monter(S, M); G.add(gC, gH, gM); const oeils = yeux(os.tete), kc = creerCorps(NOMS); kc.kit('tete', k => { k.tore('lisse', '#ffffff', .06, .02, C[0] + .03, C[1] - .05, C[2] - .37, { ry: 1.1, n: 18 }); }); const lien = kc.monter(S, M); G.add(lien);
+  tete(corps); yield; const manches = habits(corps); yield; const raies = echarpe(corps); yield; cheveux(chev); yield; const gC = corps.monter(S, M); yield; const gH = chev.monter(S, M), gM = manches.monter(S, M); G.add(gC, gH, gM);
+  const jambes = gC.children.filter(o => o.isSkinnedMesh).map(o => [o.geometry, o.geometry.attributes.position]), chausser = enfiler(os, TIBIAS, f => { for (const [g, p] of jambes) g.setAttribute('position', f ? f(p) : p); }); /* ses bottes à boucles rentrent dans la paire portée */ const oeils = yeux(os.tete), kc = creerCorps(NOMS); kc.kit('tete', k => { k.tore('lisse', '#ffffff', .06, .02, C[0] + .03, C[1] - .05, C[2] - .37, { ry: 1.1, n: 18 }); }); const lien = kc.monter(S, M); G.add(lien);
   /* deux pans d'écharpe au vent */
   const pan = (l, h, dy, ph, c2) => { const r = toile(18, 3, i => i === 14 || i === 16 ? '#ffffff' : i === 15 ? '#ffe9c4' : c2, (u, v, t, o) => { const w = Math.sin(t * 2.6 - u * 5 + ph) * .09 * u + Math.sin(t * 4.3 - u * 9 + ph) * .03 * u; o.set(.16 + u * l * .9 + .05 * Math.sin(u * 3), .6 + dy * u * u + (v - .5) * h * (.55 + .5 * u) + w * .9 - .1 * u, -.12 - .3 * u + w + .03 * Math.sin(v * 6 + u * 4)); }, M.lin); r.mesh.position.y = 0; r.mesh.frustumCulled = false; os.torse.add(r.mesh); r.teindre = teinter(r.mesh.geometry, tous(r.mesh.geometry).filter(i => { const c = (i / 6 | 0) % 18; return c === 14 || c === 16; })); return r; }, pans = [pan(.98, .24, .12, 0, '#cf2a22'), pan(.72, .2, -.26, 1.7, '#a81d18')];
   const teintes = [raies(gC.children.find(o => o.name === 'lin').geometry), ...lien.children.map(o => teinter(o.geometry, tous(o.geometry))), ...pans.map(p => p.teindre)], teindre = c => { for (const f of teintes) f(c); };
@@ -79,7 +81,7 @@ export function* heros(id = null, couleur = '#d9a441') { if (id && ficheDe(id)) 
   const faits = {}, vus = {}, cont = { head: new THREE.Group(), body: new THREE.Group() }; G.add(cont.head, cont.body);
   function porter({ head, body }) { // une clé sans volume sculpté se porte comme « rien » ; sa plaque est posée par inventaire.js
     for (const [place, cle, T] of [['head', head, COIFFES], ['body', body, TENUES]]) { const q = place + (cle || ''), o = T[cle] || T.rien; if (vus[place] === q) continue; vus[place] = q; const f = faits[q] ||= (() => { const c = creerCorps(NOMS); o.faire(c); const g = c.monter(S, M); return g; })(); cont[place].clear(); cont[place].add(f); if (place === 'head') { gH.visible = !o.cache; for (const [g, p, w] of plats) g.setAttribute('position', T[cle] ? w : p); } else gM.visible = !o.manches; } }
-  return animer({ G, os, S, teindre, porter, maj(t, { ox, oy, ouv, b, j, saut, ry }) { os.meche.rotation.set(0, .1 * Math.sin(t * 1.3) - ry * .3, .08 * Math.sin(t * 1.9) + saut); os.meche2.rotation.set(0, .16 * Math.sin(t * 1.3 - .8), .14 * Math.sin(t * 1.9 - .8) + saut * 1.5); for (const o of oeils) { o.e.rotation.set(ox, oy, 0); o.h.rotation.x = ouv + (1.12 - .1 * j) * b + .12 * j; } for (const q of pans) q.maj(t); } });
+  return animer({ G, os, S, teindre, porter, chausser, maj(t, { ox, oy, ouv, b, j, saut, ry }) { os.meche.rotation.set(0, .1 * Math.sin(t * 1.3) - ry * .3, .08 * Math.sin(t * 1.9) + saut); os.meche2.rotation.set(0, .16 * Math.sin(t * 1.3 - .8), .14 * Math.sin(t * 1.9 - .8) + saut * 1.5); for (const o of oeils) { o.e.rotation.set(ox, oy, 0); o.h.rotation.x = ouv + (1.12 - .1 * j) * b + .12 * j; } for (const q of pans) q.maj(t); } });
 }
 /* squelette du grand corps ; plus = os propres au personnage, placés après les os communs pour que les pièces sculptées servent à tous */
 function armature(plus = {}) { const G = new THREE.Group(), os = {}, D = { ...OS, ...plus }, noms = Object.keys(D); for (const n of noms) { const [p, ...v] = D[n], b = os[n] = new THREE.Bone(); b.position.set(...v); if (p) { b.position.x -= D[p][1]; b.position.y -= D[p][2]; b.position.z -= D[p][3]; os[p].add(b); } } G.add(os.racine); G.updateMatrixWorld(true); return { G, os, noms, S: new THREE.Skeleton(noms.map(n => os[n])) }; }
@@ -92,13 +94,15 @@ function* personnage(id, couleur) {
   chemise.traverse(o => { if (!o.isMesh) return; o.geometry = o.geometry.clone(); const c = o.geometry.attributes.color; for (let i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * B.teinte[0], c.getY(i) * B.teinte[1], c.getZ(i) * B.teinte[2]); }); G.add(chemise);
   function porter({ head, body, plaque }) { // plaque : la coiffe n'est qu'une image, mais lunettes et mèches se rangent quand même
     for (const [place, cle, T] of [['head', head, COIFFES], ['body', body, TENUES]]) { const q = cle && T[cle] ? cle : null; if (vus[place] === q) continue; vus[place] = q; cont[place].clear(); if (q) cont[place].add(faits[place + q] ||= piece(place + q, T[q].faire, S, place === 'head' ? P.coiffe : 1, place === 'head' ? P.coiffeY : 0)); }
-    chemise.visible = !!vus.body; B.porter(vus.body && TENUES[vus.body], vus.head ? COIFFES[vus.head] : plaque ? {} : null);
+    chemise.visible = !!vus.body; tenue = vus.body && TENUES[vus.body]; coiffe = vus.head ? COIFFES[vus.head] : plaque ? {} : null; B.porter(tenue, coiffe, pieds);
   }
-  vus.head = vus.body = undefined; porter({}); const liberer = () => { for (const g of [G, ...Object.values(faits)]) g.traverse(o => { if (o.isMesh && !communes.has(o.geometry)) o.geometry.dispose(); }); S.dispose(); };
-  return Object.assign(animer({ G, os, S, porter, teindre() {}, maj(t, q) { P.anime(os, t, q.dt, { saut: q.saut, joie: q.j }); } }), { coiffeY: P.coiffeY, amulette: P.reglages.amulette, liberer });
+  let tenue = null, coiffe = null, pieds = null; vus.head = vus.body = undefined; porter({});
+  const chausser = P.reglages.vol ? () => false : enfiler(os, TIBIAS, f => { pieds = f; B.porter(tenue, coiffe, pieds); }); // qui vole n'a pas de jambes : ses bottes restent en plaque
+  const liberer = () => { chausser(null); for (const g of [G, ...Object.values(faits)]) g.traverse(o => { if (o.isMesh && !communes.has(o.geometry)) o.geometry.dispose(); }); S.dispose(); };
+  return Object.assign(animer({ G, os, S, porter, chausser, teindre() {}, maj(t, q) { P.anime(os, t, q.dt, { saut: q.saut, joie: q.j }); } }), { coiffeY: P.coiffeY, amulette: P.reglages.amulette, liberer });
 }
 /* gestes communs : respire, regarde, saute de joie, lève la main */
-function animer({ G, os, S, teindre, porter, maj: suite }) {
+function animer({ G, os, S, teindre, porter, chausser, maj: suite }) {
   const points = {}; for (const [n, p, y, z] of [['head', 'tete', .74, .1], ['body', 'torse', .28, .24], ['feet', 'torse', .43, .3], ['boots', 'racine', .3, .3]]) { points[n] = new THREE.Object3D(); points[n].position.set(0, y, z); os[p].add(points[n]); }
   const y0 = os.racine.position.y;
   let vise = null, geste = null, rx = 0, ry = 0, ox = 0, oy = 0, clin = 2; const v = new THREE.Vector3();
@@ -112,5 +116,5 @@ function animer({ G, os, S, teindre, porter, maj: suite }) {
     os.brasG.rotation.set(-.05 * h2 - .5 * m, 0, .025 * h + 2.35 * j + .55 * m); os.avantG.rotation.set(-.05 * h2 - .5 * m, 0, .5 * j + .2 * m); os.brasD.rotation.set(0, .02 * h2, -.02 * h - .25 * m); os.avantD.rotation.set(0, 0, 0);
     clin -= dt; if (clin < -.16) clin = 1.6 + 3.2 * Math.abs(Math.sin(t * 7.1)); const b = clin < 0 ? Math.sin(-clin / .16 * Math.PI) : 0, ouv = -.56 - .12 * j - .1 * m; suite(t, { dt, ox, oy, ouv, b, j, saut, ry });
   }
-  return { groupe: G, os, S, maj, teindre, porter, points, NOMS, regarder: p => vise = p, geste(n, d = n === 'joie' ? 1.15 : 1.5) { geste = { n, d, t: 0 }; } };
+  return { groupe: G, os, S, maj, teindre, porter, chausser, points, NOMS, regarder: p => vise = p, geste(n, d = n === 'joie' ? 1.15 : 1.5) { geste = { n, d, t: 0 }; } };
 }

@@ -1,10 +1,12 @@
 /* BOTTES : une paire, sculptée (tige, pied, talon, semelle, revers) puis garnie : piqûres, ornements d'orfèvrerie, plumes, lierre…
    botte({ cuir, cuirClair, semelle, revers, hauteur, pointe, paire, ailes, sangle, … garnitures ci-dessous })
    sandale({ semelle, bord, lanieres, clair, montante, pied, plume, volutes, clous, lueur, paire })
-   Repère d'une botte : semelle sur y = 0, pointe vers +z, talon vers -z. La seconde botte est posée en retrait, à droite. */
+   Repère d'une botte : semelle sur y = 0, pointe vers +z, talon vers -z. La seconde botte est posée en retrait, à droite.
+   Pour la porter (inventaire/bottes.js) : seule = 1 ou -1 (une botte, ornée du côté +x ou -x), grain > 1 (maillage plus lâche, vue de loin) ;
+   chaque botte garde dans userData.gaine { sdf, haut, marge } son volume plein, où les jambes du héros rentrent. */
 import { THREE, Kit } from '../../socle/index.js';
 import { etoile } from '../../plateau/pieces/formes.js';
-import { sculpte, surface, vers, uni, moins, inter, oeuf, os2, pave, pas01, rgb, mele, fois, bruit3 } from '../../menus/inventaire/sculpture.js';
+import { sculpte as sculpter, surface, vers, uni, moins, inter, oeuf, os2, pave, pas01, rgb, mele, fois, bruit3 } from '../../menus/inventaire/sculpture.js';
 import { monter, piece } from '../matieres.js';
 import { plumeGeo, feuilleGeo, repere, fusion, couture, cordeliere, perlage, rinceau, dessiner, serti } from '../garnitures.js';
 
@@ -15,7 +17,7 @@ const vise = (k, q, n, d) => { const v = vers(n); return k.pousse(q[0] + n[0] * 
 /* AILE : une aile en éventail dans un repère où x part vers l'arrière, y vers le haut, z vers l'extérieur (s = 1 ou -1 : côté).
    Trois rangs : grandes rémiges, grandes couvertures, petites couvertures d'or ; à la racine, un écusson perlé et une gemme sertie.
    A.plume absent : aile d'orfèvrerie, toutes les plumes en or ciselé. Les ornements vont dans le kit k (déjà placé dans ce repère). */
-function aile(k, s, A) {
+function aile(k, s, A, grain = 1) {
   const g = new THREE.Group(), doux = !!A.plume, OR = rgb(A.or), CL = rgb(A.clair || A.or);
   const Cp = doux ? { base: rgb(A.base || A.plume), bout: rgb(A.bout || A.plume), bord: A.bord ? rgb(A.bord) : null } : { base: fois(OR, .78), bout: CL, bord: null };
   const Co = { base: fois(OR, .82), bout: CL, bord: null };
@@ -24,7 +26,7 @@ function aile(k, s, A) {
     { m: doux ? 'plumeFine' : 'plumeOr', C: doux ? Cp : Co, z: .034, rx: .13, p: [[.2, .37, .11], [.46, .36, .11], [.72, .33, .106], [.98, .29, .1], [1.24, .24, .092]] },
     { m: 'plumeOr', C: Co, z: .06, rx: .2, p: [[.34, .2, .085], [.64, .19, .085], [.94, .17, .08], [1.22, .15, .074]] },
   ];
-  for (const R of rangs) g.add(piece(R.m, fusion(R.p.map(([a, L, W], i) => plumeGeo(L, W, s, { ...R.C, creux: -.55, tombe: .05 })
+  for (const R of rangs) g.add(piece(R.m, fusion(R.p.map(([a, L, W], i) => plumeGeo(L, W, s, { ...R.C, creux: -.55, tombe: .05, grain })
     .applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(R.rx + .025 * i, 0, s > 0 ? a : Math.PI - a, 'YXZ')).setPosition(0, 0, R.z + .004 * i))))));
   // écusson à la racine : disque d'or bordé de perles, gemme en serti
   k.cyl('or', A.or, .056, .06, .016, 28, 0, -.008, .074, { rx: Math.PI / 2 });
@@ -52,6 +54,7 @@ function aile(k, s, A) {
    Disposition : seconde { x, z, ry, couchee } place la seconde botte (couchee : tombée sur le flanc, la semelle vers la première) */
 export function botte(P = {}) {
   const o = { cuir: '#5b2e1b', cuirClair: '#9a5a33', semelle: '#1e120c', revers: null, hauteur: .92, pointe: .45, ailes: null, sangle: null, paire: true, fil: '#e6d6ae', ...P };
+  const sculpte = (q, B, pas, op) => sculpter(q, B, pas * (o.grain || 1), op);
   const top = o.hauteur, R = o.revers && rgb(o.revers), RM = R && o.reversMatiere, S = rgb(o.semelle), FO = o.fourrure && rgb(o.fourrure), BA = o.bandes && rgb(o.bandes), PO = o.poussiere && rgb(o.poussiere);
   const TR = o.trepointe ? rgb(o.trepointe) : mele(S, rgb(o.cuirClair), .42), FIL = o.coutures === false ? null : (o.coutures || o.fil);
   const W = o.largeur ?? 1, EV = o.evase || 0, GE = o.genou || 0, FE = o.festons, PL = o.plis || 0, creuxFestons = FE ? FE.prof : 0;
@@ -83,6 +86,9 @@ export function botte(P = {}) {
     if (y < .06) d = Math.max(d - .013 * pas01(.055, .042, y), -y);                                 // semelle débordante
     return Math.max(d, y - (GE || FE ? bordHaut(x, y, z) : top));
   };
+  // gaine : la botte pleine (sans l'ouverture), prolongée vers le haut par un fourreau du diamètre du bord
+  const gaine = (x, y, z) => { const zt = z - .2, yy = y - (zt > 0 ? o.pointe * zt * zt : 0); let d = uni(oeuf(x, yy - .112, z - .13, .114, .112, .25), oeuf(x, y - .15, z + .06, .124, .15, .13), .07);
+    d = uni(d, os2(x, y, z, [0, .2, axe(.2)], [0, top, axe(top)], rTige(.2), rTige(top)), .11); return Math.max(Math.min(d, Math.max(Math.hypot(x, z - axe(top)) - rTige(top), top - .06 - y)), -y); };
   const fRev = (x, y, z) => { // revers d'étoffe, sculpté à part : souples plis verticaux, bord du bas qui ondule
     const Rr = Math.hypot(x, z - axe(y)), a = tour(x, y, z), pl = .0045 * Math.sin(a * 11 + 1.5 * bruit3(x * 9, y * 4, z * 9)) * pas01(top - .2, top - .05, y);
     return Math.max(reversD(y, Rr - pl, .01) - .004 * pas01(top - .14, top - .19, y) * Math.sin(a * 11), rTige(y) - .004 - Rr); };
@@ -186,21 +192,21 @@ export function botte(P = {}) {
         const t = i / (N - 1), a = cote * (.2 + t * 7.2), y = .14 + t * (top - .22), [q, n] = autour(y, a);
         tige.push([q[0] + n[0] * .007, q[1] + n[1] * .007, q[2] + n[2] * .007]);
         const C = i % 3 === 1 ? C2 : C1, L = .118 + .02 * (i % 2) - .025 * t;
-        feuilles.push(feuilleGeo('lierre', L, { base: mele(C, [1, 1, .75], .08), bord: fois(C, .62), pli: .18, courbe: .28, onde: .04 }).applyMatrix4(repere(q, n, (i % 2 ? 1 : -1) * (.9 + .3 * Math.sin(i * 2.1)), .34, .011)));
+        feuilles.push(feuilleGeo('lierre', L, { grain: o.grain, base: mele(C, [1, 1, .75], .08), bord: fois(C, .62), pli: .18, courbe: .28, onde: .04 }).applyMatrix4(repere(q, n, (i % 2 ? 1 : -1) * (.9 + .3 * Math.sin(i * 2.1)), .34, .011)));
         if (i % 3 === 2 && F.fleur) fleurs.push([q, n, i]);
       }
       k.tube('bois', F.tige || '#6b4a2a', tige, .0085, 90, 6);
       if (F.col) { const n = F.col === true ? 12 : F.col;
         for (const rang of [0, 1]) for (let j = 0; j < n; j++) {
           const a = (j + rang * .5) / n * TAU, y = top - .07 - rang * .04, [q, nn] = autour(y, a), C = (j + rang) % 2 ? C2 : C1;
-          feuilles.push(feuilleGeo('laurier', .135 - rang * .025, { base: mele(C, [1, 1, .75], .1), bord: fois(C, .68), pli: .35, courbe: -.18, onde: .015 }).applyMatrix4(repere(q, nn, .22 * Math.sin(j * 3.7 + rang), .32 + rang * .14, .006)));
+          feuilles.push(feuilleGeo('laurier', .135 - rang * .025, { grain: o.grain, base: mele(C, [1, 1, .75], .1), bord: fois(C, .68), pli: .35, courbe: -.18, onde: .015 }).applyMatrix4(repere(q, nn, .22 * Math.sin(j * 3.7 + rang), .32 + rang * .14, .006)));
         } }
       g.add(piece('feuilleFine', fusion(feuilles)));
       if (fleurs.length) { // fleurs à cinq pétales, cœur d'or et étamines
         const CF = rgb(F.fleur), petales = [];
         for (const [q, n, i] of fleurs) {
           const m = repere(q, n, i * .7, .2, .024).multiply(new THREE.Matrix4().makeTranslation(.034, .026, 0));
-          petales.push(feuilleGeo('fleur', .043, { base: mele(CF, [1, .9, .55], .25), bord: CF, pli: 0, courbe: 0, onde: .06, coupe: .4 }).applyMatrix4(m));
+          petales.push(feuilleGeo('fleur', .043, { grain: o.grain, base: mele(CF, [1, .9, .55], .25), bord: CF, pli: 0, courbe: 0, onde: .06, coupe: .4 }).applyMatrix4(m));
           const pt = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(m);
           { const p = pt(0, 0, .012); k.boule('or', F.coeur || '#e8c34a', .0085, p.x, p.y, p.z, { n: 10 }); }
           for (let j = 0; j < 6; j++) { const a = TAU * j / 6, p = pt(Math.cos(a) * .011, Math.sin(a) * .011, .019); k.boule('or', F.coeur || '#e8c34a', .0032, p.x, p.y, p.z, { n: 6 }); }
@@ -230,12 +236,14 @@ export function botte(P = {}) {
       k.tire(); }
     if (o.ailes) for (const s of [1, -1]) { // une aile de chaque côté de la cheville, en éventail vers l'arrière et le haut
       const [q] = surf([s * .3, .6, axe(.6)], [-s, 0, 0]), x = q[0] + s * .008, z = q[2] - .02, ry = s * (Math.PI / 2 - .38);
-      k.pousse(x, q[1], z, ry, 1); const a = aile(k, s, o.ailes); k.tire();
+      k.pousse(x, q[1], z, ry, 1); const a = aile(k, s, o.ailes, o.grain); k.tire();
       a.position.set(x, q[1], z); a.rotation.set(0, ry, 0, 'YXZ'); g.add(a);
     }
     if (Object.keys(k.lots).length) g.add(monter(k));
+    g.userData.gaine = { sdf: gaine, haut: top, marge: .03 };
     return g;
   };
+  if (o.seule) return une(o.seule, o.seule > 0 ? [rgb(o.cuir), rgb(o.cuirClair)] : [rgb(o.cuir2 || o.cuir), rgb(o.cuirClair2 || o.cuirClair)]);
   const tout = new THREE.Group(), a = une(1, [rgb(o.cuir), rgb(o.cuirClair)]); tout.add(a);
   if (o.paire) {
     const b = une(-1, [rgb(o.cuir2 || o.cuir), rgb(o.cuirClair2 || o.cuirClair)]), Q = { x: .34, z: -.27, ry: .3, ...o.seconde };
@@ -255,6 +263,7 @@ function etincelles(c, top) {
 /* SANDALES : semelle, lanières qui épousent un pied absent (ou fantôme), qui montent plus ou moins sur la cheville. */
 export function sandale(P = {}) {
   const o = { semelle: '#7a5534', bord: '#3e2716', lanieres: '#6e3b1e', clair: '#9a5a30', montante: .34, pied: null, plume: null, volutes: null, clous: null, lueur: null, paire: true, ...P };
+  const sculpte = (q, B, pas, op) => sculpter(q, B, pas * (o.grain || 1), op);
   const pied = (x, y, z) => { let d = oeuf(x, y - .1, z - .13, .104, .098, .25); d = uni(d, oeuf(x, y - .14, z + .06, .112, .14, .13), .07); return uni(d, os2(x, y, z, [0, .2, -.045], [0, .75, -.06], .1, .11), .1); };
   const trace = (x, z) => uni(oeuf(x, 0, z - .14, .122, 1, .29), oeuf(x, 0, z + .075, .112, 1, .13), .05);   // empreinte de la semelle
   const sem = (x, y, z) => Math.max(trace(x, z), Math.abs(y - .022) - .022) - .002;
@@ -273,8 +282,8 @@ export function sandale(P = {}) {
     if (o.plume && cote > 0) { // deux plumes glissées dans la lanière de la cheville
       const [q] = surface(lan, [.4, o.montante - .02, -.05], [-1, 0, 0]), PC = rgb(o.plume.couleur), gp = new THREE.Group();
       const C = { base: fois(PC, .82), bout: PC, bord: o.plume.bout ? rgb(o.plume.bout) : fois(PC, .78) };
-      gp.add(piece('plumeFine', fusion([plumeGeo(.3, .062, 1, { ...C, creux: -.45 }).applyMatrix4(new THREE.Matrix4().makeRotationZ(.9)),
-        plumeGeo(.21, .05, 1, { ...C, creux: -.45 }).applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.15, 0, 1.3, 'YXZ')).setPosition(0, 0, .012))])));
+      gp.add(piece('plumeFine', fusion([plumeGeo(.3, .062, 1, { ...C, creux: -.45, grain: o.grain }).applyMatrix4(new THREE.Matrix4().makeRotationZ(.9)),
+        plumeGeo(.21, .05, 1, { ...C, creux: -.45, grain: o.grain }).applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.15, 0, 1.3, 'YXZ')).setPosition(0, 0, .012))])));
       gp.position.set(q[0] + .008, q[1], q[2]); gp.rotation.set(0, Math.PI / 2 - .3, 0, 'YXZ'); g.add(gp);
       k.pousse(q[0] + .02, q[1], q[2], Math.PI / 2 - .3, 1); k.cyl('cuir', o.lanieres, .012, .012, .03, 10, 0, -.015, .004, { rx: Math.PI / 2 }); k.tire();
     }
@@ -283,8 +292,10 @@ export function sandale(P = {}) {
         k.tube('lumineux', o.volutes, pts, .011 - j * .002, 30, 6); pts.slice(4).forEach((p, i) => k.boule('lumineux', o.volutes, .016 - i * .002, p[0], p[1], p[2], { n: 8 })); }
     }
     if (Object.keys(k.lots).length) g.add(monter(k));
+    g.userData.gaine = { sdf: pied, haut: o.montante + .16, marge: .014 };   // le pied nu que les lanières enserrent
     return g;
   };
+  if (o.seule) return une(o.seule);
   const tout = new THREE.Group(); tout.add(une(1));
   if (o.paire) { const b = une(-1); b.position.set(.31, 0, -.25); b.rotation.y = .3; tout.add(b); }
   if (o.lueur) tout.add(etincelles(o.lueur, o.montante + .3));

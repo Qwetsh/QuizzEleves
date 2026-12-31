@@ -3,6 +3,8 @@ import { CHARACTERS } from '../data/characters';
 import { heros } from '../monde3d/menus/inventaire/heros.js';
 import { ficheDe } from '../monde3d/menus/inventaire/greffe.js';
 import { TENUES, COIFFES } from '../monde3d/menus/inventaire/tenues.js';
+import { REGLAGES } from '../monde3d/menus/inventaire/reglages-heros.js';
+import { OBJETS as BOTTES3D } from '../monde3d/objets/familles/bottes.js';
 
 const finir = (g) => { let r = g.next(); while (!r.done) r = g.next(); return r.value; };
 const coiffes = Object.keys(COIFFES).filter((k) => k !== 'rien'); const tenues = Object.keys(TENUES).filter((k) => k !== 'rien');
@@ -26,6 +28,15 @@ describe('héros de l’inventaire', () => {
       for (let t = 0; t < 6; t += 1) h.maj(i + t * 0.1, 0.1);
     }
     sain(h); h.porter({ head: null, body: null }); expect(sain(h)).toBe(nu); h.liberer();
+  }, 30000);
+  // Chaque paire du catalogue 3D se chausse (une botte sur chaque tibia) ; ôtée, les jambes reprennent leur forme.
+  const paires = Object.keys(BOTTES3D);
+  it.each(CHARACTERS.map((c, i) => [c.id, paires[i % paires.length]]))('%s chausse %s', (id, cle) => { // l'aventurière peint ses yeux sur une toile : elle se vérifie dans le navigateur
+    const h = finir(heros(id, '#2f8bff')), jambes = () => { const L = []; h.groupe.traverse((o) => { if (o.isSkinnedMesh) L.push(o.geometry.attributes.position); }); return L; }, avant = jambes();
+    const vol = !!REGLAGES[id]?.vol; expect(h.chausser(cle)).toBe(!vol); expect(h.chausser('inconnue')).toBe(false); expect(h.chausser(cle)).toBe(!vol);
+    if (!vol) { let n = 0; h.groupe.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) n += 1; }); expect(n).toBeGreaterThan(1); }
+    h.porter({ head: coiffes[0], body: tenues[0] }); h.geste('joie'); for (let t = 0; t < 6; t += 1) h.maj(t * 0.1, 0.1); sain(h); h.porter({ head: null, body: null });
+    h.chausser(null); expect(jambes()).toEqual(avant); h.liberer();
   }, 30000);
   it('un personnage inconnu garde l’aventurière', () => { expect(ficheDe('inconnu')).toBeUndefined(); expect(ficheDe('alien')).toBeTruthy(); });
 });
