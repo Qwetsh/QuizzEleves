@@ -7,7 +7,7 @@ import { ITEMS } from '../../data/items';
 import { heros } from './inventaire/heros.js'; import { TENUES, COIFFES } from './inventaire/tenues.js';
 import { ambiance } from './inventaire/matieres.js'; import { lieu, DALLE } from './inventaire/lieu.js'; import { creerSac, creerBourse } from './inventaire/sac.js';
 import { creerMagie, creerPieces, creerAmulette, couleurDe, halo, filet, lien } from './inventaire/magie.js';
-import { changerImage } from './inventaire/detourage.js'; import { creerPlaque } from './inventaire/plaque.js'; import { ecrireFeuille, sorte } from './inventaire/feuille.js';
+import { texture } from './visuels.js'; import { creerPlaque } from './inventaire/plaque.js'; import { ecrireFeuille, sorte } from './inventaire/feuille.js';
 import './inventaire.css';
 
 // Ordre de haut en bas sur le héros (navigation au clavier, étiquettes) : ce n'est pas l'ordre de SLOT_KEYS.
@@ -60,7 +60,7 @@ export default { id: 'inventaire', nom: 'm3d.inventaire.nom', vue: { cible: [0, 
     function montre(i) { const c = i == null ? null : lire({ i }), o = c?.item; nom.classList.toggle('vu', !!o && !main && !choisi); if (o) { nom.textContent = nomDe(c); nom.dataset.rarete = o.rarity; suit.position.copy(sac.places[i].position); suit.position.y += .56; suit.position.z += .3; } }
     /* --- vols --- */
     const lieuDe = q => { const v = V(); if (q.place) return halos[q.place].getWorldPosition(v), v.z += .35, v; return sac.places[q.i].getWorldPosition(v); }, devant = q => lieuDe(q).add(q.place ? V(0, .1, .3) : V(0, .4, .8));
-    const volants = new Set(), prendreImage = k => { const m = E.image(k, 1); if (pendentif(k)) changerImage(m, k, true); m.renderOrder = 8; scene.add(m); volants.add(m); return m; }, jeter = m => { if (!volants.delete(m)) return; scene.remove(m); m.geometry.dispose(); m.material.dispose(); };
+    const volants = new Set(), prendreImage = k => { const m = E.image(k, 1); m.renderOrder = 8; scene.add(m); volants.add(m); return m; }, jeter = m => { if (!volants.delete(m)) return; scene.remove(m); m.geometry.dispose(); m.material.dispose(); };
     async function vole(m, a, b, { duree = .5, t0 = 1, t1 = 1, arc = .7, tour = 0 } = {}) { if (typeof m === 'string') m = prendreImage(m); a = a.clone(); m.material.depthTest = true; await E.anime(duree, k => { m.position.lerpVectors(a, b, k); m.position.y += Math.sin(Math.PI * k) * arc; m.position.z += Math.sin(Math.PI * k) * .7; m.scale.setScalar(Math.max(.001, t0 + (t1 - t0) * k)); m.rotation.set(0, tour * k * 6.283, Math.sin(k * 6.283) * .2); }); jeter(m); }
     const choc = i => E.anime(.45, k => { vues[i].choc = 1 - k; }, k => k);
     /* --- un geste : le jeu décide (en ligne, l'hôte répond après un aller-retour), puis la scène montre ---
@@ -130,7 +130,7 @@ export default { id: 'inventaire', nom: 'm3d.inventaire.nom', vue: { cible: [0, 
     /* une pièce sculptée se porte en volume ; les autres, par une plaque à leur image. Les bottes n'ont pas encore de volume : leur plaque se pose devant les pieds. */
     function habiller(p, k) { if (p === 'feet') { am.porter(k, pendentif(k)); return; } if (p === 'boots') { plaques.boots.montrer(k); return; } if (!(p in vetu)) return; vetu[p] = k; h.porter({ head: sculpte(vetu.head) ? vetu.head : null, body: sculpte(vetu.body) ? vetu.body : null, plaque: !!vetu.head && !sculpte(vetu.head) }); plaques[p].montrer(k && !sculpte(k) ? k : null); const [y, z, s] = !sculpte(vetu.body) && h.amulette || [0, 0, 1]; am.groupe.position.set(0, y, z); am.groupe.scale.setScalar(s); }
     function poser(i, c) {
-      const v = vues[i], o = c.item, k = o ? c.itemKey : null, z = zones[i], grav = o ? E.jeu.gravures(c).length : 0; if (v.cle !== k) { v.cle = k; if (k) { changerImage(v.m, k, pendentif(k)); couleurDe(k); } } v.rune.userData.but = grav ? .5 : 0; v.t.textContent = !o ? '' : c.n > 1 ? '×' + c.n : grav ? '✦' + (grav > 1 ? grav : '') : ''; v.t.classList.toggle('grave', !!grav); sac.rarete(i, o ? (['rare', 'legendaire'].includes(o.rarity) ? o.rarity : 'commun') : null);
+      const v = vues[i], o = c.item, k = o ? c.itemKey : null, z = zones[i], grav = o ? E.jeu.gravures(c).length : 0; if (v.cle !== k) { v.cle = k; if (k) { v.m.material.map = texture(k); couleurDe(k); } } v.rune.userData.but = grav ? .5 : 0; v.t.textContent = !o ? '' : c.n > 1 ? '×' + c.n : grav ? '✦' + (grav > 1 ? grav : '') : ''; v.t.classList.toggle('grave', !!grav); sac.rarete(i, o ? (['rare', 'legendaire'].includes(o.rarity) ? o.rarity : 'commun') : null);
       z.setAttribute('aria-label', !o ? T('m3d.inventaire.pocheVide', { i: i + 1 }) : T(c.n > 1 ? 'm3d.inventaire.pocheN' : 'm3d.inventaire.poche', { i: i + 1, nom: nomDe(c), n: c.n })); z.classList.toggle('vide', !o);
     }
     function peindre() {
