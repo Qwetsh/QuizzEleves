@@ -1,5 +1,5 @@
-import { ITEMS } from '../data/items.js';
-import { SETS } from '../data/sets.js';
+import { ITEMS, SLOT_KEYS } from '../data/items.js';
+import { SETS, SET_TIER_COUNTS } from '../data/sets.js';
 import { getLang } from '../i18n/lang.js';
 import { locName } from '../i18n/content.js';
 
@@ -23,39 +23,53 @@ export function mergedItem(v) {
 export function equippedSetCounts(team) {
   const counts = {};
   const eq = team?.equipment || {};
-  for (const slot of ['head', 'body', 'feet']) {
+  for (const slot of SLOT_KEYS) {
     const it = ITEMS[itemKeyOf(eq[slot])];
     if (it?.set) counts[it.set] = (counts[it.set] || 0) + 1;
   }
   return counts;
 }
 
+// Taille d'un set (nombre de pièces) : 2, 3 ou 4 ; défaut 3 (sets d'avant le 4e emplacement).
+export const setSize = (s) => Math.min(4, Math.max(2, Number(s?.size) || 3));
+
+// Paliers d'un set : [{ n, effects }] pour chaque palier n ≤ taille dont la liste
+// d'effets n'est pas vide (un set à 4 pièces en « 2/4 » a un bonus3 vide : sauté).
+// `set.size` plafonne : un set « Taille 2 » ne monte jamais au palier 3, même si
+// 3 pièces sont équipées (l'éditeur masque alors bonus3 sans purger d'éventuelles
+// données héritées). Source unique pour la logique ET l'affichage (fiches, boutique, bivouac).
+export function setTiers(s) {
+  const size = setSize(s);
+  return SET_TIER_COUNTS.filter((n) => n <= size)
+    .map((n) => ({ n, effects: s?.[`bonus${n}`] || [] }))
+    .filter((t) => t.effects.length);
+}
+
 // Sets actifs (≥ 2 pièces) avec le palier atteint — pour l'affichage.
-// `set.size` (2 ou 3, défaut 3) plafonne le palier : un set déclaré « Taille 2 »
-// ne monte jamais au palier 3, même si 3 pièces sont équipées (l'éditeur masque
-// alors bonus3 sans purger d'éventuelles données héritées).
+// `tier` = plus haut palier non vide atteint (2 par défaut dès 2 pièces).
 export function activeSets(team) {
   const counts = equippedSetCounts(team);
   const out = [];
   for (const [key, n] of Object.entries(counts)) {
     const s = SETS[key];
-    if (s && n >= 2) out.push({ key, set: s, count: n, tier: (n >= 3 && (s.size || 3) >= 3) ? 3 : 2 });
+    if (!s || n < 2) continue;
+    const reached = setTiers(s).filter((t) => t.n <= n);
+    out.push({ key, set: s, count: n, size: setSize(s), tier: reached.length ? reached[reached.length - 1].n : 2 });
   }
   return out;
 }
 
-// Effets actuellement octroyés par les sets équipés (bonus2 dès 2 pièces,
-// bonus3 dès 3). Injectés dans getEffectValue / equipTriggerActions : tout le
-// jeu en hérite sans changement aux points d'appel.
+// Effets actuellement octroyés par les sets équipés : tous les paliers atteints
+// (bonus2 dès 2 pièces, bonus3 dès 3, bonus4 dès 4, dans la limite de la taille).
+// Injectés dans getEffectValue / equipTriggerActions : tout le jeu en hérite
+// sans changement aux points d'appel.
 export function activeSetEffects(team) {
   const counts = equippedSetCounts(team);
   const out = [];
   for (const [key, n] of Object.entries(counts)) {
     const s = SETS[key];
     if (!s) continue;
-    if (n >= 2) out.push(...(s.bonus2 || []));
-    // bonus3 seulement si le set autorise le palier 3 (taille déclarée ≥ 3).
-    if (n >= 3 && (s.size || 3) >= 3) out.push(...(s.bonus3 || []));
+    for (const t of setTiers(s)) if (n >= t.n) out.push(...t.effects);
   }
   return out;
 }
@@ -141,7 +155,7 @@ export function passesChance(chance) {
  */
 export function equippedItems(team) {
   const eq = team?.equipment || {};
-  return ['head', 'body', 'feet'].map((slot) => mergedItem(eq[slot])).filter(Boolean);
+  return SLOT_KEYS.map((slot) => mergedItem(eq[slot])).filter(Boolean);
 }
 
 /**

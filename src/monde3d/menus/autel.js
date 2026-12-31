@@ -5,6 +5,7 @@ import { THREE, Kit, borne } from '../socle/index.js';
 import { ENCHANT_EFFECTS, EFFECT_BY_ID } from '../../data/enchantPalette';
 import { locName } from '../../i18n/content';
 import { getLang } from '../../i18n/lang';
+import { SLOT_KEYS } from '../../data/items';
 import { assetUrl } from '../../logic/itemAssets';
 import { soundPower, soundCharge } from '../../logic/sounds';
 import { V3, gerbe, soleil, lueur, glisser, clore, OR } from './commun/objets.js';
@@ -13,7 +14,7 @@ import { file, rebond } from './theatre.js';
 import './autel.css';
 
 const K = (c) => 'm3d.autel.' + c, FOV = 36, LARGE = { cible: [0, 2.2, 0], dist: 11, az: 0, el: 14, fov: FOV }, HAUTE = { cible: [0, 2.35, 0], dist: 4.7, az: 0, el: 14, fov: FOV };
-const UNITES = ['gainGold', 'advance', 'extraTime', 'shield', 'timerBonus', 'reculReduction'], QUAND = ['correct', 'wrong', 'roll', 'questionSubject'], PLACES = ['head', 'body', 'feet'], PAGE = 6;
+const UNITES = ['gainGold', 'advance', 'extraTime', 'shield', 'timerBonus', 'reculReduction'], QUAND = ['correct', 'wrong', 'roll', 'questionSubject'], PLACES = SLOT_KEYS, PAGE = 6; // une pièce par emplacement d'équipement, dans l'ordre du jeu
 const html = (b, c, t = '') => { const e = document.createElement(b); e.className = c; e.innerHTML = t; if (b === 'button') e.type = 'button'; return e; };
 const son = (f) => { try { f(); } catch { /* le son est un plus */ } };
 
@@ -75,7 +76,9 @@ export default { id: 'autel', nom: 'm3d.autel.nom', vue: LARGE, lumiere: { cle: 
         const g2 = Math.max(54, 70 * u); met(titres.quand, 262 * ux, 690 * uy); rangs(bascules, 262 * ux, 742 * uy, 4, 118 * ux, 0, g2, met3); met(titres.quoi, W - 225 * ux, 522 * uy); rangs(des, W - 225 * ux, 588 * uy, 3, 112 * ux, 104 * uy, g2 * 1.1, met3); rangs(mats, W - 225 * ux, 582 * uy, 3, 128 * ux, 122 * uy, g2, met3); met3(avant, W - 385 * ux, 522 * uy, 50 * u); met3(apres, W - 65 * ux, 522 * uy, 50 * u);
         R.poser(cr, W / 2 - 262 * ux, 484 * uy, d, 108 * u); met(puis, W / 2 - 222 * ux, 448 * uy); met(graver_, W / 2 + 2, 448 * uy); met(prix, W / 2 + 112 * ux, 448 * uy); met(manque, W / 2, 496 * uy); R.poser(pile, W / 2 + 292 * ux, 444 * uy, d, 104 * u); nb.dx = 28 * u; nb.dy = 24 * u; met(graves_, W - 225 * ux, H - 44 * uy); }
       met(finir_, W / 2, H - (H3 ? 40 * k : 48 * u)); met(autre, W / 2, H - (H3 ? 98 * k : 108 * u)); met(consigne, W / 2, H3 ? 108 * uy : 60 * uy); met(textes, W / 2, H3 ? 318 * uy : 302 * uy);
-      const dp = H3 ? R.d * .66 : 7.6, np = H3 ? 116 * k : 190 * u; pieces.forEach((q, i) => { R.poser(q.g, W / 2 + (i - 1) * (H3 ? W / 3 - 4 : 330 * ux), H * (H3 ? .6 : .575), dp, np); q.ech = q.g.scale.x; q.base.copy(q.g.position); });
+      /* les pièces en rang, centrées : en hauteur, elles se partagent la largeur ; au-delà de trois, elles se serrent un peu */
+      const n = pieces.length, dp = H3 ? R.d * .66 : 7.6, np = H3 ? Math.min(116 * k, W / n - 14) : (n > 3 ? 170 : 190) * u, pas = H3 ? W / n - 4 : (n > 3 ? 300 : 330) * ux; dom.style.setProperty('--pieces', n);
+      pieces.forEach((q, i) => { R.poser(q.g, W / 2 + (i - (n - 1) / 2) * pas, H * (H3 ? .6 : .575), dp, np); q.ech = q.g.scale.x; q.base.copy(q.g.position); });
       if (!rouleau.userData.vole) { const n = H3 ? 170 * k : 180 * uy; R.poser(rouleau, W / 2, H * (H3 ? .25 : .235), dp, n); rouleau.userData.base.copy(rouleau.position); rouleau.userData.s = rouleau.scale.x; if (mode === 'poser') { rais.position.copy(rouleau.position).addScaledVector(R.av, .3); rais.userData.u.z.value = n * 3.4 * R.px(dp); } } }
 
     /* --- composition : chaque geste passe par le jeu, qui rappelle rafraichir() --- */

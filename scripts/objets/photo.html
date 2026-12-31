@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><title>Vitrine des objets 3D</title>
+<style>
+  html,body{margin:0;background:#1d1729;color:#eee6d2;font:15px system-ui,sans-serif}
+  #seul{display:block}
+  #galerie{display:flex;flex-wrap:wrap;gap:18px;padding:18px;justify-content:center}
+  figure{margin:0;text-align:center;background:radial-gradient(#3a2f52,#241c36);border-radius:14px;padding:8px 8px 12px}
+  figure canvas{width:300px;height:300px;display:block}
+  figcaption{margin-top:4px;letter-spacing:.02em}
+</style>
+<script>
+  // En photo d'un seul objet, on coupe le rechargement à chaud de Vite : un autre atelier qui enregistre un fichier ne doit pas recharger la page en pleine prise de vue.
+  if (!location.search.includes('tous')) window.WebSocket = class { constructor() {} addEventListener() {} removeEventListener() {} send() {} close() {} };
+</script>
+<canvas id="seul" hidden></canvas><div id="galerie"></div>
+<script type="module">
+// Ouvre un objet du jeu fabriqué en 3D et s'arrête : scripts/objets/photo.mjs le photographie (window.__photo()).
+//   photo.html?objet=peEclairR&taille=1024   un objet, fond transparent
+//   photo.html?tous                           tous les objets du catalogue, qui tournent (pour regarder)
+import { creerVitrine } from '/src/monde3d/objets/vitrine.js';
+import { assembler } from '/src/monde3d/objets/assembler.js';
+const q = new URLSearchParams(location.search);
+// chaque famille se charge à part : une famille cassée (fichier en travaux) est signalée, les autres restent photographiables
+const modules = {}, pannes = [];
+for (const [chemin, charger] of Object.entries(import.meta.glob('/src/monde3d/objets/familles/*.js'))) {
+  const nom = chemin.split('/').pop().replace('.js', '');
+  try { modules[nom] = await charger(); } catch (e) { pannes.push(`famille ${nom} : ${e?.message || e}`); console.error(e); }
+}
+window.__pannesFamilles = pannes;
+const { OBJETS3D, fabriquer: fab } = assembler(modules);
+const fabriquer = cle => { try { return fab(cle); } catch (e) { throw new Error(`${e.message}${pannes.length ? ' | ' + pannes.join(' | ') : ''}`); } };
+window.__cles = Object.keys(OBJETS3D);
+try {
+  if (q.has('tous')) {
+    const vues = [];
+    for (const cle of window.__cles) {
+      const f = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption');
+      t.textContent = OBJETS3D[cle].nom; f.append(c, t); document.getElementById('galerie').append(f);
+      const V = creerVitrine(c, { taille: 600 }); V.montrer(fabriquer(cle), OBJETS3D[cle].vue); vues.push(V);
+    }
+    const t0 = performance.now(); const tour = () => { const a = Math.sin((performance.now() - t0) / 2600) * .9; for (const V of vues) { V.tourner(a); V.peindre(); } requestAnimationFrame(tour); }; tour();
+    window.__pret = true;
+  } else {
+    const cle = q.get('objet') || window.__cles[0], c = document.getElementById('seul'); c.hidden = false;
+    const t = performance.now(), V = creerVitrine(c, { taille: +(q.get('taille') || 1024) }); V.montrer(fabriquer(cle), OBJETS3D[cle].vue);
+    if (q.has('angle')) V.tourner(+q.get('angle'));
+    V.peindre(); V.peindre(); window.__duree = Math.round(performance.now() - t);
+    window.__photo = () => V.photo(); window.__pret = true;
+  }
+} catch (e) { window.__panne = String(e?.stack || e); console.error(e); }
+</script>

@@ -93,7 +93,8 @@ const isDynamicVal = (v) => typeof v === 'string' || (v != null && typeof v === 
 const GROUPS = [
   { slot: 'head', label: 'Coiffes', pic: 'chapeau' },
   { slot: 'body', label: 'Armures', pic: 'bouclier' },
-  { slot: 'feet', label: 'Amulettes', pic: 'collier' },
+  { slot: 'boots', label: 'Bottes', pic: 'botte' },
+  { slot: 'feet', label: 'Accessoires', pic: 'collier' },   // clé historique feet = Accessoire
   { slot: 'consumable', label: 'Consommables', pic: 'sac' },
 ];
 // Filtres de la liste (puces) — « Tout » + un par slot.
@@ -945,7 +946,7 @@ export default function BalanceEditor({ onClose }) {
   const addSet = () => {
     const k = 'set_' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
     setStatus(null);
-    setOv((prev) => ({ ...prev, sets: { ...(prev.sets || {}), [k]: { custom: true, name: 'Nouveau set', name_en: 'New set', icon: '⚜️', color: '#a8771a', size: 2, bonus2: [], bonus3: [] } } }));
+    setOv((prev) => ({ ...prev, sets: { ...(prev.sets || {}), [k]: { custom: true, name: 'Nouveau set', name_en: 'New set', icon: '⚜️', color: '#a8771a', size: 2, bonus2: [], bonus3: [], bonus4: [] } } }));
     setSelSet(k);
   };
   const deleteSet = (k) => {
@@ -1301,7 +1302,7 @@ export default function BalanceEditor({ onClose }) {
 
                       <div className="bal-row">
                         <span className="bal-label">Taille</span>
-                        {[2, 3].map((n) => (
+                        {[2, 3, 4].map((n) => (
                           <button key={n} type="button" className="ed-touche" aria-pressed={size === n} onClick={() => setSetField(k, 'size', n)}>{n} objets</button>
                         ))}
                         <span className="bal-default">nombre de pièces du set</span>
@@ -1313,6 +1314,12 @@ export default function BalanceEditor({ onClose }) {
                         <>
                           <h3 className="ed-titre">Bonus à 3 pièces équipées</h3>
                           <SetBonusEditor effects={setVal(k, 'bonus3') || []} onChange={(e) => setSetField(k, 'bonus3', e)} />
+                        </>
+                      )}
+                      {size >= 4 && (
+                        <>
+                          <h3 className="ed-titre">Bonus à 4 pièces équipées</h3>
+                          <SetBonusEditor effects={setVal(k, 'bonus4') || []} onChange={(e) => setSetField(k, 'bonus4', e)} />
                         </>
                       )}
                     </>
@@ -1622,13 +1629,16 @@ export default function BalanceEditor({ onClose }) {
                       <div className="bal-row">
                         <span className="bal-label">Emplacement</span>
                         <select className="qed-select fx-blank" value={draft.slot}
-                          onChange={(ev) => set({ slot: ev.target.value, effects: [] })}>
-                          <option value="head">Coiffe</option>
-                          <option value="body">Armure</option>
-                          <option value="feet">Amulette</option>
+                          onChange={(ev) => {
+                            // Les effets d'équipement et de consommable n'ont pas le même catalogue : on ne les efface
+                            // qu'en passant de l'un à l'autre ; d'une pièce d'équipement à une autre, ils sont gardés.
+                            const v = ev.target.value, bascule = (v === 'consumable') !== (draft.slot === 'consumable');
+                            set(bascule ? { slot: v, effects: [] } : { slot: v });
+                          }}>
+                          {Object.entries(SLOTS).map(([k, s]) => <option key={k} value={k}>{s.name}</option>)}
                           <option value="consumable">Consommable</option>
                         </select>
-                        <span className="bal-default">changer d’emplacement efface les effets</span>
+                        <span className="bal-default">passer d’équipement à consommable (ou l’inverse) efface les effets</span>
                       </div>
 
                       <div className="bal-row">

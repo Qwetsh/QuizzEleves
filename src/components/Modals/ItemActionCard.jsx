@@ -34,7 +34,7 @@ export default function ItemActionCard({ pop, onUse, onSell, onClose, team: team
   // voie ce que le parchemin a ajouté.
   const enchantFx = enchantEffectLines(pop.enchants || []);
   const canUse = pop.cellKey.startsWith('bag:') && item.slot === 'consumable';
-  const slotName = item.slot === 'consumable' ? T('modal.item.consumable') : SLOTS[item.slot]?.name;
+  const slotName = item.slot === 'consumable' ? T('modal.item.consumable') : locName(SLOTS[item.slot]);
   return createPortal(
     <div className="inv-card-overlay" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="inv-card" style={{ '--rar': rar?.color || '#969182' }} onPointerDown={(e) => e.stopPropagation()}>

@@ -1,4 +1,4 @@
-// Catalogue des objets : équipements (3 emplacements) et consommables.
+// Catalogue des objets : équipements (4 emplacements, voir SLOTS) et consommables.
 // Les effets sont décrits en data ({ type, value }) — jamais hardcodés dans la
 // logique. Voir src/logic/itemEffects.js pour la lecture des effets passifs.
 //
@@ -31,11 +31,20 @@ export const RARITIES = {
   legendaire: { name: 'Légendaire', color: '#e8962e', soft: '#fbe8c8' },
 };
 
+// Les 4 emplacements d'équipement, dans l'ordre d'affichage partout (inventaire, téléphone, bivouac…).
+// ⚠️ La clé interne `feet` est HISTORIQUE : c'est l'emplacement « Accessoire » (ex-« Amulette »), pas les pieds.
+// Les pieds, ce sont les `boots`. On ne renomme pas `feet` : sauvegardes, base et snapshots en dépendent.
 export const SLOTS = {
-  head: { name: 'Coiffe',   icon: '🎩' },
-  body: { name: 'Armure',   icon: '🛡️' },
-  feet: { name: 'Amulette', icon: '📿' },
+  head:  { name: 'Coiffe',     name_en: 'Headgear',  icon: '🎩' },
+  body:  { name: 'Armure',     name_en: 'Armour',    icon: '🛡️' },
+  boots: { name: 'Bottes',     name_en: 'Boots',     icon: '🥾' },
+  feet:  { name: 'Accessoire', name_en: 'Accessory', icon: '📿' },
 };
+export const SLOT_KEYS = Object.keys(SLOTS);
+/** Équipement vide : un emplacement par clé de SLOTS, tous à null. */
+export const emptyEquipment = () => Object.fromEntries(SLOT_KEYS.map((s) => [s, null]));
+/** Complète un équipement (ancienne sauvegarde à 3 emplacements, payload partiel) avec les emplacements manquants à null. */
+export const fullEquipment = (eq) => ({ ...emptyEquipment(), ...(eq || {}) });
 
 export const ITEMS = {
   // --- Coiffes (tête) — clés et effets inchangés, visuels/noms refondus ---

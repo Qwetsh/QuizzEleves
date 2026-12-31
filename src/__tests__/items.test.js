@@ -75,7 +75,7 @@ describe('catalogue items.js', () => {
       expect(item.name, key).toBeTruthy();
       expect(item.icon, key).toBeTruthy();
       expect(item.desc, key).toBeTruthy();
-      expect(['head', 'body', 'feet', 'consumable'], key).toContain(item.slot);
+      expect(['head', 'body', 'boots', 'feet', 'consumable'], key).toContain(item.slot);
       expect(Object.keys(RARITIES), key).toContain(item.rarity);
       // Familles alchimie/enchant : règles propres (potions price 0, parchemins
       // sans `effects` mais avec `enchant`) — validées par leurs tests dédiés.

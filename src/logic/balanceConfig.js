@@ -218,7 +218,7 @@ function resetToDefaults() {
   // Magie : plat (scalaires uniquement).
   Object.assign(MAGIC, clone(DEFAULT_MAGIC));
   // Sets : supprime les sets CUSTOM créés par overrides (absents des défauts),
-  // puis restaure name/icon/color/bonus d'origine des sets de base (clone profond).
+  // puis restaure name/icon/color/taille/bonus d'origine des sets de base (clone profond).
   for (const k of Object.keys(SETS)) { if (!DEFAULT_SETS[k]) delete SETS[k]; }
   for (const [k, d] of Object.entries(DEFAULT_SETS)) {
     if (!SETS[k]) continue;
@@ -226,9 +226,10 @@ function resetToDefaults() {
     if (d.name_en !== undefined) SETS[k].name_en = d.name_en;
     SETS[k].icon = d.icon;
     SETS[k].color = d.color;
-    delete SETS[k].size;
+    if (d.size != null) SETS[k].size = d.size; else delete SETS[k].size;
     SETS[k].bonus2 = clone(d.bonus2 || []);
     SETS[k].bonus3 = clone(d.bonus3 || []);
+    if (d.bonus4) SETS[k].bonus4 = clone(d.bonus4); else delete SETS[k].bonus4;
   }
 }
 
@@ -282,7 +283,7 @@ export function applyBalance(overrides) {
     let s = SETS[k];
     if (!s) {
       if (!o.custom) continue; // clé inconnue non-custom → ignorer
-      s = SETS[k] = { name: o.name || k, bonus2: [], bonus3: [] };
+      s = SETS[k] = { name: o.name || k, bonus2: [], bonus3: [], bonus4: [] };
     }
     if (o.name != null) s.name = o.name;
     if (o.name_en != null) s.name_en = o.name_en;
@@ -291,6 +292,7 @@ export function applyBalance(overrides) {
     if (o.size != null) s.size = o.size;
     if (Array.isArray(o.bonus2)) s.bonus2 = clone(o.bonus2);
     if (Array.isArray(o.bonus3)) s.bonus3 = clone(o.bonus3);
+    if (Array.isArray(o.bonus4)) s.bonus4 = clone(o.bonus4);
   }
 }
 

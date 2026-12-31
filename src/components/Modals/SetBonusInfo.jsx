@@ -1,19 +1,36 @@
 // Encart « Set d'équipement » affiché dans le détail d'un objet (popover TBI +
 // bottom-sheet mobile). Indique : à quel set l'objet appartient, combien de
-// pièces l'équipe porte (pips X/3), et les bonus 2 / 3 pièces — chaque palier
-// est mis en avant (actif) ou grisé (verrouillé) selon le nombre de pièces.
+// pièces l'équipe porte (pips X/taille, taille 2 à 4), et les bonus par palier
+// (2 / 3 / 4 pièces, paliers vides sautés) — chaque palier est mis en avant
+// (actif) ou grisé (verrouillé) selon le nombre de pièces.
 // Les libellés des bonus réutilisent describeEffect (source unique effectText).
 import { SETS } from '../../data/sets';
-import { ITEMS } from '../../data/items';
+import { ITEMS, SLOT_KEYS } from '../../data/items';
 import { useT } from '../../i18n';
 import { locName } from '../../i18n/content';
-import { equippedSetCounts } from '../../logic/itemEffects';
+import { equippedSetCounts, setSize, setTiers } from '../../logic/itemEffects';
 import { describeEffect } from '../../logic/effectText';
-import { setPieceImgs } from '../../logic/itemAssets';
+import { itemImg, setPieceImgs } from '../../logic/itemAssets';
 import '../../styles/set-info.css';
 
-// Pièce de set → slot d'équipement correspondant (ordre coiffe/armure/amulette).
-const SLOT_OF_PIECE = { coiffe: 'head', armure: 'body', amulette: 'feet' };
+// Images historiques des pièces de set (coiffe/armure/amulette), en secours quand
+// le catalogue ne donne pas d'image pour l'emplacement.
+const PIECE_OF_SLOT = { head: 'coiffe', body: 'armure', feet: 'amulette' };
+const cellKeyOf = (v) => (typeof v === 'string' ? v : v?.key); // tolère une instance enchantée
+
+// Pièces du set, une par emplacement, dans l'ordre de SLOTS (coiffe, armure, bottes,
+// accessoire) : lues dans le catalogue (objets dont item.set = clé du set), donc un
+// set personnalisé ou une paire de bottes ajoutée en base apparaît sans code.
+function setPieces(setKey) {
+  const old = Object.fromEntries(setPieceImgs(setKey).map((p) => [p.piece, p.url]));
+  const out = [];
+  for (const slot of SLOT_KEYS) {
+    const key = Object.keys(ITEMS).filter((k) => ITEMS[k]?.set === setKey && ITEMS[k].slot === slot).sort()[0];
+    if (!key) continue;
+    out.push({ slot, key, url: itemImg(ITEMS[key]) || old[PIECE_OF_SLOT[slot]] || null });
+  }
+  return out;
+}
 
 function Tier({ n, count, lines }) {
   const T = useT();
@@ -42,18 +59,11 @@ export default function SetBonusInfo({ item, team }) {
   if (!set) return null; // l'objet n'appartient à aucun set : rien à afficher
 
   const count = equippedSetCounts(team)[setKey] || 0;
-  const size = set.size || 3;
-  const lines2 = (set.bonus2 || []).map(describeEffect).filter(Boolean);
-  const lines3 = (set.bonus3 || []).map(describeEffect).filter(Boolean);
+  const size = setSize(set);
   const c = set.color || '#8a6d3a';
-  // Les 3 pièces SÉPARÉES (détourées) ; chacune « obtenue » si l'équipe porte
-  // dans le slot correspondant un objet de ce set.
-  const pieces = setPieceImgs(setKey);
-  const hasPiece = (piece) => {
-    const v = team?.equipment?.[SLOT_OF_PIECE[piece]];
-    const eqKey = typeof v === 'string' ? v : v?.key; // tolère une instance enchantée
-    return !!(eqKey && ITEMS[eqKey]?.set === setKey);
-  };
+  // Une case par pièce ; « obtenue » si l'équipe porte dans cet emplacement un objet de ce set.
+  const pieces = setPieces(setKey);
+  const hasPiece = (slot) => ITEMS[cellKeyOf(team?.equipment?.[slot])]?.set === setKey;
 
   return (
     <div
@@ -62,9 +72,9 @@ export default function SetBonusInfo({ item, team }) {
     >
       {pieces.some((p) => p.url) && (
         <div className="setinfo-art">
-          {pieces.map(({ piece, url }) => (
-            <div key={piece} className={'setinfo-piece' + (hasPiece(piece) ? ' got' : ' missing')}>
-              {url && <img src={url} alt={piece} draggable={false} />}
+          {pieces.map(({ slot, key, url }) => (
+            <div key={slot} className={'setinfo-piece' + (hasPiece(slot) ? ' got' : ' missing')}>
+              {url && <img src={url} alt={locName(ITEMS[key])} draggable={false} />}
             </div>
           ))}
         </div>
@@ -74,13 +84,14 @@ export default function SetBonusInfo({ item, team }) {
         <span className="setinfo-name">{locName(set)}</span>
         <span className="setinfo-count">{Math.min(count, size)}<span className="setinfo-count-max">/{size}</span></span>
       </div>
-      <div className="setinfo-pips" aria-label={T('modal.set.piecesEquipped', { n: count })}>
+      <div className="setinfo-pips" aria-label={T('modal.set.piecesEquipped', { n: Math.min(count, size), max: size })}>
         {Array.from({ length: size }).map((_, i) => (
           <span key={i} className={'setinfo-pip' + (i < count ? ' on' : '')} />
         ))}
       </div>
-      <Tier n={2} count={count} lines={lines2} />
-      {size >= 3 && <Tier n={3} count={count} lines={lines3} />}
+      {setTiers(set).map((t) => (
+        <Tier key={t.n} n={t.n} count={count} lines={t.effects.map(describeEffect).filter(Boolean)} />
+      ))}
     </div>
   );
 }

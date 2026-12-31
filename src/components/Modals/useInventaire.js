@@ -8,15 +8,15 @@
 import { useState, useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { useGameStore } from '../../store/gameStore';
-import { ITEMS } from '../../data/items';
+import { ITEMS, SLOT_KEYS, emptyEquipment } from '../../data/items';
 import { ENCHANT_CAP_PER_PIECE } from '../../data/enchantPalette';
 import { metierAllows } from '../../logic/metier';
 import { isValidMove, normalizeBag, cellKey, cellN, cellEnchants, sellPrice } from '../../store/itemHandlers';
 
-export const EMPLACEMENTS = ['head', 'body', 'feet'];
-const RIEN_PORTE = { head: null, body: null, feet: null };
+export const EMPLACEMENTS = SLOT_KEYS;   // coiffe, armure, bottes, accessoire (feet)
+const RIEN_PORTE = emptyEquipment();
 
-// Une case s'appelle 'bag:0'..'bag:11' ou 'equip:head' | 'equip:body' | 'equip:feet'
+// Une case s'appelle 'bag:0'..'bag:11' ou 'equip:<emplacement>' (head | body | boots | feet)
 const estSac = (k) => k.startsWith('bag:');
 const rang = (k) => +k.slice(4);
 const place = (k) => k.slice(6);

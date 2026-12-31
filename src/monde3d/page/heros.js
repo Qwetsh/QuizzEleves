@@ -1,5 +1,6 @@
 /* HÉROS DES ÉQUIPES, en volume, l'écharpe à la couleur de l'équipe. Un personnage qui n'est pas encore sculpté garde son
-   dessin, posé debout dans le décor avec une ombre. Même mode d'emploi : { groupe, maj(t, dt), haut }. */
+   dessin, posé debout dans le décor avec une ombre. Même mode d'emploi : { groupe, maj(t, dt), haut, porter(équipement) }.
+   porter : le pion en volume porte les pièces du catalogue 3D, comme au bivouac (menus/inventaire/pion-vetu.js, chargé à la première pièce). */
 import { THREE, hasard } from '../socle/index.js';
 import { pion, FICHES } from '../plateau/pieces/pions.js';
 
@@ -26,10 +27,20 @@ async function dessin({ body, scarf }, couleur, emoji) {
   return c;
 }
 
+const signe = (eq) => ['head', 'body', 'boots', 'feet'].map((k) => { const c = eq?.[k]; return (typeof c === 'string' ? c : c?.key) || ''; }).join('|');
+/* habille le pion à chaque changement d'équipement ; le dernier demandé l'emporte */
+function habilleur(p, id, couleur) {
+  let vu = signe(null); let n = 0;
+  return (eq) => {
+    const s = signe(eq); if (s === vu) return; vu = s; const m = ++n;
+    import('../menus/inventaire/pion-vetu.js').then((M) => m === n && M.vetir(p, id, couleur, eq, () => m === n)).catch((e) => console.warn('[pion vêtu]', e));
+  };
+}
+
 /** `calme` (animations réduites) : le pion se tient immobile ; seul son trajet d'une case à l'autre le fait bouger. */
 export function heros(personnage, couleur, emoji, camera, calme = false) {
   const volume = personnage && enVolume(personnage.id);
-  if (volume) { const p = pion(volume, couleur, { echarpe: couleur }); return { groupe: p.groupe, maj: calme ? () => {} : p.maj, haut: p.haut, os: p.os, volume: true }; }
+  if (volume) { const p = pion(volume, couleur, { echarpe: couleur }); return { groupe: p.groupe, maj: calme ? () => {} : p.maj, haut: p.haut, os: p.os, volume: true, porter: habilleur(p, personnage.id, couleur) }; }
   const G = new THREE.Group(); const corps = new THREE.Group(); G.add(corps); G.userData.marche = 0;
   const anneau = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.37, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(couleur).multiplyScalar(1.5), transparent: true, depthWrite: false }));
   anneau.position.y = 0.02; G.add(anneau);

@@ -595,6 +595,7 @@ describe('sets d’équipement', () => {
       n1: { name: 'N1', slot: 'head', rarity: 'rare', price: 1, set: 'nature', effects: [] },
       n2: { name: 'N2', slot: 'body', rarity: 'rare', price: 1, set: 'nature', effects: [] },
       n3: { name: 'N3', slot: 'feet', rarity: 'rare', price: 1, set: 'nature', effects: [] },
+      n4: { name: 'N4', slot: 'boots', rarity: 'rare', price: 1, set: 'nature', effects: [] },
     });
   });
   it('2 pièces → bonus2 injecté dans getEffectValue', () => {
@@ -602,11 +603,16 @@ describe('sets d’équipement', () => {
     expect(getEffectValue(team, 'timerBonus')).toBe(3); // SETS.nature.bonus2 = timerBonus 3
     expect(activeSets(team)[0]).toMatchObject({ key: 'nature', count: 2, tier: 2 });
   });
-  it('3 pièces → bonus3 (déclencheur on:correct SVT) injecté', () => {
-    const team = { equipment: { head: 'n1', body: 'n2', feet: 'n3' } };
+  it('3 pièces → rien de plus qu’à 2 (set en 2/4)', () => {
+    const team = { equipment: { head: 'n1', body: 'n2', boots: null, feet: 'n3' } };
+    expect(equipTriggerActions(team, 'correct', 'svt')).toHaveLength(0);
+    expect(activeSets(team)[0]).toMatchObject({ count: 3, tier: 2 });
+  });
+  it('4 pièces → bonus4 (déclencheur on:correct SVT) injecté', () => {
+    const team = { equipment: { head: 'n1', body: 'n2', boots: 'n4', feet: 'n3' } };
     expect(equipTriggerActions(team, 'correct', 'svt')).toHaveLength(1); // gain(5) en SVT
     expect(equipTriggerActions(team, 'correct', 'maths')).toHaveLength(0); // pas en maths
-    expect(activeSets(team)[0].tier).toBe(3);
+    expect(activeSets(team)[0].tier).toBe(4);
   });
   it('1 pièce → aucun bonus', () => {
     const team = { equipment: { head: 'n1', body: null, feet: null } };

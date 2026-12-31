@@ -106,7 +106,7 @@ function Fiche({ team, rang, total, fermer }) {
         {pouvoirs.length ? <ul>{pouvoirs.map(([k, p]) => <li key={k}><i className="gemme" data-pouvoir={k} /><span>{locName(POWERS[k])}<small>{T('game.hud.level', { n: p.level ?? 1 })}, {p.charges ?? 0} {T.plural('game.charge', p.charges ?? 0)}</small></span></li>)}</ul> : <p>{T('game.noPower')}</p>}
         {itemsOn && (<>
           <h4>{T('game.section.equipment')}</h4>
-          <ul>{Object.keys(SLOTS).map((s) => { const c = team.equipment?.[s]; const it = ITEMS[cellKey(c)]; const e = it ? cellEnchants(c).length : 0; return <li key={s} className={it ? '' : 'vide'}>{it ? <ItemIcon item={it} size={34} /> : <i className="creux">{SLOTS[s].icon}</i>}<span>{it ? locName(it) : T('game.slotEmpty', { slot: SLOTS[s].name })}{e > 0 && <small>{T('game.enchanted', { n: e })}</small>}</span></li>; })}</ul>
+          <ul>{Object.keys(SLOTS).map((s) => { const c = team.equipment?.[s]; const it = ITEMS[cellKey(c)]; const e = it ? cellEnchants(c).length : 0; return <li key={s} className={it ? '' : 'vide'}>{it ? <ItemIcon item={it} size={34} /> : <i className="creux">{SLOTS[s].icon}</i>}<span>{it ? locName(it) : T('game.slotEmpty', { slot: locName(SLOTS[s]) })}{e > 0 && <small>{T('game.enchanted', { n: e })}</small>}</span></li>; })}</ul>
           {sac.length > 0 && <p className="sac"><b>{T('game.bagLabel')}</b> {sac.map((c, k) => { const it = ITEMS[cellKey(c)]; return it ? <Fragment key={k}>{k ? ', ' : ''}{locName(it)}{cellN(c) > 1 ? ` ×${cellN(c)}` : ''}</Fragment> : null; })}</p>}
         </>)}
       </div>

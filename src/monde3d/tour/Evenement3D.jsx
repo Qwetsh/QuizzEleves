@@ -31,7 +31,7 @@ const Prix = ({ avant, prix }) => <span className="prix"><s>{avant}</s> {prix} <
 /* Jusqu'à quatre objets : en relief. Au-delà (un sac entier) : des cases dans un parchemin qui défile. */
 function Objets({ liste, choisir }) { // [{ id, cle, prix, refus, note }]
   if (liste.length <= 4) return <div className="etal" style={{ '--col': liste.length, '--colv': Math.min(3, liste.length) }}>{liste.map((o, i) => <ObjetChoix key={o.id} cle={o.cle} rang={i} pied={o.prix} refus={o.refus} choisir={() => choisir(o.id)} />)}</div>;
-  return <div className="parchemin sac-ouvert"><div>{liste.map((o) => { const it = ITEMS[o.cle]; return <button key={o.id} type="button" onClick={() => choisir(o.id)}><ItemIcon item={it} size={54} /><span><b>{locName(it)}</b><small>{o.note || (it.slot === 'consumable' ? null : SLOTS[it.slot]?.name)}</small></span></button>; })}</div></div>;
+  return <div className="parchemin sac-ouvert"><div>{liste.map((o) => { const it = ITEMS[o.cle]; return <button key={o.id} type="button" onClick={() => choisir(o.id)}><ItemIcon item={it} size={54} /><span><b>{locName(it)}</b><small>{o.note || (it.slot === 'consumable' ? null : locName(SLOTS[it.slot]))}</small></span></button>; })}</div></div>;
 }
 
 function Question({ data, repondre }) {

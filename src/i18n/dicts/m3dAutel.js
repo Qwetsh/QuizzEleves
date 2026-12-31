@@ -38,7 +38,8 @@ export default {
   'm3d.autel.compteCourt': { fr: '{n} sur {max}', en: '{n} of {max}' },
   'm3d.autel.sans.head': { fr: 'Aucune coiffe', en: 'No headgear' },
   'm3d.autel.sans.body': { fr: 'Aucune armure', en: 'No armor' },
-  'm3d.autel.sans.feet': { fr: 'Aucune amulette', en: 'No amulet' },
+  'm3d.autel.sans.boots': { fr: 'Aucunes bottes', en: 'No boots' },
+  'm3d.autel.sans.feet': { fr: 'Aucun accessoire', en: 'No accessory' },
   // Moments de déclenchement
   'm3d.autel.quand.correct': { fr: 'Bonne réponse', en: 'Correct answer' },
   'm3d.autel.quand.wrong': { fr: 'Erreur', en: 'Mistake' },

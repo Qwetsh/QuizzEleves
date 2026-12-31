@@ -12,6 +12,7 @@
 //  maudite. Les résolveurs des phases 2/3 sont des points d'extension marqués.
 // ============================================================
 import { WEATHERS, weatherName, weatherIcon } from '../data/weather.js';
+import { SLOT_KEYS } from '../data/items.js';
 import { WEATHER } from '../logic/balanceConfig.js';
 import { extOn } from '../extensions/registry.js';
 import { addCharge, MAX_CHARGES } from '../data/powers.js';
@@ -193,7 +194,7 @@ function resolveOrage(set, get) {
 //     sinon, bascule sur une perte d'or (action déjà existante côté moteur). ---
 function resolvePluieAcide(set, get) {
   const gold = WEATHER.pluieAcide?.gold ?? 15;
-  const SLOTS = ['head', 'body', 'feet'];
+  const SLOTS = SLOT_KEYS;
   const teams = get().teams;
   const detail = [];
   const nt = teams.map((t) => {

@@ -2,7 +2,7 @@ import { getEffectValue, reducedSteal, reducedRecul, isItemStealImmune } from '.
 import { moveBack } from '../logic/pathfinding.js';
 import { applyRecul } from '../logic/turnHelpers.js';
 import { extOn } from '../extensions/registry.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, emptyEquipment } from '../data/items.js';
 import { EVENTS } from '../data/events.js';
 import { pickLootItem, placeItem, normalizeBag, cellKey, cellN, cellUnit, mkCell } from './itemHandlers.js';
 import { equipTriggerActions, runEffects } from './effectEngine.js';
@@ -68,7 +68,7 @@ export function startFight(set, get, defenderIndex, subject) {
 
 // Adversaire « Boss » : le professeur. Non-équipe (defenderIndex = -1), joué par
 // le prof sur le côté droit du mini-jeu. Issue FIXE (pas de choix de récompense).
-export const BOSS_PROF = { emoji: '👨‍🏫', name: 'Le Prof', color: '#8a1f2e', powers: {}, equipment: { head: null, body: null, feet: null }, bag: [], money: 0 };
+export const BOSS_PROF = { emoji: '👨‍🏫', name: 'Le Prof', color: '#8a1f2e', powers: {}, equipment: emptyEquipment(), bag: [], money: 0 };
 
 /**
  * Démarre un COMBAT DE BOSS : l'équipe active affronte le Prof sur le mini-jeu

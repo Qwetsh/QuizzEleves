@@ -1,0 +1,96 @@
+/* FAMILLE COIFFES : CASQUES ET CHAPEAUX : heaumes, casques, bonnets, visières, tricornes, chapeaux, étoffes, plumes.
+   Chaque entrée : clé de l'objet → { gabarit, nom, vue: { az, el }, pose?: { rx, ry, rz }, reglages }. Les gabarits de la famille sont déclarés dans GABARITS. */
+import { casque } from '../gabarits/casque.js';
+import { chapeau } from '../gabarits/chapeau.js';
+import { etoffe } from '../gabarits/etoffe.js';
+
+export const GABARITS = { casque, chapeau, etoffe };
+
+const PI = Math.PI;
+/* bouquet de plumes de panache : faces vers les côtés, tombant vers l'arrière (phi : inclinaison depuis la verticale) */
+const panache = (n, { x = 0, y, z, phi = 1, ecart = .5, L, W, courbe = .5, couleurs, bout, tige = '#f0e6ff', arc = .08, creux = .45 }) => Array.from({ length: n }, (_, i) => { const t = n > 1 ? i / (n - 1) - .5 : 0; return { x: x + t * .04, y, z, ry: .95, rz: -(phi + .25 * Math.abs(t) - .1 * t), rx: t * ecart, L: L * (1 - .25 * Math.abs(t)), W, courbe, arc, creux, base: couleurs[i % couleurs.length], bout, tige, encoche: .42 + .1 * (i % 3) }; });
+/* éventail de plumes dressé derrière la coiffe, face vers l'avant */
+const eventail = (couleurs, { y, z, L, W, ouverture = 1.1, recul = .35, bouts }) => couleurs.map((c, i) => { const t = couleurs.length > 1 ? i / (couleurs.length - 1) - .5 : 0; return { x: t * .06, y, z, rz: -t * 2 * ouverture, rx: -recul, L: L * (1 - .3 * t * t * 4 * .25), W, arc: .12, creux: .35, base: c, bout: bouts ? bouts[i % bouts.length] : null, tige: '#fff2d8', encoche: .45 + .08 * (i % 3) }; });
+
+export const OBJETS = {
+  // série C / R / L : bonnet fourré à oreillettes → casque d'acier à joues → grand heaume doré ; même calotte, même arête, même ornement au front
+  peHeaumeC: { gabarit: 'casque', nom: 'Bonnet d\'éclaireur', vue: { az: 30, el: 16 },
+    reglages: { matiere: 'tissu', metal: '#36472a', sombre: '#172012', reflet: 1.1, doux: .03, ep: .05, B: .56, nuque: 0, coutures: 6, arete: { l: .016, h: .018, couleur: '#5e3d24' },
+      fourrure: { r: .055, avant: 1.1, poil: .03, couleur: '#5e3d24', clair: '#94704a' }, oreillettes: { h: .3, e: .08, l: .18 },
+      haut: { type: 'bouton', couleur: '#6e4a2a', mat: 'cuir', r: .045 }, emblemes: [{ type: 'badge', y: .11, off: .16, couleur: '#b8863c', clair: '#e6bc68', etoile: '#f2d08a', r: .085, branches: 8 }] } },
+  peHeaumeR: { gabarit: 'casque', nom: 'Casque renforcé', vue: { az: 30, el: 14 },
+    reglages: { forme: 'joues', metal: '#c6cfdb', sombre: '#5d6878', cou: .4, liseré: '#8e98a8', lisMat: 'acier', arete: { l: .022, h: .035, couleur: '#9aa4b4' },
+      bandes: { angles: [PI / 2], l: .045, h: .012, cercle: .09, couleur: '#7f8a9a', rivets: { y: [.18, .36], couleur: '#d6ac5c', n: 18, r: .019 } },
+      emblemes: [{ type: 'gemme', y: .2, off: .02, couleur: '#2f7fe0', or: '#d9dee6', r: .05 }] } },
+  peHeaumeL: { gabarit: 'casque', nom: 'Heaume du Conquérant', vue: { az: 30, el: 12 },
+    reglages: { forme: 'ferme', matiere: 'or', metal: '#e2b04e', sombre: '#9a6420', cou: .5, galbe: .04, nuqueHaut: .12, liseré: '#ffd98a', lisR: .022,
+      bandes: { angles: [], l: 0, h: .012, cercle: .09, couleur: '#c48a2e', rivets: { y: [], couleur: '#fff0b8', n: 18, r: .019, mat: 'or' } },
+      fente: { y: -.06, h: .05, l: .5, croix: .2, w: .05, liseré: '#ffe7a8' },
+      cimier: { couleur: '#f0c060', filet: '#ffe39a', h: .17, dents: .35, nDents: 6 },
+      emblemes: [{ type: 'gemme', y: .16, off: .015, couleur: '#d2142c', or: '#ffe08a', r: .07, fleuron: '#f2c25a' }, { type: 'gemme', a: 1.25, y: -.2, couleur: '#2f7fe0', or: '#ffe08a', r: .04 }, { type: 'gemme', a: -1.25, y: -.2, couleur: '#2f7fe0', or: '#ffe08a', r: .04 }],
+      panache: panache(8, { y: .52, z: -.38, phi: .4, ecart: 1.4, L: .85, W: .17, courbe: .85, couleurs: ['#9a0c1e', '#b81226'], bout: '#e0302e', tige: '#ffc8b8' }) } },
+  heaumeRenvoi: { gabarit: 'casque', nom: 'Heaume du renvoi', vue: { az: 28, el: 12 },
+    reglages: { forme: 'ferme', metal: '#aeb9c8', sombre: '#4a5464', A: .53, B: .48, cou: .54, evase: .1, nuqueHaut: .08, liseré: '#eef3f8', lisMat: 'argent', arete: { l: .02, h: .03, couleur: '#dfe6ee', y0: -.45 },
+      fente: { y: -.05, h: .05, l: .5 }, visiere: { couleur: '#eef4ff', l: .36, haut: .1, eclat: [[-.3, -.42, -.12, -.16, .011], [-.2, -.46, -.12, -.33, .007]] },
+      emblemes: [{ type: 'gemme', y: .2, off: .01, couleur: '#2fb3e6', or: '#eef3f8', r: .055 }] } },
+  chapeauPaille: { gabarit: 'casque', nom: 'Casque de patience', vue: { az: 30, el: 24 },
+    reglages: { metal: '#938d82', sombre: '#4a463f', B: .58, nuque: 0, liseré: '#6b665e', lisMat: 'acier', bord: { y: 0, l: .2, e: .016, pente: .35, couleur: '#857f74', liseré: '#6b665e' },
+      bandeau: { y: .02, h: .11, couleur: '#6a4024', filet: '#3e2414' }, haut: { type: 'bouton', couleur: '#7d776c', mat: 'acier', r: .035 },
+      emblemes: [{ type: 'sablierPlat', y: .075, off: .03, s: 1.45, couleur: '#5f5a52', sable: '#d2a04a' }] } },
+  setDuelHead: { gabarit: 'casque', nom: 'Heaume du duelliste', vue: { az: 32, el: 12 },
+    reglages: { forme: 'ferme', metal: '#7a8292', sombre: '#2c303a', cou: .48, nuqueHaut: .14, liseré: '#c9a24a', arete: { l: .02, h: .04, couleur: '#a8b1bf', y0: -.05 },
+      fente: { y: .0, h: .042, l: .46, liseré: '#c9a24a' }, bec: { y0: -.07, y1: -.36, saillie: .14, r: .1 },
+      emblemes: [{ type: 'gemme', y: .22, couleur: '#a050ff', or: '#c9a24a', r: .045 }, { type: 'epees', a: 1.35, y: .1, s: 1.05, lame: '#e2e8ef', garde: '#c9a24a', poignee: '#5b2a8c' }],
+      panache: panache(9, { y: .56, z: -.26, phi: .3, ecart: 1.5, L: 1.0, W: .2, courbe: .95, couleurs: ['#3e1666', '#521f84'], bout: '#7a3cc0', tige: '#d8c4ff' }) } },
+  laCoiffeDeTheo: { gabarit: 'casque', nom: 'La coiffe de Théo', vue: { az: 28, el: 12 },
+    reglages: { forme: 'ferme', metal: '#3c3034', sombre: '#140e11', reflet: 1.7, cou: .5, galbe: .03, liseré: '#8c2a16', lisMat: 'bronze', arete: { l: .026, h: .05, couleur: '#4a3a3e', y0: -.3 },
+      yeux: { x: .15, y: -.07, l: .12, h: .042, pente: .5, lueur: '#ff4a12' }, bec: { y0: -.13, y1: -.36, saillie: .05, r: .06 },
+      cornes: { couleur: '#3a1610', bout: '#d88a48', r: .09, bague: '#9a3018', chemin: [[.72, .3, .1], [.92, .5, .14], [.97, .8, .1], [.86, 1.04, -.02]] },
+      pics: { couleur: '#3a2c30', liste: [[0, .32, .17, .05], [0, .52, .2, .055], [PI, .52, .2, .055], [PI, .3, .17, .05], [PI, .06, .14, .045], [1.2, -.3, .12, .04], [-1.2, -.3, .12, .04]] },
+      lueur: { couleur: '#ff4a10', r: .011, chemins: [[[.45, -.46], [.55, -.33], [.47, -.21], [.6, -.08]], [[1.1, -.44], [1.0, -.3], [1.12, -.16], [1.02, -.02], [1.14, .1]], [[.75, .14], [.9, .26], [.8, .38]], [[-.5, -.45], [-.58, -.3], [-.5, -.18]]] } } },
+  casqueJeJm: { gabarit: 'casque', nom: 'Casque de JM', vue: { az: 26, el: 12 },
+    reglages: { forme: 'ferme', matiere: 'or', metal: '#ebb84c', sombre: '#9a641c', cou: .44, nuqueHaut: .1, liseré: '#ffe08a',
+      yeux: { x: .16, y: -.04, l: .13, h: .055, pente: .25 }, bec: { y0: .02, y1: -.3, saillie: .1, r: .07 },
+      emblemes: [{ type: 'gemme', y: .17, couleur: '#d4142c', or: '#ffe08a', r: .065, fleuron: '#f2c25a', sy: 1.2 }, { type: 'gemme', a: .9, y: -.24, couleur: '#2a7fe0', or: '#ffe08a', r: .035 }, { type: 'gemme', a: -.9, y: -.24, couleur: '#2a7fe0', or: '#ffe08a', r: .035 }],
+      plumes: eventail(['#3c1470', '#0e2e8a', '#065a58', '#9a0e14', '#b4460a', '#9a0e14', '#065a58', '#0e2e8a', '#3c1470'], { y: .25, z: -.36, L: .9, W: .12, bouts: ['#6a2ab8', '#2456d0', '#0e9690', '#d8281e', '#e8801a', '#d8281e', '#0e9690', '#2456d0', '#6a2ab8'] }) } },
+  casqueDeVoleurDeTemps: { gabarit: 'casque', nom: 'Casque de voleur de temps', vue: { az: 30, el: 13 },
+    reglages: { forme: 'joues', metal: '#5e74a8', sombre: '#1a2240', cou: .36, pointe: .18, liseré: '#e9eef5', lisMat: 'argent',
+      emblemes: [{ type: 'horloge', y: .19, off: .01, r: .13, cadre: '#e9eef5', fond: '#efe6cf', encre: '#2a2140', gemme: '#8a4fe0' }, { type: 'rouage', a: 1.4, y: .1, R: .1, couleur: '#cdd5e0', mat: 'argent' }, { type: 'rouage', a: 1.85, y: .3, R: .065, dents: 8, couleur: '#cdd5e0', mat: 'argent' }],
+      haut: { type: 'sablier', h: .27, r: .085, cadre: '#e9eef5', mat: 'argent', sable: '#9a6cff', lueur: true, off: -.03 },
+      etoiles: { couleur: '#d2bcff', liste: [[.06, -.12, .035], [-.1, -.2, .025], [.13, -.25, .02]] } } },
+  plumeScribe: { gabarit: 'chapeau', nom: 'Tricorne rentable', vue: { az: 34, el: 24 },
+    reglages: { calotte: 'ronde', R: .47, Rz: .5, H: .42, feutre: '#26201f', sombre: '#0c0909', bord: { type: 'tricorne', l: .52, l2: .38, leve: .46, couleur: '#1c1716', galon: '#e8b44a', galon2: '#a8782c' },
+      emblemes: [{ type: 'cocarde', surBord: true, a: 1.05, u: .62, off: .014, R: .13, ruban: '#b0262c', ruban2: '#2a4a8a', or: '#e8b44a', clair: '#ffdc7a' }] } },
+  setExploHead: { gabarit: 'chapeau', nom: 'Chapeau d\'explorateur', vue: { az: 28, el: 16 },
+    reglages: { calotte: 'dome', H: .46, pointe: .04, coutures: 6, feutre: '#9a7642', sombre: '#5a4020', matiere: 'tissu', reflet: 1.18,
+      bord: { type: 'colonial', l: .14, avant: .9, pente: .45, bombe: .4, couleur: '#9c7a46', galon: '#7a4a26', galonMat: 'cuir' },
+      bandeau: { y: .02, h: .13, plis: 3, couleur: '#2f5f9e', clair: '#3a74bc' }, rubans: [{ a: 1.55, y: .08, couleur: '#2f5f9e', L: .28 }],
+      emblemes: [{ type: 'boussole', y: .085, off: .045, r: .1, laiton: '#c9a24a', clair: '#ead2a0', bleu: '#2f5f9e', gemme: '#57b6d9', fond: '#efe2c0' },
+        ...[1.2, 1.6, -1.2, -1.6].map(a => ({ type: 'rivet', a, y: .3, couleur: '#c9a24a', r: .02 }))],
+      haut: { type: 'bouton', couleur: '#c9a24a', mat: 'bronze', r: .055 } } },
+  // série C / R / L : béret d'apprenti → toque d'érudit → toque de grand sage ; la plume, toujours au même endroit, s'enrichit
+  peAssiduC: { gabarit: 'chapeau', nom: 'Plume de l\'apprenti', vue: { az: 28, el: 24 },
+    reglages: { calotte: 'beret', feutre: '#6a4026', sombre: '#2e180c', bande: '#4a2a16', decale: -.06, penche: .16, epBeret: .14,
+      haut: { type: 'bouton', couleur: '#5a3420', mat: 'velours', r: .03 },
+      emblemes: [{ type: 'rivet', a: 1.15, y: .04, off: .01, couleur: '#7a5030', mat: 'cuir', r: .035 }],
+      plumes: [{ x: .5, y: .06, z: .2, ry: .45, rz: -.4, rx: -.3, L: 1.1, W: .17, courbe: .3, arc: .1, creux: .2, base: '#dcd4c4', bout: '#5e564a', bord: '#6a6256', tige: '#f6f0e2' }] } },
+  peAssiduR: { gabarit: 'chapeau', nom: 'Plume d\'érudit', vue: { az: 28, el: 18 },
+    reglages: { calotte: 'toque', feutre: '#22448e', sombre: '#0c1a40', bande: '#122a64', decale: -.04, penche: .08, hc: .28, galonBande: { couleur: '#e6ecf2' },
+      emblemes: [{ type: 'broche', a: 1.15, y: .05, off: .012, r: .045, metal: '#dfe6ee', couleur: '#4fc0ff' }],
+      plumes: [{ x: .52, y: .08, z: .18, ry: .45, rz: -.35, rx: -.3, L: 1.1, W: .17, courbe: .3, arc: .1, creux: .2, base: '#ffffff', bout: '#dfe8f6', bord: '#8a9ac0', tige: '#ffffff' }] } },
+  peAssiduL: { gabarit: 'chapeau', nom: 'Plume du Grand Sage', vue: { az: 28, el: 18 },
+    reglages: { calotte: 'toque', feutre: '#5c1e7c', sombre: '#26083a', bande: '#3a0e52', decale: -.04, penche: .08, hc: .34, galonBande: { couleur: '#f0c25a', mat: 'or' },
+      emblemes: [{ type: 'broche', a: 1.15, y: .05, off: .012, r: .05, metal: '#f0c25a', clair: '#ffe08a', mat: 'or', couleur: '#1fbf5a' },
+        ...[0, -.6, -1.2, -1.8, 2.4, 3.0].map(a => ({ type: 'gemme', a, y: .05, off: .006, r: .022, couleur: a % 1.2 === 0 ? '#d4142c' : '#2a7fe0', or: '#ffe08a' }))],
+      plumes: [{ x: .52, y: .08, z: .18, ry: .45, rz: -.35, rx: -.3, L: 1.15, W: .18, courbe: .3, arc: .1, creux: .2, base: '#e8a62a', bout: '#ffd860', bord: '#a0600e', tige: '#fff0b0' },
+        { x: .5, y: .07, z: .12, ry: .4, rz: -.85, rx: -.45, L: .72, W: .12, courbe: .4, arc: .12, creux: .2, base: '#d08a1a', bout: '#f6c850', bord: '#9a5a10', tige: '#fff0b0' }] } },
+  setMarchandHead: { gabarit: 'etoffe', nom: 'Visière du négociant', vue: { az: 24, el: 14 },
+    reglages: { forme: 'turban', etoffe: '#6a1626', sombre: '#2e0810', calotte: '#4a0e1a', reflet: 1.1, tours: [{}, {}, {}, {}], echarpe: { y: .21, th: .42, couleur: '#c9a868', r: .085 },
+      emblemes: [{ type: 'gemme', y: .25, off: .03, couleur: '#c4162c', or: '#d8a640', r: .07, fleuron: '#d8a640', sy: 1.15 }],
+      pieces: { n: 5, de: .55, a: 1.6, y: .02, L: .04, r: .036, or: '#d8a640', clair: '#f2d27a' },
+      plumes: [{ x: 0, y: .34, z: .53, rx: -.3, rz: -.12, L: .52, W: .1, arc: .2, creux: .3, base: '#5a0f1c', bout: '#d8a640', bord: '#3a0810', tige: '#f2d27a' }] } },
+  setSageHead: { gabarit: 'etoffe', nom: 'Étoffe du sage', vue: { az: 26, el: 12 },
+    reglages: { forme: 'capuche', etoffe: '#3e2272', sombre: '#160a2c', doublure: '#241040', galon: '#e0b24a', orfroi: .05, ourlet: '#e0b24a',
+      emblemes: [{ type: 'chouette', y: .45, off: .012, s: 1.15, or: '#d9b25a', clair: '#f4dc93', yeux: '#8a4fe0' },
+        ...[[.95, .2, .045], [1.45, .02, .04], [1.0, -.3, .04], [1.8, .32, .035], [1.9, -.2, .035], [-.95, .2, .045], [-1.45, .02, .04], [-1.0, -.3, .04]].map(([a, y, r]) => ({ type: 'etoile', a, y, r, couleur: '#d9b25a', off: .004 }))] } },
+};
