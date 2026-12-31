@@ -2,6 +2,7 @@
    piece3d(place, clé) → ce que la pièce fait au héros, ou null sans modèle : coiffe { cache (cache les cheveux), serre (les serre), libre (n'y touche pas) },
      armure { manches: false | 'courtes' | 'longues', long (descend sous les cuisses), rentrer(attribut de positions) → les jambes rentrées sous la jupe }. EN3D + clé : la clé d'une pièce du catalogue pour heros.porter.
    revetir(place, clé, squelette, { coiffe, coiffeY, oeil }) → groupe de maillages liés au squelette, à poser dans le héros (aventurière ou personnage greffé).
+   enGrand(place, clé, réglages) → les mêmes maillages, à plat : [{ geo, mat, nom }] au repos du grand corps (os de heros.js), à ne pas modifier (pion-vetu.js les ramène sur le pion).
    Coiffe : posée d'un bloc sur l'os de la tête, son tour de tête (rayon .5 du catalogue) sur le front ; les lunettes, devant les yeux.
    Armure : le porteur invisible du catalogue (torse.js : taille y = .25, épaules y = .85) est redressé sur le torse du héros ; ses manches suivent les bras
    (épaule → coude → poignet) et chaque sommet est lié aux os du torse ou du bras, comme les tenues sculptées. Une capuche levée se porte rabattue.
@@ -35,7 +36,7 @@ export function piece3d(place, k) {
 
 /* --- la pièce sculptée une fois, à plat dans le repère du catalogue --- */
 const maitres = {};
-function retourner(g) { // une pièce posée en miroir : les triangles changent de sens
+export function retourner(g) { // une pièce posée en miroir : les triangles changent de sens
   const I = g.index; if (I) { for (let i = 0; i < I.count; i += 3) { const a = I.getX(i + 1); I.setX(i + 1, I.getX(i + 2)); I.setX(i + 2, a); } return; }
   for (const A of Object.values(g.attributes)) for (let i = 0; i < A.count; i += 3) for (let c = 0; c < A.itemSize; c++) { const a = A.array[(i + 1) * A.itemSize + c]; A.array[(i + 1) * A.itemSize + c] = A.array[(i + 2) * A.itemSize + c]; A.array[(i + 2) * A.itemSize + c] = a; }
 }
@@ -137,15 +138,16 @@ function bord(h, a, y0, y1, ouv = .38) {
     for (const c of o.children) voir(c); };
   voir(h.groupe); return r;
 }
-const BORDS = { ceinture: { a: .78, y0: 1.14, y1: 1.47, y: 1.43, os: 'bassin', ry: .45 }, poitrine: { a: .42, y0: 1.88, y1: 1.99, y: 1.97, os: 'torse', ry: .28 }, devant: { a: 0, y0: 1.78, y1: 1.95, y: 1.865, os: 'torse', ry: 0 } }; // devant : là où pend la chaîne du cou
+export const BORDS = { ceinture: { a: .78, y0: 1.14, y1: 1.47, y: 1.43, os: 'bassin', ry: .45 }, poitrine: { a: .42, y0: 1.88, y1: 1.99, y: 1.97, os: 'torse', ry: .28 }, devant: { a: 0, y0: 1.78, y1: 1.95, y: 1.865, os: 'torse', ry: 0 } }; // devant : là où pend la chaîne du cou
 export function accroche(h, ou, l = 0) {
   const B = BORDS[ou], r = bord(h, B.a, B.y0, B.y1); if (!(r > .08)) return null;
   const o = V().setFromMatrixPosition(h.S.boneInverses[NOMS.indexOf(B.os)].clone().invert()), e = r + .015 + l / 2 * Math.sin(B.a - B.ry); // le bord intérieur, tourné vers le ventre, ne doit pas y entrer
   return { os: B.os, p: V(Math.sin(B.a) * e, B.y, Math.cos(B.a) * e).sub(o), ry: B.ry };
 }
 
+export const enGrand = (place, k, reglages = {}) => { const m = maitre(place, k); return place === 'body' ? (m.porte ||= enfiler(m)) : coiffer(m, reglages); };
 export function revetir(place, k, S, reglages = {}) {
-  const m = maitre(place, k), G = new THREE.Group(), L = place === 'body' ? (m.porte ||= enfiler(m)) : coiffer(m, reglages);
+  const G = new THREE.Group(), L = enGrand(place, k, reglages);
   for (const q of L) { const o = new THREE.SkinnedMesh(q.geo, q.mat); o.bind(S, new THREE.Matrix4()); o.frustumCulled = false; o.name = q.nom; o.castShadow = o.receiveShadow = !OMBRE_NON.includes(q.nom); G.add(o); }
   return G;
 }

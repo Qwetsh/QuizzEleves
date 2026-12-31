@@ -2,7 +2,8 @@
    La tige suit le tibia (elle penche vers le genou), le pied reste à plat sur le sol. Les jambes du héros, et ses propres chaussures, rentrent dans la botte :
    chaque point qui dépasse de sa « gaine » (la botte pleine, prolongée vers le haut) y est poussé, et de moins en moins au-dessus du bord.
    enfiler(os, tibias, ajuster) → chausser(clé | null) : vrai si la paire est portée en volume ; faux sans modèle (l'inventaire pose alors la plaque).
-   ajuster(f | null) : f(attribut de position au repos) → la même jambe, rentrée dans les bottes. */
+   ajuster(f | null) : f(attribut de position au repos) → la même jambe, rentrée dans les bottes.
+   paire(clé) → { G, D } : chaque botte { g : son groupe, M : sa pose au repos du grand corps } ; gaine(clé) → f (comme ajuster), pour le pion du plateau (pion-vetu.js). */
 import { THREE } from '../../socle/index.js';
 import { OBJETS, GABARITS } from '../../objets/familles/bottes.js';
 import { pas01 } from './sculpture.js';
@@ -27,6 +28,8 @@ function modele(k) { // une fois par clé : les deux bottes, leur pose et leur g
   }
   modeles.set(k, m); return m;
 }
+
+export const paire = k => OBJETS[k] ? modele(k) : null, gaine = k => OBJETS[k] ? attr => rentrer(attr, modele(k)) : null;
 
 /* Rentre dans les bottes les points d'une jambe (position au repos) : le point qui sort de la gaine glisse le long de sa pente jusqu'à marge sous la surface. */
 const v = new THREE.Vector3();

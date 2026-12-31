@@ -61,7 +61,7 @@ export function fabriquer({ board, plan, couleurDe, leger, premiers = [], equipe
   async function modelerPions() {
     for (const e of equipes) {
       const cle = `${e.perso?.id}|${e.couleur}`; if (F.heros.has(cle)) continue; if (!la()) return;
-      const h = heros(e.perso, e.couleur, e.emoji, R.camera, immobile); F.heros.set(cle, h); F.cuire(() => R.rendu.compile(h.groupe, R.camera, R.scene)); await souffler();
+      const h = heros(e.perso, e.couleur, e.emoji, R.camera, immobile); F.heros.set(cle, h); h.porter?.(e.equipement); F.cuire(() => R.rendu.compile(h.groupe, R.camera, R.scene)); await souffler();
     }
   }
   /* Les îles : l'équipe d'arrière-plan prend de l'avance sur leurs longs calculs, la page les monte une par une dans `stock` */
