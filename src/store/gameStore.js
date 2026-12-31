@@ -250,6 +250,14 @@ function giveSpecTo(team, items, gold) {
   return t;
 }
 
+// Écrans d'avant la partie : les réglages peuvent encore changer.
+const AVANT_PARTIE = ['home', 'setup', 'compose', 'onlineLobby'];
+// Réglages mis de côté pendant un duel d'essai, puis rendus tels quels (cf. reset).
+const REGLAGES = [
+  'connectionMode', 'phoneController', 'sessionCode', 'lobbyTeams',
+  'nbTeams', 'setupTeams', 'soloConfig', 'extensions', 'enabledEvents', 'enabledItems', 'boardParams', 'starterChestConfig',
+];
+
 export const useGameStore = create((set, get) => ({
   // --- Phase ---
   phase: 'home',
@@ -477,12 +485,12 @@ export const useGameStore = create((set, get) => ({
   }),
   // Réconcilie enabledEvents avec le catalogue après chargement des événements
   // custom : les NOUVELLES clés (jamais vues, suivies par knownEventKeys) sont
-  // activées par défaut ; un événement décoché n'est pas re-coché. Setup only.
+  // activées par défaut ; un événement décoché n'est pas re-coché. Avant la partie seulement.
   knownEventKeys: Object.keys(EVENTS),
   syncEnabledEvents: () => {
     const all = Object.keys(EVENTS);
     set((s) => {
-      if (s.phase !== 'setup') return { knownEventKeys: all };
+      if (!AVANT_PARTIE.includes(s.phase)) return {}; // rattrapé à la fin de la partie (cf. reset)
       const known = s.knownEventKeys || [];
       const fresh = all.filter((k) => !known.includes(k));
       const enabled = [...(s.enabledEvents || []).filter((k) => EVENTS[k]), ...fresh];
@@ -501,13 +509,13 @@ export const useGameStore = create((set, get) => ({
   // (re)chargement depuis Supabase). PRÉSERVE les choix manuels : retire les
   // clés disparues, ajoute seulement les objets RÉELLEMENT nouveaux (jamais vus,
   // suivis par knownItemKeys) — un objet décoché n'est donc pas re-coché. N'agit
-  // sur enabledItems qu'au setup, pour ne pas perturber une partie en cours.
+  // sur enabledItems qu'avant la partie (l'accueil compris), pour ne pas perturber une partie en cours.
   itemsVersion: 0,
   knownItemKeys: Object.keys(ITEMS),
   syncEnabledItems: () => {
     const all = Object.keys(ITEMS);
     set((s) => {
-      if (s.phase !== 'setup') return { knownItemKeys: all, itemsVersion: s.itemsVersion + 1 };
+      if (!AVANT_PARTIE.includes(s.phase)) return { itemsVersion: s.itemsVersion + 1 }; // rattrapé à la fin de la partie (cf. reset)
       const known = s.knownItemKeys || [];
       const fresh = all.filter((k) => !known.includes(k)); // jamais vus → activés par défaut
       const enabled = [...s.enabledItems.filter((k) => ITEMS[k]), ...fresh];
@@ -2768,7 +2776,7 @@ export const useGameStore = create((set, get) => ({
     // D'un duel d'essai au suivant, sur la même surface, le plateau reste en place : pas de nouvelle attente en 3D
     const suite = get().devSandbox && get().phase === 'game' && get().connectionMode === surface;
     if (get().devSandbox && !suite) get().reset();
-    const { setupTeams, boardParams, level, useBrevet, connectionMode, phoneController, sessionCode, _devRestore } = get();
+    const { setupTeams, boardParams, level, useBrevet, _devRestore } = get();
     const useSpace = get().mapStyle !== 'legacy';
     // Une seule section, sur le thème du duel : en 3D, deux îles s'ouvrent bien plus vite que six
     const { nodes, viewBox, space } = suite ? { nodes: get().board, viewBox: get().viewBox, space: get().boardSpace }
@@ -2789,7 +2797,7 @@ export const useGameStore = create((set, get) => ({
     const questions = getQuestions(level, { brevet: useBrevet });
     set({
       devSandbox: true,
-      _devRestore: suite ? _devRestore : { connectionMode, phoneController, sessionCode },
+      _devRestore: suite ? _devRestore : Object.fromEntries(REGLAGES.map((k) => [k, get()[k]])),
       // 'online' → OnlineHost s'active (crée la session et publie le snapshot) ;
       // 'phone' → MobileSessionPanel publie, le panneau QR sandbox crée la session.
       connectionMode: surface === 'online' ? 'online' : surface === 'phone' ? 'phone' : 'board',
@@ -4472,8 +4480,8 @@ export const useGameStore = create((set, get) => ({
   reset: () => {
     // En bac a sable dev, ne pas effacer la sauvegarde de la vraie partie
     if (!get().devSandbox) clearSave();
-    // Sortie du testeur de mini-jeux : restaure les réglages de connexion réels
-    // (surface forcée par devStartFight) — appliqué APRÈS les défauts du set.
+    // Sortie d'un duel d'essai : rend tous les réglages mis de côté par
+    // devStartFight — appliqué APRÈS les défauts du set.
     const devRestore = get().devSandbox ? get()._devRestore : null;
     set({
       devSandbox: false,
@@ -4500,12 +4508,11 @@ export const useGameStore = create((set, get) => ({
         casesParVoie: 4, nbVoies: 3, nbSections: 3,
         voieFinale: 'court-long', couloirsMix: 2, eventEveryX: 3,
       },
-      ...(devRestore ? {
-        connectionMode: devRestore.connectionMode,
-        phoneController: devRestore.phoneController,
-        sessionCode: devRestore.sessionCode,
-      } : {}),
+      ...devRestore,
     });
+    // Objets ou événements arrivés de la base pendant la partie
+    get().syncEnabledItems();
+    get().syncEnabledEvents();
   },
 }));
 
