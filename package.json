@@ -15,7 +15,8 @@
     "tauri:build": "tauri build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "iles:catalogue": "vite build --config scripts/iles/catalogue/vite.config.mjs"
   },
   "dependencies": {
     "@fontsource/archivo-black": "^5.2.8",
