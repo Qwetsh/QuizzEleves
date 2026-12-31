@@ -1,8 +1,8 @@
 // ============================================================
-//  SALLE D'ATTENTE DU « JEU EN LIGNE » — écran dédié plein écran, pour l'HÔTE
-//  (phase 'onlineLobby') ET les joueurs distants (OnlineClient, prop `client`).
+//  SALLE D'ATTENTE DU « JEU EN LIGNE », dans la télé de la chambre, pour l'HÔTE
+//  (phase 'onlineLobby', voir Chambre.jsx) ET les joueurs distants (SalonInvite).
 //  L'hôte crée SON équipe ici, comme tout le monde : la salle d'un côté, mon
-//  équipe de l'autre (deux onglets sur petit écran).
+//  équipe de l'autre (petit écran : toute la place, en deux onglets).
 //
 //  Hôte : session ouverte AUTOMATIQUEMENT au montage, code + lien copiables, puis
 //  « Choisir les thèmes » (console cassettes), qui lance ensuite la partie.
@@ -18,10 +18,28 @@ import { fichesVives } from '../../logic/lobbyTeams';
 import { tFor } from '../../i18n';
 import Tableau, { CopierLien } from '../Attente/Tableau';
 import EquipeTel from '../Attente/EquipeTel';
+import DansTele from '../Attente/DansTele';
+import Decor, { useChambre } from '../Chambre/Decor';
+import { useScene } from '../Menu/useScene';
+import '../../styles/chambre.css';
 
 let ouverture = null; // une seule création de session à la fois, même si l'écran se remonte
 
+// « Ton équipe » est dessiné pour un téléphone : on l'affiche comme tel, à l'échelle.
+const FORME_TEL = [390, 'tel'];
+function Telephone({ children }) {
+  const { ref, style } = useScene(FORME_TEL);
+  return <div className="sa-mienne" ref={ref}><div className="sa-a-l-echelle" style={style}>{children}</div></div>;
+}
+
+/** Le salon d'un joueur distant : il a sa propre chambre (inutile sur un téléphone). */
+export function SalonInvite(props) {
+  const [petit] = useState(() => window.innerWidth < 900 || window.innerHeight < 540);
+  return petit ? <OnlineLobby client {...props} /> : <Decor cible="ecran" fixe><OnlineLobby client {...props} /></Decor>;
+}
+
 export default function OnlineLobby({ client = false, code: codeProp, token: tokenProp, lv2Mode: lv2Prop, englishMode: enProp }) {
+  const chambre = useChambre(), tele = !!chambre && !chambre.etroit;
   const sessionCode = useGameStore((s) => s.sessionCode);
   const setSessionCode = useGameStore((s) => s.setSessionCode);
   const setLobbyTeams = useGameStore((s) => s.setLobbyTeams);
@@ -114,39 +132,41 @@ export default function OnlineLobby({ client = false, code: codeProp, token: tok
         <small>{tous ? T.plural('setup.roomTeams', n) : T.plural('setup.roomReadyOf', prets, { total: n })}</small>
       </button>
     );
-  return (
+  const salle = (
+    <Tableau dansTele={tele && 'duo'}
+      T={T} code={code} url={url} fiches={fiches} moi={token} charge={charge} lv2Mode={lv2Mode} erreur={erreur}
+      titre={T(tous ? 'setup.roomAllReady' : 'setup.roomJoin')} sousTitre={T(tous ? 'setup.roomStillOpenOnline' : 'setup.roomHowOnline')}
+      onRetirer={client ? null : (r) => { setRows((l) => l.map((x) => (x.id === r.id ? { ...x, removed: true } : x))); removeLobbyTeam(r.id).catch(() => {}); }}
+      coins={(<>
+        {!client && (
+          <div className="sa-coin sa-gauche">
+            <button type="button" className="sa-pilule" onClick={() => {
+              // Abandon du lobby : on OUBLIE le code (re-héberger = session
+              // neuve ; revenir = bouton « Reprendre le lobby » uniquement).
+              clearLobbyResume();
+              setSessionCode(null);
+              setPhase('home');
+            }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{T('setup.roomHome')}</span></button>
+          </div>
+        )}
+        <div className="sa-coin sa-droite">
+          {erreur && !code ? <button type="button" className="sa-pilule" onClick={() => setEssai((k) => k + 1)}><span>{T('setup.roomRetry')}</span></button> : <CopierLien T={T} url={url} />}
+        </div>
+      </>)}
+      bas={bas} basToujours={client}
+    />
+  );
+  const mienne = code && token && <EquipeTel key={code} code={code} token={token} lv2Mode={lv2Mode} englishMode={englishMode} enLigne />;
+  if (tele) return <DansTele><div className="sa-duo"><div>{salle}</div><Telephone>{mienne}</Telephone></div></DansTele>;
+  const page = (
     <div className="sa-enligne">
-      <div className={onglet === 'salle' ? '' : 'sa-cache'}>
-        <Tableau
-          T={T} code={code} url={url} fiches={fiches} moi={token} charge={charge} lv2Mode={lv2Mode} erreur={erreur}
-          titre={T(tous ? 'setup.roomAllReady' : 'setup.roomJoin')} sousTitre={T(tous ? 'setup.roomStillOpenOnline' : 'setup.roomHowOnline')}
-          onRetirer={client ? null : (r) => { setRows((l) => l.map((x) => (x.id === r.id ? { ...x, removed: true } : x))); removeLobbyTeam(r.id).catch(() => {}); }}
-          coins={(<>
-            {!client && (
-              <div className="sa-coin sa-gauche">
-                <button type="button" className="sa-pilule" onClick={() => {
-                  // Abandon du lobby : on OUBLIE le code (re-héberger = session
-                  // neuve ; revenir = bouton « Reprendre le lobby » uniquement).
-                  clearLobbyResume();
-                  setSessionCode(null);
-                  setPhase('home');
-                }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{T('setup.roomHome')}</span></button>
-              </div>
-            )}
-            <div className="sa-coin sa-droite">
-              {erreur && !code ? <button type="button" className="sa-pilule" onClick={() => setEssai((k) => k + 1)}><span>{T('setup.roomRetry')}</span></button> : <CopierLien T={T} url={url} />}
-            </div>
-          </>)}
-          bas={bas} basToujours={client}
-        />
-      </div>
-      <div className={`sa-mienne${onglet === 'equipe' ? '' : ' sa-cache'}`}>
-        {code && token && <EquipeTel key={code} code={code} token={token} lv2Mode={lv2Mode} englishMode={englishMode} enLigne />}
-      </div>
+      <div className={onglet === 'salle' ? '' : 'sa-cache'}>{salle}</div>
+      <div className={`sa-mienne${onglet === 'equipe' ? '' : ' sa-cache'}`}>{mienne}</div>
       <nav className="sa-onglets">
         <button type="button" aria-pressed={onglet === 'equipe'} onClick={() => setOnglet('equipe')}>{T('setup.roomTabTeam')}</button>
         <button type="button" aria-pressed={onglet === 'salle'} onClick={() => setOnglet('salle')}>{T('setup.roomTabRoom', { n })}</button>
       </nav>
     </div>
   );
+  return chambre ? <DansTele>{page}</DansTele> : page;
 }

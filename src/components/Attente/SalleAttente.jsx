@@ -11,20 +11,15 @@ import {
 import { completeFiches, fichesVives } from '../../logic/lobbyTeams';
 import { useT } from '../../i18n';
 import { sansAnimation } from '../Menu/useScene';
-import { Dans, useChambre } from '../Chambre/Decor';
-import { useApproche } from '../Chambre/EcranTele';
+import { useChambre } from '../Chambre/Decor';
+import DansTele from './DansTele';
 import { oublie } from '../Pouvoirs/planches';
 import Tableau, { CopierLien } from './Tableau';
 import { dodo } from './effets';
 
 let ouverture = null; // une seule création de session à la fois, même si l'écran se remonte
 
-// Dans la chambre : l'écran de la télé, sous la barre du jeu (petit écran : toute la place).
-function DansLaTele({ children }) {
-  const { etroit } = useChambre();
-  useApproche(true);
-  return <Dans lieu={etroit ? 'dessus' : 'ecran'}><div className={`sa-chambre${etroit ? ' sa-etroit' : ''}`}>{children}</div></Dans>;
-}
+const SousLaBarre = ({ children }) => <DansTele barre>{children}</DansTele>;
 const PleinEcran = ({ children }) => createPortal(<div className="sa-plein">{children}</div>, document.body);
 
 /**
@@ -33,7 +28,7 @@ const PleinEcran = ({ children }) => createPortal(<div className="sa-plein">{chi
  */
 export default function SalleAttente({ getPerimeter = null, onRetour }) {
   const T = useT();
-  const chambre = useChambre(), Cadre = chambre ? DansLaTele : PleinEcran;
+  const chambre = useChambre(), Cadre = chambre ? SousLaBarre : PleinEcran;
   const code = useGameStore((s) => s.sessionCode);
   const lignes = useGameStore((s) => s.lobbyTeams);
   const extensions = useGameStore((s) => s.extensions);

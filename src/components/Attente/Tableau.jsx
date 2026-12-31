@@ -23,9 +23,20 @@ const MAX = 30; // îles affichées ; au-delà, un compteur
 const LOIN = ['moyen_age', 'plantes_botanique', 'astronomie_espace'];
 
 // Places des îles : [centre x, haut y, largeur], sur une scène de 100 × 56,25 (écran
-// large), 52,6 × 100 (écran debout) ou 100 × 75 (dans la télé de la chambre). Le code
-// reste au milieu.
+// large), 52,6 × 100 (écran debout), 100 × 75 (dans la télé de la chambre) ou 60 × 70
+// (`tele` = 'duo' : dans la télé, à côté de mon équipe). Le code reste au milieu.
 export function places(n, debout, tele = false) {
+  if (tele === 'duo') {
+    if (n <= 2) return [[9.6, 27, 18.6], [50.4, 27, 18.6]];
+    if (n <= 4) return [[9.6, 17, 18], [50.4, 17, 18], [9.6, 38, 18], [50.4, 38, 18]];
+    if (n <= 6) return [[9.6, 14.5, 15], [50.4, 14.5, 15], [9.6, 30, 15], [50.4, 30, 15], [9.6, 45.5, 15], [50.4, 45.5, 15]];
+    const c = n <= 16 ? 2 : 3, l = c === 2 ? 9.3 : 6.2, pas = n <= 12 ? 14.5 : c === 2 ? 11.4 : 9;
+    const rangees = Math.ceil(Math.ceil(n / 2) / c), haut = 14 + (46 - rangees * pas) / 2;
+    return Array.from({ length: n }, (_, i) => {
+      const k = Math.floor(i / 2), x = l / 2 + 0.2 + (c - 1 - (k % c)) * l;
+      return [i % 2 ? 60 - x : x, haut + Math.floor(k / c) * pas, l];
+    });
+  }
   if (tele) {
     if (n <= 2) return [[17, 22, 31], [83, 22, 31]];
     if (n <= 4) return [[17, 13, 26], [83, 13, 26], [17, 43, 26], [83, 43, 26]];
@@ -123,6 +134,7 @@ const Equipe = forwardRef(function Equipe({ T, r, rang, place: [x, y, l], nom, c
  * @param titre, sousTitre, coins, bas   ce qui entoure la scène
  * @param plonge    la caméra entre dans la télé
  * @param dansTele  affiché dans la télé de la chambre : le code est posé à même l'écran
+ *                  ('duo' : la salle n'en occupe qu'une partie, mon équipe est à côté)
  */
 export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = false, charge = true, titre, sousTitre, coins, bas, basToujours = false, plonge = false, dansTele = false, erreur, onRetirer }) {
   const racine = useRef(null), tele = useRef(null), vol = useRef(null), refs = useRef({ tele, vol }).current;
@@ -153,7 +165,7 @@ export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = fa
   }, [gros, menu]);
   useEffect(() => { if (plonge) { setGros(false); setMenu(null); } }, [plonge]);
 
-  const classes = ['sa-tableau', !n && 'sa-vide', n > 6 && 'sa-foule', n > 12 && 'sa-classe', gros && 'sa-gros', dansTele && 'sa-dans', plonge && 'sa-plonge'].filter(Boolean).join(' ');
+  const classes = ['sa-tableau', !n && 'sa-vide', n > 6 && 'sa-foule', n > 12 && 'sa-classe', gros && 'sa-gros', dansTele && 'sa-dans', dansTele === 'duo' && 'sa-demi', plonge && 'sa-plonge'].filter(Boolean).join(' ');
   return (
     <section ref={racine} className={classes} aria-label={T('setup.roomTitle')}>
       <div className="sa-fond" aria-hidden="true">

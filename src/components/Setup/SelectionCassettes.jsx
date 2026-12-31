@@ -632,7 +632,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   // sur la MÊME ligne de session que le lobby/jeu — pas de phase:'game' ni de `v`,
   // donc OnlineClient reste sur l'écran de thèmes (pas en jeu).
   useEffect(() => {
-    if (!onlineMode || !sessionCode) return undefined;
+    if (!onlineMode || !sessionCode || quitte) return undefined; // de retour au salon : c'est lui qui diffuse
     // `uid`, `themeId`, `domain` et `fente` : l'invité revoit les mêmes cassettes, au même endroit.
     const voies = slots.flatMap((v, fente) => (v ? [{ uid: v.uid, themeId: v.themeId, domain: v.domain, fente, label: voieLabel(v), color: v.color }] : []));
     const excludedList = surpriseGroups.flatMap((g) => g.items).filter((it) => excluded.has(it.key)).map((it) => ({ key: it.key, name: it.name }));
@@ -644,7 +644,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     const t = setTimeout(() => { publishSession(sessionCode, payload).catch(() => {}); }, 180);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onlineMode, sessionCode, composeMode, slots, excluded, surpriseCount, englishMode, surpriseGroups]);
+  }, [onlineMode, sessionCode, quitte, composeMode, slots, excluded, surpriseCount, englishMode, surpriseGroups]);
 
   // ---------- vues dérivées ----------
   const title = explorer ? null : genTitle();

@@ -73,7 +73,7 @@ const MENU = ['home', 'setup', 'compose']; // phases où l'on est encore dans la
  * @param {React.ReactNode} children   ce qui se pose dans le décor (via useChambre().lieux)
  */
 export default function Decor({ cible, fixe = false, children }) {
-  const [etat, setEtat] = useState(() => (cible === 'cassettes' ? 'cassettes' : dejaVue ? 'devant' : 'chambre'));
+  const [etat, setEtat] = useState(() => (cible === 'cassettes' ? 'cassettes' : dejaVue || fixe ? 'devant' : 'chambre'));
   const [taille, setTaille] = useState(() => [window.innerWidth, window.innerHeight]);
   const [plonge, setPlonge] = useState(false);
   const [pres, setPres] = useState(null);    // null | 'plein' | 'barre' (la barre du haut reste visible)

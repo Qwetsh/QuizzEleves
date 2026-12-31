@@ -52,8 +52,8 @@ describe('fiches', () => {
 
 describe('places des îles', () => {
   it('chaque équipe a une place dans la scène, jusqu\'à trente', () => {
-    for (const forme of ['large', 'debout', 'tele']) for (let n = 1; n <= 30; n++) {
-      const P = places(n, forme === 'debout', forme === 'tele'), [L, H] = { large: [100, 56.25], debout: [52.6, 100], tele: [100, 75] }[forme];
+    for (const forme of ['large', 'debout', 'tele', 'duo']) for (let n = 1; n <= 30; n++) {
+      const P = places(n, forme === 'debout', forme === 'duo' ? 'duo' : forme === 'tele'), [L, H] = { large: [100, 56.25], debout: [52.6, 100], tele: [100, 75], duo: [60, 70] }[forme];
       expect(P.length).toBeGreaterThanOrEqual(n);
       P.slice(0, n).forEach(([x, y, l]) => {
         expect(x - l / 2).toBeGreaterThanOrEqual(-1.5);
@@ -61,6 +61,7 @@ describe('places des îles', () => {
         expect(y).toBeGreaterThanOrEqual(0);
         expect(y + l * 0.9).toBeLessThanOrEqual(H);
         if (forme === 'tele') expect(Math.abs(x - 50) - l / 2).toBeGreaterThanOrEqual(16); // jamais sur le code
+        if (forme === 'duo') { expect(Math.abs(x - 30) - l / 2).toBeGreaterThanOrEqual(11); expect(y).toBeGreaterThanOrEqual(13); }
       });
     }
   });
