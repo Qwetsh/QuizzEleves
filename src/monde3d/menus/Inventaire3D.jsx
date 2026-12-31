@@ -7,7 +7,7 @@ import { ITEMS } from '../../data/items';
 import { SETS } from '../../data/sets';
 import { ENCHANT_CAP_PER_PIECE } from '../../data/enchantPalette';
 import { craftEnabledFor, metierAllows } from '../../logic/metier';
-import { equippedSetCounts } from '../../logic/itemEffects';
+import { equippedSetCounts, setSize, setTiers } from '../../logic/itemEffects';
 import { describeEffect, enchantEffectLines, itemEffectLines } from '../../logic/effectText';
 import { useOnlineDock } from '../../logic/onlineDock';
 import { useInventaire } from '../../components/Modals/useInventaire';
@@ -40,8 +40,8 @@ export default function Inventaire3D({ dock = null, echec }) {
     lignes: (c) => itemEffectLines(c.item, { key: c.itemKey, knownIngredients: team.knownIngredients || [] }),
     gravures: (c) => enchantEffectLines(c.enchants.length || !c.item?.enchant ? c.enchants : [c.item.enchant]),
     ensemble: (item) => {
-      const s = SETS[item.set]; if (!s) return null; const max = s.size || 3; const n = equippedSetCounts(team)[item.set] || 0;
-      return { nom: locName(s), n: Math.min(n, max), max, paliers: [[2, phrases(s.bonus2)], [3, max >= 3 ? phrases(s.bonus3) : []]].filter(([, l]) => l.length) };
+      const s = SETS[item.set]; if (!s) return null; const max = setSize(s); const n = equippedSetCounts(team)[item.set] || 0;
+      return { nom: locName(s), n: Math.min(n, max), max, paliers: setTiers(s).map((t) => [t.n, phrases(t.effects)]).filter(([, l]) => l.length) };
     },
     // Raisons d'un refus : null ou [clé de texte, valeurs]. Mêmes conditions que le store, qui refuse sans rien dire.
     refusUsage,

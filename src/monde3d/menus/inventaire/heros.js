@@ -1,6 +1,7 @@
 /* LE HÉROS EN GRAND. heros(id, couleur) : le personnage de l'équipe (greffe.js) ; sans personnage connu, l'aventurière ci-dessous.
    L'AVENTURIÈRE (3,15 de haut), sculptée pour cet écran : même identité que le pion (cheveux roux, écharpe rouge rayée à la couleur de l'équipe, lunettes d'aviateur, blouson de cuir).
-   heros() → teindre(couleur de l'équipe), { groupe, os, maj(t, dt), porter({ head, body, feet }), regarder(Vector3|null), geste('joie'|'magie'|'non'), points: { head, body, feet } } */
+   heros() → teindre(couleur de l'équipe), { groupe, os, maj(t, dt), porter({ head, body, plaque }), regarder(Vector3|null), geste('joie'|'magie'|'non'), points: { head, body, feet, boots } }
+   porter n'habille que les pièces sculptées (coiffe, tenue) ; l'accessoire (feet) et les bottes (boots) se posent par inventaire.js, sur l'os du torse et sur la racine (aux pieds). */
 import { THREE, U, mat, borne } from '../../socle/index.js'; import { corne, etoile, toile } from '../../plateau/pieces/formes.js';
 import { sculpte, surface, vers, creerCorps, meche, uni, moins, inter, oeuf, os2, pave, pas01, rgb, mele, fois, bruit3 } from './sculpture.js';
 import { M, peinture, teinter, tous } from './matieres.js'; import { TENUES, COIFFES } from './tenues.js'; import { greffer, ficheDe } from './greffe.js';
@@ -98,7 +99,7 @@ function* personnage(id, couleur) {
 }
 /* gestes communs : respire, regarde, saute de joie, lève la main */
 function animer({ G, os, S, teindre, porter, maj: suite }) {
-  const points = {}; for (const [n, p, y, z] of [['head', 'tete', .74, .1], ['body', 'torse', .28, .24], ['feet', 'torse', .43, .3]]) { points[n] = new THREE.Object3D(); points[n].position.set(0, y, z); os[p].add(points[n]); }
+  const points = {}; for (const [n, p, y, z] of [['head', 'tete', .74, .1], ['body', 'torse', .28, .24], ['feet', 'torse', .43, .3], ['boots', 'racine', .3, .3]]) { points[n] = new THREE.Object3D(); points[n].position.set(0, y, z); os[p].add(points[n]); }
   const y0 = os.racine.position.y;
   let vise = null, geste = null, rx = 0, ry = 0, ox = 0, oy = 0, clin = 2; const v = new THREE.Vector3();
   function maj(t, dt) {

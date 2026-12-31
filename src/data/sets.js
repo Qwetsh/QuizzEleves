@@ -1,5 +1,9 @@
 // Sets d'équipement : un objet peut appartenir à un set (item.set = clé). Quand
-// une équipe porte 2 puis 3 pièces du même set, elle gagne des BONUS — des effets
+// une équipe porte 2, 3 puis 4 pièces du même set (une par emplacement : coiffe,
+// armure, bottes, accessoire), elle gagne des BONUS par palier : bonus2, bonus3, bonus4.
+// `size` (2, 3 ou 4, défaut 3) = nombre de pièces du set ; un palier au-delà de la taille ne s'applique jamais.
+// Un palier vide est simplement sauté (ex. set à 4 pièces en 2/4 : bonus3 vide). Paliers lus par setTiers() (itemEffects.js).
+// Les bonus sont des effets
 // (passifs ou déclencheurs, même schéma que les objets, cf. effectEngine.js)
 // injectés dans getEffectValue / equipTriggerActions via activeSetEffects().
 //
@@ -47,4 +51,6 @@ export const SETS = {
 };
 
 // Champs d'un set modifiables par l'éditeur d'équilibrage (overrides).
-export const SET_EDITABLE = ['name', 'bonus2', 'bonus3'];
+export const SET_EDITABLE = ['name', 'bonus2', 'bonus3', 'bonus4'];
+// Paliers possibles (nombre de pièces portées). 4 = un objet du set dans chacun des 4 emplacements.
+export const SET_TIER_COUNTS = [2, 3, 4];

@@ -103,8 +103,8 @@ function EquipmentStrip({ team, className }) {
             key={slot}
             className="ts-eq-slot"
             title={item
-              ? `${T('game.slotItem', { slot: SLOTS[slot].name, item: locName(item) })}${ench ? ` ${T('game.enchanted', { n: ench })}` : ''}\n${locDesc(item)}`
-              : T('game.slotEmpty', { slot: SLOTS[slot].name })}
+              ? `${T('game.slotItem', { slot: locName(SLOTS[slot]), item: locName(item) })}${ench ? ` ${T('game.enchanted', { n: ench })}` : ''}\n${locDesc(item)}`
+              : T('game.slotEmpty', { slot: locName(SLOTS[slot]) })}
             style={{
               position: 'relative',
               background: item ? `linear-gradient(180deg, ${color}cc, ${color})` : 'rgba(122,94,58,0.1)',
@@ -261,7 +261,7 @@ function TeamDetailPopover({ team, rank, total, onClose }) {
               }}>
                 {item ? (itemImg(item) ? <img src={itemImg(item)} alt="" style={{ width: '86%', height: '86%', objectFit: 'contain' }} /> : item.icon) : SLOTS[slot].icon}
               </span>
-              <span className="ts-pop-eq-name">{item ? locName(item) : <em style={{ opacity: 0.5 }}>{T('game.slotEmpty', { slot: SLOTS[slot].name })}</em>}</span>
+              <span className="ts-pop-eq-name">{item ? locName(item) : <em style={{ opacity: 0.5 }}>{T('game.slotEmpty', { slot: locName(SLOTS[slot]) })}</em>}</span>
             </div>
           );
         })}

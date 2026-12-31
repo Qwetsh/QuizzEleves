@@ -2,7 +2,7 @@
 // Mêmes matières que la manette (classes `mn-`), mise en page dans styles/telephone.css (`tl-`).
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { ITEMS, SLOTS, RARITIES } from '../../../data/items';
+import { ITEMS, SLOTS, SLOT_KEYS, RARITIES } from '../../../data/items';
 import { itemImg } from '../../../logic/itemAssets';
 import { itemEffectLines, enchantEffectLines } from '../../../logic/effectText';
 import { locName, locDesc } from '../../../i18n/content';
@@ -97,7 +97,7 @@ export function FicheObjet({ itemKey, loc, team, owned, locked, onAction, onClos
   const item = ITEMS[itemKey];
   if (!item) return null;
   const boutique = loc?.kind === 'shop', edite = owned && !locked && loc && !boutique, pauvre = (team?.money ?? 0) < item.price;
-  const portees = ['head', 'body', 'feet'].filter((s) => ITEMS[cle(team?.equipment?.[s])]);
+  const portees = SLOT_KEYS.filter((s) => ITEMS[cle(team?.equipment?.[s])]);
   return (
     <Feuille titre={locName(item)} onFerme={onClose} T={T}>
       <DetailObjet itemKey={itemKey} team={team} enchants={enchants ?? slotEnchants(team, loc?.kind === 'equip' ? loc.slot : null)} T={T} fin={boutique && <Prix n={item.price} />} />

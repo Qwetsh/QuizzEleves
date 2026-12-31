@@ -37,7 +37,7 @@ import * as hackFightH from './hackFightHandlers.js';
 import * as wizardFightH from './wizardFightHandlers.js';
 import * as mapeventFightH from './mapeventFightHandlers.js';
 import * as weatherH from './weatherHandlers.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, SLOT_KEYS, emptyEquipment } from '../data/items.js';
 import { LOOT, FORGE } from '../logic/balanceConfig.js';
 import { getEffectValue, getSubjectLootBonus, explainEffectValue, findBuff, hasBuff, buffValue, isDuelImmune, isTrapImmune, resolveAmount, isGoldStealImmune, isItemStealImmune, reducedRecul, itemKeyOf, itemEnchantsOf, hasStreakGuard, minRollFloor, interestPct, tithePct } from '../logic/itemEffects.js';
 import { RECIPES } from '../data/recipes.js';
@@ -926,7 +926,7 @@ export const useGameStore = create((set, get) => ({
       // Langue LV2 de l'équipe (choisie à la création) ; repli espagnol si le mode
       // est actif mais qu'aucun choix n'a été fait.
       lv2: lv2On ? (t.lv2 || 'espagnol') : null,
-      equipment: { head: null, body: null, feet: null },
+      equipment: emptyEquipment(),
       bag: Array(itemH.BAG_SIZE).fill(null),
       // Ingrédients d'alchimie déjà utilisés (effet révélé). Initialisé ici pour que
       // le masquage « ❓ Effet inconnu » s'applique dès le 1er tour (sinon le champ
@@ -2705,7 +2705,7 @@ export const useGameStore = create((set, get) => ({
       { kind: 'trigger', on: 'roll', values: [6], do: [{ action: 'money', mode: 'gain', target: 'self', n: 10, unit: 'flat' }] },
       { kind: 'trigger', on: 'correct', do: [{ action: 'money', mode: 'gain', target: 'self', n: 4, unit: 'flat' }] },
     ];
-    const slots = ['head', 'body', 'feet'].filter((s) => {
+    const slots = SLOT_KEYS.filter((s) => {
       const v = team.equipment?.[s];
       const k = itemKeyOf(v);
       return k && ITEMS[k] && itemEnchantsOf(v).length < ENCHANT_CAP_PER_PIECE;
@@ -2728,7 +2728,7 @@ export const useGameStore = create((set, get) => ({
     const idx = teamIdx ?? get().currentTeam;
     const team = get().teams[idx];
     if (!team) return;
-    const slots = ['head', 'body', 'feet'].filter((s) => itemEnchantsOf(team.equipment?.[s]).length > 0);
+    const slots = SLOT_KEYS.filter((s) => itemEnchantsOf(team.equipment?.[s]).length > 0);
     if (!slots.length) return;
     const useSlot = slots[Math.floor(Math.random() * slots.length)];
     const cur = team.equipment[useSlot];
@@ -2782,7 +2782,7 @@ export const useGameStore = create((set, get) => ({
       powerDef: 'bouclier',
       powerOff: 'foudre',
       powers: { bouclier: { charges: 2, level: 1 }, foudre: { charges: 2, level: 1 } },
-      equipment: { head: null, body: null, feet: null },
+      equipment: emptyEquipment(),
       bag: Array(itemH.BAG_SIZE).fill(null),
       ...(forgeOn ? { dieFaces: defaultDieFaces(), faceStock: [] } : {}),
     }));
@@ -4416,9 +4416,10 @@ export const useGameStore = create((set, get) => ({
     if (Array.isArray(resumedTeams) && resumedTeams.length) {
       set({
         teams: resumedTeams.map((t) => {
-          const eq = t.equipment || { head: null, body: null, feet: null };
+          const eq = t.equipment || {};
           const cleaned = {};
-          for (const slot of ['head', 'body', 'feet']) { const k = itemH.cellKey(eq[slot]); cleaned[slot] = (k && ITEMS[k]) ? eq[slot] : null; } // garde l'instance enchantée
+          // tous les emplacements : une vieille sauvegarde à 3 emplacements gagne boots: null, rien n'est perdu ; l'instance enchantée est gardée
+          for (const slot of SLOT_KEYS) { const k = itemH.cellKey(eq[slot]); cleaned[slot] = (k && ITEMS[k]) ? eq[slot] : null; }
           return { ...t, equipment: cleaned, bag: itemH.normalizeBag(t.bag) };
         }),
       });

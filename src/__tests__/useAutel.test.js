@@ -40,7 +40,7 @@ describe('sac et équipement', () => {
 
   it('donne les places restantes de chaque pièce', () => {
     const p = piecesPortees(equipe({ equipment: { head: null, body: null, feet: { key: 'bottesMontagne', enchants: grave(1).enchants } } }));
-    expect(p.map((x) => [x.slot, x.cle, x.places])).toEqual([['head', null, 0], ['body', null, 0], ['feet', 'bottesMontagne', 2]]);
+    expect(p.map((x) => [x.slot, x.cle, x.places])).toEqual([['head', null, 0], ['body', null, 0], ['boots', null, 0], ['feet', 'bottesMontagne', 2]]);
   });
 
   it('propose les matières de la partie, voies larges et LV2 dépliées', () => {

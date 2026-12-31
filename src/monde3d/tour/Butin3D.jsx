@@ -14,7 +14,7 @@ const nu = (x) => String(x || '').toLowerCase().replace(/[^\p{L}\p{N}+%-]/gu, ''
 export default function Butin3D() {
   const T = useT(); const butin = useGameStore((s) => s.lootReveal); const suivant = useGameStore((s) => s.dismissLoot); const mene = useGameStore(canDriveTurn); const team = useGameStore((s) => s.teams[s.currentTeam]);
   const item = butin && ITEMS[butin.itemKey]; if (!item) return null; const prendre = () => { soundClick(); suivant(); };
-  const effets = itemEffectLines(item, { key: butin.itemKey, knownIngredients: team?.knownIngredients || [] }).filter((l) => !nu(locDesc(item)).includes(nu(l))); const genre = item.slot === 'consumable' ? T('modal.loot.consumable') : SLOTS[item.slot]?.name; const reste = butin.rest?.length || 0;
+  const effets = itemEffectLines(item, { key: butin.itemKey, knownIngredients: team?.knownIngredients || [] }).filter((l) => !nu(locDesc(item)).includes(nu(l))); const genre = item.slot === 'consumable' ? T('modal.loot.consumable') : locName(SLOTS[item.slot]); const reste = butin.rest?.length || 0;
   return (
     <Cadre nom="butin" portail sourd={!mene} titre={net(butin.title) || T('modal.loot.title')} fermer={prendre}>
       <Volume genre="objet" key={`${butin.itemKey}${reste}`} className="scene" v={{ cle: butin.itemKey, couleur: teinte(item) }} />

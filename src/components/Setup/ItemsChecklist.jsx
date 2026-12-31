@@ -8,7 +8,8 @@ import { Rangee, Touche, Tranche } from './console/Pieces';
 const GROUPS = [
   { slot: 'head', label: 'Coiffes', couleur: '#c23a24' },
   { slot: 'body', label: 'Armures', couleur: '#2f6bb8' },
-  { slot: 'feet', label: 'Amulettes', couleur: '#7450b8' },
+  { slot: 'boots', label: 'Bottes', couleur: '#8a5a2b' },
+  { slot: 'feet', label: 'Accessoires', couleur: '#7450b8' },
   { slot: 'consumable', label: 'Consommables', couleur: '#3f9d5a' },
 ];
 

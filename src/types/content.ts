@@ -4,7 +4,7 @@
 import type { Effect } from './effects';
 
 export type Rarity = 'commun' | 'rare' | 'legendaire';
-export type Slot = 'head' | 'body' | 'feet' | 'consumable';
+export type Slot = 'head' | 'body' | 'boots' | 'feet' | 'consumable';   // feet = Accessoire (clé historique)
 export type ItemFamily = 'ingredient' | 'potion' | 'parchment';
 
 // Enchantement (Phase Enchantement) : un objet peut être une clé OU une instance.

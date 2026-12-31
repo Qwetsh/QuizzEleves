@@ -123,7 +123,7 @@ describe('startFromLobby', () => {
     S().startFromLobby();
     expect(S().board).toBeTruthy();
     expect(S().teams[0].bag).toHaveLength(BAG_SIZE);
-    expect(S().teams[0].equipment).toEqual({ head: null, body: null, feet: null });
+    expect(S().teams[0].equipment).toEqual({ head: null, body: null, boots: null, feet: null });
     expect(S().teams[0].pos).toBe('depart');
   });
 });

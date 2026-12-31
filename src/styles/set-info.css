@@ -11,7 +11,7 @@
   font-family: var(--font-ui, inherit);
 }
 
-/* Les 3 pièces SÉPARÉES du set (coiffe + armure + amulette), détourées.
+/* Les pièces SÉPARÉES du set (coiffe, armure, bottes, accessoire : 2 à 4 cases), détourées.
    Chaque pièce est dans une case ENCADRÉE de taille identique (obtenue ou non),
    l'image manquante étant grisée. */
 .setinfo-art {

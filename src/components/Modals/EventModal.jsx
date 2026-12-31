@@ -368,7 +368,7 @@ function ItemOpt({ itemKey, priceLabel, disabled, onClick }) {
       <span style={{ flex: 1, minWidth: 0 }}>
         <b style={{ color: '#eaf6ff' }}>{locName(item)}</b>
         <span style={{ display: 'block', fontSize: 11, color: rc }}>
-          {RARITIES[item.rarity]?.name} · {item.slot === 'consumable' ? T('modal.event.consumable') : SLOTS[item.slot]?.name}
+          {RARITIES[item.rarity]?.name} · {item.slot === 'consumable' ? T('modal.event.consumable') : locName(SLOTS[item.slot])}
         </span>
       </span>
       {priceLabel != null && <span style={{ flexShrink: 0, fontFamily: 'var(--font-display)' }}>{priceLabel}</span>}

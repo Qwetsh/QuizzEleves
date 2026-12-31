@@ -1,4 +1,4 @@
-import { ITEMS, SLOTS } from '../data/items.js';
+import { ITEMS, SLOTS, SLOT_KEYS, fullEquipment } from '../data/items.js';
 import { matchRecipe } from '../data/recipes.js';
 import { itemKeyOf, itemEnchantsOf } from '../logic/itemEffects.js';
 import { validateParchment, ENCHANT_CAP_PER_PIECE } from '../data/enchantPalette.js';
@@ -296,7 +296,7 @@ export function buyItem(set, get, itemKey, teamIndex) {
   if ((team.money ?? 0) < price) return;
 
   const newTeams = [...teams];
-  const equipment = { ...(team.equipment || { head: null, body: null, feet: null }) };
+  const equipment = { ...fullEquipment(team.equipment) };
 
   // Equipement avec slot libre : equipe directement ; sinon (slot occupe ou
   // consommable) : va dans le sac — le joueur gere son equipement par drag & drop
@@ -375,7 +375,7 @@ function rawCell(equipment, bag, key) {
 
 export function isValidMove(team, fromKey, toKey) {
   if (!toKey || toKey === fromKey) return false;
-  const equipment = team.equipment || { head: null, body: null, feet: null };
+  const equipment = fullEquipment(team.equipment);
   const bag = normalizeBag(team.bag);
   const itemKey = cellKey(rawCell(equipment, bag, fromKey));
   const item = ITEMS[itemKey];
@@ -398,7 +398,7 @@ export function moveInventoryItem(set, get, fromKey, toKey, teamIndex) {
   const team = teams[idx];
   if (!team || !isValidMove(team, fromKey, toKey)) return;
 
-  const equipment = { ...(team.equipment || { head: null, body: null, feet: null }) };
+  const equipment = { ...fullEquipment(team.equipment) };
   const bag = normalizeBag(team.bag);
   // Écrit une valeur : l'équipement ne stocke que la CLÉ (jamais de pile) ; le
   // sac conserve la cellule telle quelle (préserve une pile lors d'un échange).
@@ -440,7 +440,7 @@ export function placeItem(team, itemOrInstance) {
   const enchants = itemEnchantsOf(itemOrInstance);
   const item = ITEMS[itemKey];
   if (!item) return { team, outcome: 'refunded', refund: 0 }; // clé inconnue/supprimée : no-op sûr
-  const equipment = { ...(team.equipment || { head: null, body: null, feet: null }) };
+  const equipment = { ...fullEquipment(team.equipment) };
   if (item.slot !== 'consumable' && !equipment[item.slot]) {
     equipment[item.slot] = enchants.length ? { key: itemKey, enchants } : itemKey;
     return { team: { ...team, equipment }, outcome: 'equipped', refund: 0 };
@@ -467,7 +467,7 @@ export function grantItem(set, get, teamIndex, itemOrInstance) {
   newTeams[teamIndex] = r.team;
 
   if (r.outcome === 'equipped') {
-    addLog(tg('log.it.grantEquip', { emoji: team.emoji, name: team.name, icon: item.icon, item: locName(item), slot: SLOTS[item.slot].name }));
+    addLog(tg('log.it.grantEquip', { emoji: team.emoji, name: team.name, icon: item.icon, item: locName(item), slot: locName(SLOTS[item.slot]) }));
   } else if (r.outcome === 'refunded') {
     addLog(tg('log.it.grantRefunded', { icon: item.icon, item: locName(item), refund: r.refund }));
   } else {
@@ -499,7 +499,7 @@ export function useConsumable(set, get, bagIndex) {
   // Parchemin d'enchantement : ne s'applique pas comme un effet — il faut choisir
   // une PIÈCE équipée à enchanter (sélecteur). Voir enchantWith.
   if (item.family === 'parchment') {
-    const slots = ['head', 'body', 'feet'].filter((s) => itemKeyOf(team.equipment?.[s]));
+    const slots = SLOT_KEYS.filter((s) => itemKeyOf(team.equipment?.[s]));
     if (!slots.length) { addLog(tg('log.it.noPieceToEnchant', { emoji: team.emoji, name: team.name })); return; }
     set({ showEnchantPicker: { bagIndex, slots }, showInventory: false });
     return;
@@ -556,7 +556,7 @@ export function enchantWith(set, get, teamIdx, bagIndex, slot) {
   const customSpecs = cellEnchants(bag[bagIndex]);
   const toApply = customSpecs.length ? customSpecs : (parch?.enchant ? [parch.enchant] : []);
   if (!parch || parch.family !== 'parchment' || !toApply.length) return { ok: false, reason: 'pas un parchemin' };
-  if (!['head', 'body', 'feet'].includes(slot)) return { ok: false, reason: 'emplacement invalide' };
+  if (!SLOTS[slot]) return { ok: false, reason: 'emplacement invalide' };
   const cur = team.equipment?.[slot];
   const curKey = itemKeyOf(cur);
   if (!curKey || !ITEMS[curKey]) return { ok: false, reason: 'aucune pièce sur cet emplacement' };
@@ -570,7 +570,7 @@ export function enchantWith(set, get, teamIdx, bagIndex, slot) {
   const nt = [...teams];
   nt[teamIdx] = { ...team, equipment, bag: nbag };
   set({ teams: nt });
-  get().addLog(tg('log.it.enchant', { emoji: team.emoji, name: team.name, icon: ITEMS[curKey].icon, item: locName(ITEMS[curKey]), slot: SLOTS[slot].name, parch: locName(parch) }));
+  get().addLog(tg('log.it.enchant', { emoji: team.emoji, name: team.name, icon: ITEMS[curKey].icon, item: locName(ITEMS[curKey]), slot: locName(SLOTS[slot]), parch: locName(parch) }));
   if (get().phase === 'game') saveGame(get());
   return { ok: true };
 }
