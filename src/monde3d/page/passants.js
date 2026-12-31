@@ -63,6 +63,7 @@ const TENUES = {
   film_muet_age_or: { hauts: ['#e8286a', '#1fb8b8', '#ffc92e', '#ece8df', '#6a4a9a'], bas: '#2a2838', chapeau: (k) => { k.cyl('tissu', '#f0dcae', .195, .195, .018, 20, 0, .83, 0); k.cyl('tissu', '#f0dcae', .118, .12, .07, 18, 0, .84, 0); k.cyl('tissu', '#d8262e', .122, .123, .03, 18, 0, .842, 0); } },
   livre_epopees: { hauts: ['#2447b8', '#e23c22', '#1f9a6c', '#e8a42c', '#7a2a6a'], bas: '#5a3a30', chapeau: (k) => { k.cyl('tissu', '#f3ead2', .125, .135, .06, 18, 0, .83, 0); k.cyl('tissu', '#e2a92e', .137, .137, .016, 18, 0, .85, 0); k.cyl('tissu', '#f3ead2', .085, .118, .05, 18, 0, .885, 0); } },
   histoire_ages: { hauts: ['#f58a94', '#2b59cc', '#ffc330', '#19bdb3', '#d93a35'], bas: '#6a5548', chapeau: (k) => { k.cyl('tissu', '#f3ead2', .122, .124, .032, 18, 0, .81, 0); k.cyl('tissu', '#ffb52e', .003, .022, .07, 8, 0, .835, .118); } },
+  film_polar: { hauts: ['#d2ab6a', '#1b1a23', '#86c4ee', '#7a4a9a', '#f3f0e8'], bas: '#2a2a36', chapeau: (k) => { k.cyl('tissu', '#5a4a3e', .205, .2, .016, 18, 0, .83, 0, { sz: 1.1 }); k.cyl('tissu', '#5a4a3e', .098, .124, .115, 16, 0, .835, 0); k.boule('tissu', '#5a4a3e', .1, 0, .95, 0, { sy: .28, n: 12 }); k.cyl('tissu', '#ff1a3a', .126, .126, .026, 16, 0, .845, 0); } },
 };
 function habitant(id, r) {
   const T = TENUES[id] || TENUES.moyen_age, c = T.hauts[r() * T.hauts.length | 0], peau = PEAUX[r() * PEAUX.length | 0], poil = POILS[r() * POILS.length | 0], robe = T.robe && r() < .6, k = new Kit(r() * 1e4 | 0), g = new THREE.Group(); k.varie = .03;

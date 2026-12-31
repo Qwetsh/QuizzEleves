@@ -1,0 +1,18 @@
+/* NEW YORK, LE MÉTRO AÉRIEN (French Connection) : un viaduc d'acier vert sur ses piles, une rame argentée qui file au-dessus de la rue, et dessous, entre les piliers, la berline brune du policier qui la poursuit à tombeau ouvert.
+   Le métro et la voiture entrent dans un immeuble à chaque bout ; derrière, les tours de brique, leurs citernes de bois et leurs escaliers de secours. Repère : le milieu du viaduc, au sol, face à +z. */
+import { PI, sin, bx, barre, perle, lum, auto, immeuble, BRIQUE1, BRIQUE2, BETON, CHROME } from './communs.js';
+const ACIER = '#4a6a5a', ACIERF = '#33493f', L = 5.2, BOUT = 6.3, DECK = 1.82;
+export function metro(k, T) {
+  /* piles, poutres, traverses, rails */
+  for (let i = 0; i <= 6; i++) { const x = -L + .4 + i * (2 * L - .8) / 6; for (const v of [-1, 1]) { bx(k, 'metal', ACIER, .11, DECK - .1, .11, x, 0, v * .48); bx(k, 'metal', ACIERF, .26, .06, .26, x, 0, v * .48); barre(k, 'metal', ACIER, [x, DECK - .55, v * .48], [x + .3, DECK - .2, v * .48], .05); barre(k, 'metal', ACIER, [x, DECK - .55, v * .48], [x - .3, DECK - .2, v * .48], .05); } bx(k, 'metal', ACIERF, .14, .14, 1.22, x, DECK - .22, 0); }
+  for (const v of [-1, 1]) { bx(k, 'metal', ACIER, 2 * L, .3, .06, 0, DECK - .2, v * .56); for (let i = 0; i < 26; i++) bx(k, 'metal', ACIERF, .04, .3, .03, -L + .2 + i * .4, DECK - .2, v * .6); bx(k, 'metal', ACIERF, 2 * L, .04, .1, 0, DECK + .08, v * .56); }
+  for (let i = 0; i < 40; i++) bx(k, 'bois', '#3a2e2a', .1, .05, 1.0, -L + .13 + i * .26, DECK - .02, 0); for (const z of [-.24, .24]) bx(k, 'metal', CHROME, 2 * L, .05, .05, 0, DECK + .03, z);
+  /* les deux immeubles des bouts, percés pour le métro et pour la rue */
+  for (const v of [-1, 1]) k.dans(v * BOUT, 0, 0, 0, 1, () => { immeuble(k, 2.2, v < 0 ? 3.6 : 3.2, 1.9, v < 0 ? BRIQUE2 : BRIQUE1, { part: .5, citerne: v > 0, cote: 2 }); bx(k, 'lisse', '#0e0d14', .04, .9, 1.0, -v * 1.11, DECK - .05, 0); bx(k, 'lisse', '#0e0d14', .04, .95, 1.1, -v * 1.11, 0, 0); for (const y of [DECK + .85, .95]) bx(k, 'pierre', BETON, .08, .1, 1.3, -v * 1.13, y, 0); });
+  /* derrière : les tours de brique */
+  for (const [x, l, h, c, o] of [[-3.7, 1.6, 3.4, BRIQUE1, { escalier: true }], [-2.0, 1.4, 4.4, '#8a7a6a', { citerne: true, m: 'pierre' }], [-.4, 1.5, 3.0, BRIQUE2, { escalier: true }], [1.25, 1.5, 5.0, '#6a6a86', { m: 'pierre' }], [2.95, 1.6, 3.8, BRIQUE1, { citerne: true }], [4.4, 1.0, 2.6, '#9a6a4a', {}]]) k.dans(x, 0, -1.85, 0, 1, () => immeuble(k, l, h, 1.1, c, { part: .6, ...o }));
+  /* la rame et la voiture */
+  const R = T.ici(k), rame = [0, 1, 2].map(i => T.piece(R, q => { q.boite('lisse', '#c4c8d4', 1.5, .58, .54, 0, .12, 0); q.boite('lisse', '#8f93a2', 1.46, .08, .5, 0, .7, 0); lum(q, 1.3, r => { for (const v of [-1, 1]) bx(r, 'lumineux', '#ffe9b0', 1.3, .18, .02, 0, .42, v * .275); }); for (const v of [-1, 1]) for (let j = 0; j < 7; j++) bx(q, 'lisse', '#5a5e6e', .03, .2, .03, -.6 + j * .2, .41, v * .28); for (const v of [-1, 1]) for (const x of [-.5, .5]) q.cyl('lisse', '#2a2a32', .09, .09, .06, 10, x, .1 - .03, v * .22, { rx: PI / 2 }); if (i === 2) lum(q, 1.8, r => { for (const z of [-.16, .16]) perle(r, 'lumineux', '#ffffff', .05, .76, .3, z); perle(r, 'lumineux', '#ff5a3a', .05, .76, .55, 0); }); }, { y: DECK + .05 }));
+  const V = T.piece(R, q => auto(q, '#7a4e30', { c2: '#6a4228' }), { s: .82 });
+  T.anime(t => { rame.forEach((o, i) => { const u = (t * 1.6 + i * 1.6) % (2 * BOUT); o.position.x = -BOUT + u; }); const u = (t * 1.45 + 3) % (2 * BOUT); V.position.x = -BOUT + u; V.position.z = .08 * sin(t * 3.1); V.rotation.y = .05 * sin(t * 3.1 + 1); V.position.y = .015 * Math.abs(sin(t * 17)); });
+}
