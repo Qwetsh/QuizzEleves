@@ -1,0 +1,22 @@
+/* LE PAPILLON SUR LA BOUCHE : une grande affiche inclinée sur son chevalet, un visage pâle sur fond noir, et sur sa bouche le papillon de nuit à tête de mort.
+   Toutes les quelques secondes, le papillon géant s'envole de l'affiche, fait un grand tour en battant ses ailes jaunes et brunes, et revient se poser ; trois agneaux, eux, broutent sans un bruit. Repère : le pied du chevalet. */
+import { PI, sin, cos, bx, barre, perle, lum, affiche, phase, bosse } from './communs.js';
+const INC = .72, HA = 2.6, BAS = .35, M = [0, BAS + .4 * HA * cos(INC) + .06 * sin(INC), -.4 * HA * sin(INC) + .06 * cos(INC)];
+function papillon(q, v) { const F = (P, e, y, c) => q.plaque('lisse', c, P.map(([a, b]) => [v * a * e, -b * e]), .012, 0, y, 0, { rx: -PI / 2 });
+  F([[0, -.04], [.25, -.08], [.36, -.2], [.22, -.3], [.05, -.22]], 1.08, -.006, '#1a1210'); F([[0, -.04], [.25, -.08], [.36, -.2], [.22, -.3], [.05, -.22]], .9, 0, '#f0b030'); F([[0, .02], [.18, .12], [.5, .2], [.62, .1], [.55, -.02], [.3, -.08], [0, -.06]], 1, .006, '#6a4a30');
+  for (const [a, b, r] of [[.3, .08, .05], [.46, .1, .04], [.2, .02, .035]]) perle(q, 'lisse', '#c8a878', r, v * a, .016, b, { sy: .15 }); }
+export function agneaux(k, T, A) {
+  const n = T.ici(k);
+  /* le chevalet et l'affiche inclinée vers le ciel */
+  for (const v of [-1, 1]) barre(k, 'bois', '#5a3a26', [v * .9, 0, -.12], [v * .8, BAS + HA * cos(INC) - .05, -HA * sin(INC) - .12], .07, 5); barre(k, 'bois', '#5a3a26', [0, 0, -1.6], [0, BAS + HA * .8 * cos(INC), -HA * .8 * sin(INC)], .06, 5); bx(k, 'bois', '#5a3a26', 2.2, .08, .14, 0, BAS - .06, .02);
+  k.dans(0, BAS, 0, 0, 1, () => { k.pousse(0, 0, 0, 0, 1, -INC); k.dans(0, HA / 2, 0, 0, 1, () => affiche(k, 1.9, HA, a => { a.fond('#0c0a0e').rond('#2a1e1a', .5, .62, .3, 20, 1.3).rond('#efe2d6', .5, .52, .24, 24, 1.32).rond('#e2cfc0', .5, .44, .17, 20, .9); for (const u of [.41, .59]) a.rond('#ffffff', u, .58, .045, 12, .6).rond('#7a2a1a', u, .58, .025, 10).rond('#0c0a0e', u, .58, .01, 8); a.rect('#d8c0b0', .48, .45, .52, .53).rect('#3a2a22', .38, .63, .46, .64).rect('#3a2a22', .54, .63, .62, .64); a.rect('#2a1e1a', .26, .72, .74, .86); }, { papier: '#e8e2d8' })); k.tire(); });
+  /* le papillon géant : il dort sur la bouche, s'envole, fait son tour, revient */
+  const p = T.noeud(n), c = T.piece(p, q => { q.boule('lisse', '#3a2618', .1, 0, 0, .05, { n: 10, sz: 1.6 }); q.boule('lisse', '#e8d8a8', .07, 0, .055, .06, { n: 10, sy: .5, sz: 1.2 }); for (const v of [-1, 1]) perle(q, 'lisse', '#1a1210', .018, v * .025, .085, .08); perle(q, 'lisse', '#1a1210', .015, 0, .08, .03); for (let i = 0; i < 5; i++) { q.cyl('lisse', i % 2 ? '#f0b030' : '#1a1210', .085 - .012 * i, .085 - .012 * (i + 1), .07, 10, 0, 0, -.1 - i * .07, { rx: PI / 2 }); } q.boule('lisse', '#2a1a12', .07, 0, .01, .2, { n: 8 }); for (const v of [-1, 1]) { perle(q, 'lisse', '#0c0806', .035, v * .05, .02, .25); barre(q, 'lisse', '#2a1a12', [v * .03, .05, .24], [v * .14, .2, .4], .012, 3); } });
+  const W = [-1, 1].map(v => T.piece(p, q => papillon(q, v), { x: v * .06, y: .02, z: .05 })); p.scale.setScalar(1.55);
+  T.anime(t => { const u = phase(t, 11), vol = bosse(u, .15, .85, .1), a = (u - .15) / .7 * PI * 2, R = 1.6 * vol, bat = vol > .05 ? sin(t * 9) : .12 * sin(t * 1.5); W[0].rotation.z = -.15 + .9 * bat; W[1].rotation.z = .15 - .9 * bat;
+    p.position.set(M[0] + R * sin(a), M[1] + vol * (1.4 + .3 * sin(a * 2)), M[2] + R * (1 - cos(a)) * .55); if (vol > .05) p.rotation.set(-.15, Math.atan2(cos(a), .55 * sin(a)), .25 * cos(a)); else p.rotation.set(-(PI / 2 + INC), 0, PI); });
+  /* les agneaux qui broutent */
+  const agneau = (x, z, ry, i) => { const g = T.piece(n, q => { q.boule('lisse', '#f8f4ec', .22, 0, .32, 0, { n: 10, sz: 1.4 }); for (let j = 0; j < 7; j++) perle(q, 'lisse', '#ffffff', .1, cos(j * .9) * .14, .4 + .06 * sin(j * 2), sin(j * .9) * .2); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) q.cyl('lisse', '#3a2e2a', .025, .03, .22, 5, a * .1, 0, b * .17); }, { x, z, ry }), h = T.piece(g, q => { q.boule('lisse', '#2e2422', .09, 0, 0, .06, { n: 9, sz: 1.4 }); for (const v of [-1, 1]) q.boule('lisse', '#2e2422', .04, v * .09, .02, 0, { n: 6, sx: 1.6, sy: .6 }); perle(q, 'lisse', '#ffffff', .06, 0, .06, -.01); }, { y: .36, z: .3 }); T.anime(t => { h.rotation.x = .7 + .35 * Math.max(0, sin(t * .9 + i * 2)); }); };
+  agneau(1.6, .6, -.6, 0); agneau(2.1, -.2, .9, 1); agneau(-1.7, .8, 2.6, 2);
+  A.push([M[0], M[1] + .6, M[2] + .3, 1.2, '#f0c060', .2, 1]);
+}
