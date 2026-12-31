@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Les écrans affichés DANS la télé (Chambre/EcranTele.jsx) : réglages, joueurs,
+   duels, petites fenêtres. Même habit que le menu : ciel violet, blanc, jaune.
+   Les pièces `rg-` / `ext-` / `cu-` gardent leur structure (reglages.css,
+   extensions.css, menu.css) ; ici, on les redessine pour l'écran, sans bois ni relief.
+   Tailles en px de SCÈNE (1100 de large dans la télé).
+   ========================================================================== */
+.tv.cu-root { --nuit: #170b30; --encre: #2a1045; --jaune: #f4c93f; --lilas: #d9ccff; --vert: #ffd84f; --ambre: #ffd84f; --case: rgba(255, 255, 255, .1);
+  position: absolute; inset: 0; z-index: 3; color: #fff; background: linear-gradient(rgba(18, 6, 52, .8), rgba(18, 6, 52, .9)), url('../assets/chambre/ciel.webp') center / cover; animation: tv-la .28s ease-out; }
+@keyframes tv-la { from { opacity: 0; } }
+.tv--fenetre.cu-root { background: rgba(18, 6, 52, .62); }
+.tv .cu-scene.tv-scene { background: none; grid-template-rows: minmax(0, 1fr) auto; }
+.tv .tv-scene:has(> .tv-tete) { grid-template-rows: auto minmax(0, 1fr) auto; }
+.tv .tv-scene button { text-align: inherit; }
+.tv .tv-scene button:focus-visible, .tv .tv-scene input:focus-visible { outline: 4px solid #fff; outline-offset: 3px; box-shadow: none; }
+.tv.cu-root ::-webkit-scrollbar-thumb { background-color: #8f78d8; }
+
+/* petit écran : l'image prend tout l'écran, la barre du jeu reste en haut (ou en bas, debout) */
+.tv--etroit.cu-root { z-index: 20; top: 50px; }
+.tv--etroit.tv--seul.cu-root { z-index: 40; top: 0; }
+.ch-debout .tv--etroit:not(.tv--seul).cu-root { top: 0; bottom: 60px; }
+
+/* ---------- titre de l'écran ---------- */
+.tv-tete { display: flex; align-items: center; gap: 26px; padding: 30px 44px 14px; }
+.tv-tete h2 { flex: 1; margin: 0; font: 400 46px/1 var(--titre); letter-spacing: -.01em; color: #fff; text-shadow: 0 5px 0 var(--nuit), 0 0 30px rgba(170, 110, 255, .8); }
+.tv .tv-tete button { min-height: 52px; padding: 0 18px; border-radius: 12px; background: var(--case); color: #efe6ff; font: 400 21px/1 var(--titre); }
+.tv .tv-tete .tv-retour { display: flex; align-items: center; gap: 10px; background: var(--jaune); color: var(--encre); }
+.tv .tv-tete button:not(.tv-retour):hover { background: rgba(255, 255, 255, .22); }
+.tv-outils { display: flex; gap: 10px; }
+.tv-outils button { min-width: 60px; display: grid; place-items: center; }
+.tv-outils .cu-i { font-size: 27px; }
+
+/* ---------- la caisse : plus de meuble, juste la page ---------- */
+.tv .rg, .tv .rg-caisse, .tv .rg-tiroir { --creme: #fff; --encre: #2a1045; --vert: #ffd84f; --ambre: #ffd84f; color: #fff; }
+.tv .rg p { color: var(--lilas); }
+.tv .tv-scene .rg-caisse { width: auto; max-height: none; margin: 0; padding: 26px 40px 20px; border: 0; background: none; filter: none; align-self: stretch; gap: 16px; }
+.tv .tv-scene > .tv-tete + .rg-caisse { padding-top: 6px; }
+.tv .tv-scene :is(.rg-module, .rg-lcd, .rg-tiroir, .rg-dymo, .ext-casier, .rg-touche, .rg-pion, .rg-tranche, .rg-equipe-k7, .rg-etiquette) { border-image: none; background: none; }
+.tv .std .rg-caisse:not(.rg-caisse--seule, .rg-fenetre) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.tv .std .rg-rubriques { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px; overflow: visible; }
+.tv .std .rg-rubriques > .rg-touche { min-height: 60px; padding: 6px 8px; text-align: center; }
+.tv .std .rg-rubriques > .rg-touche > span { justify-content: center; gap: 9px; }
+.tv .std .rg-rubriques b { font-size: 20px; line-height: 1.05; }
+.tv .std .rg-rubriques .cu-i { font-size: 26px; }
+.tv .std .rg-rubriques small { display: none; }
+
+/* ---------- pièces ---------- */
+.tv .tv-scene .rg-module { padding: 16px 20px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .07); }
+.tv .tv-scene .rg-dymo { padding: 0; font-size: 25px; letter-spacing: 0; color: #ffd84f; text-shadow: 0 3px 0 var(--nuit); rotate: none; }
+.tv .tv-scene .rg-touche { border: 0; padding: 8px 14px; border-radius: 11px; background: var(--case); color: #fff; text-align: center; filter: none; }
+.tv .tv-scene .rg-touche:not(:disabled):hover { background: rgba(255, 255, 255, .22); filter: none; }
+.tv .tv-scene .rg-touche[aria-pressed=true], .tv .tv-scene .rg-touche--orange:not(:disabled) { background: var(--jaune); color: #2a1045; text-shadow: none; }
+.tv .tv-scene .rg-touche[aria-pressed=true]:hover, .tv .tv-scene .rg-touche--orange:not(:disabled):hover { background: #ffdb62; }
+.tv .tv-scene .rg-touche:disabled { background: rgba(255, 255, 255, .06); color: #a696d6; }
+.tv .rg-rubriques [aria-pressed=true] .cu-i { color: #2a1045; }
+.tv .tv-scene.wide .rg-rubriques > .rg-touche { text-align: left; }
+
+.tv .rg-bascule { width: 74px; aspect-ratio: auto; height: 38px; border-radius: 19px; background: rgba(255, 255, 255, .2); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .3); transition: background .12s; }
+.tv .rg-bascule::after { width: 26px; height: 26px; margin: 0; position: relative; left: 6px; top: 6px; border-radius: 50%; background: #efe6ff; opacity: 1; filter: none; transition: left .12s; }
+.tv .rg-bascule--on { background: #ffd84f; box-shadow: none; }
+.tv .rg-bascule--on::after { left: 42px; background: #2a1045; }
+.tv .std .rg-regles .rg-bascule { width: 74px; }
+.tv .std .rg-tranche > .rg-bascule { width: 74px; }
+.tv .rg-levier > span { color: var(--lilas); }
+
+.tv .rg-glissiere input::-webkit-slider-runnable-track { height: 14px; border: 0; border-image: none; border-radius: 7px; background: rgba(255, 255, 255, .22); }
+.tv .rg-glissiere input::-moz-range-track { height: 14px; border: 0; border-image: none; border-radius: 7px; background: rgba(255, 255, 255, .22); }
+.tv .rg-glissiere { --pouce: 26px; }
+.tv .rg-glissiere input { height: 48px; }
+.tv .rg-glissiere input::-webkit-slider-thumb { height: 42px; margin-top: -14px; border-radius: 8px; background: #ffd84f; filter: none; }
+.tv .rg-glissiere input::-moz-range-thumb { height: 42px; border-radius: 8px; background: #ffd84f; }
+.tv .rg-graduations i, .tv .rg-molette > button { color: #c4b3f5; }
+.tv .rg-graduations .la, .tv .rg-molette > button.la { color: #ffd84f; text-shadow: none; }
+.tv .rg-molette > button { text-align: center; }
+.tv .rg-molette-corps { background: #2b1564; box-shadow: inset 0 0 0 7px #7d62d6; filter: none; }
+.tv .rg-molette-corps i::after { background: #ffd84f; box-shadow: none; }
+
+.tv .tv-scene .rg-lcd { padding: 8px 0; color: #ffd84f; }
+.tv .tv-scene .rg-lcd--nombre { min-width: 0; padding: 0; font-size: 32px; }
+.tv .tv-scene p.rg-lcd--texte { padding: 0; color: #ffd84f; }
+.tv .tv-scene p.rg-lcd--alerte { color: #ff9f7a; }
+.tv .tv-scene .rg-compteur > .rg-lcd { padding: 0 12px; border-radius: 11px; background: rgba(8, 2, 30, .6); }
+
+/* ---------- plateau, règles, coffre ---------- */
+.tv .rg-tele { padding: 0; filter: none; }
+.tv .rg-tele::after, .tv .rg-tele > div::after { display: none; }
+.tv .rg-tele > div { border-radius: 14px; }
+.tv .rg-tele:not(.rg-tele--duel) > div { background: none; }
+.tv .std .rg-plateau { grid-template-rows: minmax(160px, 1fr) repeat(3, auto); }
+.tv .tv-scene .rg-plateau .rg-module { padding-block: 12px; }
+.tv .std .rg-regles .rg-levier b { font-size: 30px; }
+.tv .std .rg-regles .rg-module { grid-template-columns: auto minmax(0, 1fr); padding: 24px 28px; }
+.tv .std .rg-regles .rg-levier { justify-items: start; gap: 12px; }
+.tv .tv-scene .rg-lot .rg-touche { padding-inline: 9px; font-size: 19px; }
+.tv .rg-vide > img { filter: none; opacity: .55; }
+
+/* ---------- lignes : objets, événements, équipes ---------- */
+.tv .tv-scene :is(.rg-tranche, .rg-equipe-k7, .rg-etiquette) { border: 0; border-left: 8px solid var(--c, #ffd84f); border-radius: 10px; padding: 10px 14px; background: rgba(255, 255, 255, .13); color: #fff; }
+.tv .tv-scene :is(.rg-tranche, .rg-equipe-k7, .rg-etiquette)::before { display: none; }
+.tv .tv-scene .rg-tranche { text-align: left; }
+.tv .tv-scene .rg-tranche:hover { background: rgba(255, 255, 255, .22); filter: none; }
+.tv .rg-tranche-texte, .tv .rg-tranche--non .rg-tranche-texte { color: var(--lilas); }
+.tv .rg-tranche-texte b { color: #fff; }
+.tv .tv-scene .rg-tranche--non { filter: none; background: rgba(255, 255, 255, .05); }
+.tv .rg-equipe-k7 > em { color: var(--lilas); }
+.tv .tv-scene .rg-equipe-k7 { min-height: 122px; }
+.tv .tv-scene .rg-pion { width: 102px; height: 102px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .16); }
+.tv .tv-scene .rg-pion[aria-expanded=true] { background: var(--jaune); }
+.tv .rg-ecrit { color: #fff; border-bottom-color: rgba(255, 255, 255, .4); }
+.tv .rg-ecrit::placeholder { color: #a696d6; }
+.tv .rg-ecrit:focus { border-color: #ffd84f; }
+
+/* ---------- extensions : les affiches, sans l'étagère ---------- */
+.tv .tv-scene .ext-casier { border: 0; padding: 6px 7px 10px; gap: 14px; }
+.tv .ext-film > .rg-bascule { width: 74px; margin-bottom: 9px; background-color: #6b5a9c; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .8)); }
+.tv .ext-film > .rg-bascule--on { background-color: #ffd84f; }
+.tv .ext-film > :is(small, b) { text-align: center; rotate: none; border-radius: 5px; }
+.tv .std .ext-film > small { margin-bottom: 55px; }
+.tv .ext-film > em { background: #2b1564; }
+.tv .tv-scene p.ext-notice { padding: 14px 20px; height: 128px; border-radius: 14px; background: rgba(8, 2, 30, .55); color: #efe6ff; }
+.tv .rg p.ext-notice > b { color: #ffd84f; }
+
+/* ---------- outils ---------- */
+.tv .cu-feuille { border: 0; padding: 4px 6px; background: none; box-shadow: none; }
+.tv .cu-feuille h3 { color: #ffd84f; }
+.tv .cu-feuille p, .tv .cu-feuille small { color: var(--lilas); }
+.tv .cu-feuille button { color: #fff; }
+.tv .oe-objets button { text-align: center; }
+
+/* ---------- bas de l'écran : la partie en place, et Lancer ---------- */
+.tv .tv-scene .rg-tiroir { padding: 14px 40px 26px; border: 0; background: linear-gradient(transparent, rgba(18, 6, 52, .7)); box-shadow: none; }
+.tv .rg-tiroir .rg-lcd > span { color: var(--lilas); }
+
+/* ---------- petites fenêtres ---------- */
+.tv .cu-voile { background: none; }
+.tv .tv-scene .rg-fenetre { width: min(100%, 940px); max-height: 100%; padding: 30px 36px; border-radius: 18px; align-self: center; background: rgba(23, 9, 62, .96); box-shadow: 0 0 0 4px #8f78d8, 0 18px 50px rgba(0, 0, 0, .5); }
+.tv .tv-scene .rg-depart { width: auto; }
+.tv .rg-tirage-rayon .rg-touche--noire { opacity: .7; }
+.tv .tv-scene .rg-tirage-rayon .rg-touche[aria-pressed=true] { background: rgba(255, 255, 255, .2); color: #fff; }
+.tv .tv-scene .rg-tirage-rayon .rg-touche--noire { background: rgba(0, 0, 0, .3); color: #c4b3f5; }
+
+/* téléphone debout */
+.tv .tall .rg-caisse { padding: 14px 14px 10px; gap: 12px; }
+.tv .tall .rg-module { padding: 14px; }
+.tv .tall .rg-tiroir { padding: 10px 14px 12px; }
+.tv .tall .rg-fenetre { padding: 20px 18px; }
+.tv .tall .tv-tete { flex-wrap: wrap; gap: 12px; padding: 14px 14px 8px; }
+.tv .tall .tv-tete h2 { font-size: 32px; }
+
+@media (prefers-reduced-motion: reduce) { .tv.cu-root { animation: none; } .tv .rg-bascule, .tv .rg-bascule::after { transition: none; } }

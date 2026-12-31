@@ -3,7 +3,7 @@
  *
  * À droite la vidéothèque (un thème = une cassette), à gauche la télé et le
  * Curioscope à six fentes (une cassette = une voie du plateau). Les onglets Joueurs
- * et Réglages hébergent les composants Setup existants, par-dessus la chambre.
+ * et Réglages hébergent les composants Setup existants, dans l'écran de la télé.
  *
  * Ce fichier porte la LOGIQUE (voies, glisser-déposer, lancement, mode en ligne) ;
  * le décor et les cassettes sont dans ../Chambre/, les panneaux dans ./console/.
@@ -30,6 +30,7 @@ import { OFFLINE } from '../../logic/offline';
 import { THEMES } from '../../data/themes';
 import { Dans, useChambre } from '../Chambre/Decor';
 import Archipel from '../Chambre/Archipel';
+import EcranTele from '../Chambre/EcranTele';
 import Etagere from '../Chambre/Etagere';
 import Magneto from '../Chambre/Magneto';
 import VolK7 from '../Chambre/VolK7';
@@ -39,7 +40,6 @@ import { ilesDe } from '../Chambre/visite';
 import { avancerIle } from '../Game/AvancePlateau';
 import { prechauffe } from '../Pouvoirs/planches';
 import { Picto } from '../Menu/Picto';
-import { useScene } from '../Menu/useScene';
 import { SurprisePanel, SuggestionTray } from './OnlineComposeExtras';
 import { BoutonLancer, LecteurFin } from './console/LecteurFin';
 import { FenetreLancement, FenetreSujets } from './console/Fenetres';
@@ -172,16 +172,6 @@ export function EtagereAuRepos() {
   if (!items?.length) return null;
   const domaines = DOMAINS.map((d) => ({ ...d, label: THEMES[d.id]?.name || d.name }));
   return <Etagere domaines={domaines} rayon="scolaire" items={items} k7De={(it) => k7De(it, 'scolaire')} parties={new Set()} />;
-}
-
-// Panneau ou fenêtre par-dessus la chambre (floutée derrière les panneaux).
-function Dessus({ panneau, children }) {
-  const { ref, scene, style } = useScene();
-  return (
-    <div className={`cu-root ch-dessus ${panneau ? 'ch-dessus--panneau' : ''}`} ref={ref}>
-      <div className={`cu-scene ${panneau ? 'cu-console--panneau' : ''} ${scene.mode}`} style={style}>{children}</div>
-    </div>
-  );
 }
 
 export default function SelectionCassettes({ voies = 6, live = false, main = false, quitte = false }) {
@@ -670,7 +660,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
   const modeId = connectionMode === 'online' ? 'online' : phoneMode ? (phoneController ? 'manette' : 'companion') : soloConfig ? 'solo' : 'tbi';
   // En partant, les panneaux se ferment : on revoit la chambre pendant que la caméra revient.
   const vue = (!main || tab === 'themes' || quitte) ? (auHasard && !quitte ? 'tirage' : 'themes') : tab;
-  const salle = vue === 'mode' && phoneMode; // téléphones : la salle d'attente prend tout l'écran
+  const salle = vue === 'mode' && phoneMode; // téléphones : la salle d'attente (dans la télé, elle aussi)
 
   // Absentes de l'étagère : insérées, tenue en main, ou en train d'y revenir.
   const parties = new Set([
@@ -703,7 +693,17 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
     return () => window.removeEventListener('keydown', f);
   }, []);
 
-  const barre = etat !== 'aller' && !quitte && !plonge && (
+  // Réglages ouverts depuis le menu : tout est dans l'écran, retour, son et langue compris.
+  const reglagesSeuls = main && homeIntent === 'settings' && !etroit;
+  const sonEtLangue = (<>
+    <button type="button" onClick={toggleAudioMuted} title={audioMuted ? 'Rétablir le son' : 'Couper le son'} aria-label={audioMuted ? 'Rétablir le son' : 'Couper le son'}>
+      <Picto n={audioMuted ? 'mute' : 'son'} />
+    </button>
+    <button type="button" onClick={() => setEnglishMode(!englishMode)} title="Langue des questions" aria-label={`Langue des questions : ${englishMode ? 'anglais' : 'français'}`}>
+      <b>{englishMode ? 'EN' : 'FR'}</b>
+    </button>
+  </>);
+  const barre = etat !== 'aller' && !quitte && !plonge && !reglagesSeuls && (
     <nav className="ch-barre">
       {/* Retour : page d'accueil, ou LOBBY quand la console est ouverte depuis
           le lobby en ligne (bouton THÈMES). */}
@@ -735,14 +735,7 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
       {import.meta.env.DEV && main && homeIntent === 'play' && (
         <button type="button" className="ch-dev" onClick={demoLive} title="DEV : insère 3 cassettes (test sans glisser)"><span>Démo</span></button>
       )}
-      {main && (<>
-        <button type="button" onClick={toggleAudioMuted} title={audioMuted ? 'Rétablir le son' : 'Couper le son'} aria-label={audioMuted ? 'Rétablir le son' : 'Couper le son'}>
-          <Picto n={audioMuted ? 'mute' : 'son'} />
-        </button>
-        <button type="button" onClick={() => setEnglishMode(!englishMode)} title="Langue des questions" aria-label={`Langue des questions : ${englishMode ? 'anglais' : 'français'}`}>
-          <b>{englishMode ? 'EN' : 'FR'}</b>
-        </button>
-      </>)}
+      {main && sonEtLangue}
       {vue !== 'themes' && (
         <span className="ch-mode" onClick={handleLogoClick}>{homeIntent === 'play' ? NOM_MODE[modeId] : 'Curioscope'}</span>
       )}
@@ -778,11 +771,9 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
         </Dans>
       )}
 
-      {/* ============ PAR-DESSUS : barre, panneaux, fenêtres ============ */}
-      <Dans lieu="dessus">
-        {etroit && etat === 'cassettes' && vue === 'themes' && !quitte && !plonge && etagere}
-        {vue !== 'themes' && !salle && !plonge && (
-          <Dessus panneau>
+      {/* ============ DANS LA TÉLÉ : panneaux et fenêtres (la caméra s'approche) ============ */}
+      {vue !== 'themes' && !salle && !plonge && (
+          <EcranTele barre={!reglagesSeuls} entete={reglagesSeuls ? { titre: 'Réglages', onTitre: handleLogoClick, onRetour: sortir, outils: <div className="tv-outils">{sonEtLangue}</div> } : null}>
             {/* Tirage au hasard (en ligne) */}
             {vue === 'tirage' && (
               <SurprisePanel groups={surpriseGroups} excluded={excluded} onToggle={toggleExcluded}
@@ -796,20 +787,24 @@ export default function SelectionCassettes({ voies = 6, live = false, main = fal
                 {boutonLancer}
               </LecteurFin>
             )}
-          </Dessus>
-        )}
-        {barre}
-        {sujetsDe >= 0 && slots[sujetsDe] && (
-          <Dessus><FenetreSujets voie={slots[sujetsDe]} onBasculer={(si) => toggleSub(sujetsDe, si)} onFermer={() => setSujetsDe(-1)} /></Dessus>
-        )}
-        {showLaunch && (
-          <Dessus>
-            <FenetreLancement titre={title} niveaux={SCHOOL_LEVELS} choisis={levels} onNiveau={toggleLevel} info={levelInfo}
-              classe={classLabel || ''} setClasse={setClassLabel} onLancer={doLaunch} onFermer={() => setShowLaunch(false)} />
-          </Dessus>
-        )}
-        {/* Preview seulement : il n'y a pas de plateau à ouvrir. */}
-        {launching && <Dessus><div className="cu-voile"><div className="rg-caisse rg-fenetre rg rg-depart"><p className="rg-lcd rg-lcd--texte">C'est parti !</p></div></div></Dessus>}
+          </EcranTele>
+      )}
+      {sujetsDe >= 0 && slots[sujetsDe] && (
+        <EcranTele fenetre><FenetreSujets voie={slots[sujetsDe]} onBasculer={(si) => toggleSub(sujetsDe, si)} onFermer={() => setSujetsDe(-1)} /></EcranTele>
+      )}
+      {showLaunch && !plonge && (
+        <EcranTele fenetre>
+          <FenetreLancement titre={title} niveaux={SCHOOL_LEVELS} choisis={levels} onNiveau={toggleLevel} info={levelInfo}
+            classe={classLabel || ''} setClasse={setClassLabel} onLancer={doLaunch} onFermer={() => setShowLaunch(false)} />
+        </EcranTele>
+      )}
+      {/* Preview seulement : il n'y a pas de plateau à ouvrir. */}
+      {launching && <EcranTele fenetre><div className="cu-voile"><div className="rg-caisse rg-fenetre rg rg-depart"><p className="rg-lcd rg-lcd--texte">C'est parti !</p></div></div></EcranTele>}
+
+      {/* ============ PAR-DESSUS : cassettes (petit écran), barre, messages ============ */}
+      <Dans lieu="dessus">
+        {etroit && etat === 'cassettes' && vue === 'themes' && !quitte && !plonge && etagere}
+        {!fenetreOuverte && barre}
         <div className={`ch-mot ${message.on ? 'ch-mot--la' : ''}`} role="status">{message.texte}</div>
       </Dans>
 

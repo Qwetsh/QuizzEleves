@@ -6,7 +6,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 const formatDe = (a) => (a > 1.5 ? [1600, 'wide'] : a > 1.02 ? [1280, 'std'] : a > 0.72 ? [900, 'std mid'] : [480, 'tall']);
 
-export function useScene() {
+/** `forme` = [largeur, mise en page] imposées ; sinon, selon la forme de l'écran. */
+export function useScene(forme) {
   const ref = useRef(null);
   const [scene, setScene] = useState({ mode: 'wide', w: 1600, h: 900, scale: 1 });
   useLayoutEffect(() => {
@@ -15,7 +16,7 @@ export function useScene() {
     const fit = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (!w || !h) return;
-      const [W, mode] = formatDe(w / h);
+      const [W, mode] = forme || formatDe(w / h);
       let scale = w / W;
       if (mode === 'wide' && h / scale < 860) scale = h / 860; // écran très allongé : on garde la hauteur utile
       setScene((s) => (s.mode === mode && s.scale === scale && s.w === w / scale && s.h === h / scale ? s : { mode, w: w / scale, h: h / scale, scale }));
@@ -24,7 +25,7 @@ export function useScene() {
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [forme]);
   const style = { width: scene.w, height: scene.h, transform: `scale(${scene.scale})` };
   return { ref, scene, style, tall: scene.mode === 'tall' };
 }

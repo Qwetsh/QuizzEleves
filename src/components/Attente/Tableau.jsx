@@ -23,8 +23,21 @@ const MAX = 30; // îles affichées ; au-delà, un compteur
 const LOIN = ['moyen_age', 'plantes_botanique', 'astronomie_espace'];
 
 // Places des îles : [centre x, haut y, largeur], sur une scène de 100 × 56,25 (écran
-// large) ou 52,6 × 100 (écran debout). La télé reste au milieu.
-export function places(n, debout) {
+// large), 52,6 × 100 (écran debout) ou 100 × 75 (dans la télé de la chambre). Le code
+// reste au milieu.
+export function places(n, debout, tele = false) {
+  if (tele) {
+    if (n <= 2) return [[17, 22, 31], [83, 22, 31]];
+    if (n <= 4) return [[17, 13, 26], [83, 13, 26], [17, 43, 26], [83, 43, 26]];
+    if (n <= 6) return [[21, 13, 19.5], [79, 13, 19.5], [11, 32, 19.5], [89, 32, 19.5], [21, 51, 19.5], [79, 51, 19.5]];
+    // Deux ou trois colonnes de chaque côté, centrées en hauteur.
+    const c = n <= 16 ? 2 : 3, l = c === 2 ? 15.8 : 10.8, pas = c === 3 ? 11.8 : n <= 12 ? 19.5 : 14.8;
+    const rangees = Math.ceil(Math.ceil(n / 2) / c), haut = 13.5 + (58.5 - rangees * pas) / 2;
+    return Array.from({ length: n }, (_, i) => {
+      const k = Math.floor(i / 2), col = c - 1 - (k % c), x = l / 2 + 0.7 + col * (l + 0.2);
+      return [i % 2 ? 100 - x : x, haut + Math.floor(k / c) * pas + (col % 2 ? 1 : 0), l];
+    });
+  }
   if (debout) {
     const c = n <= 2 ? 2 : n <= 6 ? 3 : n <= 12 ? 4 : 6, l = n <= 2 ? 22 : n <= 6 ? 18 : n <= 12 ? 12.6 : 8.6;
     return Array.from({ length: n }, (_, i) => {
@@ -109,11 +122,12 @@ const Equipe = forwardRef(function Equipe({ T, r, rang, place: [x, y, l], nom, c
  * @param moi       jeton de l'équipe de cet écran (jeu en ligne) : elle ne se retire pas
  * @param titre, sousTitre, coins, bas   ce qui entoure la scène
  * @param plonge    la caméra entre dans la télé
+ * @param dansTele  affiché dans la télé de la chambre : le code est posé à même l'écran
  */
-export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = false, charge = true, titre, sousTitre, coins, bas, basToujours = false, plonge = false, erreur, onRetirer }) {
+export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = false, charge = true, titre, sousTitre, coins, bas, basToujours = false, plonge = false, dansTele = false, erreur, onRetirer }) {
   const racine = useRef(null), tele = useRef(null), vol = useRef(null), refs = useRef({ tele, vol }).current;
   const [debout, setDebout] = useState(false), [gros, setGros] = useState(false), [menu, setMenu] = useState(null);
-  const ici = fiches.slice(0, MAX), n = ici.length, P = places(n, debout);
+  const ici = fiches.slice(0, MAX), n = ici.length, P = places(n, debout, dansTele);
   const noms = useMemo(() => nomsLobby(fiches), [fiches]), couleurs = useMemo(() => couleursLobby(fiches), [fiches]);
 
   // Les équipes déjà là à l'ouverture apparaissent toutes ensemble, sans signal.
@@ -139,7 +153,7 @@ export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = fa
   }, [gros, menu]);
   useEffect(() => { if (plonge) { setGros(false); setMenu(null); } }, [plonge]);
 
-  const classes = ['sa-tableau', !n && 'sa-vide', n > 6 && 'sa-foule', n > 12 && 'sa-classe', gros && 'sa-gros', plonge && 'sa-plonge'].filter(Boolean).join(' ');
+  const classes = ['sa-tableau', !n && 'sa-vide', n > 6 && 'sa-foule', n > 12 && 'sa-classe', gros && 'sa-gros', dansTele && 'sa-dans', plonge && 'sa-plonge'].filter(Boolean).join(' ');
   return (
     <section ref={racine} className={classes} aria-label={T('setup.roomTitle')}>
       <div className="sa-fond" aria-hidden="true">
@@ -148,7 +162,7 @@ export default function Tableau({ T, code, url, fiches, moi = null, lv2Mode = fa
       </div>
       <div className="sa-scene"><div className="sa-camera">
         <div className="sa-tele"><div className="cp-bob sa-lent">
-          <img src={ileTele} alt="" draggable={false} />
+          {!dansTele && <img src={ileTele} alt="" draggable={false} />}
           <button type="button" ref={tele} className="sa-vitre" disabled={!code} aria-label={T(gros ? 'setup.roomShrink' : 'setup.roomEnlarge')} onClick={() => setGros((v) => !v)}>
             {code ? (<>
               <QRCodeSVG value={url} level="M" bgColor="transparent" fgColor="#1c0b45" className="sa-qr" size={256} />
