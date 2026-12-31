@@ -4,14 +4,15 @@
 import { THREE, PI, TAU, sin, cos, abs, bx, barre, perle, lum, acteur, HEROS, faisceaux, LAVE, BRAISE, ANNEAU, SUIE, SUIE2, vole, phase, lisse, hasard } from './communs.js';
 import { fumee } from '../../socle/index.js';
 import { DESTIN, ENTAILLE, sDestin, destinV } from './plan.js';
+import { tdCasque, tdMorannon, tdBasalte, tdEagle, tdPlumes, tdOeil, tdPupille, tdBarad } from './maquette.js';
 const FER = '#24222a', FER2 = '#34303a';
 /* La Porte Noire ; repère : le milieu du seuil, la plaine vers +z */
 export function porteNoire(k, T) {
   for (const v of [-1, 1]) { k.dans(v * 1.15, 0, -.1, 0, 1, () => { k.tour('pierre', SUIE2, [[.48, 0], [.42, .9], [.34, 1.9], [.3, 2.4], [.4, 2.5], [.36, 2.62], [.12, 2.9], [.03, 3.05]], 8); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; k.cone('pierre', SUIE, .05, .3, 4, cos(a) * .4, 2.48, sin(a) * .4, { rx: sin(a) * .6, rz: -cos(a) * .6 }); } lum(k, 2, q => { for (let i = 0; i < 3; i++) bx(q, 'lumineux', '#ff7a30', .06, .1, .02, 0, 1.0 + i * .5, .38 - i * .03); }); }); }
   for (const v of [-1, 1]) { k.plaque('metal', FER, [[0, 0], [v * .72, 0], [v * .72, 1.7], [v * .4, 1.95], [0, 2.05]], .14, 0, 0, -.05); for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) k.cone('metal', FER2, .04, .16, 4, v * (.15 + i * .22), .3 + j * .45, .05, { rx: PI / 2 }); }
   const R = T.ici(k), A = acteur(T, R, { x: -.75, z: 1.55, ry: PI, s: HEROS.aragorn[0] }, HEROS.aragorn[1], 'd'); T.piece(A.d, q => barre(q, 'metal', '#e0e6ee', [.05, -.4, .06], [.05, .2, .1], .035, 4));
-  const S = [[-1.2, 1.95], [-.3, 2.0], [-.8, 2.35]].map(([x, z], i) => acteur(T, R, { x, z, ry: PI + .1 * (i - 2), s: 1 }, { haut: '#3a3a44', veste: '#9a9aa6', bas: '#3a3a44', coupe: 'court', chev: '#3a2a20', pieds: '#1a1a1e', plus: (q, { T: t, md }) => { q.dome('metal', '#9a9aa6', .145, 0, t + .02, 0, { n: 10, sy: 1.15 }); perle(q, 'lisse', '#ffffff', .03, 0, .6, .12); barre(q, 'bois', '#5a4030', [md[0], md[1] - .5, md[2]], [md[0], md[1] + .8, md[2] + .15], .025, 4); } }, 'd'));
-  T.anime(t => { A.d.rotation.set(-2.6 + .25 * sin(t * 2), 0, .2); A.corps.position.z = 1.55 + .05 * sin(t * 3); S.forEach((s, i) => { s.d.rotation.set(-1.2 + .2 * sin(t * 2 + i), 0, .2); }); });
+  const S = [[-1.2, 1.95], [-.3, 2.0], [-.8, 2.35]].map(([x, z], i) => acteur(T, R, { x, z, ry: PI + .1 * (i - 2), s: 1 }, { haut: '#3a3a44', veste: '#9a9aa6', bas: '#3a3a44', coupe: 'court', chev: '#3a2a20', pieds: '#1a1a1e', plus: (q, { T: t, md }) => { tdCasque(q, t, '#c6c6d2', false); q.dome('metal', '#9a9aa6', .145, 0, t + .02, 0, { n: 10, sy: 1.15 }); perle(q, 'lisse', '#ffffff', .03, 0, .6, .12); barre(q, 'bois', '#5a4030', [md[0], md[1] - .5, md[2]], [md[0], md[1] + .8, md[2] + .15], .025, 4); } }, 'd'));
+  T.anime(t => { A.d.rotation.set(-2.6 + .25 * sin(t * 2), 0, .2); A.corps.position.z = 1.55 + .05 * sin(t * 3); S.forEach((s, i) => { s.d.rotation.set(-1.2 + .2 * sin(t * 2 + i), 0, .2); }); }); tdMorannon(k);
 }
 /* La montagne du Destin, d'un seul tenant (coordonnées de l'île, kit à la racine) ; H = hauteur du terrain, dedans(x, z) = intérieur de l'île. Rend { y, chemin } : la hauteur de sa surface et le chemin de Sauron.
    Anneaux de rayon (normalisés par la silhouette irrégulière sDestin), le dernier anneau replonge sous le terrain (ou tombe au bord de l'île) ; couleurs posées sommet par sommet : noir de roche,
@@ -49,14 +50,14 @@ export function volcan(k, T, H, dedans) {
     const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.Float32BufferAttribute(Q, 3)); r.setIndex(I); r.computeVertexNormals(); k.add('pierre', r, '#615860'); }
   /* le jardinier et son maître au troisième lacet */
   { const m = ch.length * .58 | 0, [x, z] = ch[m], [x2, z2] = ch[m + 2]; k.dans(x, Y(x, z) + .03, z, Math.atan2(x2 - x, z2 - z), 1, () => porteur(T, T.ici(k))); }
-  return { y: Y, porte: [xD, yD, zD] };
+  tdBasalte(k, pol, Y, V, dedans); return { y: Y, porte: [xD, yD, zD] };
 }
 /* Le sommet de la montagne : le cratère qui rougeoie, la fumée, l'Anneau, les aigles ; repère : le fond du cratère */
 export function destin(k, T) {
   lum(k, 2.4, q => { q.cyl('lumineux', '#ff6a18', .36, .36, .03, 16, 0, 0, 0); q.cyl('lumineux', '#ffb040', .2, .2, .03, 12, .04, .02, .04); });
   const R = T.ici(k); fumee(R, 0, .2, 0, { couleur: '#2a2226', taille: 2.2, monte: 4.2, n: 12, opacite: .5, vent: -.7 });
   const A = T.piece(R, q => lum(q, 3.2, r => { r.tore('lumineux', ANNEAU, .3, .075, 0, 0, 0, { n: 26 }); r.tore('lumineux', '#fff2b0', .31, .022, 0, 0, .06, { n: 26 }); }), { y: 1.5 });
-  const E = Array.from({ length: 3 }, (_, i) => { const o = T.noeud(R), C = T.piece(o, q => { q.boule('lisse', '#6a4a2a', .3, 0, 0, 0, { n: 10, sz: 1.7 }); q.boule('lisse', '#e8dcc0', .17, 0, .1, .5, { n: 9 }); q.cone('lisse', '#f2b62a', .06, .17, 6, 0, .06, .7, { rx: PI / 2 + .4 }); q.plaque('lisse', '#5a3a22', [[-.2, 0], [.2, 0], [.3, -.6], [-.3, -.6]], .03, 0, 0, -.35, { rx: PI / 2 }); }), W = [-1, 1].map(v => T.piece(o, q => { q.plaque('lisse', '#7a5532', [[0, .2], [1.0, .25], [1.9, .05], [2.15, -.15], [1.7, -.25], [1.2, -.35], [.6, -.25], [0, -.25]].map(([a, b]) => [v * a, b]), .03, 0, 0, 0, { rx: PI / 2 }); for (let j = 0; j < 4; j++) q.plaque('lisse', '#4a3018', [[0, 0], [.35, .05], [.4, -.05], [0, -.08]].map(([a, b]) => [v * a, b]), .02, v * (1.9 + j * .05), .01, -.05 + j * .1, { rx: PI / 2, ry: -v * (.2 + j * .2) }); }, { x: v * .2 })); o.scale.setScalar(.6); return { o, W, i }; });
+  const E = Array.from({ length: 3 }, (_, i) => { const o = T.noeud(R), C = T.piece(o, q => { tdEagle(q); q.boule('lisse', '#6a4a2a', .3, 0, 0, 0, { n: 10, sz: 1.7 }); q.boule('lisse', '#e8dcc0', .17, 0, .1, .5, { n: 9 }); q.cone('lisse', '#f2b62a', .06, .17, 6, 0, .06, .7, { rx: PI / 2 + .4 }); q.plaque('lisse', '#5a3a22', [[-.2, 0], [.2, 0], [.3, -.6], [-.3, -.6]], .03, 0, 0, -.35, { rx: PI / 2 }); }), W = [-1, 1].map(v => T.piece(o, q => { tdPlumes(q, v); q.plaque('lisse', '#7a5532', [[0, .2], [1.0, .25], [1.9, .05], [2.15, -.15], [1.7, -.25], [1.2, -.35], [.6, -.25], [0, -.25]].map(([a, b]) => [v * a, b]), .03, 0, 0, 0, { rx: PI / 2 }); for (let j = 0; j < 4; j++) q.plaque('lisse', '#4a3018', [[0, 0], [.35, .05], [.4, -.05], [0, -.08]].map(([a, b]) => [v * a, b]), .02, v * (1.9 + j * .05), .01, -.05 + j * .1, { rx: PI / 2, ry: -v * (.2 + j * .2) }); }, { x: v * .2 })); o.scale.setScalar(.6); return { o, W, i }; });
   T.anime(t => { A.rotation.y = .6 * sin(t * .7); A.rotation.x = -.25 + .2 * sin(t * .5); A.position.y = 1.5 + .15 * sin(t * 1.2); E.forEach(({ o, W, i }) => { const [x, z, a] = vole(t, 2.6 + .5 * i, .2, i * 2.1); o.position.set(x, 3.4 + .5 * i + .3 * sin(t * .8 + i), z * .75); o.rotation.set(0, -a, .4); const f = .35 * sin(t * 1.8 + i); W[0].rotation.z = -f; W[1].rotation.z = f; }); });
 }
 /* Le jardinier porte son maître ; repère : sur le chemin, tourné vers le haut */
@@ -69,7 +70,7 @@ export function barad(k, T) {
   for (const y of [1.5, 2.6, 3.75, 5.0]) k.cyl('laque', N2, .62 - y * .075, .62 - y * .075, .08, 7, 0, y, 0);
   for (const v of [-1, 1]) k.tube('laque', N, [[v * .2, 5.1, 0], [v * .42, 5.65, 0], [v * .48, 6.2, .05], [v * .32, 6.75, .12], [v * .14, 6.95, .16]], .1, 14, 6);
   lum(k, 1.6, q => { for (let i = 0; i < 6; i++) bx(q, 'lumineux', '#ff7a2a', .05, .12, .02, cos(i * 1.9) * (.6 - i * .05), 1.0 + i * .6, sin(i * 1.9) * (.6 - i * .05) + .02, -i * 1.9 + PI / 2); });
-  const R = T.ici(k), O = T.piece(R, q => lum(q, 2.8, r => { r.boule('lumineux', '#ff6a12', .32, 0, 0, 0, { n: 14, sx: 1.25, sy: .82, sz: .5 }); r.boule('lumineux', '#ffd04a', .22, 0, 0, .04, { n: 12, sx: 1.2, sy: .75, sz: .5 }); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; r.cone('lumineux', i % 2 ? LAVE : BRAISE, .07, .3, 4, cos(a) * .34, sin(a) * .24, 0, { rz: a - PI / 2 }); } }), { y: 6.05, z: .12 }), P = T.piece(O, q => bx(q, 'lisse', '#0a0606', .07, .42, .06, 0, -.21, .17)), F = T.noeud(R);
+  const R = T.ici(k), O = T.piece(R, q => lum(q, 2.8, r => { tdOeil(r); }), { y: 6.05, z: .12 }), P = T.piece(O, q => tdPupille(q)), F = T.noeud(R);
   F.position.set(0, 6.05, .12); F.add(faisceaux([[[0, 0, 0], [-1.5, -6.0, 5.5], 1.3, '#ffb060', .5, .1]]));
-  T.anime(t => { const a = .8 * sin(t * .35); F.rotation.y = a; O.rotation.y = a * .6; P.scale.x = .8 + .3 * sin(t * 1.3); O.scale.setScalar(1 + .05 * sin(t * 3)); });
+  T.anime(t => { const a = .8 * sin(t * .35); F.rotation.y = a; O.rotation.y = a * .6; P.scale.x = .8 + .3 * sin(t * 1.3); O.scale.setScalar(1 + .05 * sin(t * 3)); }); tdBarad(k);
 }

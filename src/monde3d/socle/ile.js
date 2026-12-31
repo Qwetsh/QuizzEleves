@@ -5,6 +5,7 @@
    ile.route.point(t), .tangente(t), .dist(x,z), .largeur     ile.cases : [{x,y,z}] emplacements des socles de jeu
    ile.reserver(x,z,r) puis ile.libre(x,z,r)  : pour que les arbres évitent les bâtiments ; ile.occupe(x,z,r) : bâtiments seuls
    Facultatif : lianes (1), racines (1), filons (1), levre (1) dosent l'habillage du dessous ; il suit le sol du bord
+   Facultatif : contour(a, r) retouche le contour de l'île : reçoit l'angle a et le rayon relatif r du bord (≈ 1) et rend le nouveau rayon
    (herbe : lianes et mousse ; neige : glaçons ; sable et roche : falaise nue). palette.cristal colore les filons. */
 import { THREE, borne, mix, lisse, fbm, bruit, cellule, distPolyligne, lisserPoints, coul, hasard, hach, allege, retenu } from './outils.js';
 import { enrichir, mat } from './matieres.js';
@@ -13,8 +14,8 @@ import { deja, releve } from './releve.js';
 export const PALETTE = { herbe: '#577f2c', herbe2: '#8a9c3a', foret: '#4b4a26', terre: '#8a6340', roche: '#8f8078', roche2: '#5f5568', sable: '#dcb877', neige: '#f1f5ff', dalle: '#a89a84', pave: '#b89c70', mousse: '#5d8a3a', cristal: '#7fd0ff' };
 const touche = (P, x, z, r) => { for (let i = 0; i < P.length; i++) { const p = P[i], a = p[0] - x, b = p[1] - z, d = p[2] + r; if (d > 0 && a * a + b * b < d * d) return true; } return false; };
 export async function creerIle(o = {}) {
-  await respire(); const { graine = 1, rx = 22, rz = 14, bosses = .5, profondeur = 11, relief = () => 0, sol = null, plats = [], rivieres = [], lacs = [], amplitude = 2.3, ondes = 2, largeurRoute = 2, nbCases = 6, routeZ = 0, lianes = 1, racines = 1, filons = 1, levre = 1 } = o, palette = { ...PALETTE, ...o.palette };
-  await respire(); const g = graine * 13.7, bord = (x, z) => { const a = Math.atan2(z / rz, x / rx), c = Math.cos(a), s = Math.sin(a); return 1 + .2 * (fbm(c * 1.7 + g, s * 1.7 + g, 3) - .5) + .07 * (bruit(c * 7 + g, s * 7) - .5) - .05 * Math.abs(c) ** 6; }, ro = retenu((x, z) => Math.hypot(x / rx, z / rz) / bord(x, z));
+  await respire(); const { graine = 1, rx = 22, rz = 14, bosses = .5, profondeur = 11, relief = () => 0, sol = null, plats = [], rivieres = [], lacs = [], amplitude = 2.3, ondes = 2, largeurRoute = 2, nbCases = 6, routeZ = 0, lianes = 1, racines = 1, filons = 1, levre = 1, contour = null } = o, palette = { ...PALETTE, ...o.palette };
+  await respire(); const g = graine * 13.7, bord = (x, z) => { const a = Math.atan2(z / rz, x / rx), c = Math.cos(a), s = Math.sin(a), b = 1 + .2 * (fbm(c * 1.7 + g, s * 1.7 + g, 3) - .5) + .07 * (bruit(c * 7 + g, s * 7) - .5) - .05 * Math.abs(c) ** 6; return contour ? contour(a, b) : b; }, ro = retenu((x, z) => Math.hypot(x / rx, z / rz) / bord(x, z));
   await respire(); const xb = rx * .985, zr = x => routeZ + amplitude * Math.sin(x / rx * Math.PI * ondes) * (1 - .55 * Math.abs(x / rx) ** 4), pr = Array.from({ length: 90 }, (_, i) => { const x = mix(-xb, xb, i / 89); return [x, zr(x)]; });
   const lon = pr.reduce((l, p, i) => (l.push(i ? l[i - 1] + Math.hypot(p[0] - pr[i - 1][0], p[1] - pr[i - 1][1]) : 0), l), []);
   /* Distance à la route [distance, chemin parcouru] : même résultat que distPolyligne, mais on ne regarde que les tronçons voisins */

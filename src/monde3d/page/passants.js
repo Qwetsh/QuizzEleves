@@ -76,19 +76,19 @@ const TENUES = {
   seigneur_des_anneaux: { hauts: ['#7a3a22', '#3f6a3a', '#a8742a', '#3a5a7a'], bas: '#5a4630', sac: true, chapeau: (k) => { k.cyl('tissu', '#8e8d98', .22, .23, .02, 18, 0, .82, 0); k.cone('tissu', '#8e8d98', .1, .36, 12, 0, .83, -.02, { rx: -.2 }); } },
   film_depuis_2000: { hauts: ['#2f9a8a', '#e8604a', '#e8b83a', '#4a6a9a'], bas: '#3a4a6a', chapeau: (k, c) => { k.boule('tissu', c, .124, 0, .8, -.01, { sy: .86, n: 14 }); k.cyl('tissu', '#f2ede2', .128, .13, .04, 14, 0, .79, -.01); k.boule('tissu', '#f2ede2', .042, 0, .91, -.01, { n: 8 }); } },
 };
-function habitant(id, r) {
+function habitant(id, r, retouche = null) {
   const T = TENUES[id] || TENUES.moyen_age, c = T.hauts[r() * T.hauts.length | 0], peau = PEAUX[r() * PEAUX.length | 0], poil = POILS[r() * POILS.length | 0], robe = T.robe && r() < .6, k = new Kit(r() * 1e4 | 0), g = new THREE.Group(); k.varie = .03;
   k.tour('tissu', c, robe ? [[.17, .1], [.15, .3], [.115, .48], [.12, .57], [.07, .63]] : [[.115, .27], [.125, .34], [.115, .48], [.12, .57], [.07, .63]], 14); k.cyl('tissu', '#5a3a22', .128, .132, .03, 14, 0, .37, 0);
   k.boule('tissu', peau, .118, 0, .745, 0, { n: 16 }); k.boule('tissu', peau, .018, 0, .73, .118, { n: 8 }); for (const s of [-1, 1]) { k.boule('tissu', '#1d1420', .0165, s * .043, .755, .108, { n: 8, sy: 1.35 }); k.boule('tissu', peau, .024, s * .118, .74, 0, { n: 8 }); }
   k.boule('tissu', poil, .122, 0, .765, -.022, { n: 14, sy: .95 }); if (r() < .4) k.boule('tissu', poil, .06, 0, .7, -.12, { n: 10, sy: 1.5 }); if (r() < .75) T.chapeau(k, T.hauts[r() * T.hauts.length | 0]);
-  if (T.sac) k.boite('tissu', '#8a5a34', .17, .2, .1, 0, .37, -.17); if (T.livre) k.boite('tissu', '#d9a441', .1, .13, .035, .14, .36, .1, 0, -.3); g.add(k.groupe());
+  if (T.sac) k.boite('tissu', '#8a5a34', .17, .2, .1, 0, .37, -.17); if (T.livre) k.boite('tissu', '#d9a441', .1, .13, .035, .14, .36, .1, 0, -.3); retouche?.(k, c, poil, peau); g.add(k.groupe());
   const membre = (f, x, y) => { const q = new Kit(3); q.varie = 0; f(q); const m = q.groupe({ ombre: false }); m.position.set(x, y, 0); g.add(m); return m; };
   const jambe = s => membre(q => { q.cyl('tissu', T.bas, .046, .04, .24, 10, 0, -.25, 0); q.boule('tissu', '#3b2618', .05, 0, -.255, .025, { sy: .7, sz: 1.5, n: 10 }); }, s * .058, .29), bras = s => membre(q => { q.cyl('tissu', c, .034, .04, .19, 9, 0, -.19, 0); q.boule('tissu', peau, .038, 0, -.205, 0, { n: 9 }); }, s * .148, .575);
   return { g, J: [jambe(-1), jambe(1)], B: [bras(-1), bras(1)] };
 }
 export function passants(o, n = allege() ? 2 : 5) {
   const r = hasard(o.def.id.length * 31 + 7), R = o.ile.route, cases = o.cases || o.ile.cases, L = [], a = new THREE.Vector3(); let long = 0; { let q = R.point(0).clone(); for (let i = 1; i <= 40; i++) { const p = R.point(i / 40).clone(); long += p.distanceTo(q); q = p; } }
-  for (let i = 0; i < n; i++) { const h = habitant(o.def.id, r); h.g.scale.setScalar(r(.98, 1.14)); h.g.userData.vif = true; if (allege()) h.g.traverse(q => { q.castShadow = false; }); o.groupe.add(h.g); L.push({ ...h, t: .1 + .8 * (i + r()) / n, sens: r() < .5 ? -1 : 1, v: r(.42, .62), cote: (i % 2 ? 1 : -1) * r(.66, .84), etat: 'va', reste: r(2, 9), pas: r(0, 6), cap: 0, y: null }); }
+  for (let i = 0; i < n; i++) { const h = habitant(o.def.id, r, o.def.passant); /* def.passant(k, couleur, cheveux, peau) : retouche facultative des passants, propre à une île */ h.g.scale.setScalar(r(.98, 1.14)); h.g.userData.vif = true; if (allege()) h.g.traverse(q => { q.castShadow = false; }); o.groupe.add(h.g); L.push({ ...h, t: .1 + .8 * (i + r()) / n, sens: r() < .5 ? -1 : 1, v: r(.42, .62), cote: (i % 2 ? 1 : -1) * r(.66, .84), etat: 'va', reste: r(2, 9), pas: r(0, 6), cap: 0, y: null }); }
   /* animations réduites : chacun prend sa place au bord de la route, puis n'en bouge plus */ const immobile = calme(); let poses = false; if (immobile) for (const p of L) { p.etat = 'pause'; p.reste = 1e9; }
   const maj = (temps, dt) => { if (poses) return; poses = immobile; for (const p of L) {
     p.reste -= dt; if (p.reste < 0) { if (p.etat === 'va') { p.etat = r() < .45 ? 'salue' : 'pause'; p.reste = r(1.6, 3.6); } else { p.etat = 'va'; p.reste = r(5, 14); if (r() < .3) p.sens *= -1; } }

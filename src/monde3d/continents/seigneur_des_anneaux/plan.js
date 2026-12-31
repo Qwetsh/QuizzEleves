@@ -2,6 +2,7 @@
    Après Amon Hen, la Communauté se sépare : derrière la route, le chemin des autres (Gouffre de Helm, Isengard, Minas Tirith, Porte Noire) ; devant, celui de Frodon, Sam et Gollum
    (Marais des Morts, Ithilien, Minas Morgul, l'antre de l'araignée). Les deux chemins se rejoignent au Mordor. Emplacements [x, z, altitude, rotation]. */
 import { lisse, fbm, bruit, distPolyligne, lisserPoints } from '../../socle/index.js';
+import { tdRelief } from './maquette.js';
 export const zRoute = x => 2.3 * Math.sin(Math.PI * x / 11) * (1 - .55 * Math.abs(x / 22) ** 4);
 /* --- derrière la route --- */
 export const FETE = [-19.9, -3.1, .16, .25], CULDESAC = [-16.5, -5.0, .24, 0], BREE = [-13.3, -4.0, .2, 0], VENTEUX = [-9.7, -7.3], FONDCOMBE = [-5.6, -6.2, .14, 0], CONSEIL = [-4.0, -4.9, .2, 0],
@@ -56,7 +57,7 @@ export function relief(x, z) {
   /* Caradhras, avec ses arêtes ; la paroi de la Porte de Durin au pied de la montagne */
   { const m = monts(x, z); h += m * (1 + .26 * (arete(x * .8 + 3, z * .8) - .5)) + 2.2 * lisse(-6.35, -6.95, z) * (1 - lisse(.95, 1.85, Math.abs(x - PORTE[0]))) * lisse(-10, -8.5, z); }
   /* les eaux noires : la mare du Guetteur, les Marais des Morts, le lac-miroir */
-  for (const l of [MARE, MARAIS, KHELED]) h -= .32 * (1 - lisse(.82, 1.08, Math.hypot((x - l.x) / l.rx, (z - l.z) / l.rz)));
+  for (const l of [MARE, MARAIS, KHELED]) h -= (l === MARAIS ? .56 : .32) * (1 - lisse(.82, 1.08, Math.hypot((x - l.x) / l.rx, (z - l.z) / l.rz)));
   /* le gouffre de Khazad-dûm, creusé devant la route */
   { const d = Math.hypot((x - PONT[0]) / 1.05, (z - PONT[1]) / 2.3); h -= 2.9 * (1 - lisse(.6, 1.0, d)); }
   /* les rives des rois de pierre ; le Gouffre de Helm entre ses deux falaises, la pente de l'aube à l'est */
@@ -72,14 +73,14 @@ export function relief(x, z) {
   /* devant : le rocher de Minas Morgul, la falaise de Cirith Ungol, la butte de l'antre ; la cendre bosselée du Mordor */
   h += .75 * g2(x, z, MORGUL[0], MORGUL[1], .9, .6) + 1.7 * g2(x, z, 17.5, 6.7, 1.1, 1.3) + 1.1 * g2(x, z, ANTRE[0] + .2, ANTRE[1] - 1.05, 1.3, .55);
   if (x > 16.5 && z > zRoute(x)) h += lisse(16.5, 18.5, x) * .3 * (fbm(x * .7 + 2, z * .7 + 9, 2) - .4);
-  return h;
+  return tdRelief(x, z, h);
 }
 export const PLATS = [[...FETE, 2.0], [...CULDESAC, 1.3], [...BREE, 1.9], [...CONSEIL, 1.1], [...PORTE, .9], [...MIROIR, 1.1], [...ORTHANC, 1.05], [...MINAS, 1.4], [...PORTENOIRE, 1.4],
   [...TROUS, 1.2], [...BLE, 1.3], [...MOULIN, .9], [...RACINE, 1.3], [...DEPART, 1.3], [...OLIFANT, 1.7], [...ANTRE, .85], [ARGO[0][0], ARGO[0][1], ARGO[0][2], 0, .6], [ARGO[1][0], ARGO[1][1], ARGO[1][2], 0, .6]].map(([x, z, h, , r]) => ({ x, z, h, r, marge: 1, reserve: false }));
 /* Le sol, d'ouest en est : herbe tendre de la Comté, boue de Bree, or d'automne de Fondcombe, roche des Monts Brumeux, or et argent de la Lórien, herbe ocre du Rohan, dalles blanches du Gondor,
    terre noire des Marais, cendre du Mordor (la « neige » de la palette : la vraie neige des sommets est posée à part) */
 export function sol(x, z) {
-  const s = Math.min(...SENTIERS.map(p => distPolyligne(p, x, z)[0])), bord = lisse(.985, .9, Math.hypot(x / 22, z / 14)), w = x + .7 * Math.sin(z * .55 + 1), der = z < zRoute(x) - .9 ? 1 : 0;
+  const s = Math.min(...SENTIERS.map(p => distPolyligne(p, x, z)[0])), bord = 1 - .28 * lisse(.91, 1.08, Math.hypot(x / 22, z / 14)), w = x + .7 * Math.sin(z * .55 + 1), der = z < zRoute(x) - .9 ? 1 : 0;
   const mordor = Math.max(lisse(16.3, 17.5, w), .85 * rond(x, z, MORGUL[0], MORGUL[1], 1.4, .7)) * bord, roc = (.9 * lisse(.6, 2.5, monts(x, z)) + .7 * lisse(.8, 2.2, mindolluin(x, z)) + .6 * rond(x, z, PONT[0], PONT[1], 2.9, .6)) * (1 - mordor);
   const or = Math.max(.8 * rond(x, z, -5.6, -7.0, 3.0, 1.2) * (1 - lisse(1.2, 2.4, monts(x, z))), .9 * rond(x, z, 3.6, -7.2, 3.4, 1.3), .7 * rond(x, z, 3.4, 8.0, 2.6, 1.1)), rohan = bande(w, 8.6, 12.5, .5) * der * (1 - mordor), gondor = bande(w, 12.5, 16.2, .5) * der * (1 - mordor);
   const boue = Math.max(rond(x, z, BREE[0], BREE[1], 1.9, .7), rond(x, z, MARAIS.x, MARAIS.z, 2.7, .9) * .9, rond(x, z, ORTHANC[0], ORTHANC[1], 1.3, .4) * .8), dalle = Math.max(rond(x, z, MINAS[0], MINAS[1] + .9, 1.75, .5), rond(x, z, CONSEIL[0], CONSEIL[1], .95, .25), rond(x, z, MIROIR[0], MIROIR[1], .8, .2));
