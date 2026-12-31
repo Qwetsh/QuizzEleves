@@ -67,7 +67,7 @@ export function medaillon(P = {}) {
   const haut = R + (o.type === 'boussole' ? .1 : .085);
   k.tore(o.metal, o.couleur, .042, .013, 0, haut, -.005, { ry: PI / 2, n: 20 });
   if (o.attache === 'chaine') chaine(k, o.metal, o.couleur, o.clair, haut + .037, { s: o.echelle });
-  else cordon(k, o.lienMat, o.lien, haut + .035, { s: o.echelle, noeud: o.noeud, mn: o.noeudMat || o.metal });
+  else if (o.attache !== 'aucune') cordon(k, o.lienMat, o.lien, haut + .035, { s: o.echelle, noeud: o.noeud, mn: o.noeudMat || o.metal });
   const g = new THREE.Group(); g.add(monter(k)); return g;
 }
 function serti(k, o, c, r, x, y, z) { k.tore(o.metal, o.clair, r * 1.18, r * .26, x, y, z, { n: 18 }); taille(k, c, r, r * .95, 7, { x, y, z: z + .006, rx: PI / 2 }); }

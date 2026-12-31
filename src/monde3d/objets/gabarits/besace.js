@@ -1,5 +1,5 @@
 /* BESACE : sacoche de cuir souple, ventre bombé, rabat à bord arrondi cousu, sangle et boucle de laiton, bandoulière.
-   besace({ cuir, rabat, sangle, fil, boucle, boucleNom, sangles, largeur, hauteur, epaisseur, pieces, piece, medaillon: { gemme }, clous })
+   besace({ cuir, rabat, sangle, fil, boucle, boucleNom, sangles, largeur, hauteur, epaisseur, pieces, piece, medaillon: { gemme }, clous, bandouliere })
    boucleNom : matière des boucles, anneaux et rivets ('or', 'argent'…) ; sangles : positions x des languettes à boucle (une au milieu par défaut).
    Richesse (sacoche du marchand) : pieces = nombre de pièces qui dépassent sous le rabat, medaillon serti au milieu du rabat, clous le long du bord.
    Repère : posée sur y = 0 (fond), rabat vers +z. */
@@ -35,7 +35,7 @@ export function besace(P = {}) {
   const anneau = s => { const [q] = surface(f, [s * (L + .3), 2 * H - .03, 0], [-s, 0, 0]); k.tore(B0, o.boucle, .035, .009, q[0] + s * .02, q[1], q[2], { ry: Math.PI / 2, n: 16 }); return [q[0] + s * .03, q[1] + .03, q[2]]; };
   const A = anneau(-1), B = anneau(1);
   for (const s of [-1, 1]) { const x = s * (L - .05), [q, n] = surface(f, [x, H + bas(x) + .035, .5], [0, 0, -1]); k.boule(B0, o.boucle, .016, q[0] + n[0] * .006, q[1] + n[1] * .006, q[2] + n[2] * .006, { n: 10, sz: .6 }); }   // rivets du rabat
-  k.tube('cuir', o.sangle, [A, [-L * .9, 2 * H + .3, -.03], [-L * .3, 2 * H + .52, -.06], [L * .3, 2 * H + .52, -.06], [L * .9, 2 * H + .3, -.03], B], .024, 64, 10);   // bandoulière
+  if (o.bandouliere !== false) k.tube('cuir', o.sangle, [A, [-L * .9, 2 * H + .3, -.03], [-L * .3, 2 * H + .52, -.06], [L * .3, 2 * H + .52, -.06], [L * .9, 2 * H + .3, -.03], B], .024, 64, 10);   // bandoulière
   // richesse : clous le long du rabat, médaillon serti, pièces qui dépassent sous le rabat (posées après le reste : la petite besace ne change pas)
   for (let i = 0; i < o.clous; i++) { const x = (i / (o.clous - 1) - .5) * 2 * (L - .09); if (o.sangles.some(xs => Math.abs(x - xs) < .05)) continue; const [q, n] = surface(f, [x, H + bas(x) + .03, .5], [0, 0, -1]); k.boule(B0, o.boucle, .011, q[0] + n[0] * .005, q[1] + n[1] * .005, q[2] + n[2] * .005, { n: 8, sz: .6 }); }
   if (o.medaillon) { const M = o.medaillon, [q, n] = surface(f, [0, H + bas(0) + .085, .5], [0, 0, -1]), v = vers(n); k.pousse(q[0] + n[0] * .008, q[1], q[2] + n[2] * .008, v.ry, 1, v.rx);

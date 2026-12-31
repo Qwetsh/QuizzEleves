@@ -1,11 +1,11 @@
 /* L'INVENTAIRE : un bivouac de nuit au bord d'une île. Le personnage de l'équipe porte vraiment l'équipement ; la besace ouverte garde douze poches cousues.
    Glisser : sac → héros équipe (ou utilise), héros → sac retire, poche → poche déplace, parchemin gravé → pièce portée l'enchante. Toucher : l'objet monte et sa feuille s'ouvre.
    Données et gestes : E.jeu, préparé par Inventaire3D.jsx. Une case se désigne par { i } (poche) ou { place } (pièce portée).
-   Quatre places sur le héros, de haut en bas : coiffe (head), accessoire au cou ou sur la poitrine (feet, clé historique), armure (body), bottes aux pieds (boots, chaussées en volume par inventaire/bottes.js).
+   Quatre places sur le héros, de haut en bas : coiffe (head), accessoire au cou, sur la poitrine ou à la ceinture (feet, clé historique ; en volume par inventaire/vetements.js), armure (body), bottes aux pieds (boots, chaussées en volume par inventaire/bottes.js).
    Coiffe et armure se portent en volume : pièce sculptée à la main (inventaire/tenues.js) ou modèle du catalogue 3D (inventaire/vetements.js), sinon en plaque à leur image. */
 import { THREE, borne } from '../socle/index.js';
 import { ITEMS } from '../../data/items';
-import { heros } from './inventaire/heros.js'; import { TENUES, COIFFES } from './inventaire/tenues.js'; import { EN3D, piece3d } from './inventaire/vetements.js';
+import { heros } from './inventaire/heros.js'; import { TENUES, COIFFES } from './inventaire/tenues.js'; import { EN3D, piece3d, accessoire, accroche } from './inventaire/vetements.js';
 import { ambiance } from './inventaire/matieres.js'; import { lieu, DALLE } from './inventaire/lieu.js'; import { creerSac, creerBourse } from './inventaire/sac.js';
 import { creerMagie, creerPieces, creerAmulette, couleurDe, halo, filet, lien } from './inventaire/magie.js';
 import { texture } from './visuels.js'; import { creerPlaque } from './inventaire/plaque.js'; import { ecrireFeuille, sorte } from './inventaire/feuille.js';
@@ -32,9 +32,10 @@ export default { id: 'inventaire', nom: 'm3d.inventaire.nom', vue: { cible: [0, 
     const vueDe = () => haut() ? { cible: [-1.95, .8, .6], dist: 5.75 * recul(), az: 0, el: 25 } : { cible: [0, 1.95, 0], dist: E.l / E.h < 1.6 ? 10.7 : 10 * Math.max(1, 1.777 / (E.l / E.h)), az: 0, el: 7 };
     yield; const bois = lieu(E); yield; const sac = creerSac(); yield; const bourse = creerBourse(), B = sac.groupe, H = new THREE.Group(); scene.add(H, B, bourse); scene.environment = ambiance(); scene.environmentIntensity = .24; E.cle.position.set(-6, 8, 9); scene.traverse(o => { if (o.isInstancedMesh || ['feuille', 'velours', 'mousse', 'ecorce'].includes(o.name)) o.userData.menu = true; }); B.traverse(o => { if (o.name === 'metal') o.userData.menu = true; }); H.position.set(...DALLE);
     /* --- un héros par équipe, fabriqué une fois : à l'avance pour toutes les équipes, ou derrière le rideau pour celle qui ouvre. L'amulette, les plaques et les lueurs tiennent à deux attaches qui passent d'un héros à l'autre. --- */
-    const troupe = new Map(), attache = { tete: new THREE.Group(), torse: new THREE.Group(), pieds: new THREE.Group() }, couleurDeQui = q => q.color || '#d9a441', cleHeros = q => `${q.character}|${couleurDeQui(q)}`; let h = null;
+    const troupe = new Map(), attache = { tete: new THREE.Group(), torse: new THREE.Group(), bassin: new THREE.Group(), pieds: new THREE.Group() }, couleurDeQui = q => q.color || '#d9a441', cleHeros = q => `${q.character}|${couleurDeQui(q)}`; let h = null;
     function* fabrique(q) { const k = cleHeros(q), n = yield* heros(q.character, couleurDeQui(q)); troupe.set(k, n); H.add(n.groupe); yield; const eq = q.equipment || {}; n.chausser(cleDe(eq.boots)); yield; n.porter({ head: volume('head', cleDe(eq.head)), body: volume('body', cleDe(eq.body)) }); /* ses pièces du catalogue se sculptent ici, derrière le rideau */ if (troupe.size > 8) for (const [a, b] of troupe) if (b !== h && b !== n) { troupe.delete(a); b.groupe.removeFromParent(); b.liberer?.(); break; } return n; }
-    function incarner(q) { const k = cleHeros(q); if (!troupe.has(k)) for (const f = fabrique(q); !f.next().done;); const n = troupe.get(k); if (n !== h) { h?.regarder(null); h = n; h.os.tete.add(attache.tete); h.os.torse.add(attache.torse); h.os.racine.add(attache.pieds); attache.tete.position.y = h.coiffeY || 0; } for (const o of troupe.values()) o.groupe.visible = o === h; h.teindre(couleurDeQui(q)); }
+    function incarner(q) { const k = cleHeros(q); if (!troupe.has(k)) for (const f = fabrique(q); !f.next().done;); const n = troupe.get(k); if (n !== h) { h?.regarder(null); h = n; h.os.tete.add(attache.tete); h.os.torse.add(attache.torse); h.os.bassin.add(attache.bassin); h.os.racine.add(attache.pieds); attache.tete.position.y = h.coiffeY || 0; } for (const o of troupe.values()) o.groupe.visible = o === h; h.teindre(couleurDeQui(q)); }
+    for (const a of Object.values(attache)) a.userData.horsCorps = true; // ce qui y pend n'est pas le corps (bord du corps, vetements.js)
     for (let q; q = E.equipes?.find(q => !troupe.has(cleHeros(q)));) { yield* fabrique(q); yield; }
     const aura = new THREE.Group(); aura.position.copy(H.position); scene.add(aura); const magie = creerMagie(aura), pluie = creerPieces(scene), am = creerAmulette(E, attache.torse), plaques = { head: creerPlaque(E, attache.tete, 'head'), body: creerPlaque(E, attache.torse, 'body'), boots: creerPlaque(E, attache.pieds, 'boots') };
     /* --- accroches du corps : coiffe et accessoire à la tête et au torse, bottes à la racine (elles sautent avec le héros) --- */
@@ -131,7 +132,18 @@ export default { id: 'inventaire', nom: 'm3d.inventaire.nom', vue: { cible: [0, 
     /* --- mise à jour --- */
     const vetu = { head: null, body: null };
     /* une pièce sculptée ou du catalogue 3D se porte en volume ; les autres, par une plaque à leur image. Les bottes du catalogue 3D se chaussent (une sur chaque tibia) ; les autres, en plaque devant les pieds. */
-    function habiller(p, k) { if (p === 'feet') { am.porter(k, pendentif(k)); return; } if (p === 'boots') { plaques.boots.montrer(h.chausser(k) || !k ? null : k); return; } if (!(p in vetu)) return; vetu[p] = k; const v = { head: volume('head', vetu.head), body: volume('body', vetu.body) }; h.porter({ ...v, plaque: !!vetu.head && !v.head }); plaques[p].montrer(k && !v[p] ? k : null); const [y, z, s] = !v.body && h.amulette || [0, 0, 1]; am.groupe.position.set(0, y, z); am.groupe.scale.setScalar(s); }
+    /* l'accessoire du catalogue 3D pend à la chaîne du cou (le collier s'y passe), s'épingle sur la poitrine ou pend à la ceinture, au bord du corps (armure comprise) ; ses lueurs le suivent.
+       Sans modèle, son image : pendentif à la chaîne, sinon en plaque sur la poitrine. */
+    let bijou = null, pendu = null, base = [0, 0, 1]; const bords = new WeakMap(), mesure = (ou, l, c) => { const m = bords.get(h) || new Map(); bords.set(h, m); if (!m.has(c)) m.set(c, accroche(h, ou, l)); return m.get(c); };
+    const ranger = (os, c) => { for (const [o, d] of [[halos.feet, L0.feet], [filets.feet, F0.feet]]) { os.add(o); if (c) o.position.copy(c); else o.position.set(...d); } };
+    function accrocher() {
+      const k = bijou, a = accessoire(k); let ou = a?.ou, A = null; pendu?.removeFromParent(); pendu = null;
+      if (ou === 'poitrine' || ou === 'ceinture') { A = mesure(ou, a.l, `${vetu.body}|${k}`); if (!A) ou = 'cou'; }
+      if (!a || ou === 'cou' || ou === 'collier') { /* la chaîne se pose sur la poitrine, même bombée (scaphandre, cuirasse) */ const [y, z, s] = base, D = k && mesure('devant', 0, `${vetu.body}|devant`); am.groupe.position.set(0, y, Math.max(z, D ? D.p.z - .335 * s : z)); am.groupe.scale.setScalar(s);
+        am.porter(k, a ? ou === 'cou' : pendentif(k), a?.objet, a?.lien); ranger(attache.torse); return; }
+      am.porter(null); const os = attache[A.os]; pendu = a.objet; pendu.position.copy(A.p); pendu.rotation.set(0, A.ry, 0); os.add(pendu); os.updateMatrixWorld(true); ranger(os, os.worldToLocal(new THREE.Box3().setFromObject(pendu).getCenter(V())));
+    }
+    function habiller(p, k) { if (p === 'feet') { bijou = k; accrocher(); return; } if (p === 'boots') { plaques.boots.montrer(h.chausser(k) || !k ? null : k); return; } if (!(p in vetu)) return; vetu[p] = k; const v = { head: volume('head', vetu.head), body: volume('body', vetu.body) }; h.porter({ ...v, plaque: !!vetu.head && !v.head }); plaques[p].montrer(k && !v[p] ? k : null); base = !v.body && h.amulette || [0, 0, 1]; accrocher(); }
     function poser(i, c) {
       const v = vues[i], o = c.item, k = o ? c.itemKey : null, z = zones[i], grav = o ? E.jeu.gravures(c).length : 0; if (v.cle !== k) { v.cle = k; if (k) { v.m.material.map = texture(k); couleurDe(k); } } v.rune.userData.but = grav ? .5 : 0; v.t.textContent = !o ? '' : c.n > 1 ? '×' + c.n : grav ? '✦' + (grav > 1 ? grav : '') : ''; v.t.classList.toggle('grave', !!grav); sac.rarete(i, o ? (['rare', 'legendaire'].includes(o.rarity) ? o.rarity : 'commun') : null);
       z.setAttribute('aria-label', !o ? T('m3d.inventaire.pocheVide', { i: i + 1 }) : T(c.n > 1 ? 'm3d.inventaire.pocheN' : 'm3d.inventaire.poche', { i: i + 1, nom: nomDe(c), n: c.n })); z.classList.toggle('vide', !o);

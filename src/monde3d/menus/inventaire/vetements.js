@@ -1,20 +1,25 @@
-/* COIFFES ET ARMURES DU CATALOGUE 3D, PORTÉES PAR LE HÉROS (les bottes ont leur module : bottes.js).
+/* COIFFES, ARMURES ET ACCESSOIRES DU CATALOGUE 3D, PORTÉS PAR LE HÉROS (les bottes ont leur module : bottes.js).
    piece3d(place, clé) → ce que la pièce fait au héros, ou null sans modèle : coiffe { cache (cache les cheveux), serre (les serre), libre (n'y touche pas) },
      armure { manches: false | 'courtes' | 'longues', long (descend sous les cuisses), rentrer(attribut de positions) → les jambes rentrées sous la jupe }. EN3D + clé : la clé d'une pièce du catalogue pour heros.porter.
    revetir(place, clé, squelette, { coiffe, coiffeY, oeil }) → groupe de maillages liés au squelette, à poser dans le héros (aventurière ou personnage greffé).
    Coiffe : posée d'un bloc sur l'os de la tête, son tour de tête (rayon .5 du catalogue) sur le front ; les lunettes, devant les yeux.
    Armure : le porteur invisible du catalogue (torse.js : taille y = .25, épaules y = .85) est redressé sur le torse du héros ; ses manches suivent les bras
    (épaule → coude → poignet) et chaque sommet est lié aux os du torse ou du bras, comme les tenues sculptées. Une capuche levée se porte rabattue.
-   Chaque pièce est sculptée une fois par clé, plus lâche que son icône ; les armures sont partagées par tous les héros (geometry.userData.commune). */
+   Chaque pièce est sculptée une fois par clé, plus lâche que son icône ; les armures sont partagées par tous les héros (geometry.userData.commune).
+   accessoire(clé) → { ou, objet, lien } ou null : l'accessoire en un bloc, prêt à accrocher (objet : groupe rigide, son point d'attache à l'origine).
+     ou : 'cou' (pend à la chaîne du cou ; lien : couleur de la chaîne, ou cordon), 'collier' (se passe au cou), 'poitrine' (épinglé), 'ceinture' (pend à la hanche).
+   accroche(héros, 'poitrine' | 'ceinture' | 'devant', largeur) → { os, p, ry } : où l'épingler ou le pendre, au bord du corps (armure comprise), ou null si le corps manque là. */
 import { THREE } from '../../socle/index.js';
 import { GABARITS as GA, OBJETS as ARMURES } from '../../objets/familles/armures.js';
 import { GABARITS as GC, OBJETS as CASQUES } from '../../objets/familles/coiffes-casques.js';
 import { GABARITS as GK, OBJETS as COURONNES } from '../../objets/familles/coiffes-couronnes.js';
+import { GABARITS as GB, OBJETS as BIJOUX } from '../../objets/familles/bijoux.js';
+import { GABARITS as GO, OBJETS as DIVERS } from '../../objets/familles/objets.js';
 import { grossier, pas01 } from './sculpture.js';
 import { C, SG, EG, PG, SD, ED, PD, NOMS, osTronc, osG, osD } from './heros.js'; // import croisé : ne s'en servir que dans les fonctions
 
 export const EN3D = '3d:', de3d = cle => typeof cle === 'string' && cle.startsWith(EN3D) ? cle.slice(EN3D.length) : null;
-const COIFFES3D = { ...CASQUES, ...COURONNES }, GAB = { ...GA, ...GC, ...GK }, CATALOGUE = { head: COIFFES3D, body: ARMURES }, GRAIN = { head: 1.5, body: 2 };
+const COIFFES3D = { ...CASQUES, ...COURONNES }, GAB = { ...GA, ...GC, ...GK, ...GB, ...GO }, CATALOGUE = { head: COIFFES3D, body: ARMURES, feet: { ...BIJOUX, ...DIVERS } }, GRAIN = { head: 1.5, body: 2, feet: 2 };
 /* coiffes : échelle du catalogue, hauteur et recul du tour de tête au-dessus du centre du crâne, bascule vers l'arrière ; les lunettes se posent aux yeux */
 const POSE = { casque: { s: .76, y: .12, z: -.02, rx: -.1 }, chapeau: { s: .76, y: .14, z: -.02, rx: -.12 }, etoffe: { s: .76, y: .13, z: -.02, rx: -.1 },
   couronne: { s: .74, y: .2, z: -.02, rx: -.12 }, diademe: { s: .74, y: .16, z: -.01, rx: -.12 }, feuillage: { s: .76, y: .18, z: -.02, rx: -.12 }, lunettes: { s: .7, oeil: true } };
@@ -24,7 +29,7 @@ const drapeaux = { head: d => { const r = d.reglages || {}; return d.gabarit ===
   body: (d, m) => ({ manches: !m.manches.length ? false : m.manches[0].L <= .46 ? 'courtes' : 'longues', long: Y0 + m.bas * K < 1 }) };
 const entrees = {};
 export function piece3d(place, k) {
-  const d = k && CATALOGUE[place]?.[k]; if (!d) return null;
+  const d = k && place !== 'feet' && CATALOGUE[place]?.[k]; if (!d) return null;
   return entrees[place + k] ||= place === 'head' ? { d3: k, ...drapeaux.head(d) } : (() => { const m = maitre(place, k); return { d3: k, ...drapeaux.body(d, m), rentrer: a => (m.jupe ||= sousJupe(m.porte ||= enfiler(m)))(a) }; })();
 }
 
@@ -36,7 +41,7 @@ function retourner(g) { // une pièce posée en miroir : les triangles changent 
 }
 function maitre(place, k) {
   return maitres[place + k] ||= (() => {
-    const d = CATALOGUE[place][k], r = { ...d.reglages }; if (d.gabarit === 'cape' && (r.capuche ?? 'levee') === 'levee') r.capuche = 'rabattue';
+    const d = CATALOGUE[place][k], r = { ...d.reglages, ...(place === 'feet' && PORT[d.gabarit]?.r) }; if (d.gabarit === 'cape' && (r.capuche ?? 'levee') === 'levee') r.capuche = 'rabattue';
     const g = grossier(GRAIN[place], () => GAB[d.gabarit](r)), L = []; g.updateMatrixWorld(true); let bas = 9;
     g.traverse(o => { if (!o.isMesh) return; const geo = o.geometry.clone().applyMatrix4(o.matrixWorld); if (o.matrixWorld.determinant() < 0) retourner(geo); geo.computeBoundingBox(); bas = Math.min(bas, geo.boundingBox.min.y); L.push({ geo, mat: o.material, nom: o.name }); });
     g.traverse(o => o.geometry?.dispose());
@@ -95,6 +100,48 @@ function sousJupe(L) {
     for (let i = 0; i < B.count; i++) { const x = B.getX(i), y = B.getY(i), z = B.getZ(i); if (y > Y1 || y < 0) continue; const a = angle(x, z), Rm = rayon(a, y / PY | 0) - .03, r = Math.hypot(x, z); if (!(r > Rm) || !Number.isFinite(Rm)) continue;
       const k = pas01(bas[a], bas[a] + .1, y) * pas01(Rm + .17, Rm + .1, r) * (1 - pas01(1.28, Y1, y)); if (k > 0) { const s = 1 + (Rm / r - 1) * k; B.setXYZ(i, x * s, y, z * s); } }
     return B; };
+}
+
+/* --- accessoires : où le héros le porte (ou, par défaut à la ceinture), tourné d'abord (rx, rz), sa plus grande dimension (T), ses réglages de port (r : sans sa chaîne, livre fermé) --- */
+const PORT = { amulette: { ou: 'cou', r: { chaine: false } }, talisman: { ou: 'cou', r: { attache: 'aucune' } }, medaillon: { ou: 'cou', r: { attache: 'aucune' } }, anneau: { ou: 'cou', rz: Math.PI, rx: -.5, T: .24 }, // l'anneau, enfilé sur la chaîne
+  medaille: { ou: 'poitrine', T: .34 }, broche: { ou: 'poitrine', T: .15, centre: true }, collier: { ou: 'collier', T: .44, propre: true },
+  besace: { T: .4, r: { bandouliere: false } }, livre: { T: .34, r: { forme: 'ferme', ouverture: 0 } }, parchemin: { rz: Math.PI / 2, T: .36 }, loupe: { rz: Math.PI, T: .36 }, miroirMain: { rz: Math.PI, T: .36 }, compas: { T: .34 },
+  boussole: { rx: Math.PI / 2, T: .26 }, sceau: { T: .32 }, cadenas: { T: .26 }, conque: { T: .32 }, corneAbondance: { T: .38 }, portebonheur: { T: .34 } };
+const LANIERE = new THREE.MeshStandardMaterial({ color: '#3b2414', roughness: .8 }), BOUCLE = new THREE.MeshStandardMaterial({ color: '#d9a84e', metalness: .9, roughness: .35 });
+/* la chaîne du cou prend la couleur du métal du bijou ; un bijou sur cordon (médaillon, talisman) le garde */
+const lienDe = (g, r) => g === 'medaillon' ? (r.attache === 'chaine' ? { couleur: r.couleur || '#d9a84e' } : { cordon: true, couleur: r.lien || '#7a4a26' })
+  : g === 'talisman' && r.attache === 'cordon' ? { cordon: true, couleur: r.lien || '#7a1a1a' } : { couleur: r.couleur || r.cadre || '#d9a84e' };
+const portes = {};
+export function accessoire(k) {
+  const d = k && CATALOGUE.feet[k]; if (!d) return null;
+  return portes[k] ||= (() => {
+    const P = PORT[d.gabarit] || {}, m = maitre('feet', k), objet = new THREE.Group(), t = new THREE.Group(), o = new THREE.Group(); objet.add(t); t.add(o);
+    for (const q of m.L) { const x = new THREE.Mesh(q.geo, q.mat); x.name = q.nom; x.castShadow = x.receiveShadow = !OMBRE_NON.includes(q.nom); o.add(x); }
+    o.rotation.set(P.rx || 0, 0, P.rz || 0); o.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o), e = b.getSize(V()), s = (P.T || .42) / Math.max(e.x, e.y, e.z), ou = P.ou || 'ceinture';
+    /* point d'attache : en haut au milieu, contre le corps (la broche : en son centre ; le collier : le bas de son U, devant) */
+    if (!P.propre) o.position.set(-(b.min.x + b.max.x) / 2, -(P.centre ? (b.min.y + b.max.y) / 2 : b.max.y), -b.min.z); t.scale.setScalar(s);
+    if (ou === 'ceinture') { // pendu à la ceinture par une lanière de cuir et un anneau
+      const l = new THREE.Mesh(new THREE.BoxGeometry(.034, .15, .012), LANIERE), a = new THREE.Mesh(new THREE.TorusGeometry(.022, .006, 6, 16), BOUCLE); l.position.set(0, .06, .006); a.position.set(0, -.005, .014); l.castShadow = a.castShadow = true; objet.add(l, a); }
+    return { ou, objet, lien: lienDe(d.gabarit, d.reglages || {}), l: e.x * s };
+  })();
+}
+/* --- le bord du corps : saillie la plus forte du héros dans la direction a (0 = devant, + vers sa gauche), entre les hauteurs y0 et y1, à ± ouv près ;
+   au repos, maillages visibles, sans les bras ni ce qui est accroché au corps (userData.horsCorps) --- */
+function bord(h, a, y0, y1, ouv = .38) {
+  const sx = Math.sin(a), cz = Math.cos(a), tg = Math.tan(ouv), bras = new Set([h.os.brasG, h.os.brasD]), iB = new Set(NOMS.flatMap((n, i) => /^(bras|avant|main)/.test(n) ? [i] : [])), M = new THREE.Matrix4(), I = new THREE.Matrix4(), p = V(); let r = -1;
+  h.groupe.updateMatrixWorld(true); I.copy(h.groupe.matrixWorld).invert();
+  const voir = o => { if (!o.visible || o.userData.horsCorps || bras.has(o)) return;
+    if (o.isMesh && o.material?.blending !== THREE.AdditiveBlending) { const P = o.geometry.attributes.position, SI = o.isSkinnedMesh && o.geometry.attributes.skinIndex, SW = SI && o.geometry.attributes.skinWeight; if (!o.isSkinnedMesh) M.multiplyMatrices(I, o.matrixWorld);
+      for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i); if (!o.isSkinnedMesh) p.applyMatrix4(M); if (p.y < y0 || p.y > y1) continue; const d = p.x * sx + p.z * cz; if (d <= r || Math.abs(p.x * cz - p.z * sx) > d * tg) continue;
+        if (SI) { let w = 0; for (let j = 0; j < 4; j++) if (iB.has(SI.getComponent(i, j))) w += SW.getComponent(i, j); if (w > .5) continue; } r = d; } }
+    for (const c of o.children) voir(c); };
+  voir(h.groupe); return r;
+}
+const BORDS = { ceinture: { a: .78, y0: 1.14, y1: 1.47, y: 1.43, os: 'bassin', ry: .45 }, poitrine: { a: .42, y0: 1.88, y1: 1.99, y: 1.97, os: 'torse', ry: .28 }, devant: { a: 0, y0: 1.78, y1: 1.95, y: 1.865, os: 'torse', ry: 0 } }; // devant : là où pend la chaîne du cou
+export function accroche(h, ou, l = 0) {
+  const B = BORDS[ou], r = bord(h, B.a, B.y0, B.y1); if (!(r > .08)) return null;
+  const o = V().setFromMatrixPosition(h.S.boneInverses[NOMS.indexOf(B.os)].clone().invert()), e = r + .015 + l / 2 * Math.sin(B.a - B.ry); // le bord intérieur, tourné vers le ventre, ne doit pas y entrer
+  return { os: B.os, p: V(Math.sin(B.a) * e, B.y, Math.cos(B.a) * e).sub(o), ry: B.ry };
 }
 
 export function revetir(place, k, S, reglages = {}) {

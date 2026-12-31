@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { CHARACTERS } from '../data/characters';
 import { heros } from '../monde3d/menus/inventaire/heros.js';
 import { ficheDe } from '../monde3d/menus/inventaire/greffe.js';
@@ -26,6 +26,7 @@ const sain = (h) => {
 
 // Chaque personnage du jeu a son grand héros dans l'inventaire : il porte chaque pièce sculptée et bouge sans se casser.
 describe('héros de l’inventaire', () => {
+  beforeEach(() => new Promise((r) => { setTimeout(r); })); // les héros se sculptent d'un bloc : rendre la main entre deux tests (sinon le fil de vitest s'impatiente au-delà d'une minute)
   it.each(CHARACTERS.map((c) => c.id))('%s', (id) => {
     const h = finir(heros(id, '#2f8bff')); expect(h.coiffeY).toBeTypeOf('number'); // un vrai personnage, pas l'aventurière de secours
     const nu = sain(h); expect(nu).toBeGreaterThan(5000); expect(nu).toBeLessThan(75000);
