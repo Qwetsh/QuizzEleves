@@ -29,6 +29,7 @@ const ILES = [
   [['film_sf_fantastique', 'Films de science-fiction', 'francais'], ['livre_aventure', 'Romans d’aventure', 'anglais'], ['vikings', 'Vikings', 'histoire'], ['film_western_guerre', 'Westerns et films de guerre', 'geographie'], ['livre_sf_fantasy', 'Romans de fantasy et SF', 'maths'], ['egypte_antique', 'Égypte antique', 'svt']],
   [['film_animation', 'Films d’animation', 'francais'], ['livre_jeunesse', 'Contes et livres jeunesse', 'anglais'], ['rome_antique', 'Rome antique', 'histoire'], ['film_muet_age_or', 'Cinéma muet et âge d’or', 'geographie'], ['histoire_ages', 'À travers les âges', 'maths'], ['livre_epopees', 'Épopées et mythes', 'svt']],
   [['film_polar', 'Polars et thrillers', 'francais'], ['star_wars', 'Star Wars', 'anglais'], ['film_action_aventure', 'Action et aventure', 'histoire'], ['film_francais', 'Cinéma français', 'geographie'], ['film_comedie_romance', 'Comédies et romances', 'maths'], ['seigneur_des_anneaux', 'Le Seigneur des anneaux', 'svt']],
+  [['super_heros', 'Super-héros', 'francais']],
 ];
 const NOM = Object.fromEntries(ILES.flat().map(([id, nom]) => [id, nom]));
 const EQUIPES = [['Les Rouges', '#d63a3a', '🦊'], ['Les Bleus', '#2f7fd6', '🐋'], ['Les Verts', '#2f9d5a', '🐸'], ['Les Ors', '#e0a02f', '🦁'], ['Les Violets', '#8a4fc9', '🦄'], ['Les Roses', '#d6559b', '🌸']];
