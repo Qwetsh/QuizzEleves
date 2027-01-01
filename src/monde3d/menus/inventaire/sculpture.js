@@ -17,7 +17,12 @@ export function meche(pts, r0, r1, { fin = 1.3, gonfle = .5, n = 9, stries = 5, 
   return (x, y, z) => { const l = Math.hypot(x - bx, y - by, z - bz) - br; if (l > .12) return l; let m = 9, I = 0, K = 0; for (let i = 0; i < n; i++) { const a = P[i], q = P[i + 1], ux = q.x - a.x, uy = q.y - a.y, uz = q.z - a.z; let t = ((x - a.x) * ux + (y - a.y) * uy + (z - a.z) * uz) / (ux * ux + uy * uy + uz * uz); t = t < 0 ? 0 : t > 1 ? 1 : t; const d = Math.hypot(x - a.x - ux * t, y - a.y - uy * t, z - a.z - uz * t) - R[i] - (R[i + 1] - R[i]) * t; if (d < m) { m = d; I = i; K = t; } }
     if (m > .05) return m; const a = P[I], u = U[I], t = T[I], q = R[I] + (R[I + 1] - R[I]) * K, dx = x - a.x, dy = y - a.y, dz = z - a.z, s = (dx * u.x + dy * u.y + dz * u.z) / q; return m + creux * q * Math.abs(Math.sin(s * stries)) * (1 - plat * .3); };
 }
+/* grossier(g, f) : tout ce que f sculpte l'est g fois plus lâche (pièces du catalogue portées par le héros, vues de plus loin que leur icône) */
+let GRAIN = 1; export function grossier(g, f) { const a = GRAIN; GRAIN = g; try { return f(); } finally { GRAIN = a; } }
+/* finesse(n, min) : un nombre de segments, moins élevé dans grossier() : les formes tournées suivent les formes sculptées */
+export const finesse = (n, min = 4) => GRAIN === 1 ? n : Math.max(min, Math.round(n / Math.sqrt(GRAIN)));
 export function sculpte(f, B, pas, { couleur = () => [1, 1, 1], ombre = .5, lache = 1.35 } = {}) {
+  pas *= GRAIN;
   const Q = 4, G = 3, D = [0, 1, 2].map(a => Math.ceil((B[a + 3] - B[a]) / pas / Q / G) * G), nx = D[0] * Q, ny = D[1] * Q, nz = D[2] * Q, X = nx + 1, XY = X * (ny + 1), V = new Float32Array(XY * (nz + 1)).fill(9), I = new Int32Array(XY * (nz + 1)).fill(-1), bl = [], [x0, y0, z0] = B, L = Q * pas * .87 * lache, q = Q * pas, g3 = G * q;
   for (let k = 0; k < D[2]; k += G) for (let j = 0; j < D[1]; j += G) for (let i = 0; i < D[0]; i += G) if (Math.abs(f(x0 + i * q + g3 / 2, y0 + j * q + g3 / 2, z0 + k * q + g3 / 2)) < L * G) for (let w = 0; w < 27; w++) { const a = i + w % 3, b = j + (w / 3 | 0) % 3, c = k + (w / 9 | 0); if (Math.abs(f(x0 + (a + .5) * q, y0 + (b + .5) * q, z0 + (c + .5) * q)) < L) bl.push(a * Q, b * Q, c * Q); }
   for (let b = 0; b < bl.length; b += 3) for (let k = bl[b + 2]; k <= bl[b + 2] + Q; k++) for (let j = bl[b + 1]; j <= bl[b + 1] + Q; j++) for (let i = bl[b], q = i + j * X + k * XY; i <= bl[b] + Q; i++, q++) if (V[q] === 9) V[q] = f(x0 + i * pas, y0 + j * pas, z0 + k * pas);

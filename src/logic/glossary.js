@@ -13,14 +13,14 @@ import { GLOSSARY_TERMS } from '../data/glossaryTerms.js';
 import { locName, locDesc } from '../i18n/content.js';
 import { getLang } from '../i18n/lang.js';
 import { describeEffect, itemEffectLines } from './effectText.js';
+import { setTiers } from './itemEffects.js';
 
 const EN = (lang) => lang === 'en';
 
 // --- Petites étiquettes bilingues (rareté / slot) ----------------------
 const RARITY_EN = { commun: 'Common', rare: 'Rare', legendaire: 'Legendary' };
-const SLOT_EN = { head: 'Head', body: 'Armor', feet: 'Amulet' };
 const rarityLabel = (r, lang) => { const m = RARITIES[r]; return m ? (EN(lang) ? (RARITY_EN[r] || m.name) : m.name) : ''; };
-const slotLabel = (slot, lang) => { const m = SLOTS[slot]; return m ? (EN(lang) ? (SLOT_EN[slot] || m.name) : m.name) : ''; };
+const slotLabel = (slot, lang) => { const m = SLOTS[slot]; return m ? (EN(lang) ? (m.name_en || m.name) : m.name) : ''; };
 
 // --- Résolution d'une entité en contenu de fiche -----------------------
 function resolveItem(key, lang, knownIngredients) {
@@ -51,11 +51,11 @@ function resolvePower(key, lang) {
 function resolveSet(key, lang) {
   const s = SETS[key];
   if (!s) return null;
-  const two = (s.bonus2 || []).map((fx) => describeEffect(fx, lang)).filter(Boolean);
-  const three = (s.bonus3 || []).map((fx) => describeEffect(fx, lang)).filter(Boolean);
   const lines = [];
-  if (two.length) lines.push(`${EN(lang) ? '2 pieces' : '2 pièces'} : ${two.join(', ')}`);
-  if (three.length) lines.push(`${EN(lang) ? '3 pieces' : '3 pièces'} : ${three.join(', ')}`);
+  for (const t of setTiers(s)) {
+    const l = t.effects.map((fx) => describeEffect(fx, lang)).filter(Boolean);
+    if (l.length) lines.push(`${t.n} ${EN(lang) ? 'pieces' : 'pièces'} : ${l.join(', ')}`);
+  }
   return {
     type: 'set', key, name: locName(s, lang), icon: s.icon || '⚜️', accent: s.color || '#a8771a',
     badge: EN(lang) ? 'Item set' : 'Set d’objets', desc: '', lines,

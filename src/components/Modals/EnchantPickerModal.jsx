@@ -48,7 +48,7 @@ function EnchantPickerModalClassique() {
                   <span style={{ fontSize: 26 }}>{it.icon}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: 16, color: 'var(--ink-900)' }}>{locName(it)}</div>
-                    <div style={{ fontSize: 12, color: 'var(--ink-500)' }}>{SLOTS[slot]?.name}</div>
+                    <div style={{ fontSize: 12, color: 'var(--ink-500)' }}>{locName(SLOTS[slot])}</div>
                   </div>
                   <span style={{ fontSize: 18 }}>{'✨'}</span>
                 </button>

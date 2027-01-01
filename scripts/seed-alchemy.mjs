@@ -12,12 +12,13 @@
 // ⚠️ --potions-only PRÉSERVE les ingrédients en DB (effets édités à la main) :
 //    il ne purge/réinsère QUE les potions et les recettes.
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { INGREDIENTS, POTIONS, ALCHEMY_RECIPES } from '../src/data/alchemyGen.js';
 
 const POTIONS_ONLY = process.argv.includes('--potions-only');
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const supabase = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const chunk = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };

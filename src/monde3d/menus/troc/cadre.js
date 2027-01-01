@@ -2,6 +2,7 @@
    quai : le rendez-vous (équipes et lettres), autour de x = 0. comptoir : l'échange, autour de x = X0 (mesures prises depuis X0).
    large (16:9, 16:10), quatre (4:3), haute (tablette debout). */
 import { THREE } from '../../socle/index.js';
+import { SLOT_KEYS } from '../../../data/items';
 
 export const X0 = 22; export const TAN = Math.tan(Math.PI / 12); export const V = (x, y, z) => new THREE.Vector3(x, y, z);
 /** Recul de la caméra pour voir l × h (demi-mesures) ; le théâtre recule déjà de lui-même sous 16:10. */
@@ -11,7 +12,7 @@ export const CADRES = {
   large: {
     quai: { l: 5.95, h: 3.3, y: 2.42, pas: 2.1, rangs: 1, heros: 1.72, invite: 2.82, lettre: 1, cordes: [{ x: -2.95, dx: 1.1, y: 4.5, l: 5.1, n: 4 }, { x: 2.95, dx: -1.1, y: 4.5, l: 5.1, n: 4 }] },
     comptoir: { l: 5.95, h: 3.3, y: 2.42,
-      etal: { x: 4.12, y: 1.3, cols: 5, rangs: 3, pas: 0.685, haut: 0.86 }, enseigne: { x: 4.72, y: 4.46, l: 2.15 }, heros: { x: 2.95, s: 1.06 },
+      etal: { x: 4.12, y: 1.3, cols: 5, rangs: 4, pas: 0.685, haut: 0.645 }, // 4 rayons (un par pièce portée) dans la hauteur des 3 d'avant : l'étal garde sa taille enseigne: { x: 4.72, y: 4.46, l: 2.15 }, heros: { x: 2.95, s: 1.06 },
       balance: { pivot: 4.42, bras: 1.14, plat: 2.36, r: 0.86 }, or: 1.68, pacte: { x: 4.12, y: 1, l: 3.4 }, lettre: { y: 0.2, l: 4.45, h: 2.06 } },
   },
   quatre: {
@@ -29,13 +30,14 @@ export const CADRES = {
 };
 export const forme = (l, h) => (l / h < 0.9 ? 'haute' : l / h < 1.5 ? 'quatre' : 'large');
 
-/** Cases de l'étal : l'équipement porté a sa colonne (ou son rang du haut), le sac remplit le reste. Rend { equip: { head, body, feet }, bag: [n places] }, depuis le milieu bas de l'étal. */
+/** Cases de l'étal : l'équipement porté a sa colonne (ou son rang du haut), le sac remplit le reste. Rend { equip: { head, body, boots, feet }, bag: [n places] }, depuis le milieu bas de l'étal.
+    Colonne (5 colonnes) : une pièce par rayon, il faut autant de rangs que d'emplacements. Rang du haut (4 colonnes) : les pièces se partagent la largeur. */
 export function cases({ cols, rangs, pas, haut }, cote, nSac) {
   const x = (i) => (i - (cols - 1) / 2) * pas; const y = (j) => (rangs - 1 - j) * haut; // j = 0 : rang du haut
-  const colonne = cols === 5; const dehors = cote < 0 ? 0 : 4; const slots = ['head', 'body', 'feet'];
-  const equip = Object.fromEntries(slots.map((s, i) => [s, colonne ? [x(dehors), y(i)] : [(i - 1) * pas * 1.12, y(0)]]));
+  const colonne = cols === 5; const dehors = cote < 0 ? 0 : 4; const slots = SLOT_KEYS; const n = slots.length;
+  const equip = Object.fromEntries(slots.map((s, i) => [s, colonne ? [x(dehors), y(Math.min(i, rangs - 1))] : [(i - (n - 1) / 2) * pas * (n > 3 ? 1 : 1.12), y(0)]]));
   const debut = colonne ? (cote < 0 ? 1 : 0) : 0; const bag = [];
-  const nRangs = Math.max(1, Math.ceil(nSac / 4)); const haut0 = colonne ? (nRangs === 1 ? 1 : 0) : 1; // un petit sac se pose à hauteur des yeux
+  const nRangs = Math.max(1, Math.ceil(nSac / 4)); const haut0 = colonne ? Math.max(0, Math.floor((rangs - nRangs) / 2)) : 1; // un petit sac se pose à mi-hauteur, à hauteur des yeux
   for (let n = 0; n < nSac; n += 1) { const j = Math.floor(n / 4); const ligne = Math.min(4, nSac - j * 4); bag.push([x(debut) + ((n % 4) + (4 - ligne) / 2) * pas, y(haut0 + j)]); }
   return { equip, bag };
 }

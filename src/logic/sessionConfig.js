@@ -9,6 +9,7 @@ import { getDieFaces } from './forge.js';
 import { magicRegenPerMin, magicMaxOf } from './magic.js';
 import { hasActivePromise } from './pacts.js';
 import { questionRerollOptions } from '../store/effectEngine.js';
+import { SLOT_KEYS } from '../data/items.js';
 
 const TABLE = 'quete_game_sessions';
 const LOBBY_TABLE = 'quete_lobby_teams';
@@ -517,11 +518,11 @@ export function buildSessionPayload({ teams, currentTeam, status, shopStock, sho
       // compteur) permettent au mobile d'afficher le détail des effets ajoutés
       // par un parchemin gravé (marqueur ✦ + bloc « Enchantement », utile pour
       // vérifier ce qu'on échange lors d'un troc).
-      equipment: Object.fromEntries(['head', 'body', 'feet'].map((s) => {
+      equipment: Object.fromEntries(SLOT_KEYS.map((s) => {
         const v = t.equipment?.[s];
         return [s, typeof v === 'string' ? v : (v?.key ?? null)];
       })),
-      enchants: Object.fromEntries(['head', 'body', 'feet'].map((s) => {
+      enchants: Object.fromEntries(SLOT_KEYS.map((s) => {
         const v = t.equipment?.[s];
         return [s, (v && typeof v === 'object' && Array.isArray(v.enchants)) ? v.enchants : []];
       })),

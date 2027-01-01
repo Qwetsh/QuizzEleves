@@ -4,10 +4,11 @@
 //
 //   node scripts/seed-items.mjs
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { ITEMS } from '../src/data/items.js';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const supabase = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const rows = Object.entries(ITEMS).map(([key, it], i) => ({

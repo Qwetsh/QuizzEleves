@@ -35,13 +35,16 @@ const GROUPES = Array.from({ length: Math.ceil(CHARACTERS.length / 6) }, (_, i) 
 const FENETRES = { showShop: false, showInventory: false, showForge: false, showAlchemy: false, showScribe: false, showSpellTable: false, showMetierPicker: false, showSpecPicker: null, showStarterChest: false, lastStarterReward: null, showShopPrompt: false, showQuestion: null, showEvent: null, showFight: null, showTargetPicker: null, showDuelChoice: null, showSubjectPicker: null, showInvestPicker: null, investResult: null, showChargePicker: null, showEnchantPicker: null, lootReveal: null, inspectTrap: null, finished: false };
 const SAC = ['chapeauPaille', { key: 'parcheminVierge', n: 3 }, 'potionHate', 'capeOmbre', 'pegase', 'heaumeRenvoi'];
 
-// Des équipes déjà riches et équipées, pour que chaque écran ait quelque chose à montrer
+// La première de ces clés qui va bien à l'emplacement, sinon n'importe quelle pièce de cet emplacement, sinon rien (pas encore de bottes en base : boots reste vide)
+const pourPlace = (slot, ...cles) => { const I = OBJETS.ITEMS; return cles.find((k) => I[k]?.slot === slot) || Object.keys(I).find((k) => I[k].slot === slot && !I[k].lootOnly) || null; };
+// Des équipes déjà riches et équipées (une pièce par emplacement), pour que chaque écran ait quelque chose à montrer
 function garnir() {
   const ingredients = Object.keys(ALCHIMIE.INGREDIENTS).slice(0, 6).map((key) => ({ key, n: 3 }));
   OBJETS.setItemsData({ ...OBJETS.ITEMS, ...ALCHIMIE.INGREDIENTS, ...ALCHIMIE.POTIONS });
   RECETTES.setCustomRecipes([].concat(Array.isArray(ALCHIMIE.ALCHEMY_RECIPES) ? ALCHIMIE.ALCHEMY_RECIPES : Object.values(ALCHIMIE.ALCHEMY_RECIPES)));
   const stock = pickFaceStock(); const s = G.getState();
-  G.setState({ ...FENETRES, shopFaceStock: stock, teams: s.teams.map((t) => ({ ...t, starterChestOpened: true, money: 900, bag: [...SAC, ...ingredients], faceStock: pickFaceStock().slice(0, 3), equipment: { head: 'plumeScribe', body: 'armureGarde', feet: 'bottesUsees' }, powers: { ...t.powers, bouclier: { charges: 4, level: 4 } } })) });
+  const equipment = OBJETS.fullEquipment({ head: pourPlace('head', 'plumeScribe'), body: pourPlace('body', 'armureGarde'), boots: pourPlace('boots', 'bottesUsees', 'bottesMontagne'), feet: pourPlace('feet', 'bottesUsees', 'grappinVoyageur') });
+  G.setState({ ...FENETRES, shopFaceStock: stock, teams: s.teams.map((t) => ({ ...t, starterChestOpened: true, money: 900, bag: [...SAC, ...ingredients], faceStock: pickFaceStock().slice(0, 3), equipment: { ...equipment }, powers: { ...t.powers, bouclier: { charges: 4, level: 4 } } })) });
 }
 function lancer(lot, groupe, affichage) {
   useUiStore.getState().setAffichage(affichage);

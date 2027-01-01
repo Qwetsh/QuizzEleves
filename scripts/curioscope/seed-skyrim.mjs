@@ -17,10 +17,11 @@
 //
 // IDEMPOTENT : delete-then-insert de tout l'univers 'skyrim'.
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from '../lib/cle-supabase.mjs';
 import { SKYRIM_SPOTS as SPOTS } from './skyrim-spots.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase({ ecriture: !process.argv.includes('--dry-run') });
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const UNIVERSE = 'skyrim';

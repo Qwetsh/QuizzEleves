@@ -2,6 +2,7 @@
 // props. Utilisé dans l'onglet « Alchimie » de BalanceEditor. La logique de
 // persistance (Supabase quete_recipes) reste dans le parent.
 import { ITEMS } from '../../data/items';
+import { useAdmin, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 
 // Ligne d'aperçu : icônes des ingrédients → icône + nom de la potion.
@@ -16,6 +17,7 @@ export function recipeLine(ingredients, potion) {
 }
 
 export default function AlchemyRecipeForm({ draft, ingKeys, potKeys, onChange, onSave, onDelete, onCancel, busy }) {
+  const admin = useAdmin();
   const setIng = (i, v) => {
     const ing = [...draft.ingredients]; ing[i] = v;
     onChange({ ...draft, ingredients: ing });
@@ -59,9 +61,10 @@ export default function AlchemyRecipeForm({ draft, ingKeys, potKeys, onChange, o
 
     </div>
       <div className="bal-detail-foot">
-        <button className="ed-touche ed-touche--go" onClick={onSave} disabled={busy || !valid}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
-        {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={onDelete} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
+        <button className="ed-touche ed-touche--go" onClick={onSave} disabled={!admin || busy || !valid}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+        {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={onDelete} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>}
         <button className="ed-touche" onClick={onCancel}>Annuler</button>
+        <RappelConnexion />
       </div>
     </>
   );

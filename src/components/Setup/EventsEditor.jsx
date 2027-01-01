@@ -17,6 +17,7 @@ import {
 import { fetchEventRows, saveEventRow, deleteEventRow, refreshEvents } from '../../logic/eventsConfig';
 import { ActionList, describeAction, defaultAction } from './EffectBuilder';
 import { soundClick } from '../../logic/sounds';
+import { useAdmin, LoginBar, BoutonDeconnexion, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 import { imageTranche } from '../Chambre/images';
 import '../../styles/editeurs.css';
@@ -61,6 +62,7 @@ function gatingLabels(ev) {
 
 export default function EventsEditor({ onClose }) {
   const syncEnabledEvents = useGameStore((s) => s.syncEnabledEvents);
+  const admin = useAdmin();
   const [rows, setRows] = useState(null);
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -197,8 +199,11 @@ export default function EventsEditor({ onClose }) {
           <span className="qed-title" style={{ backgroundImage: `url(${imageTranche('arts_g')})` }}>Événements</span>
           <span className="qed-status">{rows == null ? 'Chargement…' : `${Object.keys(BUILTIN_EVENTS).length} intégrés, ${(rows || []).filter((r) => !BUILTIN_EVENTS[r.key]).length} perso`}</span>
           <button className="ed-touche ed-touche--go ed-pousse" onClick={() => { soundClick(); setDraft(blankDraft()); }}><Pic n="plus" /> Nouvel événement</button>
+          <BoutonDeconnexion disabled={busy} />
           <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
+
+        <LoginBar quoi="les événements" />
 
         <div className="qed-body">
           {/* Liste */}
@@ -325,10 +330,11 @@ export default function EventsEditor({ onClose }) {
                 </div>
                 {/* Pied d'action */}
                 <div className="bal-detail-foot">
-                  <button className="ed-touche ed-touche--go" onClick={save} disabled={busy || !draft.name.trim()}>{busy ? '…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
-                  {draft.isBuiltin && draft.overridden && <button className="ed-touche" onClick={resetBuiltin} disabled={busy}><Pic n="origine" /> Réinitialiser</button>}
-                  {!draft.isBuiltin && !draft.isNew && <button className="ed-touche ed-touche--danger" onClick={remove} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
+                  <button className="ed-touche ed-touche--go" onClick={save} disabled={!admin || busy || !draft.name.trim()}>{busy ? '…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
+                  {draft.isBuiltin && draft.overridden && <button className="ed-touche" onClick={resetBuiltin} disabled={!admin || busy}><Pic n="origine" /> Réinitialiser</button>}
+                  {!draft.isBuiltin && !draft.isNew && <button className="ed-touche ed-touche--danger" onClick={remove} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>}
                   <button className="ed-touche" onClick={() => setDraft(null)}>Annuler</button>
+                  <RappelConnexion />
                   {err && <span className="qed-err" role="alert">{err}</span>}
                 </div>
               </div>

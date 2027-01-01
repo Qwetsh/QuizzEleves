@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Objets 3D : avant / après</title>
+<style>
+  html,body{margin:0;background:#241c36;color:#efe6cf;font:15px system-ui,sans-serif}
+  h1{font-size:20px;font-weight:600;margin:18px 24px 4px}
+  p.note{margin:0 24px 14px;opacity:.75}
+  table{border-collapse:separate;border-spacing:18px 10px;margin:0 6px}
+  th{text-align:left;font-weight:600;opacity:.8;font-size:13px}
+  td{vertical-align:middle}
+  .duo{display:flex;align-items:center;gap:10px}
+  .nom{font-weight:600}
+  .sous{font-size:12px;opacity:.65}
+</style>
+<div id="racine"></div>
+<script type="module">
+// Planche « avant / après » : chaque objet du pilote tel qu'il s'affiche aujourd'hui (image de la base, ou emoji)
+// puis avec son icône fabriquée en 3D (src/assets/items/obj3d-<clé>.png), au vrai rendu des vignettes du jeu.
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import ItemIcon from '/src/components/Modals/ItemIcon.jsx';
+import { refreshItems } from '/src/logic/itemsConfig.js';
+import { ITEMS } from '/src/data/items.js';
+import { OBJETS3D } from '/src/monde3d/objets/catalogue.js';
+const h = React.createElement, TAILLES = [96, 56, 40];
+await refreshItems().catch(() => {});
+const lignes = Object.keys(OBJETS3D).map(cle => {
+  const avant = ITEMS[cle] || { name: OBJETS3D[cle].nom, rarity: 'commun', icon: '?' }, apres = { ...avant, img: `obj3d-${cle}` };
+  return h('tr', { key: cle },
+    h('td', null, h('div', { className: 'nom' }, avant.name), h('div', { className: 'sous' }, `${cle} · ${avant.rarity} · aujourd'hui : ${avant.img || 'emoji ' + (avant.icon || '—')}`)),
+    h('td', null, h('div', { className: 'duo' }, TAILLES.map(s => h(ItemIcon, { key: s, item: avant, size: s, ring: true })))),
+    h('td', null, h('div', { className: 'duo' }, TAILLES.map(s => h(ItemIcon, { key: s, item: apres, size: s, ring: true })))));
+});
+createRoot(document.getElementById('racine')).render(h(React.Fragment, null,
+  h('h1', null, 'Objets fabriqués en 3D : avant / après'),
+  h('p', { className: 'note' }, 'Même vignette que dans le jeu (pastille de rareté), en 96, 56 et 40 px.'),
+  h('table', null, h('thead', null, h('tr', null, h('th', null, 'Objet'), h('th', null, 'Aujourd’hui'), h('th', null, 'Fabriqué en 3D'))), h('tbody', null, lignes))));
+window.__pret = true;
+</script>

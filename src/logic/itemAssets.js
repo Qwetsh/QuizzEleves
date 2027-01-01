@@ -41,7 +41,8 @@ export function setImg(setKey) {
 }
 
 // Pièces SÉPARÉES d'un set (détourées proprement), dans l'ordre coiffe/armure/
-// amulette (= head/body/feet), pour l'affichage « 3 pièces » de l'encart de set.
+// amulette (= head/body/feet). Images historiques : l'encart de set (SetBonusInfo)
+// lit d'abord l'image de chaque pièce dans le catalogue et n'utilise celles-ci qu'en secours.
 const SET_PIECE_ORDER = ['coiffe', 'armure', 'amulette'];
 export function setPieceImgs(setKey) {
   return SET_PIECE_ORDER.map((piece) => ({ piece, url: SET_PIECE_ASSETS['set-' + setKey + '-' + piece] || null }));

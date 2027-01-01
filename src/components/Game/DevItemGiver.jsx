@@ -11,7 +11,8 @@ import { useGameStore } from '../../store/gameStore';
 const GROUPS = [
   { slot: 'head', label: '\u{1F3A9} Coiffes' },
   { slot: 'body', label: '\u{1F6E1}️ Armures' },
-  { slot: 'feet', label: '\u{1F4FF} Amulettes' },
+  { slot: 'boots', label: '\u{1F97E} Bottes' },
+  { slot: 'feet', label: '\u{1F4FF} Accessoires' },
   { slot: 'consumable', label: '\u{1F9F3} Consommables' },
 ];
 

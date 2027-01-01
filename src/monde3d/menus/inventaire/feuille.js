@@ -26,7 +26,7 @@ export function ecrireFeuille(E, F, q, clavier, g) {
   const e = J.ensemble(o); if (e) { const d = el('p', 'ensemble'); d.append(el('b', '', T('m3d.inventaire.ensemble', e)), ...e.paliers.map(([n, m]) => el('span', e.n >= n ? '' : 'eteint', `${T('m3d.inventaire.pieces', { n })} : ${m.join(', ')}`))); lu.append(d); }
 
   if (q.place) bouton('m3d.inventaire.retirer', g.retirer);
-  else if (s === 'piece') { const v = J.lireCase(`equip:${o.slot}`); note(v.item ? T('m3d.inventaire.remplace', { nom: J.nomDe(v.item) }) : T(`m3d.inventaire.manque.${o.slot}`)); bouton('m3d.inventaire.equiper', g.equiper); }
+  else if (s === 'piece') { const v = J.lireCase(`equip:${o.slot}`); note(v?.item ? T('m3d.inventaire.remplace', { nom: J.nomDe(v.item) }) : T(`m3d.inventaire.manque.${o.slot}`)); bouton('m3d.inventaire.equiper', g.equiper); }
   else if (s === 'grave') {
     const P = J.portes.filter((p) => p.item); if (!P.length) note(T('m3d.inventaire.equipeDabord')); else { const r = J.refusEnchant(q.i, P[0].slot); if (r?.[0] === 'm3d.inventaire.enchanteur') note(T(...r)); else for (const p of P) bouton(`m3d.inventaire.sur.${p.slot}`, () => g.enchanter(p.slot)); }
   } else if (s === 'vierge') { if (J.grave) bouton('m3d.inventaire.graver', () => g.aller('scribe')); else note(T('m3d.inventaire.viergeSans')); }

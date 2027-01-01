@@ -8,6 +8,8 @@ export const PLACES = [
   ...[-3.72, -2.56].map((x) => place('head', x, 4.22, -0.62, 1.1, 0.98, [x, 4.0, -0.4], 'objets')),
   ...[2.75, 4.1, 5.45].map((x) => place('body', x, 1.16, -0.68, 1.32, 1.7, [x, 1.02, -0.28], 'equip')),
   ...[2.8, 4.05, 5.3].map((x) => place('feet', x, 4.7, -0.46, 1.02, 1.42, [x, 3.12, -0.4], 'equip', true)),
+  // bottes : debout sur l'étagère du haut, entre les livres et les coiffes (une paire ; les suivantes prennent une place libre d'un autre genre, voir choisirPlace)
+  place('boots', -4.8, 4.22, -0.62, 0.76, 0.9, [-4.8, 4.0, -0.4], 'objets'),
 ];
 /* Six faces de dé sur le velours incliné : trois en haut, trois en bas. */
 export const PLACES_FACE = Array.from({ length: 6 }, (_, i) => { const x = PAS + 1.2 + (i % 3 - 1) * 1.88; const Y = i < 3 ? 2.14 : 0.86; const sur = (v, d) => [x, 1.15 + v * 0.966, 0.5 - v * 0.257 + d]; return { repos: sur(Y, 0.25), pied: sur(Y - 0.63, 0.34) }; });

@@ -15,13 +15,13 @@ import { SUBJECTS, SUBJECT_KEYS } from '../data/subjects.js';
 import { BUFF_INFO } from '../logic/teamStatus.js';
 import { pickQuestion } from '../logic/questionPicker.js';
 import { allSubjectsWithContent } from '../data/questions/index.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, SLOT_KEYS } from '../data/items.js';
 import { MAX_CHARGES } from '../data/powers.js';
 import { saveGame } from './persistence.js';
 import { tg, tgPlural } from '../i18n';
 import { loc } from '../i18n/content';
 
-const SLOTS_EQUIP = ['head', 'body', 'feet'];
+const SLOTS_EQUIP = SLOT_KEYS;
 
 // Quantités aléatoires (dés) : resolveAmount/diceLabel sont définis dans
 // itemEffects.js (couche logique, sans dépendance) et ré-exportés ici pour

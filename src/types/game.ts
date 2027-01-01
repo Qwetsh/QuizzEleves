@@ -13,10 +13,12 @@ export interface PowerEntry {
   [k: string]: unknown;
 }
 
-// Équipement porté (3 emplacements ; valeur = clé d'objet, instance enchantée, ou null).
+// Équipement porté (4 emplacements, voir SLOTS dans data/items.js ; valeur = clé d'objet, instance enchantée, ou null).
+// `feet` est historiquement l'Accessoire ; les pieds sont `boots` (absent des sauvegardes d'avant 2027 : resumeGame le complète).
 export interface Equipment {
   head: string | { key: string; enchants: unknown[] } | null;
   body: string | { key: string; enchants: unknown[] } | null;
+  boots: string | { key: string; enchants: unknown[] } | null;
   feet: string | { key: string; enchants: unknown[] } | null;
 }
 

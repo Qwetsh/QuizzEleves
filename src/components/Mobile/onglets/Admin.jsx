@@ -11,7 +11,7 @@ import { Bouton, Case, Croix, Feuille, Prix, image } from './pieces';
 import { insec, piece } from './ForgePieces';
 import '../../../styles/tel-admin.css';
 
-// Catégorie d'un objet pour le filtre : équipement (tête, corps, amulette), composant, potion, ou consommable (parchemins compris).
+// Catégorie d'un objet pour le filtre : équipement (coiffe, armure, bottes, accessoire), composant, potion, ou consommable (parchemins compris).
 export function adminItemCat(item) {
   if (item.slot !== 'consumable') return 'equipment';
   return item.family === 'ingredient' || item.family === 'potion' ? item.family : 'consumable';

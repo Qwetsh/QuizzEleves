@@ -6,7 +6,8 @@ export default {
   'm3d.rarete.legendaire': { fr: 'Légendaire', en: 'Legendary' },
   'm3d.case.head': { fr: 'Coiffe', en: 'Headgear' },
   'm3d.case.body': { fr: 'Armure', en: 'Armor' },
-  'm3d.case.feet': { fr: 'Amulette', en: 'Amulet' },
+  'm3d.case.boots': { fr: 'Bottes', en: 'Boots' },
+  'm3d.case.feet': { fr: 'Accessoire', en: 'Accessory' },
   'm3d.case.consumable': { fr: 'Consommable', en: 'Consumable' },
   'm3d.sansReponse': { fr: 'Le jeu n’a pas répondu. Réessaie dans un instant.', en: 'The game did not answer. Try again in a moment.' },
 
