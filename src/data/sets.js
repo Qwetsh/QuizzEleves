@@ -3,7 +3,7 @@
 // armure, bottes, accessoire), elle gagne des BONUS par palier : bonus2, bonus3, bonus4.
 // `size` (2, 3 ou 4, défaut 3) = nombre de pièces du set ; un palier au-delà de la taille ne s'applique jamais.
 // Un palier vide est simplement sauté (ex. set à 4 pièces en 2/4 : bonus3 vide). Paliers lus par setTiers() (itemEffects.js).
-// Les 5 sets de base ont 4 pièces (coiffe, armure, bottes, accessoire) et deux paliers : 2 et 4.
+// Les sets du code ont 4 pièces (coiffe, armure, bottes, accessoire) et deux paliers : 2 et 4.
 // Les bonus sont des effets
 // (passifs ou déclencheurs, même schéma que les objets, cf. effectEngine.js)
 // injectés dans getEffectValue / equipTriggerActions via activeSetEffects().
@@ -48,6 +48,60 @@ export const SETS = {
     bonus2: [{ type: 'fightStealBonus', value: 3 }],
     // 4 pièces : quand je gagne un duel, loot un consommable ; anti-vol −50%
     bonus4: [{ type: 'stealProtection', value: 50 }, { kind: 'trigger', on: 'fightWin', do: [{ action: 'loot', category: 'consumable' }] }],
+  },
+  // --- Sets à thème (2027-01) : pièces sculptées dans src/monde3d/objets/familles/set-<nom>.js ---
+  viking: {
+    name: 'Équipement du Jarl', name_en: "Jarl's Gear", icon: '🪓', color: '#4f6d8c', size: 4,
+    // 2 pièces : gagner un duel rapporte 10 pièces
+    bonus2: [{ kind: 'trigger', on: 'fightWin', do: [gain(10)] }],
+    // 4 pièces : gagner un duel vole une charge de pouvoir au vaincu et fait avancer de 2 cases
+    bonus4: [{ kind: 'trigger', on: 'fightWin', do: [{ action: 'stealCharge', target: 'target' }, { action: 'move', target: 'self', dir: 'forward', n: 2 }] }],
+  },
+  pharaon: {
+    name: 'Parure du Pharaon', name_en: "Pharaoh's Regalia", icon: '🏺', color: '#c9962a', size: 4,
+    // 2 pièces : 3 % d'intérêts par tour
+    bonus2: [{ type: 'interest', value: 3 }],
+    // 4 pièces : prélève 10 % de l'or gagné par les adversaires, et l'or est impossible à voler
+    bonus4: [{ type: 'tithe', value: 10 }, { type: 'goldStealImmune', value: 1 }],
+  },
+  samourai: {
+    name: 'Armure du Samouraï', name_en: "Samurai's Armor", icon: '⛩️', color: '#a3241f', size: 4,
+    bonus2: [{ type: 'timerBonus', value: 3 }],
+    // 4 pièces : la série ne casse plus et rapporte 1 pièce par bonne réponse d'affilée
+    bonus4: [{ type: 'streakGuard', value: 1 }, { type: 'moneyPerCorrect', value: { per: 'streak', factor: 1 } }],
+  },
+  pirate: {
+    name: 'Attirail du Pirate', name_en: "Pirate's Outfit", icon: '🏴‍☠️', color: '#7b2230', size: 4,
+    bonus2: [{ type: 'lootBonusEquipment', value: 10 }],
+    // 4 pièces : gagner un duel vole un consommable (sinon 15 pièces) ; un 6 au dé vole 5 pièces
+    bonus4: [
+      { kind: 'trigger', on: 'fightWin', do: [{ action: 'stealItem', target: 'target', category: 'consumable', fallbackGold: 15 }] },
+      { kind: 'trigger', on: 'roll', values: [6], do: [{ action: 'money', mode: 'steal', target: 'randomOpponent', n: 5, unit: 'flat' }] },
+    ],
+  },
+  cosmonaute: {
+    name: 'Tenue de Cosmonaute', name_en: 'Cosmonaut Suit', icon: '🚀', color: '#3a6ea5', size: 4,
+    bonus2: [{ type: 'tempeteImmune', value: 1 }, { type: 'reculReduction', value: 1 }],
+    // 4 pièces : le dé fait au moins 3, et le Trou de l'oubli est sans effet
+    bonus4: [{ type: 'minRoll', value: 3 }, { type: 'oubliProtect', value: 1 }],
+  },
+  legion: {
+    name: 'Panoplie du Légionnaire', name_en: "Legionary's Panoply", icon: '🦅', color: '#a8452c', size: 4,
+    bonus2: [{ type: 'trapImmune', value: 1 }],
+    // 4 pièces : renvoie la moitié du recul ou du vol subi, et recule de 2 cases de moins
+    bonus4: [{ type: 'thorns', value: 50 }, { type: 'reculReduction', value: 2 }],
+  },
+  sherif: {
+    name: 'Tenue du Shérif', name_en: "Sheriff's Outfit", icon: '🤠', color: '#b07a3a', size: 4,
+    bonus2: [{ type: 'goldStealImmune', value: 1 }],
+    // 4 pièces : une bonne réponse sur quatre met la tête d'un adversaire à prix (15 pièces)
+    bonus4: [{ kind: 'trigger', on: 'correct', chance: 0.25, do: [{ action: 'bounty', target: 'randomOpponent', n: 15 }] }, { type: 'reflectChance', value: 15 }],
+  },
+  inventeur: {
+    name: "Attirail de l'Inventeur", name_en: "Inventor's Kit", icon: '⚙️', color: '#8a5a2b', size: 4,
+    bonus2: [{ kind: 'trigger', on: 'roll', values: [6], do: [{ action: 'gainCharge' }] }],
+    // 4 pièces : 30 % de chance de recharger un pouvoir à chaque bonne réponse, +3 s
+    bonus4: [{ kind: 'trigger', on: 'correct', chance: 0.3, do: [{ action: 'gainCharge' }] }, { type: 'timerBonus', value: 3 }],
   },
 };
 

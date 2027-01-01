@@ -7,5 +7,6 @@ import * as couronnes from './familles/coiffes-couronnes.js';
 import * as armures from './familles/armures.js';
 import * as bijoux from './familles/bijoux.js';
 import * as objets from './familles/objets.js';
+import { FAMILLES_SETS } from './sets.js';
 
-export const { GABARITS, OBJETS3D, fabriquer } = assembler({ bottes, 'coiffes-casques': casques, 'coiffes-couronnes': couronnes, armures, bijoux, objets });
+export const { GABARITS, OBJETS3D, fabriquer } = assembler({ bottes, 'coiffes-casques': casques, 'coiffes-couronnes': couronnes, armures, bijoux, objets, ...FAMILLES_SETS });

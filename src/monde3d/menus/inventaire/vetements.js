@@ -16,17 +16,19 @@ import { GABARITS as GC, OBJETS as CASQUES } from '../../objets/familles/coiffes
 import { GABARITS as GK, OBJETS as COURONNES } from '../../objets/familles/coiffes-couronnes.js';
 import { GABARITS as GB, OBJETS as BIJOUX } from '../../objets/familles/bijoux.js';
 import { GABARITS as GO, OBJETS as DIVERS } from '../../objets/familles/objets.js';
+import { deLaPlace, PORTS } from '../../objets/sets.js';
 import { grossier, pas01 } from './sculpture.js';
 import { C, SG, EG, PG, SD, ED, PD, NOMS, osTronc, osG, osD } from './heros.js'; // import croisé : ne s'en servir que dans les fonctions
 
 export const EN3D = '3d:', de3d = cle => typeof cle === 'string' && cle.startsWith(EN3D) ? cle.slice(EN3D.length) : null;
-const COIFFES3D = { ...CASQUES, ...COURONNES }, GAB = { ...GA, ...GC, ...GK, ...GB, ...GO }, CATALOGUE = { head: COIFFES3D, body: ARMURES, feet: { ...BIJOUX, ...DIVERS } }, GRAIN = { head: 1.5, body: 2, feet: 2 };
+const SH = deLaPlace('head'), SB = deLaPlace('body'), SF = deLaPlace('feet'); // pièces des sets à fichier unique (objets/sets.js)
+const COIFFES3D = { ...CASQUES, ...COURONNES, ...SH.OBJETS }, GAB = { ...GA, ...GC, ...GK, ...GB, ...GO, ...SH.GABARITS, ...SB.GABARITS, ...SF.GABARITS }, CATALOGUE = { head: COIFFES3D, body: { ...ARMURES, ...SB.OBJETS }, feet: { ...BIJOUX, ...DIVERS, ...SF.OBJETS } }, GRAIN = { head: 1.5, body: 2, feet: 2 };
 /* coiffes : échelle du catalogue, hauteur et recul du tour de tête au-dessus du centre du crâne, bascule vers l'arrière ; les lunettes se posent aux yeux */
 const POSE = { casque: { s: .76, y: .12, z: -.02, rx: -.1 }, chapeau: { s: .76, y: .14, z: -.02, rx: -.12 }, etoffe: { s: .76, y: .13, z: -.02, rx: -.1 },
-  couronne: { s: .74, y: .2, z: -.02, rx: -.12 }, diademe: { s: .74, y: .16, z: -.01, rx: -.12 }, feuillage: { s: .76, y: .18, z: -.02, rx: -.12 }, lunettes: { s: .7, oeil: true } };
+  couronne: { s: .74, y: .2, z: -.02, rx: -.12 }, diademe: { s: .74, y: .16, z: -.01, rx: -.12 }, feuillage: { s: .76, y: .18, z: -.02, rx: -.12 }, lunettes: { s: .7, oeil: true }, ...PORTS };
 const K = .86, Y0 = 2.09 - .85 * K, KR = .95, OMBRE_NON = ['lumineux', 'spectre', 'verre'];
 
-const drapeaux = { head: d => { const r = d.reglages || {}; return d.gabarit === 'lunettes' ? { libre: true } : d.gabarit === 'casque' ? (r.forme === 'ferme' ? { cache: true } : r.forme === 'joues' || r.oreillettes ? { serre: true } : {}) : d.gabarit === 'etoffe' && r.forme === 'capuche' ? { cache: true } : {}; },
+const drapeaux = { head: d => { const r = d.reglages || {}; return d.tete ? d.tete : d.gabarit === 'lunettes' ? { libre: true } : d.gabarit === 'casque' ? (r.forme === 'ferme' ? { cache: true } : r.forme === 'joues' || r.oreillettes ? { serre: true } : {}) : d.gabarit === 'etoffe' && r.forme === 'capuche' ? { cache: true } : {}; },
   body: (d, m) => ({ manches: !m.manches.length ? false : m.manches[0].L <= .46 ? 'courtes' : 'longues', long: Y0 + m.bas * K < 1 }) };
 const entrees = {};
 export function piece3d(place, k) {
@@ -107,7 +109,7 @@ function sousJupe(L) {
 const PORT = { amulette: { ou: 'cou', r: { chaine: false } }, talisman: { ou: 'cou', r: { attache: 'aucune' } }, medaillon: { ou: 'cou', r: { attache: 'aucune' } }, anneau: { ou: 'cou', rz: Math.PI, rx: -.5, T: .24 }, // l'anneau, enfilé sur la chaîne
   medaille: { ou: 'poitrine', T: .34 }, broche: { ou: 'poitrine', T: .15, centre: true }, collier: { ou: 'collier', T: .44, propre: true },
   besace: { T: .4, r: { bandouliere: false } }, livre: { T: .34, r: { forme: 'ferme', ouverture: 0 } }, parchemin: { rz: Math.PI / 2, T: .36 }, loupe: { rz: Math.PI, T: .36 }, miroirMain: { rz: Math.PI, T: .36 }, compas: { T: .34 },
-  boussole: { rx: Math.PI / 2, T: .26 }, sceau: { T: .32 }, cadenas: { T: .26 }, conque: { T: .32 }, corneAbondance: { T: .38 }, portebonheur: { T: .34 } };
+  boussole: { rx: Math.PI / 2, T: .26 }, sceau: { T: .32 }, cadenas: { T: .26 }, conque: { T: .32 }, corneAbondance: { T: .38 }, portebonheur: { T: .34 }, ...PORTS };
 const LANIERE = new THREE.MeshStandardMaterial({ color: '#3b2414', roughness: .8 }), BOUCLE = new THREE.MeshStandardMaterial({ color: '#d9a84e', metalness: .9, roughness: .35 });
 /* la chaîne du cou prend la couleur du métal du bijou ; un bijou sur cordon (médaillon, talisman) le garde */
 const lienDe = (g, r) => g === 'medaillon' ? (r.attache === 'chaine' ? { couleur: r.couleur || '#d9a84e' } : { cordon: true, couleur: r.lien || '#7a4a26' })

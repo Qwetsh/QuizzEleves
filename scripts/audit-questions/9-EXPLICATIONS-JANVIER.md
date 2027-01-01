@@ -1,0 +1,2204 @@
+# Nouvelles explications, janvier 2027
+
+Brouillon relu par un second agent. Rien n'est encore écrit en base.
+
+
+## animaux_photos
+
+- #22301 **Lion** : Le lion est le seul félin dont le mâle porte une vraie crinière ; dans le Serengeti, les lionnes préfèrent les plus sombres.
+- #22302 **Tigre** : Les rayures du tigre diffèrent d'un individu à l'autre, et on les retrouve dessinées jusque sur sa peau, sous les poils.
+- #22303 **Éléphant d'Afrique** : L'éléphant d'Afrique évacue sa chaleur par ses immenses oreilles, parcourues de vaisseaux sanguins ; celles de l'éléphant d'Asie sont bien plus petites.
+- #22304 **Girafe** : La girafe n'a que sept vertèbres dans le cou, comme l'être humain, mais chacune peut mesurer plus de 20 cm.
+- #22305 **Zèbre** : À quoi servent les rayures du zèbre ? Sans doute à gêner les mouches piqueuses, qui s'y posent bien moins que sur une robe unie.
+- #22306 **Hippopotame** : Yeux, oreilles et narines au sommet du crâne : l'hippopotame peut surveiller les alentours en restant presque entièrement sous l'eau.
+- #22307 **Rhinocéros blanc** : Le rhinocéros blanc est gris ! On le reconnaît à sa large bouche carrée, faite pour brouter l'herbe rase.
+- #22308 **Gorille** : Le gorille a autour des narines des plis qui n'appartiennent qu'à lui : les chercheurs s'en servent pour reconnaître chaque individu.
+- #22309 **Chimpanzé** : Le chimpanzé fabrique des outils : il effeuille une brindille, puis la glisse dans une termitière pour y pêcher les insectes.
+- #22310 **Orang-outan** : L'orang-outan doit son nom au malais « orang hutan », la personne de la forêt ; il passe l'essentiel de sa vie dans les arbres.
+- #22311 **Panda géant** : Le panda géant a un « faux pouce » : un os du poignet très agrandi, qui l'aide à tenir ses tiges de bambou.
+- #22312 **Koala** : Le koala n'est pas un ours mais un marsupial : son petit passe environ six mois dans la poche de sa mère.
+- #22313 **Kangourou roux** : Le kangourou roux est le plus grand marsupial vivant ; le mâle mérite son nom, mais la femelle est souvent gris bleuté.
+- #22314 **Loup gris** : Du chihuahua au dogue allemand, tous les chiens descendent d'anciennes populations de loup gris.
+- #22315 **Renard roux** : Le renard roux a souvent le bout de la queue blanc ; pour attraper un campagnol, il bondit et lui retombe dessus pattes en avant.
+- #22316 **Ours brun** : L'ours brun porte une bosse entre les épaules : c'est une masse de muscles, précieuse pour creuser le sol.
+- #22317 **Ours polaire** : Sous sa fourrure, l'ours polaire a la peau noire, et ses poils ne sont pas vraiment blancs mais translucides.
+- #22318 **Lynx boréal** : Des pinceaux de poils noirs au bout des oreilles et une queue courte à bout noir : voilà comment reconnaître le lynx boréal.
+- #22319 **Guépard** : Le guépard porte deux traits noirs qui descendent des yeux à la bouche, et ses taches sont pleines, pas en rosettes.
+- #22320 **Léopard** : Les rosettes du léopard sont vides au centre, alors que celles du jaguar contiennent souvent de petits points noirs.
+- #22321 **Hyène tachetée** : La hyène tachetée n'est pas qu'une charognarde : elle chasse une grande partie de ses repas, et ce sont les femelles qui dominent le clan.
+- #22322 **Suricate** : Le suricate est une petite mangouste : pendant que le groupe fouille le sol, une sentinelle dressée sur ses pattes arrière guette les prédateurs.
+- #22323 **Paresseux** : Le paresseux a parfois des reflets verts : des algues microscopiques poussent dans les sillons et les fissures de ses poils.
+- #22324 **Tatou à neuf bandes** : Le tatou à neuf bandes met presque toujours au monde quatre petits identiques, issus d'un seul œuf fécondé.
+- #22325 **Fourmilier géant** : Le fourmilier géant n'a aucune dent : il capture fourmis et termites avec une langue collante longue d'environ 60 cm.
+- #22326 **Hérisson d'Europe** : Le hérisson d'Europe porte plusieurs milliers de piquants : ce sont des poils modifiés, creux et rigides.
+- #22327 **Écureuil roux** : En hiver, l'écureuil roux arbore de longs pinceaux de poils au bout des oreilles ; ils disparaissent presque en été.
+- #22328 **Castor d'Europe** : Le castor d'Europe a des incisives orange à l'émail riche en fer : elles poussent toute sa vie et s'aiguisent à l'usage.
+- #22329 **Loutre d'Europe** : La loutre d'Europe est taillée pour la nage : pattes palmées, et narines et oreilles qui se ferment sous l'eau.
+- #22330 **Blaireau** : Deux bandes noires sur une tête blanche signent le blaireau ; son terrier peut servir à des générations pendant des décennies.
+- #22331 **Sanglier** : Le sanglier est l'ancêtre sauvage du cochon ; ses petits, les marcassins, portent un pelage rayé pendant leurs premiers mois.
+- #22332 **Cerf élaphe** : Chaque année, à la fin de l'hiver, le cerf élaphe perd ses bois ; ils repoussent en quelques mois, sous une peau appelée velours.
+- #22333 **Chevreuil** : Le chevreuil n'est ni le petit ni la femelle du cerf : c'est une espèce à part, dont l'adulte pèse en général 20 à 30 kg.
+- #22334 **Bouquetin des Alpes** : Le bouquetin des Alpes a failli disparaître au XIXe siècle : tous ceux d'aujourd'hui descendent des survivants du Grand-Paradis, en Italie.
+- #22335 **Chamois** : Le chamois porte de fines cornes noires recourbées en crochet, chez le mâle comme chez la femelle ; elles ne tombent jamais.
+- #22336 **Marmotte des Alpes** : La marmotte des Alpes hiberne environ six mois : son cœur ralentit alors jusqu'à quelques battements par minute.
+- #22337 **Dauphin commun** : Le dauphin commun se reconnaît au sablier dessiné sur ses flancs, jaune ocre à l'avant et gris à l'arrière.
+- #22338 **Orque** : Surnommée « baleine tueuse », l'orque est en fait le plus grand des dauphins ; l'aileron dorsal du mâle peut dépasser 1,50 m.
+- #22339 **Baleine à bosse** : Le dessous de la queue de la baleine à bosse porte un motif noir et blanc unique, qui permet d'identifier chaque individu.
+- #22340 **Phoque veau-marin** : Le phoque veau-marin n'a pas de pavillon d'oreille, seulement un petit orifice : c'est ce qui le distingue d'une otarie.
+- #22341 **Morse** : Les défenses du morse sont deux canines qui poussent toute la vie, chez le mâle comme chez la femelle ; il s'en sert pour se hisser sur la glace.
+- #22342 **Aigle royal** : L'aigle royal doit son allure dorée aux plumes fauves de sa nuque ; ailes ouvertes, il peut dépasser deux mètres d'envergure.
+- #22343 **Faucon pèlerin** : En piqué, le faucon pèlerin dépasse les 300 km/h : aucun autre animal n'est connu pour aller aussi vite.
+- #22344 **Chouette effraie** : Le visage en forme de cœur de la chouette effraie dirige les sons vers ses oreilles : elle peut capturer une souris dans le noir complet.
+- #22345 **Hibou grand-duc** : Les deux « oreilles » du hibou grand-duc sont de simples touffes de plumes, les aigrettes ; ses vraies oreilles sont cachées sur les côtés de la tête.
+- #22346 **Flamant rose** : Le flamant rose naît gris : ce sont les pigments des petits crustacés et des algues qu'il mange qui colorent peu à peu ses plumes.
+- #22347 **Ara rouge** : L'ara rouge porte une bande jaune sur l'aile ; chez son sosie, l'ara chloroptère, cette bande est verte.
+- #22348 **Toucan toco** : Le bec géant du toucan toco est très léger, et il lui sert de radiateur : en y envoyant plus de sang, l'oiseau évacue sa chaleur.
+- #22349 **Autruche** : L'autruche est le seul oiseau à n'avoir que deux doigts à chaque pied ; elle peut courir à environ 70 km/h.
+- #22350 **Manchot empereur** : Le manchot empereur mâle couve l'œuf unique sur ses pattes pendant environ deux mois, sans manger, en plein hiver antarctique.
+- #22351 **Pélican blanc** : La poche du pélican blanc est une épuisette, pas un garde-manger : il en vide l'eau avant d'avaler ses poissons.
+- #22352 **Cigogne blanche** : Pour migrer, la cigogne blanche évite de survoler la Méditerranée : elle plane grâce à l'air chaud qui monte au-dessus des terres.
+- #22353 **Héron cendré** : En vol, le héron cendré replie son cou en S, alors que la cigogne et la grue volent cou tendu.
+- #22354 **Martin-pêcheur** : Le bleu du martin-pêcheur ne vient pas d'un pigment bleu : c'est la structure microscopique de ses plumes qui renvoie cette couleur.
+- #22355 **Rouge-gorge** : Chez le rouge-gorge, mâle et femelle portent le même plastron orangé ; les jeunes, eux, sont bruns et tachetés.
+- #22356 **Mésange bleue** : La calotte de la mésange bleue renvoie aussi des ultraviolets, invisibles pour nous mais pas pour ses congénères, qui s'en servent pour se choisir.
+- #22357 **Pie bavarde** : La pie bavarde n'est pas que noire et blanche : au soleil, ses ailes et sa longue queue brillent de bleu, de vert et de violet.
+- #22358 **Grand corbeau** : Le grand corbeau est un passereau, comme le moineau, mais il est plus grand qu'une buse ; en vol, sa queue forme un losange.
+- #22359 **Paon bleu** : La traîne du paon bleu n'est pas sa queue : ce sont des plumes du bas du dos, qui tombent chaque année après la saison des amours.
+- #22360 **Cygne tuberculé** : Le cygne tuberculé doit son nom à la bosse noire posée à la base de son bec orange, plus grosse chez le mâle.
+- #22361 **Crocodile du Nil** : La femelle du crocodile du Nil veille sur son nid, puis transporte ses nouveau-nés jusqu'à l'eau, délicatement, dans sa gueule.
+- #22362 **Alligator d'Amérique** : Gueule fermée, l'alligator d'Amérique cache ses dents du bas, alors que le crocodile en laisse dépasser une grande de chaque côté.
+- #22363 **Python royal** : Inquiet, le python royal se roule en boule, la tête bien cachée au centre : d'où son nom anglais, « ball python ».
+- #22364 **Cobra royal** : Le cobra royal est le plus long des serpents venimeux : il peut dépasser 5 mètres, et il se nourrit surtout d'autres serpents.
+- #22365 **Caméléon panthère** : Le caméléon panthère change de couleur en écartant ou en resserrant de minuscules cristaux logés dans les cellules de sa peau.
+- #22366 **Iguane vert** : L'iguane vert porte sur le dessus du crâne un « troisième œil » : il perçoit la lumière, sans former de véritable image.
+- #22367 **Tortue verte** : La tortue verte doit son nom à la couleur de sa graisse, et non à sa carapace, souvent brune ou olivâtre.
+- #22368 **Vipère aspic** : Pupille fendue à la verticale et museau légèrement retroussé : en France, cela distingue la vipère aspic des couleuvres, à la pupille ronde.
+- #22369 **Rainette verte** : Au bout de ses doigts, la rainette verte porte des disques adhésifs qui lui permettent de grimper aux feuilles, et même aux vitres.
+- #22370 **Axolotl** : L'axolotl garde toute sa vie ses branchies de larve, en panache autour de la tête, et peut faire repousser une patte entière.
+- #22371 **Salamandre tachetée** : Le jaune vif de la salamandre tachetée est un avertissement : sa peau sécrète un poison qui décourage les prédateurs.
+- #22372 **Grand requin blanc** : Le grand requin blanc n'est blanc que sur le ventre ; son corps, plus chaud que l'eau, lui permet de chasser dans des mers froides.
+- #22373 **Requin-marteau** : La large tête du requin-marteau est garnie de capteurs électriques, qui l'aident à repérer les raies cachées sous le sable.
+- #22374 **Poisson-clown** : Chez le poisson-clown, une femelle domine le groupe ; si elle disparaît, le plus grand mâle change de sexe et prend sa place.
+- #22375 **Hippocampe** : Chez l'hippocampe, c'est le mâle qui porte les œufs, dans une poche ventrale, et qui met les petits au monde.
+- #22376 **Raie manta** : La raie manta guide l'eau vers sa bouche grâce à deux nageoires placées sur la tête, puis en filtre le plancton.
+- #22377 **Espadon** : L'espadon possède un organe qui réchauffe ses yeux et son cerveau : il repère ainsi mieux ses proies rapides dans les eaux froides.
+- #22378 **Poisson-lune** : Le poisson-lune n'a pas de vraie queue : son corps semble coupé net, et il avance en battant ses deux longues nageoires, l'une en haut, l'autre en bas.
+- #22379 **Murène** : La murène cache au fond de sa gorge une seconde paire de mâchoires, qui s'avance pour saisir la proie et la tirer vers l'estomac.
+- #22380 **Pieuvre commune** : La pieuvre commune a trois cœurs et un sang bleuté, coloré par le cuivre de la molécule qui transporte l'oxygène.
+- #22381 **Étoile de mer commune** : L'étoile de mer commune digère hors de son corps : elle glisse son estomac entre les deux valves d'une moule.
+- #22382 **Homard européen** : Vivant, le homard européen est bleu sombre : il ne rougit qu'à la cuisson, quand la chaleur libère un pigment caché dans sa carapace.
+- #22383 **Coccinelle à sept points** : Les points de la coccinelle à sept points n'indiquent pas son âge : ils apparaissent dès son premier jour d'adulte, et leur nombre ne change plus.
+- #22384 **Abeille domestique** : L'abeille domestique danse pour indiquer les fleurs à ses sœurs : l'angle de sa danse donne la direction à suivre par rapport au soleil.
+- #22385 **Papillon monarque** : À l'automne, certains papillons monarques d'Amérique du Nord parcourent plus de 4 000 km pour passer l'hiver dans les montagnes du Mexique.
+- #22386 **Mante religieuse** : La mante religieuse porte à l'intérieur des pattes avant une tache noire, souvent à centre clair, qu'elle exhibe pour intimider.
+- #22387 **Scarabée rhinocéros** : Seul le mâle du scarabée rhinocéros porte une longue corne ; la larve, elle, se nourrit de bois et de végétaux en décomposition.
+- #22388 **Escargot de Bourgogne** : L'hiver, l'escargot de Bourgogne s'enterre et ferme sa coquille avec un épais bouchon de calcaire, qu'il rejette au printemps.
+
+## bd_persos
+
+- #22943 **Tintin** : La houppette de Tintin s'est dressée lors d'une folle course en voiture, dès sa première aventure dessinée par Hergé en 1929.
+- #22944 **Astérix** : Astérix tire son nom de l'astérisque, le petit signe en forme d'étoile. Goscinny et Uderzo l'ont créé en 1959 pour le journal « Pilote ».
+- #22945 **Obélix** : Obélix n'a pas droit à la potion magique : il est tombé dans la marmite quand il était petit. Son métier ? Livreur de menhirs.
+- #22946 **Lucky Luke** : En 1983, Lucky Luke a troqué sa cigarette contre un brin d'herbe ; son créateur, Morris, en a été récompensé par l'Organisation mondiale de la santé.
+- #22947 **Gaston Lagaffe** : Gaston Lagaffe a débarqué sans un mot d'explication dans le journal « Spirou » du 28 février 1957, entouré de mystérieuses traces de pas.
+- #22948 **Spirou** : En wallon, « spirou » veut dire écureuil, et aussi enfant espiègle. Son costume rouge est celui d'un groom d'hôtel, son métier à sa création en 1938.
+- #22949 **Titeuf** : Titeuf doit son nom à sa tête en forme d'œuf, un « p'tit œuf » surmonté d'une mèche blonde, sortie du crayon du Suisse Zep.
+- #22950 **Corto Maltese** : Né sans ligne de chance dans la main, Corto Maltese se l'est tracée lui-même au rasoir. Hugo Pratt a créé ce marin en 1967.
+- #22951 **Marsupilami** : Le Marsupilami et sa queue de huit mètres sont nés en 1952 sous le crayon de Franquin, dans une aventure de Spirou et Fantasio.
+- #22952 **Batman** : Batman n'a aucun superpouvoir : il compte sur son entraînement, sa fortune et ses gadgets depuis ses débuts, en 1939, dans « Detective Comics ».
+- #22953 **Superman** : À ses débuts, en 1938, Superman ne savait pas voler : il se déplaçait par bonds de géant, par-dessus les immeubles.
+- #22954 **Spider-Man** : Dans les BD d'origine, les toiles de Spider-Man ne sont pas un pouvoir : Peter Parker a fabriqué lui-même les lance-toiles de ses poignets.
+- #22955 **Wonder Woman** : Wonder Woman a été créée en 1941 par William Marston, un psychologue qui avait travaillé sur la détection du mensonge. Son lasso force à dire vrai.
+- #22956 **Hulk** : Hulk était gris dans son tout premier numéro, en 1962. Cette teinte s'imprimait mal : il est passé au vert dès le numéro suivant.
+- #22957 **Captain America** : Sur la couverture de son premier numéro, daté de mars 1941, Captain America envoie déjà un coup de poing à Hitler.
+- #22958 **Deadpool** : Deadpool sait qu'il est un personnage de BD et parle directement aux lecteurs. Il débute dans un numéro de « New Mutants » daté de février 1991.
+- #22959 **Le Joker** : Le Joker doit son sourire figé à l'acteur Conrad Veidt dans « L'Homme qui rit », un film muet de 1928 tiré du roman de Victor Hugo.
+- #22960 **Mickey Mouse** : Mickey Mouse a eu pendant près de vingt ans la voix de Walt Disney en personne, à partir de la fin des années 1920.
+- #22961 **Donald Duck** : Donald Duck est apparu en 1934 dans le dessin animé « Une petite poule avisée », déjà vêtu de son costume de marin.
+- #22962 **Son Goku** : Son Goku porte le nom japonais du Roi-Singe, héros d'un grand roman chinois : d'où son bâton magique, son nuage volant et sa queue de singe.
+- #22963 **Naruto** : Naruto partage son nom avec le narutomaki, la rondelle de poisson à spirale rose posée sur les ramen, son plat préféré.
+- #22964 **Sasuke** : Sasuke porte dans le dos un éventail rouge et blanc : c'est un jeu de mots entre son clan, les Uchiha, et « uchiwa », l'éventail japonais.
+- #22965 **Luffy** : Luffy tient son chapeau de paille du pirate Shanks le Roux, qui le lui a confié quand il était enfant. Il a promis de le lui rendre un jour.
+- #22966 **Zoro** : Roronoa Zoro combat avec trois sabres, dont un entre les dents. Son nom de famille vient d'un vrai pirate français, François l'Olonnais.
+- #22967 **Nami** : Nami veut dire « vague » en japonais, un nom tout trouvé pour la navigatrice de « One Piece », qui rêve de dessiner la carte du monde entier.
+- #22968 **Kakashi** : Kakashi signifie « épouvantail » en japonais. Ce ninja masqué arrive toujours en retard, avec une excuse invraisemblable.
+- #22969 **Vegeta** : Vegeta vient de l'anglais « vegetable » : les Saiyans portent des noms de légumes, et « Saiyan » joue sur « yasai », légume en japonais.
+- #22970 **Sailor Moon** : Au Japon, Sailor Moon s'appelle Usagi Tsukino, un jeu de mots sur « le lapin de la lune ». Ses deux chignons rappellent des boulettes de riz.
+- #22971 **Totoro** : Totoro, esprit de la forêt imaginé par Hayao Miyazaki en 1988, est devenu la mascotte du studio Ghibli : sa silhouette figure sur le logo.
+- #22972 **Astro Boy** : Astro Boy s'appelle Atom au Japon. Ce petit robot d'Osamu Tezuka, né au début des années 1950, vole grâce aux réacteurs cachés dans ses jambes.
+- #22973 **Doraemon** : Doraemon est un chat-robot venu du XXIIe siècle. S'il n'a pas d'oreilles, c'est qu'une souris robot les lui a grignotées !
+- #22974 **Pikachu** : Le nom de Pikachu réunit deux bruits japonais : « pika », l'éclat d'une étincelle, et « chu », le petit cri de la souris.
+- #22975 **Ichigo** : Ichigo, le héros roux de « Bleach », se fait taquiner sur son prénom : en japonais, il se prononce comme le mot « fraise ».
+- #22976 **Edward Elric** : Edward Elric, le « Fullmetal Alchemist », a un bras et une jambe en métal : ces prothèses mécaniques s'appellent des automails.
+- #22977 **Light Yagami** : Light Yagami, de « Death Note », a un prénom à double sens : il se prononce « Light », la lumière, mais s'écrit avec le caractère de la lune.
+- #22978 **L** : L, le détective de « Death Note », s'assoit toujours accroupi : il affirme que, assis normalement, il raisonnerait 40 % moins bien.
+- #22979 **Levi** : Levi, orthographié Livaï dans la version française de « L'Attaque des Titans », est aussi redouté pour sa manie du ménage que pour ses lames.
+- #22980 **Mikasa** : Mikasa porte le nom d'un célèbre cuirassé japonais. L'écharpe rouge qu'elle garde au cou lui vient d'Eren, son ami d'enfance.
+- #22981 **Eren** : Eren, dans « L'Attaque des Titans », garde autour du cou une clé confiée par son père : celle du sous-sol de la maison familiale.
+- #22982 **Tanjiro** : Le damier vert et noir de Tanjiro est un motif japonais traditionnel, l'ichimatsu, qui doit son nom à un acteur de kabuki du XVIIIe siècle.
+- #22983 **Nezuko** : Nezuko, la petite sœur de Tanjiro dans « Demon Slayer », porte un bâillon de bambou qui l'empêche de mordre les humains.
+- #22984 **Saitama** : Saitama, le héros de « One-Punch Man », gagne ses combats d'un seul coup de poing ; à force de s'entraîner, il en a perdu ses cheveux.
+- #22985 **Gon** : Gon, le jeune héros de « Hunter x Hunter », a une arme inattendue : une canne à pêche. Il part sur les traces de son père, un grand Hunter.
+- #22986 **Killua** : Killua, le meilleur ami de Gon dans « Hunter x Hunter », se bat avec des yo-yo en alliage spécial : ils pèsent 50 kg chacun !
+- #22987 **Rukia** : Rukia, la Shinigami de « Bleach », adore les lapins : elle en dessine partout, très mal, pour expliquer le monde des esprits à Ichigo.
+- #22988 **Gojo Satoru** : Gojo Satoru, le professeur de « Jujutsu Kaisen », garde les yeux bandés : son regard perçoit tant de détails qu'il s'épuiserait à tout voir.
+- #22989 **Anya Forger** : Anya Forger, de « Spy x Family », lit dans les pensées : elle seule sait que son père adoptif est espion et sa mère adoptive tueuse à gages.
+- #22990 **Kaneki** : Ken Kaneki, le héros de « Tokyo Ghoul », est mi-humain, mi-goule : un seul de ses yeux vire au rouge, et il le cache sous un cache-œil.
+- #22991 **Yugi** : Yugi porte bien son nom : « yûgi » veut dire « jeu » en japonais. C'est de son manga, « Yu-Gi-Oh! », qu'est né le célèbre jeu de cartes.
+- #22992 **Chihiro** : Dans le film de Miyazaki, la sorcière Yubaba vole une partie du nom de Chihiro : il ne lui reste que « Sen », qui veut dire « mille ».
+- #22993 **Spike Spiegel** : Spike Spiegel, le chasseur de primes de « Cowboy Bebop », pratique le jeet kune do, l'art martial créé par Bruce Lee.
+- #22994 **Guts** : Guts, le guerrier de « Berserk », manie la Tueuse de dragons, une épée si énorme qu'elle ressemble plutôt à un bloc de fer brut.
+- #22995 **Inuyasha** : Inuyasha est mi-homme, mi-démon chien, et son nom le dit : « inu » signifie chien en japonais, et « yasha » désigne un démon.
+- #22996 **Sakura** : Sakura porte le nom japonais des fleurs de cerisier, que tout le Japon va admirer au printemps lors du hanami.
+- #22997 **Nobita** : Nobita collectionne les zéros à l'école, mais c'est un tireur d'élite et un as des jeux de ficelle. Doraemon est venu du futur pour l'aider.
+- #22998 **Kenshiro** : Kenshiro, « Ken le Survivant », porte sur le torse sept cicatrices disposées comme les sept étoiles du Grand Chariot, dans la Grande Ourse.
+
+## celebrites_photos
+
+- #22679 **Omar Sy** : Omar Sy a reçu en 2012 le César du meilleur acteur pour « Intouchables ». Il s'était fait connaître avec le duo comique Omar et Fred.
+- #22680 **Jean Dujardin** : Jean Dujardin est le premier Français à avoir reçu l'Oscar du meilleur acteur, en 2012, pour un rôle presque muet dans « The Artist ».
+- #22681 **Marion Cotillard** : Marion Cotillard a remporté en 2008 l'Oscar de la meilleure actrice en incarnant Édith Piaf dans « La Môme », un rôle joué en français.
+- #22682 **Louis de Funès** : Louis de Funès a longtemps été pianiste de bar à Paris avant de triompher au cinéma dans « La Grande Vadrouille » ou « Le Gendarme de Saint-Tropez ».
+- #22683 **Leonardo DiCaprio** : Leonardo DiCaprio, révélé au monde entier par « Titanic », a reçu l'Oscar du meilleur acteur en 2016 pour « The Revenant ».
+- #22684 **Will Smith** : Avant le cinéma, Will Smith était rappeur : en 1989, son duo avec DJ Jazzy Jeff a remporté le tout premier Grammy décerné au rap.
+- #22685 **Emma Watson** : Emma Watson a joué Hermione dans les huit films « Harry Potter ». Avant cela, elle n'était montée que sur la scène de son école.
+- #22686 **Tom Cruise** : Tom Cruise a réalisé lui-même de nombreuses cascades : pour « Mission impossible », il a escaladé la façade du Burj Khalifa, la tour géante de Dubaï.
+- #22687 **Scarlett Johansson** : Scarlett Johansson a joué un rôle entier sans jamais apparaître à l'écran : dans « Her », elle prête sa voix à une intelligence artificielle.
+- #22688 **Brad Pitt** : Brad Pitt a reçu un Oscar comme acteur, pour « Once Upon a Time... in Hollywood », et un autre comme producteur, pour « Twelve Years a Slave ».
+- #22689 **Johnny Depp** : Pour composer la démarche et la voix du pirate Jack Sparrow, Johnny Depp s'est inspiré de Keith Richards, le guitariste des Rolling Stones.
+- #22690 **Dwayne Johnson** : Dwayne Johnson était une vedette du catch sous le nom de « The Rock » avant le cinéma. C'est aussi la voix originale de Maui dans « Vaiana ».
+- #22691 **Keanu Reeves** : Keanu Reeves, le Neo de « Matrix », est aussi musicien : on l'a vu à la basse dans le groupe de rock Dogstar, formé dans les années 1990.
+- #22692 **Céline Dion** : Céline Dion, chanteuse québécoise, a remporté l'Eurovision en 1988... pour la Suisse, avec « Ne partez pas sans moi ».
+- #22693 **Stromae** : Stromae, c'est « maestro » en verlan. Le chanteur belge s'est fait connaître dans toute l'Europe en 2010 avec « Alors on danse ».
+- #22694 **Angèle** : Angèle a intitulé son premier album « Brol », un mot bruxellois qui veut dire « bazar ». On y trouve « Balance ton quoi » et « Tout oublier ».
+- #22695 **Aya Nakamura** : Aya Nakamura a emprunté son nom de scène à Hiro Nakamura, un héros de la série « Heroes ». Son tube « Djadja » est sorti en 2018.
+- #22696 **Mylène Farmer** : Mylène Farmer, née au Québec, a choisi son nom de scène en hommage à Frances Farmer, une actrice américaine des années 1930.
+- #22697 **Beyoncé** : Avant sa carrière solo, Beyoncé chantait dans le groupe Destiny's Child, à qui l'on doit « Say My Name » et « Survivor ».
+- #22698 **Rihanna** : Rihanna vient de la Barbade, une île des Caraïbes qui l'a proclamée héroïne nationale en 2021. « Umbrella » l'a consacrée en 2007.
+- #22699 **Taylor Swift** : Taylor Swift a débuté dans la country. En 2024, elle est devenue la première artiste à recevoir quatre fois le Grammy de l'album de l'année.
+- #22700 **Michael Jackson** : Michael Jackson a stupéfié le public en 1983 : sur « Billie Jean », il dévoilait à la télévision son moonwalk, un pas glissé vers l'arrière.
+- #22701 **Elvis Presley** : Elvis Presley a sorti son premier disque, « That's All Right », en juillet 1954. Il l'avait enregistré à Memphis, dans le petit studio Sun Records.
+- #22702 **Ed Sheeran** : Ed Sheeran a donné à plusieurs de ses albums des signes de calcul pour titres : +, ×, ÷, =. « Shape of You » figure sur ÷.
+- #22703 **Soprano** : Soprano, rappeur marseillais révélé avec le groupe Psy 4 de la Rime, doit son nom de scène à sa voix haut perchée.
+- #22704 **Kylian Mbappé** : Kylian Mbappé a marqué en finale de la Coupe du monde 2018 à 19 ans : aucun adolescent ne l'avait fait depuis Pelé, en 1958.
+- #22705 **Zinédine Zidane** : Zinédine Zidane a marqué deux buts de la tête en finale de la Coupe du monde 1998, contre le Brésil. Il a reçu le Ballon d'or la même année.
+- #22706 **Antoine Griezmann** : Antoine Griezmann a été meilleur buteur et meilleur joueur de l'Euro 2016, avec six buts. C'est en Espagne, à la Real Sociedad, qu'il a été formé.
+- #22707 **Teddy Riner** : Teddy Riner a été champion olympique de judo à Londres, à Rio et à Paris. En 2024, il a allumé la vasque des Jeux avec Marie-José Pérec.
+- #22708 **Lionel Messi** : Le premier engagement de Lionel Messi avec le FC Barcelone, à 13 ans, a été griffonné sur une serviette en papier.
+- #22709 **Cristiano Ronaldo** : Cristiano Ronaldo est né à Madère, une île portugaise dont l'aéroport a pris son nom en 2017, un an après son titre de champion d'Europe.
+- #22710 **Usain Bolt** : Usain Bolt porte bien son nom : « bolt » évoque l'éclair en anglais. En 2009, à Berlin, le Jamaïcain a couru le 100 mètres en 9 secondes 58.
+- #22711 **Serena Williams** : Serena Williams a gagné l'US Open 1999 à 17 ans. En double avec sa sœur Venus, elle a conquis les quatre tournois du Grand Chelem et l'or olympique.
+- #22712 **Roger Federer** : Roger Federer a gagné huit fois le tournoi de Wimbledon, dont cinq de suite entre 2003 et 2007. Le Suisse a pris sa retraite en 2022.
+- #22713 **Léna Situations** : Léna Situations, de son vrai nom Léna Mahfouf, s'est fait connaître sur YouTube avec ses « vlogs d'août », une vidéo par jour pendant un mois.
+- #22714 **Nagui** : Nagui a lancé en 1993 « Taratata », une émission musicale où les artistes jouent en direct. Il a aussi animé « N'oubliez pas les paroles ! ».
+- #22715 **Jean-Luc Reichmann** : Jean-Luc Reichmann a lancé « Les 12 Coups de midi » sur TF1 en 2010. Aussi acteur, il a incarné le commandant Léo Matteï dans une série policière.
+- #22716 **Denis Brogniart** : Denis Brogniart, journaliste sportif, a pris les commandes de « Koh-Lanta » dès la deuxième saison. Dans la première, il n'était que la voix off.
+- #22717 **Thomas Pesquet** : Thomas Pesquet, ancien pilote de ligne, est devenu en 2021 le premier Français à commander la Station spatiale internationale.
+- #22718 **Elon Musk** : Elon Musk a fondé SpaceX en 2002. En 2015, l'entreprise a réussi à reposer à la verticale le premier étage d'une de ses fusées Falcon 9.
+
+## cinema
+
+- #20890 **Avengers : Infinity War** : « Avengers : Infinity War » (2018) : derrière Thanos, le géant violet, il y a Josh Brolin, dont une caméra captait toutes les expressions.
+- #20891 **Michael** : Dans « Michael » (2026), d'Antoine Fuqua, Michael Jackson est joué par son propre neveu, Jaafar, le fils de Jermaine Jackson.
+- #20892 **Vice-versa 2** : « Vice-versa 2 » (2024) : même en version originale, l'émotion Ennui garde son nom français et la voix d'Adèle Exarchopoulos.
+- #20893 **Wedding Nightmare : Deuxième partie** : « Wedding Nightmare : Deuxième partie » (2026), tourné au Canada, accueille Sarah Michelle Gellar, la Buffy de la série télévisée.
+- #20894 **Deadpool & Wolverine** : Dans « Deadpool & Wolverine » (2024), de Shawn Levy, Hugh Jackman porte enfin le costume jaune et bleu des bandes dessinées.
+- #20895 **Avengers** : « Avengers » (2012) : la scène du restaurant, tout à la fin du générique, a été filmée au lendemain de l'avant-première à Los Angeles.
+- #20896 **Le Diable s'habille en Prada 2** : Pour « Le Diable s'habille en Prada 2 » (2026), Meryl Streep a tourné à Milan pendant un vrai défilé de Dolce & Gabbana.
+- #20897 **Toy Story** : « Toy Story » (1995), de John Lasseter, est le premier long métrage entièrement réalisé en images de synthèse.
+- #20898 **Send Help** : « Send Help » (2026), de Sam Raimi : pour filmer l'île, en Thaïlande, il a fallu retirer les noix de coco, qui risquaient de tomber sur l'équipe.
+- #20899 **Coraline** : « Coraline » (2009), de Henry Selick : les pulls miniatures des marionnettes ont été tricotés à la main, avec des aiguilles fines comme des cheveux.
+- #20900 **Forrest Gump** : « Forrest Gump » (1994), de Robert Zemeckis : le fameux banc était un accessoire fabriqué en plusieurs exemplaires. Un musée de Savannah en expose un.
+- #20901 **Le Parrain** : « Le Parrain » (1972), de Francis Ford Coppola : le chat que caresse Marlon Brando était un chat errant trouvé sur les lieux du tournage.
+- #20902 **Crime 101** : « Crime 101 » (2026), de Bart Layton, doit son titre à la route 101, en Californie, terrain de chasse du voleur joué par Chris Hemsworth.
+- #20903 **Les Minions 2 : Il était une fois Gru** : « Les Minions 2 : Il était une fois Gru » (2022) se passe en 1976. À sa sortie, des bandes d'adolescents allaient le voir en costume-cravate.
+- #20904 **Avatar** : Pour « Avatar » (2009), James Cameron a demandé à un linguiste, Paul Frommer, d'inventer la langue des Na'vi, grammaire comprise.
+- #20905 **Intouchables** : « Intouchables » (2011), de Nakache et Toledano, s'inspire d'une amitié bien réelle, celle de Philippe Pozzo di Borgo et d'Abdel Sellou.
+- #20906 **Le Diable s'habille en Prada** : « Le Diable s'habille en Prada » (2006) adapte un roman de Lauren Weisberger, qui avait été assistante au magazine « Vogue ».
+- #20907 **The Dark Knight : Le Chevalier noir** : « The Dark Knight : Le Chevalier noir » (2008), de Christopher Nolan : le camion qui se retourne est un vrai, filmé en pleine rue à Chicago.
+- #20908 **The Drama** : « The Drama » (2026), du Norvégien Kristoffer Borgli, réunit Zendaya et Robert Pattinson en fiancés dont le mariage s'annonce agité.
+- #20909 **GOAT : Rêver plus haut** : « GOAT : Rêver plus haut » (2026) joue sur les mots : en anglais, « goat » est une chèvre, mais aussi le sigle du meilleur de tous les temps.
+- #20910 **Super Mario Galaxy, le film** : « Super Mario Galaxy, le film » (2026), d'Aaron Horvath et Michael Jelenic, doit son titre à un jeu sorti sur la console Wii en 2007.
+- #20911 **La Chute du faucon noir** : « La Chute du faucon noir » (2001), de Ridley Scott, raconte une bataille de 1993 à Mogadiscio, en Somalie. Il a été tourné au Maroc.
+- #20912 **Demon Slayer : Kimetsu no Yaiba - Le film : La Forteresse infinie** : « Demon Slayer : Kimetsu no Yaiba - Le film : La Forteresse infinie » (2025), du studio ufotable, ouvre une trilogie qui adapte la fin du manga.
+- #20913 **Parasite** : « Parasite » (2019), du Coréen Bong Joon-ho : la superbe maison d'architecte n'existe pas, c'est un décor construit pour le film.
+- #20914 **The Shadow's Edge** : « The Shadow's Edge » (2025), de Larry Yang, avec Jackie Chan, se passe à Macao et reprend un film hongkongais de 2007, « Eye in the Sky ».
+- #20915 **Obsession** : Avant « Obsession » (2026), Curry Barker s'était fait connaître sur YouTube avec un film d'horreur tourné pour 800 dollars environ.
+- #20916 **Spider-Man : No Way Home** : Dans « Spider-Man : No Way Home » (2021), Alfred Molina redevient le docteur Octopus, dix-sept ans après « Spider-Man 2 ».
+- #20917 **Le Seigneur des anneaux : La Communauté de l'anneau** : « Le Seigneur des anneaux : La Communauté de l'anneau » (2001) : Peter Jackson a tourné les trois films d'affilée, en Nouvelle-Zélande.
+- #20918 **Disclosure Day** : « Disclosure Day » (2026), de Steven Spielberg : c'est la trentième musique que John Williams compose pour lui, depuis 1974.
+- #20919 **The Punisher : One Last Kill** : The Punisher : One Last Kill (2026), un programme spécial de Marvel diffusé sur Disney+.
+- #20920 **Le Réveil de la Momie** : « Le Réveil de la Momie » (2026), de l'Irlandais Lee Cronin : le désert égyptien est en réalité celui d'Almería, en Espagne.
+- #20921 **Vice-versa** : « Vice-versa » (2015), de Pete Docter : au Japon, les brocolis que déteste Riley ont été remplacés à l'image par des poivrons verts.
+- #20922 **Les Moutons détectives** : « Les Moutons détectives » (2026), avec Hugh Jackman en berger, adapte « Glennkill », un roman policier de l'Allemande Leonie Swann.
+- #20923 **Shelter** : « Shelter » (2026), avec Jason Statham, se passe sur une île écossaise, mais son phare a été construit exprès en Irlande.
+- #20924 **Real Steel** : « Real Steel » (2011), de Shawn Levy : le champion de boxe Sugar Ray Leonard a conseillé l'équipe pour les combats de robots.
+- #20925 **Dune - Première partie** : « Dune - Première partie » (2021), de Denis Villeneuve : la planète des sables doit beaucoup au désert du Wadi Rum, en Jordanie.
+- #20926 **Avatar : De feu et de cendres** : « Avatar : De feu et de cendres » (2025) : Varang, la cheffe du peuple des Cendres, est jouée par Oona Chaplin, petite-fille de Charlie Chaplin.
+- #20927 **Les Nouveaux Héros** : « Les Nouveaux Héros » (2014) : Baymax, le robot tout rond, s'inspire d'un bras gonflable mis au point dans une université américaine.
+- #20928 **Dune : Deuxième partie** : « Dune : Deuxième partie » (2024), de Denis Villeneuve : les scènes en noir et blanc, sous un soleil noir, ont été filmées en infrarouge.
+- #20929 **Le Seigneur des anneaux : Le Retour du roi** : « Le Seigneur des anneaux : Le Retour du roi » (2003), de Peter Jackson, a gagné onze Oscars pour onze nominations : un sans-faute.
+- #20930 **Zootopie 2** : « Zootopie 2 » (2025) : Gary, le nouveau venu, est une vipère bleue. En version française, il a la voix de Baptiste Lecaplain.
+- #20931 **Les Évadés** : « Les Évadés » (1994), de Frank Darabont, adapte un récit de Stephen King. La prison est une vraie, dans l'Ohio, aujourd'hui ouverte aux visites.
+- #20932 **Projet Dernière Chance** : « Projet Dernière Chance » (2026), avec Ryan Gosling : l'extraterrestre Rocky est surtout une marionnette, animée en direct sur le plateau.
+- #20933 **Aventures croisées** : « Aventures croisées » (2026), film d'animation de Nathan Greno, coréalisateur de « Raiponce » : deux animaux rivaux y échangent leurs corps.
+- #20934 **KPop Demon Hunters** : « KPop Demon Hunters » (2025) : le tigre et la pie viennent des peintures populaires coréennes, où on les voit souvent côte à côte.
+- #20935 **Perfect Days** : « Perfect Days » (2023), de Wim Wenders : les étonnantes toilettes publiques de Tokyo sont bien réelles, dessinées par de grands architectes.
+- #20936 **Dracula** : « Dracula » (2025), de Luc Besson : les scènes de neige ont été tournées en Finlande, et la musique est de Danny Elfman.
+- #20937 **Inception** : « Inception » (2010), de Christopher Nolan : le couloir qui tourne sur lui-même est un vrai décor, construit dans un énorme cylindre rotatif.
+- #20938 **La Femme de ménage** : « La Femme de ménage » (2025), de Paul Feig, adapte un roman de Freida McFadden, nom de plume d'une médecin américaine.
+- #20939 **Jumpers** : « Jumpers » (2026), film Pixar de Daniel Chong : pour parler aux animaux, une jeune fille transfère son esprit dans un castor robot.
+- #20940 **Harry Potter à l'école des sorciers** : « Harry Potter à l'école des sorciers » (2001) : la leçon de balai a été filmée dans un vrai château, celui d'Alnwick, en Angleterre.
+- #20941 **Apex** : « Apex » (2026), de l'Islandais Baltasar Kormákur : Charlize Theron a appris l'escalade avec la grimpeuse américaine Beth Rodden.
+- #20942 **Greenland : Migration** : « Greenland : Migration » (2026), avec Gerard Butler, est la suite de « Greenland » (2020). Une partie a été filmée en Islande.
+- #20943 **Matrix** : « Matrix » (1999) : le graphiste Simon Whiteley raconte avoir tiré de recettes de sushis japonaises les signes verts qui défilent à l'écran.
+- #20944 **Mortal Kombat II** : « Mortal Kombat II » (2026) : Karl Urban joue Johnny Cage, un combattant que les créateurs du jeu ont inventé en pensant à Jean-Claude Van Damme.
+- #20945 **Toy Story 3** : « Toy Story 3 » (2010), de Lee Unkrich : parmi les jouets de la petite Bonnie, on reconnaît Totoro, le héros du Japonais Miyazaki.
+- #20946 **Le Robot sauvage** : « Le Robot sauvage » (2024), de Chris Sanders, coréalisateur de « Lilo & Stitch », adapte un roman jeunesse de l'Américain Peter Brown.
+- #20947 **WALL·E** : « WALL·E » (2008) : le réalisateur Andrew Stanton a trouvé les yeux du robot en jouant avec des jumelles pendant un match de baseball.
+- #20948 **Fight Club** : « Fight Club » (1999) : David Fincher s'est amusé à glisser des gobelets de café Starbucks un peu partout dans le film.
+- #20949 **Moi, moche et méchant 4** : « Moi, moche et méchant 4 » (2024), de Chris Renaud : ce film américain a été animé à Paris, dans les studios d'Illumination.
+
+## cinema_affiches
+
+- #21601 **Interstellar** : « Interstellar » (2014) : le trou noir a été dessiné d'après les équations du physicien Kip Thorne, prix Nobel trois ans plus tard.
+- #21602 **Inception** : Pour la bagarre en apesanteur d'« Inception » (2010), un vrai décor de couloir d'hôtel tournait sur lui-même autour des acteurs.
+- #21603 **Avengers** : Dans « Avengers » (2012), la scène muette du shawarma, au bout du générique, a été tournée au lendemain de l'avant-première mondiale.
+- #21604 **The Dark Knight : Le Chevalier noir** : Dans « The Dark Knight : Le Chevalier noir » (2008), le camion qui se retourne en pleine rue a été renversé pour de vrai, à Chicago.
+- #21605 **Avatar** : Pour « Avatar » (2009), le linguiste Paul Frommer a inventé le na'vi, une langue complète avec sa grammaire et son vocabulaire.
+- #21606 **Deadpool** : « Deadpool » (2016) doit beaucoup à une fuite : en 2014, une courte scène d'essai apparue sur Internet avait enthousiasmé les fans.
+- #21607 **Fight Club** : Le savon rose est l'emblème de « Fight Club » (1999), que David Fincher a tiré d'un roman de Chuck Palahniuk.
+- #21608 **Avengers : Infinity War** : « Avengers : Infinity War » (2018) a été tourné entièrement avec des caméras IMAX, une première pour un film hollywoodien.
+- #21609 **Les Évadés** : « Les Évadés » (1994) vient d'une nouvelle de Stephen King ; sa prison est un ancien pénitencier de l'Ohio, qui se visite.
+- #21610 **Pulp Fiction** : « Pulp Fiction » (1994) a valu la Palme d'or à Quentin Tarantino ; le contenu de la fameuse mallette, lui, n'est jamais montré.
+- #21611 **Forrest Gump** : Le banc de « Forrest Gump » (1994) n'était qu'un accessoire, posé sur une place de Savannah ; un musée de la ville en expose un exemplaire.
+- #21612 **Les Gardiens de la Galaxie** : Groot parle français ! Vin Diesel, sa voix dans « Les Gardiens de la Galaxie » (2014), a enregistré la célèbre réplique en plusieurs langues.
+- #21613 **Harry Potter à l'école des sorciers** : Dans « Harry Potter à l'école des sorciers » (2001), la première leçon de balai a été filmée au château d'Alnwick, en Angleterre.
+- #21614 **Iron Man** : « Iron Man » (2008) ouvre l'univers Marvel au cinéma ; son réalisateur, Jon Favreau, y joue aussi Happy, le chauffeur de Tony Stark.
+- #21615 **Django Unchained** : Clin d'œil dans « Django Unchained » (2012) : l'homme qui demande à Django d'épeler son nom est Franco Nero, le Django du western de 1966.
+- #21616 **Matrix** : La pluie de signes verts de « Matrix » (1999) vient de livres de recettes de sushis, numérisés par le graphiste Simon Whiteley.
+- #21617 **Avengers : Endgame** : « Avengers : Endgame » (2019) est le 22e film de l'univers Marvel, lancé onze ans plus tôt avec « Iron Man ».
+- #21618 **Joker** : L'escalier où danse le personnage de « Joker » (2019) existe vraiment : il se trouve dans le Bronx, à New York.
+- #21619 **Le Seigneur des anneaux : La Communauté de l'anneau** : Dans « Le Seigneur des anneaux : La Communauté de l'anneau » (2001), le village des Hobbits a été bâti dans une ferme de Nouvelle-Zélande.
+- #21620 **Titanic** : La main qui dessine le portrait de Rose, dans « Titanic » (1997), est celle du réalisateur, James Cameron.
+- #21621 **Le Seigneur des anneaux : Le Retour du roi** : « Le Seigneur des anneaux : Le Retour du roi » (2003) a réussi un sans-faute aux Oscars : onze nominations, onze statuettes.
+- #21622 **Le Loup de Wall Street** : Le chant où l'on se frappe la poitrine, dans « Le Loup de Wall Street » (2013), est un vrai rituel d'échauffement de Matthew McConaughey.
+- #21623 **Shutter Island** : « Shutter Island » (2010), de Martin Scorsese, est adapté d'un roman de Dennis Lehane, aussi auteur de « Mystic River ».
+- #21624 **Avengers : L'Ère d'Ultron** : La Sokovie d'« Avengers : L'Ère d'Ultron » (2015) est un pays imaginaire, filmé en partie dans la vallée d'Aoste, en Italie.
+- #21625 **The Dark Knight Rises** : Pour le match de football américain de « The Dark Knight Rises » (2012), de vrais joueurs des Steelers de Pittsburgh ont porté le maillot de Gotham.
+- #21626 **Inglourious Basterds** : Les deux fautes d'orthographe d'« Inglourious Basterds » (2009) sont voulues ; à Cannes, Tarantino a refusé de les expliquer.
+- #21627 **Mad Max : Fury Road** : Les poursuites de « Mad Max : Fury Road » (2015) ont été tournées en grande partie dans le désert du Namib, en Namibie.
+- #21628 **Captain America : Civil War** : La bataille de l'aéroport, dans « Captain America : Civil War » (2016), a été filmée en partie à l'aéroport de Leipzig-Halle, en Allemagne.
+- #21629 **Le Seigneur des anneaux : Les Deux Tours** : Les clameurs des orques, dans « Le Seigneur des anneaux : Les Deux Tours » (2002), viennent du public d'un match de cricket à Wellington.
+- #21630 **Harry Potter et la Chambre des secrets** : « Harry Potter et la Chambre des secrets » (2002) est le second et dernier film où Richard Harris joue Dumbledore.
+- #21631 **Black Panther** : Les habitants du Wakanda, dans « Black Panther » (2018), parlent une vraie langue : le xhosa, l'une des langues officielles d'Afrique du Sud.
+- #21632 **Vice-versa** : Pete Docter a eu l'idée de « Vice-versa » (2015) en voyant changer l'humeur de sa fille, qui grandissait.
+- #21633 **Doctor Strange** : Pour « Doctor Strange » (2016), Benedict Cumberbatch a tourné dans les vraies rues de Katmandou, au Népal.
+- #21634 **Iron Man 3** : Dans « Iron Man 3 » (2013), les passagers qui tombent de l'avion sont de vrais parachutistes, dont l'équipement a été effacé à l'image.
+- #21635 **Hunger Games** : Le salut à trois doigts de « Hunger Games » (2012) a quitté l'écran : des manifestants l'ont repris en Thaïlande dès 2014.
+- #21636 **Spider-Man : Homecoming** : Pour préparer « Spider-Man : Homecoming » (2017), Tom Holland s'est fait passer pour un lycéen ordinaire dans un établissement du Bronx.
+- #21637 **Harry Potter et le Prisonnier d'Azkaban** : Pour « Harry Potter et le Prisonnier d'Azkaban » (2004), Alfonso Cuarón a demandé une rédaction à ses jeunes héros ; Rupert Grint n'a rien rendu.
+- #21638 **Seven** : Avec ses images grattées et ses lettres tremblantes, le générique de « Seven » (1995), signé Kyle Cooper, a fait école.
+- #21639 **Le Parrain** : La main de marionnettiste du logo associé au film « Le Parrain » (1972) vient de la couverture du roman de Mario Puzo.
+- #21640 **Les Gardiens de la Galaxie Vol. 2** : Au générique de début des « Gardiens de la Galaxie Vol. 2 » (2017), Bébé Groot danse au son de « Mr. Blue Sky », d'Electric Light Orchestra.
+- #21641 **Captain America : First Avenger** : Au début de « Captain America : First Avenger » (2011), des effets numériques ont aminci Chris Evans pour en faire un gringalet.
+- #21642 **Batman Begins** : L'entraînement sur la glace de « Batman Begins » (2005), censé se passer en Asie, a été tourné sur un glacier d'Islande.
+- #21643 **Iron Man 2** : « Iron Man 2 » (2010) marque la première apparition de Scarlett Johansson dans le rôle de Black Widow.
+- #21644 **La Guerre des étoiles** : Tourné en partie en Tunisie, « La Guerre des étoiles » (1977) a nommé sa planète Tatooine d'après la ville de Tataouine.
+- #21645 **Thor** : « Thor » (2011) a été confié à Kenneth Branagh, connu pour ses adaptations de Shakespeare, dont « Henry V » et « Hamlet ».
+- #21646 **Pirates des Caraïbes : La Malédiction du Black Pearl** : « Pirates des Caraïbes : La Malédiction du Black Pearl » (2003) est inspiré d'une attraction ouverte à Disneyland en 1967.
+- #21647 **Harry Potter et la Coupe de feu** : Trois ans avant « Twilight », Robert Pattinson jouait Cedric Diggory, champion de Poudlard, dans « Harry Potter et la Coupe de feu » (2005).
+- #21648 **Spider-Man : No Way Home** : « Spider-Man : No Way Home » (2021) ramène Alfred Molina en Docteur Octopus, dix-sept ans après « Spider-Man 2 ».
+- #21649 **Suicide Squad** : Écailles de Killer Croc, couettes bicolores de Harley Quinn : « Suicide Squad » (2016) a reçu l'Oscar des maquillages et coiffures.
+- #21650 **Thor : Ragnarok** : Korg, le gentil gladiateur de pierre de « Thor : Ragnarok » (2017), a la voix du réalisateur lui-même, Taika Waititi.
+- #21651 **Harry Potter et les Reliques de la Mort - 2ème partie** : Dans « Harry Potter et les Reliques de la Mort - 2ème partie » (2011), Warwick Davis joue à la fois Flitwick et le gobelin Gripsec.
+- #21652 **Retour vers le futur** : Un réfrigérateur : c'était la machine à voyager dans le temps d'une première version de « Retour vers le futur » (1985).
+- #21653 **Là-haut** : « Là-haut » (2009) est le premier film d'animation à avoir fait l'ouverture du Festival de Cannes.
+- #21654 **Jurassic World** : Le tyrannosaure de « Jurassic World » (2015) est celui du tout premier film : son cou porte encore les cicatrices de 1993.
+- #21655 **Seul sur Mars** : « Seul sur Mars » (2015) vient d'un roman qu'Andy Weir avait d'abord publié gratuitement, chapitre par chapitre, sur son site.
+- #21656 **Coco** : Le pont orangé de « Coco » (2017) est fait de pétales de roses d'Inde, fleurs qui guident les défunts dans la tradition mexicaine.
+- #21657 **Gladiator** : Pour « Gladiator » (2000), seule une partie du Colisée a été construite, à Malte ; l'ordinateur a ajouté le reste.
+- #21658 **John Wick** : « John Wick » (2014) a été réalisé par Chad Stahelski, ancien cascadeur qui doublait Keanu Reeves dans « Matrix ».
+- #21659 **Wonder Woman** : Gal Gadot était enceinte de cinq mois lors des dernières prises de « Wonder Woman » (2017) ; un tissu vert a permis d'effacer son ventre.
+- #21660 **Ant-Man** : Paul Rudd ne se contente pas de jouer le héros d'« Ant-Man » (2015) : il a aussi participé à l'écriture du scénario.
+- #21661 **Harry Potter et l'Ordre du Phénix** : « Harry Potter et l'Ordre du Phénix » (2007) est le premier film de la saga signé David Yates, qui a ensuite réalisé les trois suivants.
+- #21662 **Harry Potter et le Prince de sang-mêlé** : Bruno Delbonnel, le chef opérateur d'« Amélie Poulain », a signé les images de « Harry Potter et le Prince de sang-mêlé » (2009).
+- #21663 **Parasite** : « Parasite » (2019), du Coréen Bong Joon-ho, est le premier film non anglophone à avoir reçu l'Oscar du meilleur film.
+- #21664 **Spider-Man** : Sans image de synthèse : dans « Spider-Man » (2002), Tobey Maguire rattrape tout le repas sur son plateau. L'équipe parle de 156 prises.
+- #21665 **Le Monde de Nemo** : Pour « Le Monde de Nemo » (2003), un spécialiste des poissons, Adam Summers, a donné des cours aux équipes de Pixar.
+- #21666 **Star Wars : Le Réveil de la Force** : Dans « Star Wars : Le Réveil de la Force » (2015), BB-8 roulait vraiment sur le plateau, guidé par des marionnettistes.
+- #21667 **Logan** : « Logan » (2017) a aussi été projeté dans une version en noir et blanc, baptisée « Logan Noir ».
+- #21668 **Harry Potter et les Reliques de la Mort - 1ère partie** : Dans « Harry Potter et les Reliques de la Mort - 1ère partie » (2010), le Conte des trois frères est animé façon théâtre d'ombres.
+- #21669 **WALL·E** : La voix de « WALL·E » (2008) est l'œuvre de Ben Burtt, le créateur des bips de R2-D2 dans « Star Wars ».
+- #21670 **The Truman Show** : La ville trop parfaite de « The Truman Show » (1998) existe : c'est Seaside, une station balnéaire de Floride.
+- #21671 **Ça** : Le regard de travers du clown de « Ça » (2017) n'est pas truqué : l'acteur Bill Skarsgård sait faire diverger ses yeux.
+- #21672 **Toy Story** : « Toy Story » (1995) est le premier long métrage entièrement réalisé en images de synthèse.
+- #21673 **Captain America : Le Soldat de l'hiver** : Bien avant « Captain America : Le Soldat de l'hiver » (2014), Robert Redford jouait déjà dans un film d'espionnage : « Les Trois Jours du Condor » (1975).
+- #21674 **Gone Girl** : Gillian Flynn a elle-même adapté son roman « Les Apparences » pour écrire le scénario de « Gone Girl » (2014), de David Fincher.
+- #21675 **Monstres & Cie** : Le pelage de Sulli, dans « Monstres & Cie » (2001), compte plus de deux millions de poils, animés par ordinateur.
+- #21676 **Le Roi lion** : « Le Roi lion » (1994) parle swahili : « simba » signifie « lion » et « hakuna matata », « il n'y a pas de problème ».
+- #21677 **Les Animaux Fantastiques** : « Les Animaux Fantastiques » (2016) a offert à l'univers de Harry Potter son premier Oscar, celui des meilleurs costumes.
+- #21678 **Le Hobbit : Un voyage inattendu** : « Le Hobbit : Un voyage inattendu » (2012) a été filmé à 48 images par seconde, le double de la cadence habituelle au cinéma.
+- #21679 **Premier Contact** : « Premier Contact » (2016), de Denis Villeneuve, adapte « L'Histoire de ta vie », une nouvelle de l'Américain Ted Chiang.
+- #21680 **The Revenant** : Faute de neige au Canada, l'équipe de « The Revenant » (2015) a dû finir le tournage à la pointe sud de l'Argentine.
+- #21681 **La Ligne verte** : « La Ligne verte » (1999) est tiré d'un roman de Stephen King paru d'abord en feuilleton, en six petits volumes.
+- #21682 **Deadpool 2** : Céline Dion chante « Ashes » pour « Deadpool 2 » (2018) ; dans le clip, le héros danse autour d'elle en talons aiguilles.
+- #21683 **Batman v Superman : L'Aube de la Justice** : « Batman v Superman : L'Aube de la Justice » (2016) est le premier film où Gal Gadot incarne Wonder Woman.
+- #21684 **Kill Bill : Volume 1** : La combinaison jaune à bandes noires de « Kill Bill : Volume 1 » (2003) rend hommage à celle de Bruce Lee dans « Le Jeu de la mort ».
+- #21685 **Shining** : La façade de l'hôtel de « Shining » (1980) est celle du Timberline Lodge, un véritable hôtel de montagne de l'Oregon.
+- #21686 **Get Out** : Avec « Get Out » (2017), son premier film comme réalisateur, l'humoriste Jordan Peele a reçu l'Oscar du meilleur scénario original.
+- #21687 **Les Indestructibles** : Dans « Les Indestructibles » (2004), la minuscule styliste Edna Mode a, en version originale, la voix du réalisateur Brad Bird.
+- #21688 **Shrek** : « Shrek » (2001) a reçu le tout premier Oscar du meilleur film d'animation, une récompense remise pour la première fois en 2002.
+- #21689 **The Amazing Spider-Man** : Nom prédestiné : « The Amazing Spider-Man » (2012) a été réalisé par Marc Webb, et « web » veut dire « toile » en anglais.
+- #21690 **Ratatouille** : La ratatouille en fines rondelles de « Ratatouille » (2007) suit la version d'un vrai chef, l'Américain Thomas Keller, conseiller du film.
+- #21691 **Intouchables** : « Intouchables » (2011) s'inspire d'une histoire vraie, celle de Philippe Pozzo di Borgo et d'Abdel Sellou.
+- #21692 **L'Empire contre-attaque** : La planète glacée de « L'Empire contre-attaque » (1980) a été filmée à Finse, en Norvège, en pleine tempête de neige.
+- #21693 **Hunger Games : L'Embrasement** : La jungle de « Hunger Games : L'Embrasement » (2013), où les candidats s'affrontent, a été filmée à Hawaï.
+- #21694 **Le Voyage de Chihiro** : « Le Voyage de Chihiro » (2001), de Hayao Miyazaki, a remporté l'Ours d'or à Berlin, puis l'Oscar du meilleur film d'animation.
+- #21695 **Thor : Le Monde des ténèbres** : « Thor : Le Monde des ténèbres » (2013) est signé Alan Taylor, qui avait déjà réalisé plusieurs épisodes de « Game of Thrones ».
+- #21696 **Split** : Dans « Split » (2017), de M. Night Shyamalan, James McAvoy incarne un homme aux 23 personnalités.
+- #21697 **Zootopie** : La chanteuse Gazelle, dans « Zootopie » (2016), a la voix de Shakira, qui interprète aussi la chanson « Try Everything ».
+- #21698 **Very Bad Trip** : Le trou dans le sourire d'Ed Helms, dans « Very Bad Trip » (2009), est réel : l'acteur a fait retirer un implant dentaire.
+- #21699 **Le Labyrinthe** : Adapté d'un roman de James Dashner, « Le Labyrinthe » (2014) est le premier long métrage de Wes Ball.
+- #21700 **La La Land** : « La La Land » (2016) s'ouvre sur un ballet géant, tourné sur une véritable bretelle d'autoroute de Los Angeles.
+- #21701 **Imitation game** : « Imitation Game » (2014) raconte comment le mathématicien Alan Turing a aidé à percer Enigma, la machine à coder allemande.
+- #21702 **Le Silence des agneaux** : Affiche à la loupe : pour « Le Silence des agneaux » (1991), le crâne du papillon est fait de corps de femmes, d'après une photo de Dalí et Halsman.
+- #21703 **Jurassic Park** : Le rugissement du T. rex de « Jurassic Park » (1993) mélange des cris d'éléphanteau, de tigre et d'alligator.
+- #21704 **Kingsman : Services secrets** : « Kingsman : Services secrets » (2015) vient d'une bande dessinée de Mark Millar et Dave Gibbons, le dessinateur de « Watchmen ».
+- #21705 **Bohemian Rhapsody** : Pour « Bohemian Rhapsody » (2018), l'immense scène du concert Live Aid de 1985 a été reconstruite sur un aérodrome anglais.
+- #21706 **Le Prestige** : C'est David Bowie qui joue l'inventeur Nikola Tesla dans « Le Prestige » (2006), de Christopher Nolan.
+- #21707 **Dunkerque** : « Dunkerque » (2017) a été tourné en partie sur la plage même où les soldats alliés attendaient d'être évacués en 1940.
+- #21708 **La Reine des neiges** : Dans « La Reine des neiges » (2013), Elsa devait être la méchante ; la chanson « Libérée, délivrée » a fait changer le scénario.
+- #21709 **La Liste de Schindler** : Steven Spielberg a refusé d'être payé pour « La Liste de Schindler » (1993), filmé presque entièrement en noir et blanc.
+- #21710 **Il faut sauver le soldat Ryan** : Le débarquement d'« Il faut sauver le soldat Ryan » (1998) a été tourné sur une plage irlandaise, dans le comté de Wexford.
+- #21711 **Spider-Man : New Generation** : Dans « Spider-Man : New Generation » (2018), Miles bouge d'abord à 12 images par seconde, pour paraître moins agile que Peter Parker.
+- #21712 **Venom** : Dans « Venom » (2018), Tom Hardy joue Eddie Brock et prête aussi sa voix au monstre qui l'habite.
+- #21713 **Pirates des Caraïbes : Le Secret du coffre maudit** : Davy Jones, dans « Pirates des Caraïbes : Le Secret du coffre maudit » (2006), est l'acteur Bill Nighy, recouvert d'images de synthèse.
+- #21714 **Arrête-moi si tu peux** : Le vrai Frank Abagnale apparaît dans « Arrête-moi si tu peux » (2002) : il joue l'un des policiers français qui arrêtent son personnage.
+- #21715 **Lucy** : « Lucy » (2014), de Luc Besson, part d'une idée reçue : en réalité, nous utilisons bien plus que 10 % de notre cerveau.
+- #21716 **Spider-Man : Far From Home** : Pour « Spider-Man : Far From Home » (2019), le voyage scolaire de Peter Parker a mené l'équipe à Venise, à Prague et à Londres.
+- #21717 **Ready Player One** : « Ready Player One » (2018), de Steven Spielberg, fait entrer ses héros dans l'hôtel de « Shining », fidèlement recréé.
+- #21718 **Le Retour du Jedi** : « Le Retour du Jedi » (1983) devait s'appeler « La Revanche du Jedi » ; des affiches à ce titre avaient déjà été imprimées.
+- #21719 **Je suis une légende** : « Je suis une légende » (2007) adapte un roman de 1954 de Richard Matheson, déjà porté à l'écran avec Charlton Heston en 1971.
+- #21720 **Baby Driver** : Dans « Baby Driver » (2017), Edgar Wright a réglé les poursuites, et même les coups de feu, sur le rythme des chansons.
+- #21721 **Insaisissables** : Pour « Insaisissables » (2013), le réalisateur français Louis Leterrier s'est entouré d'un vrai magicien, David Kwong.
+- #21722 **Captain Marvel** : Le chat de « Captain Marvel » (2019) s'appelle Goose, comme le coéquipier de Maverick dans « Top Gun ».
+- #21723 **Hunger Games : La Révolte - Partie 1** : Dans « Hunger Games : La Révolte - Partie 1 » (2014), Jennifer Lawrence chante « The Hanging Tree », entrée ensuite dans les hit-parades.
+- #21724 **Whiplash** : « Whiplash » (2014), l'histoire d'un jeune batteur et de son terrible professeur, a été tourné en dix-neuf jours seulement.
+- #21725 **World War Z** : Les rues de Philadelphie envahies dans « World War Z » (2013) sont en fait celles de Glasgow, en Écosse.
+- #21726 **Les Nouveaux Héros** : Dans « Les Nouveaux Héros » (2014), Baymax s'inspire de vrais robots gonflables étudiés à l'université Carnegie-Mellon.
+- #21727 **Alien, le huitième passager** : La créature d'« Alien, le huitième passager » (1979) a été imaginée par l'artiste suisse H. R. Giger.
+- #21728 **Rogue One : A Star Wars Story** : Les plages tropicales de « Rogue One : A Star Wars Story » (2016) ont été filmées aux Maldives, sur l'atoll de Laamu.
+- #21729 **Spider-Man 2** : Les tentacules du Docteur Octopus, dans « Spider-Man 2 » (2004), étaient souvent de vraies marionnettes, animées par toute une équipe.
+- #21730 **Eternal Sunshine of the Spotless Mind** : « Eternal Sunshine of the Spotless Mind » (2004), du Français Michel Gondry, doit son titre à un vers du poète Alexander Pope.
+- #21731 **Star Wars : Les Derniers Jedi** : Les porgs de « Star Wars : Les Derniers Jedi » (2017) ont été inventés pour masquer les macareux de l'île irlandaise du tournage.
+- #21732 **Gravity** : Pour simuler l'espace dans « Gravity » (2013), Sandra Bullock a souvent joué seule, dans un cube tapissé de lampes LED.
+- #21733 **Memento** : « Memento » (2000), de Christopher Nolan, se regarde à l'envers : ses scènes en couleurs remontent le temps.
+- #21734 **X-Men : Days of Future Past** : « X-Men : Days of Future Past » (2014) porte le nom de la bande dessinée dont il s'inspire, parue en 1981.
+- #21735 **Les Infiltrés** : « Les Infiltrés » (2006), qui a enfin valu l'Oscar à Martin Scorsese, est le remake d'un film de Hong Kong, « Infernal Affairs ».
+- #21736 **Man of Steel** : Le S de « Man of Steel » (2013) n'est pas une lettre : sur Krypton, la planète de Superman, ce symbole signifie « espoir ».
+- #21737 **Léon** : « Léon » (1994), de Luc Besson, est le tout premier long métrage de Natalie Portman, alors enfant.
+- #21738 **The Grand Budapest Hotel** : La façade rose de « The Grand Budapest Hotel » (2014), de Wes Anderson, est en réalité une maquette.
+- #21739 **Charlie et la Chocolaterie** : Un seul acteur, Deep Roy, joue tous les Oompas-Loompas de « Charlie et la Chocolaterie » (2005).
+- #21740 **Skyfall** : La chanson de « Skyfall » (2012), interprétée par Adele, est la première d'un James Bond à avoir remporté l'Oscar.
+- #21741 **Moi, moche et méchant** : « Moi, moche et méchant » (2010) a été animé à Paris ; son coréalisateur français, Pierre Coffin, prête sa voix aux Minions.
+- #21742 **La Belle et la Bête** : Dans « La Belle et la Bête » (2017), Dan Stevens jouait la Bête juché sur des échasses, avant l'ajout du pelage par ordinateur.
+- #21743 **Star Wars, épisode I - La Menace fantôme** : Une partie du public de la course de modules, dans « Star Wars, épisode I - La Menace fantôme » (1999), est faite de cotons-tiges peints.
+- #21744 **Toy Story 3** : Parmi les jouets de « Toy Story 3 » (2010) se cache une peluche de Totoro, hommage de Pixar à Hayao Miyazaki.
+- #21745 **V pour Vendetta** : Le masque de « V pour Vendetta » (2006) représente Guy Fawkes, l'un des conjurés qui voulaient faire sauter le Parlement anglais en 1605.
+- #21746 **Black Swan** : Pour « Black Swan » (2010), Natalie Portman s'est entraînée environ un an à la danse classique ; le rôle lui a valu l'Oscar.
+- #21747 **Pirates des Caraïbes : Jusqu'au bout du monde** : Dans « Pirates des Caraïbes : Jusqu'au bout du monde » (2007), le père de Jack Sparrow est joué par Keith Richards, des Rolling Stones.
+- #21748 **Reservoir Dogs** : Dans « Reservoir Dogs » (1992), premier film de Quentin Tarantino, le braquage dont tout le monde parle n'est jamais montré.
+- #21749 **Le Hobbit : La Bataille des cinq armées** : « Le Hobbit : La Bataille des cinq armées » (2014) s'achève sur une chanson de Billy Boyd, le Pippin du « Seigneur des anneaux ».
+- #21750 **Sans un bruit** : « Sans un bruit » (2018) se joue surtout en langue des signes ; Millicent Simmonds, qui incarne la fille, est sourde elle aussi.
+- #21751 **Her** : On ne voit jamais Scarlett Johansson dans « Her » (2013) : elle joue un système informatique, avec sa seule voix.
+- #21752 **Les Huit Salopards** : Dans « Les Huit Salopards » (2015), la guitare fracassée était une vraie pièce de musée des années 1870, prêtée pour le tournage.
+- #21753 **Spider-Man 3** : Pour l'Homme-sable de « Spider-Man 3 » (2007), l'équipe a testé toutes sortes de sables, et même des épis de maïs broyés.
+- #21754 **Blade Runner 2049** : « Blade Runner 2049 » (2017) a enfin valu un Oscar à son chef opérateur Roger Deakins, déjà nommé treize fois sans succès.
+- #21755 **Cars : Quatre roues** : Dans « Cars : Quatre roues » (2006), Doc Hudson a la voix originale de Paul Newman, acteur mais aussi vrai pilote de course.
+- #21756 **Edge of Tomorrow** : « Edge of Tomorrow » (2014) est adapté d'un roman japonais de Hiroshi Sakurazaka, « All You Need Is Kill ».
+- #21757 **Kill Bill : Volume 2** : « Kill Bill : Volume 2 » (2004) devait former un seul film avec le premier volume ; trop long, l'ensemble a été coupé en deux.
+- #21758 **Blade Runner** : « Blade Runner » (1982) s'inspire d'un roman de Philip K. Dick au drôle de titre : « Les androïdes rêvent-ils de moutons électriques ? »
+- #21759 **Dune** : Le désert de « Dune » (2021), de Denis Villeneuve, a été filmé en Jordanie et près d'Abou Dhabi.
+- #21760 **Toy Story 2** : « Toy Story 2 » (1999) a failli disparaître : effacé par erreur, il a été sauvé par la copie qu'une employée gardait chez elle.
+- #21761 **Star Wars, épisode III - La Revanche des Sith** : La planète de lave de « Star Wars, épisode III - La Revanche des Sith » (2005) contient de vraies images d'une éruption de l'Etna.
+- #21762 **Pirates des Caraïbes : La Fontaine de jouvence** : Pour « Pirates des Caraïbes : La Fontaine de jouvence » (2011), Penélope Cruz, enceinte, a été doublée dans certains plans par sa sœur Mónica.
+- #21763 **Aquaman** : Les scènes sous-marines d'« Aquaman » (2018) ont surtout été tournées au sec : les acteurs étaient suspendus à des harnais.
+- #21764 **Tu ne tueras point** : « Tu ne tueras point » (2016) raconte l'histoire vraie de Desmond Doss, infirmier militaire qui refusait de porter une arme.
+- #21765 **Once Upon a Time... in Hollywood** : Pour « Once Upon a Time... in Hollywood » (2019), des façades de Hollywood Boulevard ont retrouvé leur allure de 1969.
+- #21766 **Men in Black** : Les extraterrestres de « Men in Black » (1997) ont valu un Oscar du maquillage au spécialiste des monstres Rick Baker.
+- #21767 **Alice au Pays des Merveilles** : Dans « Alice au Pays des Merveilles » (2010), de Tim Burton, la tête de la Reine rouge a été grossie par ordinateur.
+- #21768 **Sherlock Holmes** : Pour « Sherlock Holmes » (2009), le compositeur Hans Zimmer a fait chercher un piano cassé : désaccorder le sien ne suffisait pas.
+- #21769 **300** : « 300 » (2007) a été tourné presque entièrement en studio, à Montréal, devant des fonds bleus.
+- #21770 **Terminator** : « Terminator » (1984) est né d'un cauchemar : James Cameron, malade à Rome, avait rêvé d'un squelette de métal sortant du feu.
+- #21771 **Jumanji : Bienvenue dans la jungle** : « Jumanji : Bienvenue dans la jungle » (2017) transforme en jeu vidéo le jeu de société du film de 1995 avec Robin Williams.
+- #21772 **Les Affranchis** : « Les Affranchis » (1990) est célèbre pour son long plan sans coupure, qui traverse les cuisines du cabaret Copacabana.
+- #21773 **Dragons** : Krokmou a bien grandi dans « Dragons » (2010) : dans les livres de Cressida Cowell, il est minuscule et n'a rien d'une Furie Nocturne.
+- #21774 **Twilight, chapitre 1 : Fascination** : Forks, la ville pluvieuse de « Twilight, chapitre 1 : Fascination » (2008), existe vraiment, dans l'État de Washington.
+- #21775 **Terminator 2 : Le Jugement dernier** : Dans quelques plans de « Terminator 2 : Le Jugement dernier » (1991), Linda Hamilton est doublée par sa sœur jumelle, Leslie.
+- #21776 **Star Wars, épisode II - L'Attaque des clones** : « Star Wars, épisode II - L'Attaque des clones » (2002) est le premier film où Yoda est entièrement en images de synthèse.
+- #21777 **L'Âge de glace** : Les petits cris de Scrat, dans « L'Âge de glace » (2002), sont poussés par le réalisateur lui-même, Chris Wedge.
+- #21778 **John Wick : Chapitre 2** : Dans « John Wick : Chapitre 2 » (2017), Keanu Reeves retrouve Laurence Fishburne, son partenaire de « Matrix ».
+- #21779 **The Amazing Spider-Man : Le Destin d'un héros** : Pour « The Amazing Spider-Man : Le Destin d'un héros » (2014), Hans Zimmer a composé la musique avec, entre autres, Pharrell Williams.
+- #21780 **Ex Machina** : La maison isolée d'« Ex Machina » (2015) est en partie un véritable hôtel, niché dans la nature norvégienne.
+- #21781 **Avatar : La Voie de l'eau** : Pour « Avatar : La Voie de l'eau » (2022), Kate Winslet a retenu son souffle plus de sept minutes sous l'eau.
+- #21782 **Le Hobbit : La Désolation de Smaug** : Le dragon du film « Le Hobbit : La Désolation de Smaug » (2013) doit à Benedict Cumberbatch sa voix, mais aussi ses mouvements.
+- #21783 **Passengers** : Le bar du vaisseau de « Passengers » (2016), avec son barman tiré à quatre épingles, est un clin d'œil à l'hôtel de « Shining ».
+- #21784 **Rebelle** : Pour les boucles rousses de Mérida, l'héroïne de « Rebelle » (2012), Pixar a conçu un nouveau logiciel de simulation de cheveux.
+- #21785 **Ant-Man et la Guêpe** : « Ant-Man et la Guêpe » (2018) est le premier film de l'univers Marvel à afficher le nom d'une héroïne dans son titre.
+- #21786 **À couteaux tirés** : « À couteaux tirés » (2019) doit son titre original, « Knives Out », à une chanson de Radiohead.
+- #21787 **La vie est belle** : À l'annonce de l'Oscar du film étranger pour « La vie est belle » (1997), Roberto Benigni a escaladé les fauteuils pour rejoindre la scène.
+- #21788 **Le Parrain, 2e partie** : Avec « Le Parrain, 2e partie » (1974), Robert De Niro a reçu un Oscar pour le rôle de Vito Corleone, deux ans après Marlon Brando.
+- #21789 **Retour vers le futur II** : Les baskets à laçage automatique de « Retour vers le futur II » (1989) ont fini par exister : Nike en a fabriqué 89 paires en 2016.
+- #21790 **Will Hunting** : « Will Hunting » (1997) a valu l'Oscar du scénario à deux jeunes acteurs du film, Matt Damon et Ben Affleck.
+- #21791 **Orange mécanique** : Stanley Kubrick a lui-même fait retirer « Orange mécanique » (1971) des salles britanniques ; le film n'y est revenu qu'après sa mort.
+- #21792 **Le Diable s'habille en Prada** : « Le Diable s'habille en Prada » (2006) est tiré du roman de Lauren Weisberger, ancienne assistante d'Anna Wintour chez « Vogue ».
+- #21793 **X-Men : Apocalypse** : Dans « X-Men : Apocalypse » (2016), le grand sauvetage au ralenti de Vif-Argent se déroule sur « Sweet Dreams », d'Eurythmics.
+- #21794 **Edward aux mains d'argent** : Les maisons pastel d'« Edward aux mains d'argent » (1990) formaient un vrai lotissement de Floride, repeint pour le tournage.
+- #21795 **L'Odyssée de Pi** : Le tigre de « L'Odyssée de Pi » (2012) est presque toujours numérique, mais un vrai tigre nommé King lui a servi de modèle.
+- #21796 **Vaiana, la légende du bout du monde** : En version originale, « Vaiana, la légende du bout du monde » (2016) s'appelle « Moana », un nom déjà déposé comme marque en Europe.
+- #21797 **L'Étrange Histoire de Benjamin Button** : « L'Étrange Histoire de Benjamin Button » (2008) est tiré d'une nouvelle publiée par F. Scott Fitzgerald en 1922.
+- #21798 **Maléfique** : Dans « Maléfique » (2014), la petite Aurore est jouée par Vivienne, la fille d'Angelina Jolie, que ses cornes n'effrayaient pas.
+- #21799 **Les Indestructibles 2** : « Les Indestructibles 2 » (2018) reprend l'histoire à l'instant où s'arrêtait le premier film, sorti quatorze ans plus tôt.
+- #21800 **Les Aventuriers de l'arche perdue** : Dans « Les Aventuriers de l'arche perdue » (1981), Harrison Ford, malade, a fait remplacer un long duel au sabre par un simple coup de feu.
+
+## cris_animaux
+
+- #20845 **Rossignol philomèle** : Le rossignol philomèle chante de jour comme de nuit ; au printemps, les chanteurs nocturnes sont surtout des mâles encore sans compagne. Source : Wikimedia Commons.
+- #20846 **Merle noir** : Perché bien haut, le merle noir lance à l'aube et au crépuscule des phrases flûtées et graves, qui finissent souvent en gazouillis aigu. Source : Wikimedia Commons.
+- #20847 **Coucou gris** : Seul le mâle du coucou gris chante « cou-cou » ; la femelle, elle, pousse une sorte de gloussement rapide et liquide. Source : Wikimedia Commons.
+- #20848 **Mésange charbonnière** : La mésange charbonnière répète deux notes en alternance, « ti-tu, ti-tu » : on dirait une petite pompe qui grince. Source : Wikimedia Commons.
+- #20849 **Pinson des arbres** : Le chant du pinson des arbres dévale en cascade et se termine par une fioriture ; le jeune l'apprend en écoutant les adultes. Source : Wikimedia Commons.
+- #20850 **Chouette hulotte** : Le hululement tremblé de la nuit est surtout celui du mâle de la chouette hulotte ; la femelle répond d'un « kiou-ick » aigu. Source : Wikimedia Commons.
+- #20851 **Pic vert** : Le pic vert se trahit par son cri en éclat de rire ; à la différence du pic épeiche, il tambourine rarement sur les troncs. Source : Wikimedia Commons.
+- #20852 **Grand corbeau** : Le cri du grand corbeau est un « croc » grave et guttural, plus profond que celui de la corneille ; en captivité, il peut imiter la voix humaine. Source : Wikimedia Commons.
+- #20853 **Pie bavarde** : La pie bavarde porte bien son nom : son jacassement rauque et saccadé sert souvent à signaler un danger, un chat par exemple. Source : Wikimedia Commons.
+- #20854 **Rouge-gorge familier** : Le rouge-gorge familier chante même en hiver, et la femelle aussi : chacun défend alors son propre territoire. Source : Wikimedia Commons.
+- #20855 **Moineau domestique** : Pas de longue mélodie chez le moineau domestique : le mâle répète de simples « tchip » près du nid pour attirer une femelle. Source : Wikimedia Commons.
+- #20856 **Hirondelle rustique** : Le chant de l'hirondelle rustique est un gazouillis pressé, souvent coupé d'un trille sec qui crépite comme un petit moteur. Source : Wikimedia Commons.
+- #20857 **Alouette des champs** : L'alouette des champs chante en plein vol, presque sur place, souvent à plus de 50 mètres de haut et pendant plusieurs minutes. Source : Wikimedia Commons.
+- #20858 **Tourterelle turque** : La tourterelle turque roucoule en trois temps, « cou-couou-cou » ; elle n'est arrivée en France que vers 1950, depuis les Balkans. Source : Wikimedia Commons.
+- #20859 **Mouette rieuse** : La mouette rieuse doit son nom à ses cris rauques en série, qu'on a comparés à un rire ; au printemps, ses colonies sont très bruyantes. Source : Wikimedia Commons.
+- #20860 **Geai des chênes** : En forêt, le geai des chênes donne l'alerte d'un cri rauque, semblable à une toile qu'on déchire ; il sait aussi imiter la buse. Source : Wikimedia Commons.
+- #20861 **Étourneau sansonnet** : L'étourneau sansonnet est un imitateur : à ses sifflements et cliquetis, il mêle le chant d'autres oiseaux et même des bruits humains. Source : Wikimedia Commons.
+- #20862 **Loriot d'Europe** : Malgré le jaune vif du mâle, le loriot d'Europe se voit peu : son sifflement flûté descend de la cime des arbres, où il se cache. Source : Wikimedia Commons.
+- #20863 **Huppe fasciée** : Le nom latin de la huppe fasciée, Upupa, imite son chant : un « oup-oup-oup » doux et sourd, qui porte loin. Source : Wikimedia Commons.
+- #20864 **Martinet noir** : Les soirs d'été, le martinet noir file au ras des toits en bandes criardes ; il vole presque sans arrêt et ne se pose guère que pour nicher. Source : Wikimedia Commons.
+- #20865 **Chardonneret élégant** : Le gazouillis tintant du chardonneret élégant lui vaut d'être capturé illégalement pour la cage, alors que l'espèce est protégée en France. Source : Wikimedia Commons.
+- #20866 **Rougequeue noir** : Le rougequeue noir glisse au milieu de son chant un curieux crépitement, comme du papier froissé ; il chante dès avant l'aube, sur les toits. Source : Wikimedia Commons.
+- #20867 **Fauvette à tête noire** : La fauvette à tête noire commence par un babil pressé, puis lance des notes flûtées et puissantes ; la calotte noire est réservée au mâle. Source : Wikimedia Commons.
+- #22999 **Loup gris** : Le loup gris ne hurle pas à la lune : son hurlement sert à rassembler la meute et à tenir les meutes voisines à distance. Source : iNaturalist (CC).
+- #23000 **Lion** : Le rugissement du lion peut s'entendre à plusieurs kilomètres, surtout la nuit ; les lionnes rugissent aussi. Source : iNaturalist (CC).
+- #23001 **Tigre** : Le tigre rugit, mais il sait aussi saluer en douceur, par de petits souffles du nez que les spécialistes appellent « prusten ». Source : iNaturalist (CC).
+- #23002 **Léopard** : Le cri du léopard évoque une scie dans du bois : une suite de râles rauques, qui annonce sa présence aux autres léopards. Source : iNaturalist (CC).
+- #23003 **Guépard** : Le guépard ne rugit pas : il ronronne, et il appelle ses petits d'un cri aigu qui rappelle le pépiement d'un oiseau. Source : iNaturalist (CC).
+- #23004 **Jaguar** : Le jaguar est le seul félin d'Amérique qui rugit : ses grognements rauques, en série, ressemblent à une toux puissante. Source : iNaturalist (CC).
+- #23005 **Éléphant de savane** : Une partie des grondements de l'éléphant de savane est trop grave pour nos oreilles : ces infrasons portent à plusieurs kilomètres. Source : iNaturalist (CC).
+- #23006 **Éléphant d’Asie** : L'éléphant d'Asie barrit en soufflant avec force dans sa trompe, le plus souvent sous l'effet de l'excitation ou de la peur. Source : iNaturalist (CC).
+- #23007 **Ours brun** : Plutôt silencieux d'ordinaire, l'ours brun souffle, grogne et claque des mâchoires quand il se sent menacé : c'est un avertissement. Source : iNaturalist (CC).
+- #23008 **Chimpanzé** : Le chimpanzé lance des cris haletants qui montent en puissance ; chacun a sa voix, que les autres reconnaissent de loin. Source : iNaturalist (CC).
+- #23009 **Gorille** : Un long raclement de gorge, proche du rot, sert au gorille à signaler que tout va bien, souvent pendant les repas ou le repos. Source : iNaturalist (CC).
+- #23010 **Renard roux** : En plein hiver, saison des amours, le renard roux pousse des cris rauques et stridents qu'on prend parfois pour des hurlements humains. Source : iNaturalist (CC).
+- #23011 **Hyène tachetée** : Rien de joyeux dans le « rire » de la hyène tachetée : elle le pousse souvent face à un animal dominant, par exemple autour d'une carcasse. Source : iNaturalist (CC).
+- #23012 **Cerf élaphe** : Le brame du cerf élaphe résonne de la mi-septembre à la mi-octobre : le mâle attire les biches et tient ses rivaux à distance. Source : iNaturalist (CC).
+- #23013 **Élan** : À l'automne, la femelle de l'élan appelle d'une longue plainte tremblante, qui porte loin ; le mâle répond par de brefs grognements. Source : iNaturalist (CC).
+- #23014 **Blaireau européen** : Le blaireau européen n'est pas muet, loin de là : des chercheurs ont recensé chez lui 16 cris différents, du ronronnement au grondement. Source : iNaturalist (CC).
+- #23015 **Marmotte alpine** : Le sifflement de la marmotte alpine est un cri d'alarme ; il varie d'une population à l'autre, un peu comme un dialecte. Source : iNaturalist (CC).
+- #23016 **Sanglier** : Le sanglier grogne en fouillant le sol, ce qui aide le groupe à rester ensemble ; surpris, il lâche un souffle bruyant qui alerte les autres. Source : iNaturalist (CC).
+- #23017 **Chat domestique** : Entre adultes, les chats miaulent rarement : le chat domestique réserve surtout ses miaulements aux humains. Source : iNaturalist (CC).
+- #23018 **Cheval** : Le hennissement du cheval superpose deux sons, un grave et un aigu, qui varient selon ses émotions. Source : iNaturalist (CC).
+- #23019 **Vache** : Chaque vache a sa propre voix : au pré, la mère et son veau peuvent se reconnaître à leurs meuglements. Source : iNaturalist (CC).
+- #23020 **Mouton** : Chez le mouton, la brebis parle à son nouveau-né d'un bêlement très grave, bouche fermée ; s'il s'éloigne, elle l'appelle bouche ouverte. Source : iNaturalist (CC).
+- #23021 **Chèvre** : La chèvre a presque un accent : des chercheurs ont montré que les chevreaux élevés ensemble finissent par bêler de façon semblable. Source : iNaturalist (CC).
+- #23022 **Âne** : L'âne brait dans les deux sens : il fait « hi » en inspirant et « han » en expirant. Source : iNaturalist (CC).
+- #23023 **Zèbre des plaines** : Le cri du zèbre des plaines tient plus de l'aboiement que du hennissement ; son nom latin, quagga, en est sans doute une imitation. Source : iNaturalist (CC).
+- #23024 **Hippopotame** : Les « rires » graves de l'hippopotame portent à plus d'un kilomètre ; il reconnaît à la voix ses voisins et se méfie des inconnus. Source : iNaturalist (CC).
+- #23025 **Dromadaire** : À la saison des amours, le dromadaire mâle gargouille et rugit en faisant sortir de sa bouche une poche rose : son voile du palais, gonflé d'air. Source : iNaturalist (CC).
+- #23026 **Dauphin commun** : Le dauphin commun vit en groupes parfois immenses : ses sifflements gardent le contact, ses clics repèrent les proies par écho. Source : iNaturalist (CC).
+- #23027 **Grand dauphin** : Chaque grand dauphin se crée dans sa jeunesse un sifflement bien à lui, sa « signature », qui joue un peu le rôle d'un prénom. Source : iNaturalist (CC).
+- #23028 **Baleine à bosse** : Chez la baleine à bosse, seuls les mâles chantent ; dans une même population, ils partagent le même chant, qui évolue d'année en année. Source : iNaturalist (CC).
+- #23029 **Cachalot** : Pas de chant chez le cachalot, mais des clics, parmi les sons les plus puissants du monde animal : il repère ainsi les calmars dans le noir. Source : iNaturalist (CC).
+- #23030 **Phoque commun** : Le petit du phoque commun appelle sa mère d'une plainte qui n'appartient qu'à lui ; elle la reconnaît quelques jours après la naissance. Source : iNaturalist (CC).
+- #23031 **Otarie de Californie** : Les aboiements de l'otarie de Californie viennent surtout des mâles : à la saison des amours, ils défendent ainsi leur bout de plage. Source : iNaturalist (CC).
+- #23032 **Grenouille rousse** : La grenouille rousse n'a pas une voix puissante : dès la fin de l'hiver, les mâles émettent dans les mares un ronronnement sourd. Source : iNaturalist (CC).
+- #23033 **Crapaud commun** : Chez le crapaud commun, la voix révèle la taille : plus le coassement est grave, plus le mâle est gros, et ses rivaux en tiennent compte. Source : iNaturalist (CC).
+- #23034 **Rainette verte** : Chez la rainette verte, seul le mâle chante : il mesure 5 cm au plus, mais le gros sac vocal qu'il gonfle sous sa gorge le rend très bruyant. Source : iNaturalist (CC).
+- #23035 **Ouaouaron** : Le nom du ouaouaron, emprunté à une langue iroquoienne, imite sans doute son cri, un meuglement grave qui s'entend de loin. Source : iNaturalist (CC).
+- #23036 **Alligator d’Amérique** : Le mâle de l'alligator d'Amérique gronde si grave que les vibrations font danser des gouttelettes d'eau au-dessus de son dos. Source : iNaturalist (CC).
+- #23037 **Dindon sauvage** : Le glouglou du dindon sauvage vient du mâle : au printemps, il le lance dès l'aube pour attirer les femelles. Source : iNaturalist (CC).
+
+## drapeaux_symboles
+
+- #20293 **Afghanistan** : Le tricolore noir, rouge et vert de l'Afghanistan remonte à 1928 ; les talibans, eux, utilisent un drapeau blanc à texte noir.
+- #20294 **Retrouve le drapeau de ce pays : Afghanistan** : Peu de pays ont autant changé de drapeau que l'Afghanistan : plus de quinze modèles depuis 1900, au fil des rois et des coups d'État.
+- #20295 **Angola** : Une demi-roue dentée pour les ouvriers, une machette pour les paysans : l'emblème de l'Angola rappelle la faucille et le marteau.
+- #20296 **Retrouve le drapeau de ce pays : Angola** : La Constitution de l'Angola explique son drapeau : le noir pour l'Afrique, le rouge pour le sang versé, le jaune pour les richesses du pays.
+- #20297 **Albanie** : L'aigle noir à deux têtes de l'Albanie était l'emblème de Skanderbeg, le chef qui tint tête aux Ottomans au XVe siècle.
+- #20298 **Retrouve le drapeau de ce pays : Albanie** : Sous le régime communiste, une étoile rouge bordée d'or surmontait l'aigle du drapeau de l'Albanie ; elle a été retirée en 1992.
+- #20299 **Andorre** : Bleu et rouge côté français, jaune et rouge côté catalan : le drapeau d'Andorre réunit les couleurs de ses deux voisins.
+- #20300 **Retrouve le drapeau de ce pays : Andorre** : Des vaches sur un drapeau ! Le blason d'Andorre en montre deux, venues des armes de la vicomté de Béarn.
+- #20301 **Émirats arabes unis** : Abdullah Al Maainah n'avait que 19 ans quand son dessin a remporté le concours du drapeau des Émirats arabes unis, en 1971.
+- #20302 **Retrouve le drapeau de ce pays : Émirats arabes unis** : Les Émirats arabes unis affichent les quatre couleurs panarabes : vert, blanc et noir à l'horizontale, rouge à la verticale contre le mât.
+- #20303 **Argentine** : Le soleil à visage humain de l'Argentine compte 32 rayons, tour à tour droits et ondulés : c'est le Soleil de Mai.
+- #20304 **Retrouve le drapeau de ce pays : Argentine** : Manuel Belgrano créa le drapeau de l'Argentine en 1812 ; la fête du drapeau, le 20 juin, tombe le jour anniversaire de sa mort.
+- #20305 **Arménie** : Né en 1918 avec la première république, le drapeau rouge, bleu et orange de l'Arménie a disparu à l'époque soviétique avant de revenir en 1990.
+- #20306 **Retrouve le drapeau de ce pays : Arménie** : L'orange du drapeau de l'Arménie a un sens fixé par la loi : le talent créateur et l'ardeur au travail de son peuple.
+- #20307 **Antigua-et-Barbuda** : Un soleil se lève sur le drapeau d'Antigua-et-Barbuda pour annoncer une ère nouvelle, au creux d'un V comme « victoire ».
+- #20308 **Retrouve le drapeau de ce pays : Antigua-et-Barbuda** : Soleil jaune, mer bleue, sable blanc : Antigua-et-Barbuda a mis ses plages sur son drapeau, et le noir y rappelle les racines africaines.
+- #20309 **Australie** : La grande étoile sous l'Union Jack de l'Australie a sept branches : six pour les États du pays, une pour ses territoires.
+- #20310 **Retrouve le drapeau de ce pays : Australie** : L'Australie et la Nouvelle-Zélande montrent toutes deux la Croix du Sud, mais en étoiles blanches pour la première, rouges pour la seconde.
+- #20311 **Autriche** : Selon la légende, la tunique blanche du duc Léopold V d'Autriche finit rouge de sang au siège d'Acre, sauf sous sa ceinture.
+- #20312 **Retrouve le drapeau de ce pays : Autriche** : Le rouge-blanc-rouge de l'Autriche ne date pas d'hier : on le trouve déjà sur le sceau d'un duc en 1230.
+- #20313 **Azerbaïdjan** : Trois couleurs, trois idées sur le drapeau de l'Azerbaïdjan : le bleu pour l'identité turcique, le rouge pour le progrès, le vert pour l'islam.
+- #20314 **Retrouve le drapeau de ce pays : Azerbaïdjan** : Un croissant et une étoile à huit branches, blancs sur la bande rouge du milieu : voilà à quoi reconnaître l'Azerbaïdjan.
+- #20315 **Burundi** : Les trois étoiles du Burundi représentent les Hutu, les Tutsi et les Twa, mais aussi sa devise : Unité, Travail, Progrès.
+- #20316 **Retrouve le drapeau de ce pays : Burundi** : Au temps des rois, le Burundi avait un tambour sacré au centre de son drapeau ; il a disparu avec la monarchie, en 1966.
+- #20317 **Belgique** : Le drapeau officiel de la Belgique est presque carré : 13 de haut pour 15 de large, un format très rare.
+- #20318 **Retrouve le drapeau de ce pays : Belgique** : Noir, jaune, rouge : la Belgique a pris les couleurs du blason du Brabant, un lion doré à griffes et langue rouges sur fond noir.
+- #20319 **Bénin** : De 1975 à 1990, le Bénin a hissé un drapeau vert à étoile rouge, avant de reprendre celui qu'il avait choisi en 1959.
+- #20320 **Retrouve le drapeau de ce pays : Bénin** : L'hymne du Bénin explique le drapeau : le vert dit l'espoir du renouveau, le rouge le courage des aïeux, le jaune les trésors du pays.
+- #20321 **Burkina Faso** : Le Burkina Faso a changé de nom et de drapeau en même temps, en août 1984 : il s'appelait jusque-là la Haute-Volta.
+- #20322 **Retrouve le drapeau de ce pays : Burkina Faso** : Avant 1984, le Burkina Faso avait trois bandes noire, blanche et rouge, pour les trois rivières qui forment le fleuve Volta.
+- #20323 **Bangladesh** : Le disque rouge du Bangladesh est un peu décalé vers le mât : quand le drapeau flotte, il paraît ainsi bien centré.
+- #20324 **Retrouve le drapeau de ce pays : Bangladesh** : En 1971, le disque rouge du Bangladesh contenait la carte du pays en jaune ; trop difficile à reproduire, elle a été retirée en 1972.
+- #20325 **Bulgarie** : Blanc, vert, rouge, c'est la Bulgarie ; remplacez le vert par du bleu et vous voilà en Russie.
+- #20326 **Retrouve le drapeau de ce pays : Bulgarie** : À l'époque communiste, la bande blanche de la Bulgarie portait un emblème : un lion entouré de blé, sous une étoile rouge.
+- #20327 **Bahreïn** : Les cinq pointes blanches du drapeau de Bahreïn représentent les cinq piliers de l'islam ; il y en avait huit avant 2002.
+- #20328 **Retrouve le drapeau de ce pays : Bahreïn** : Pour ne pas confondre Bahreïn et le Qatar, comptez : cinq pointes et du rouge pour le premier, neuf pointes et du bordeaux pour le second.
+- #20329 **Bahamas** : Le triangle noir des Bahamas représente la force d'un peuple uni, tourné vers les richesses du soleil et de la mer.
+- #20330 **Retrouve le drapeau de ce pays : Bahamas** : Aigue-marine pour la mer, or pour le soleil : les Bahamas ont mis sur leur drapeau les deux trésors de l'archipel.
+- #20331 **Bosnie-Herzégovine** : Le triangle jaune de la Bosnie-Herzégovine évoque la forme du pays, et ses trois pointes les Bosniaques, les Croates et les Serbes.
+- #20332 **Retrouve le drapeau de ce pays : Bosnie-Herzégovine** : La première et la dernière étoile de la Bosnie-Herzégovine sont coupées en deux : leur file est censée continuer à l'infini.
+- #20333 **Biélorussie** : Le motif rouge et blanc au bord du drapeau de la Biélorussie imite un tissage traditionnel, dessiné en 1917 par Matrona Markevitch.
+- #20334 **Retrouve le drapeau de ce pays : Biélorussie** : En 1995, la Biélorussie a presque repris son drapeau soviétique, mais sans la faucille, le marteau ni l'étoile.
+- #20335 **Belize** : Le Belize est l'un des rares pays à montrer des humains sur son drapeau : deux travailleurs du bois, devant un acajou.
+- #20336 **Retrouve le drapeau de ce pays : Belize** : Comptez les feuilles autour du blason du Belize : il y en a 50, en souvenir de 1950, début de la marche vers l'indépendance.
+- #20337 **Bolivie** : La Bolivie et le Ghana partagent les mêmes bandes rouge, jaune et verte, mais le Ghana y ajoute une étoile noire.
+- #20338 **Retrouve le drapeau de ce pays : Bolivie** : La Constitution de 2009 a donné à la Bolivie un second drapeau : la wiphala, un damier multicolore des peuples des Andes.
+- #20339 **Brésil** : Les 27 étoiles du Brésil dessinent le ciel de Rio au matin du 15 novembre 1889, jour où la République fut proclamée.
+- #20340 **Retrouve le drapeau de ce pays : Brésil** : « Ordre et progrès » : la devise inscrite sur le drapeau du Brésil s'inspire d'un philosophe français, Auguste Comte.
+- #20341 **Barbade** : Le trident de la Barbade n'a pas de manche, et c'est voulu : il est brisé pour marquer la rupture avec le passé colonial.
+- #20342 **Retrouve le drapeau de ce pays : Barbade** : Du bleu pour le ciel et l'océan, de l'or pour le sable : le drapeau de la Barbade se lit comme un paysage de plage.
+- #20343 **Brunei** : Le fond jaune de Brunei est la couleur du sultan ; les deux bandes en diagonale évoquent ses grands conseillers, les vizirs.
+- #20344 **Retrouve le drapeau de ce pays : Brunei** : L'emblème rouge de Brunei, avec son parasol et ses deux mains levées, a été ajouté au drapeau en 1959.
+- #20345 **Bhoutan** : Le dragon blanc du Bhoutan serre des joyaux dans ses griffes : ils représentent la richesse et la protection du peuple.
+- #20346 **Retrouve le drapeau de ce pays : Bhoutan** : Les habitants du Bhoutan nomment leur pays Druk Yul, la « terre du dragon-tonnerre » : d'où la créature sur le drapeau.
+- #20347 **Botswana** : La bande noire bordée de blanc du Botswana évoque le zèbre, son animal national, et la bonne entente entre les peuples.
+- #20348 **Retrouve le drapeau de ce pays : Botswana** : Le bleu du Botswana évoque la pluie, si précieuse dans ce pays aride que la monnaie s'appelle « pula » : la pluie.
+- #20349 **République centrafricaine** : Bleu et blanc pour la France, vert et jaune pour l'Afrique : sur le drapeau de la République centrafricaine, le rouge relie le tout.
+- #20350 **Retrouve le drapeau de ce pays : République centrafricaine** : Quatre bandes couchées, barrées par une bande rouge debout : la République centrafricaine a un drapeau à cinq couleurs, facile à repérer.
+- #20351 **Canada** : Le Canada n'a hissé sa feuille d'érable qu'en 1965 ; avant, il utilisait un drapeau rouge avec l'Union Jack dans un coin.
+- #20352 **Retrouve le drapeau de ce pays : Canada** : Les onze pointes de la feuille du Canada n'ont aucun sens caché : testé en soufflerie, ce dessin restait le plus net dans le vent.
+- #20353 **Suisse** : Deux États seulement ont un drapeau carré : le Vatican et la Suisse, qui garde ainsi la forme de ses vieilles bannières de guerre.
+- #20354 **Retrouve le drapeau de ce pays : Suisse** : Inversez les couleurs de la Suisse et vous obtenez la Croix-Rouge, dont l'emblème rend hommage à ce pays.
+- #20355 **Chili** : Le drapeau du Chili ressemble beaucoup à celui du Texas, mais c'est lui l'aîné : il date de 1817, et l'autre de 1839.
+- #20356 **Retrouve le drapeau de ce pays : Chili** : Bleu pour le ciel, blanc pour la neige des Andes, rouge pour le sang versé : le Chili résume son histoire sous une étoile solitaire.
+- #20357 **Chine** : La grande étoile de la Chine représente le Parti communiste ; les quatre petites, les classes sociales réunies autour de lui.
+- #20358 **Retrouve le drapeau de ce pays : Chine** : Regardez bien les petites étoiles de la Chine : chacune a une pointe tournée vers le centre de la grande.
+- #20359 **Côte d'Ivoire** : En 2018, sans drapeau de la Côte d'Ivoire sous la main, la sprinteuse Murielle Ahouré fêta son titre mondial avec un drapeau irlandais retourné.
+- #20360 **Retrouve le drapeau de ce pays : Côte d'Ivoire** : Orange pour la terre, blanc pour la paix, vert pour l'espoir : la Côte d'Ivoire range ses couleurs dans l'ordre inverse de l'Irlande.
+- #20361 **Cameroun** : Jusqu'en 1975, le Cameroun avait deux étoiles, une par État fédéré ; il n'en reste qu'une, « l'étoile de l'unité ».
+- #20362 **Retrouve le drapeau de ce pays : Cameroun** : Vert des forêts du sud, jaune des savanes du nord, rouge de l'unité : le drapeau du Cameroun traverse le pays.
+- #20363 **Congo (Rép. dém.)** : Le bleu de la République démocratique du Congo représente la paix, le rouge le sang des martyrs et le jaune les richesses du pays.
+- #20364 **Retrouve le drapeau de ce pays : Congo (Rép. dém.)** : Quand elle s'appelait le Zaïre, la République démocratique du Congo avait un drapeau vert où une main brandissait une torche.
+- #20365 **Congo** : Le Congo se reconnaît à sa diagonale jaune, qui monte depuis le bas du mât et sépare le vert du rouge.
+- #20366 **Retrouve le drapeau de ce pays : Congo** : De 1970 à 1991, le Congo eut un drapeau rouge orné d'un marteau et d'une houe, avant de reprendre celui de 1959.
+- #20367 **Colombie** : Sur le drapeau de la Colombie, le jaune occupe à lui seul autant de place que le bleu et le rouge réunis.
+- #20368 **Retrouve le drapeau de ce pays : Colombie** : La Colombie, l'Équateur et le Venezuela ont les mêmes couleurs, héritées de la bannière du révolutionnaire Francisco de Miranda.
+- #20369 **Comores** : Quatre étoiles pour quatre îles : les Comores comptent Mayotte sur leur drapeau, alors qu'elle est un département français.
+- #20370 **Retrouve le drapeau de ce pays : Comores** : Chaque bande des Comores est une île : jaune pour Mohéli, blanche pour Mayotte, rouge pour Anjouan, bleue pour la Grande Comore.
+- #20371 **Îles du Cap-Vert** : Dix étoiles en cercle pour dix îles, posées sur le bleu du ciel et de la mer : voilà les îles du Cap-Vert.
+- #20372 **Retrouve le drapeau de ce pays : Îles du Cap-Vert** : Jusqu'en 1992, les îles du Cap-Vert avaient un drapeau rouge, jaune et vert à étoile noire, proche de celui de la Guinée-Bissau.
+- #20373 **Costa Rica** : Le drapeau du Costa Rica est attribué à une première dame, Pacífica Fernández, admiratrice de la France de 1848.
+- #20374 **Retrouve le drapeau de ce pays : Costa Rica** : Mêmes rayures, ordre inverse : le Costa Rica met du bleu au bord et du rouge au centre, la Thaïlande fait le contraire.
+- #20375 **Cuba** : Cuba et Porto Rico ont des drapeaux jumeaux aux couleurs inversées : à Cuba, le triangle est rouge et les bandes sont bleues.
+- #20376 **Retrouve le drapeau de ce pays : Cuba** : Les trois bandes bleues de Cuba rappellent les trois départements de l'île quand le drapeau fut dessiné, vers 1849.
+- #20377 **Chypre** : L'île de Chypre est dessinée sur son propre drapeau, en orangé : la couleur du cuivre, sa richesse depuis l'Antiquité.
+- #20378 **Retrouve le drapeau de ce pays : Chypre** : Le drapeau de Chypre devait rester neutre : ni bleu grec ni rouge turc, mais deux rameaux d'olivier pour la paix.
+- #20379 **Tchéquie** : Le triangle bleu de la Tchéquie date de 1920 : sans lui, le drapeau blanc et rouge se confondait avec celui de la Pologne.
+- #20380 **Retrouve le drapeau de ce pays : Tchéquie** : La Tchéquie a gardé le drapeau de la Tchécoslovaquie après la séparation de 1993 ; la Slovaquie, elle, en a pris un nouveau.
+- #20381 **Allemagne** : Le noir, rouge et or de l'Allemagne rappelle l'uniforme des volontaires de Lützow, qui combattirent Napoléon en 1813.
+- #20382 **Retrouve le drapeau de ce pays : Allemagne** : Avant la réunification de l'Allemagne, l'Est avait le même drapeau que l'Ouest, avec en plus un marteau, un compas et une couronne d'épis.
+- #20383 **Djibouti** : À Djibouti, le bleu évoque le ciel et la mer, le vert la terre, et l'étoile rouge dans le triangle blanc l'unité du pays.
+- #20384 **Retrouve le drapeau de ce pays : Djibouti** : Le bleu et le vert de Djibouti sont associés à ses deux grands peuples, les Somalis et les Afars, réunis par le blanc de la paix.
+- #20385 **Dominique** : Le perroquet de la Dominique, le sisserou, ne vit que sur cette île ; son plumage apporte du violet, si rare sur un drapeau.
+- #20386 **Retrouve le drapeau de ce pays : Dominique** : Dix étoiles vertes entourent le perroquet de la Dominique, une pour chacune des dix paroisses de l'île.
+- #20387 **Danemark** : La légende dit que le drapeau du Danemark est tombé du ciel en 1219, en pleine bataille, dans l'actuelle Estonie.
+- #20388 **Retrouve le drapeau de ce pays : Danemark** : Le Danemark a lancé la mode de la croix décalée vers le mât : la Suède, la Norvège, la Finlande et l'Islande l'ont suivi.
+- #20389 **République dominicaine** : Au centre de la croix blanche, le blason de la République dominicaine montre une Bible ouverte à l'Évangile selon saint Jean.
+- #20390 **Retrouve le drapeau de ce pays : République dominicaine** : La croix blanche de la République dominicaine flotte depuis 1844, sur une idée de Juan Pablo Duarte, père de l'indépendance.
+- #20391 **Algérie** : On attribue à Émilie Busquant, compagne du militant Messali Hadj, la couture d'un des premiers drapeaux de l'Algérie, en 1934.
+- #20392 **Retrouve le drapeau de ce pays : Algérie** : Moitié vert, moitié blanc : le drapeau de l'Algérie pose son croissant rouge à cheval sur les deux couleurs.
+- #20393 **Équateur** : Sur le blason de l'Équateur, un condor veille sur le volcan Chimborazo et sur un bateau à vapeur, le Guayas.
+- #20394 **Retrouve le drapeau de ce pays : Équateur** : Sans son blason, l'Équateur aurait presque le même drapeau que la Colombie : du jaune sur la moitié, puis du bleu et du rouge.
+- #20395 **Égypte** : L'oiseau doré de l'Égypte est l'aigle de Saladin, du nom du sultan du XIIe siècle ; il a remplacé un faucon en 1984.
+- #20396 **Retrouve le drapeau de ce pays : Égypte** : De 1958 à 1972, l'Égypte avait deux étoiles vertes à la place de l'aigle : une pour elle, une pour la Syrie, son alliée dans une même république.
+- #20397 **Érythrée** : La couronne d'olivier de l'Érythrée compte 30 feuilles, pour les trente années de lutte qui ont mené à l'indépendance.
+- #20398 **Retrouve le drapeau de ce pays : Érythrée** : Trois triangles pour l'Érythrée : le rouge part du mât et file entre le vert de l'agriculture et le bleu de la mer.
+- #20399 **Espagne** : L'Espagne doit ses couleurs à la marine : en 1785, le roi Charles III voulait un drapeau facile à reconnaître de loin en mer.
+- #20400 **Retrouve le drapeau de ce pays : Espagne** : Les deux colonnes du blason de l'Espagne sont celles d'Hercule : elles symbolisent le détroit de Gibraltar.
+- #20401 **Estonie** : Le bleu, noir et blanc de l'Estonie était d'abord le drapeau d'une association d'étudiants, cousu en 1884.
+- #20402 **Retrouve le drapeau de ce pays : Estonie** : Bleu du ciel, noir de la terre natale, blanc de la pureté : en Estonie, le poète Martin Lipp a rendu populaire cette lecture du drapeau.
+- #20403 **Éthiopie** : Plusieurs pays d'Afrique ont choisi le vert, le jaune et le rouge en hommage à l'Éthiopie, qui avait résisté à la colonisation.
+- #20404 **Retrouve le drapeau de ce pays : Éthiopie** : L'étoile sur disque bleu de l'Éthiopie date de 1996 ; au temps des empereurs, c'est un lion couronné qui ornait le drapeau.
+- #20405 **Finlande** : Bleu comme ses milliers de lacs, blanc comme sa neige : la Finlande a mis son paysage sur son drapeau.
+- #20406 **Retrouve le drapeau de ce pays : Finlande** : Parmi les cinq pays nordiques, la Finlande est le seul dont la croix est posée sur un fond blanc ; elle l'a adoptée en 1918.
+- #20407 **Fidji** : Le blason des Fidji montre un lion tenant une cabosse de cacao, au-dessus de canne à sucre, d'un cocotier, d'une colombe et de bananes.
+- #20408 **Retrouve le drapeau de ce pays : Fidji** : Le gouvernement des Fidji voulait changer de drapeau ; il y renonça en août 2016, juste après l'or olympique du rugby à sept.
+- #20409 **France** : Le bleu et le rouge de Paris autour du blanc, associé au roi : le drapeau de la France est né de la cocarde de 1789.
+- #20410 **Retrouve le drapeau de ce pays : France** : En mer, la marine de la France hisse un drapeau aux bandes inégales : le rouge y est plus large que le blanc, et le blanc que le bleu.
+- #20411 **Micronésie** : Les quatre étoiles de la Micronésie sont ses quatre États, Yap, Chuuk, Pohnpei et Kosrae, sur le bleu du Pacifique.
+- #20412 **Retrouve le drapeau de ce pays : Micronésie** : La Micronésie dispose ses quatre étoiles comme les points cardinaux ; le drapeau dont elle s'est inspirée en avait six.
+- #20413 **Gabon** : La bande jaune du Gabon rappelle l'équateur, qui traverse le pays, entre le vert de la forêt et le bleu de l'océan.
+- #20414 **Retrouve le drapeau de ce pays : Gabon** : En 1959, le drapeau du Gabon portait encore un petit tricolore français dans un coin ; il fut retiré juste avant l'indépendance, en 1960.
+- #20415 **Royaume-Uni** : Le Royaume-Uni superpose trois croix : saint Georges pour l'Angleterre, saint André pour l'Écosse, saint Patrick pour l'Irlande.
+- #20416 **Retrouve le drapeau de ce pays : Royaume-Uni** : Cherchez le pays de Galles sur le drapeau du Royaume-Uni : il n'y est pas, car il était déjà rattaché à l'Angleterre en 1606.
+- #20417 **Géorgie** : Les cinq croix de la Géorgie viennent d'une bannière du Moyen Âge, mais elles ne sont sur le drapeau officiel que depuis 2004.
+- #20418 **Retrouve le drapeau de ce pays : Géorgie** : Une grande croix rouge et quatre petites : on y voit souvent le Christ et les quatre évangélistes. C'est le drapeau de la Géorgie.
+- #20419 **Ghana** : L'étoile noire du Ghana vient de la Black Star Line, compagnie maritime de Marcus Garvey ; ses footballeurs sont les Black Stars.
+- #20420 **Retrouve le drapeau de ce pays : Ghana** : Une artiste et enseignante, Theodosia Okoh, a dessiné le drapeau du Ghana en 1957 ; la bande jaune y rappelle l'or du pays.
+- #20421 **Guinée** : La Guinée et le Mali ont le même drapeau en miroir : rouge côté mât pour la Guinée, vert côté mât pour le Mali.
+- #20422 **Retrouve le drapeau de ce pays : Guinée** : En Guinée, chaque couleur du drapeau répond à un mot de la devise : rouge pour travail, jaune pour justice, vert pour solidarité.
+- #20423 **Gambie** : La bande bleue au milieu du drapeau de la Gambie, c'est le fleuve qui traverse le pays et lui a donné son nom.
+- #20424 **Retrouve le drapeau de ce pays : Gambie** : Le drapeau de la Gambie est l'œuvre d'un comptable, Louis Thomasi ; le rouge y évoque le soleil et la savane, le vert la forêt.
+- #20425 **Guinée-Bissau** : L'étoile noire de la Guinée-Bissau vient du drapeau du PAIGC, le parti qui mena la lutte pour l'indépendance.
+- #20426 **Retrouve le drapeau de ce pays : Guinée-Bissau** : Ne confondez pas la Guinée-Bissau et le Bénin : bande rouge à étoile noire près du mât pour l'une, bande verte sans étoile pour l'autre.
+- #20427 **Guinée équatoriale** : Les six étoiles de la Guinée équatoriale représentent ses cinq îles et sa partie continentale, le Río Muni.
+- #20428 **Retrouve le drapeau de ce pays : Guinée équatoriale** : L'arbre de la Guinée équatoriale est un fromager : la tradition veut qu'un traité avec l'Espagne ait été signé sous ses branches.
+- #20429 **Grèce** : Neuf bandes comme les neuf syllabes de « la liberté ou la mort » en grec : c'est l'explication la plus populaire du drapeau de la Grèce.
+- #20430 **Retrouve le drapeau de ce pays : Grèce** : Le drapeau rayé de la Grèce fut longtemps réservé à la mer ; sur terre, on hissait une simple croix blanche sur fond bleu.
+- #20431 **Grenade** : Le petit fruit sur le triangle vert de la Grenade est une noix de muscade, l'épice qui a fait la renommée de l'île.
+- #20432 **Retrouve le drapeau de ce pays : Grenade** : La Grenade a sept étoiles, une par paroisse : celle du centre est pour les îles de Carriacou et de Petite Martinique.
+- #20433 **Guatemala** : Le quetzal du Guatemala est un symbole de liberté ; son parchemin porte la date de l'indépendance, le 15 septembre 1821.
+- #20434 **Retrouve le drapeau de ce pays : Guatemala** : En Amérique centrale, seul le Guatemala a des bandes verticales : il les a redressées en 1871 pour se distinguer.
+- #20435 **Guyana** : Le drapeau du Guyana est surnommé « la pointe de flèche dorée », à cause de son grand triangle jaune qui part du mât.
+- #20436 **Retrouve le drapeau de ce pays : Guyana** : Le drapeau du Guyana est l'œuvre d'un Américain, Whitney Smith, à qui l'on doit aussi le mot « vexillologie », l'étude des drapeaux.
+- #20437 **Honduras** : Les cinq étoiles du Honduras représentent les cinq pays de l'ancienne fédération d'Amérique centrale, qu'il espérait voir renaître.
+- #20438 **Retrouve le drapeau de ce pays : Honduras** : Bleu marine ou turquoise ? Au Honduras, une loi de 1949 dit turquoise, mais le drapeau fut cousu en bleu marine pendant des décennies.
+- #20439 **Croatie** : Le damier de la Croatie compte 25 cases, 13 rouges et 12 blanches : celle du coin, en haut à gauche, est rouge.
+- #20440 **Retrouve le drapeau de ce pays : Croatie** : Au-dessus du damier de la Croatie, cinq petits blasons forment une couronne : cherchez-y la chèvre de l'Istrie et la martre de la Slavonie.
+- #20441 **Haïti** : La légende d'Haïti raconte qu'en 1803, Dessalines arracha le blanc du drapeau français et que Catherine Flon recousit le reste.
+- #20442 **Retrouve le drapeau de ce pays : Haïti** : Aux Jeux de 1936, Haïti et le Liechtenstein découvrirent qu'ils avaient le même drapeau ; le second y ajouta une couronne.
+- #20443 **Hongrie** : En 1956, les insurgés de la Hongrie découpèrent l'emblème communiste : le drapeau troué devint le symbole de leur révolte.
+- #20444 **Retrouve le drapeau de ce pays : Hongrie** : La Constitution de la Hongrie donne un sens à ses couleurs : le rouge pour la force, le blanc pour la fidélité, le vert pour l'espoir.
+- #20445 **Indonésie** : En 1945, de jeunes insurgés arrachèrent le bleu d'un drapeau néerlandais à Surabaya : il restait le rouge et blanc de l'Indonésie.
+- #20446 **Retrouve le drapeau de ce pays : Indonésie** : L'Indonésie et Monaco ont presque le même drapeau : à la forme, on les distingue, celui de l'Indonésie étant plus allongé.
+- #20447 **Inde** : La roue bleue de l'Inde a 24 rayons : elle vient d'une sculpture du temps de l'empereur Ashoka, vieille de plus de 2 000 ans.
+- #20448 **Retrouve le drapeau de ce pays : Inde** : Pendant des décennies, le drapeau de l'Inde devait être en khadi, le tissu filé à la main cher à Gandhi.
+- #20449 **Irlande** : Vert pour les catholiques, orange pour les protestants, blanc pour la paix entre eux : le drapeau de l'Irlande est un vœu.
+- #20450 **Retrouve le drapeau de ce pays : Irlande** : Thomas Francis Meagher présenta le drapeau de l'Irlande en 1848, au retour d'un voyage dans la France en pleine révolution.
+- #20451 **Iran** : « Allahou akbar » est écrit 22 fois au bord des bandes de l'Iran, pour le 22 bahman, jour de la révolution de 1979.
+- #20452 **Retrouve le drapeau de ce pays : Iran** : Avant 1980, l'Iran avait déjà ces trois couleurs, mais un lion armé d'un sabre, devant un soleil, en occupait le centre.
+- #20453 **Irak** : Les mots verts du drapeau de l'Irak, « Allahou akbar » (« Dieu est le plus grand »), y ont été ajoutés en 1991.
+- #20454 **Retrouve le drapeau de ce pays : Irak** : Au début des années 2000, le drapeau de l'Irak portait encore trois étoiles vertes ; elles ont été retirées en 2008.
+- #20455 **Islande** : Rouge des volcans, blanc de la glace, bleu de la mer et des montagnes : on lit souvent le paysage de l'Islande dans son drapeau.
+- #20456 **Retrouve le drapeau de ce pays : Islande** : Croix rouge sur fond bleu, c'est l'Islande ; croix bleue sur fond rouge, c'est la Norvège. Le blanc borde les deux.
+- #20457 **Israël** : Les deux bandes bleues d'Israël rappellent le talit, le châle que portent les juifs pour la prière.
+- #20458 **Retrouve le drapeau de ce pays : Israël** : Le drapeau d'Israël est plus vieux que le pays : une version flottait déjà à Bâle en 1897, au premier congrès sioniste.
+- #20459 **Italie** : Le tricolore de l'Italie est né à Reggio d'Émilie le 7 janvier 1797 ; depuis, le 7 janvier est devenu sa fête.
+- #20460 **Retrouve le drapeau de ce pays : Italie** : L'Italie et le Mexique ont les mêmes bandes verte, blanche et rouge, mais le Mexique y pose un aigle dévorant un serpent.
+- #20461 **Jamaïque** : Aucun rouge, aucun blanc, aucun bleu : parmi les drapeaux des pays souverains, celui de la Jamaïque est le seul dans ce cas.
+- #20462 **Retrouve le drapeau de ce pays : Jamaïque** : L'or de la Jamaïque évoque le soleil et la richesse, le vert la nature et l'espoir, le noir la force et la créativité de son peuple.
+- #20463 **Jordanie** : Les sept branches de l'étoile de la Jordanie renvoient aux sept versets de la première sourate du Coran.
+- #20464 **Retrouve le drapeau de ce pays : Jordanie** : La Jordanie et la Palestine ont des drapeaux presque identiques, mais une étoile blanche brille sur le triangle rouge jordanien.
+- #20465 **Japon** : Au Japon, on appelle couramment le drapeau Hinomaru, le « rond du soleil » : le pays est celui du Soleil levant.
+- #20466 **Retrouve le drapeau de ce pays : Japon** : Le disque rouge du Japon mesure trois cinquièmes de la hauteur du drapeau : la règle existait déjà en 1870.
+- #20467 **Kazakhstan** : Un aigle des steppes plane sous le soleil du Kazakhstan, dont les 32 rayons ont la forme de grains de blé.
+- #20468 **Retrouve le drapeau de ce pays : Kazakhstan** : La bordure dorée du Kazakhstan est un motif traditionnel qui imite des cornes de bélier.
+- #20469 **Kenya** : Le Kenya a mis un bouclier massaï et deux lances au centre de son drapeau : ils symbolisent la défense de la liberté.
+- #20470 **Retrouve le drapeau de ce pays : Kenya** : Noir pour le peuple, rouge pour le sang versé, vert pour la terre : entre ces bandes, le Kenya a glissé le blanc de la paix.
+- #20471 **Kirghizistan** : Au cœur du soleil du Kirghizistan, on voit le toundouk : l'ouverture au sommet d'une yourte, vue de l'intérieur.
+- #20472 **Retrouve le drapeau de ce pays : Kirghizistan** : Fin 2023, le Kirghizistan a redressé les 40 rayons de son soleil : ondulés, ils faisaient trop penser à un tournesol.
+- #20473 **Cambodge** : Le temple d'Angkor Vat orne le drapeau du Cambodge : on y voit trois tours, alors que le vrai sanctuaire en compte cinq.
+- #20474 **Retrouve le drapeau de ce pays : Cambodge** : Royaume, république ou régime communiste : le Cambodge a gardé le temple d'Angkor Vat sur presque tous ses drapeaux.
+- #20475 **Kiribati** : L'oiseau doré des Kiribati est une frégate : elle survole un soleil à moitié sorti des vagues du Pacifique.
+- #20476 **Retrouve le drapeau de ce pays : Kiribati** : Comptez les rayons du soleil des Kiribati : il y en a 17, pour les 16 îles Gilbert et l'île de Banaba.
+- #20477 **Saint-Christophe-et-Niévès** : Le drapeau de Saint-Christophe-et-Niévès est l'œuvre d'Edrice Lewis, dont le projet fut retenu parmi 258 lors d'un concours.
+- #20478 **Retrouve le drapeau de ce pays : Saint-Christophe-et-Niévès** : Les deux étoiles de Saint-Christophe-et-Niévès symbolisent l'espoir et la liberté ; on y voit aussi les deux îles du pays.
+- #20479 **Corée du Sud** : Au centre du drapeau de la Corée du Sud, le rouge et le bleu s'enlacent : ce sont le yang et le yin, en équilibre.
+- #20480 **Retrouve le drapeau de ce pays : Corée du Sud** : Les barres noires aux quatre coins de la Corée du Sud représentent le ciel, la terre, l'eau et le feu.
+- #20481 **Koweït** : Le Koweït se repère à son trapèze noir contre le mât, là où la Jordanie et la Palestine ont un triangle rouge.
+- #20482 **Retrouve le drapeau de ce pays : Koweït** : Les couleurs du Koweït viennent d'un poème médiéval : blanc des actes, noir des batailles, vert des terres, rouge des épées.
+- #20483 **Laos** : Le disque blanc du Laos évoque la pleine lune au-dessus du Mékong, représenté par la large bande bleue.
+- #20484 **Retrouve le drapeau de ce pays : Laos** : Avant 1975, le drapeau du Laos montrait un éléphant blanc à trois têtes, sous un parasol, sur fond rouge.
+- #20485 **Liban** : Le cèdre du Liban doit toucher les deux bandes rouges, celle du haut et celle du bas : c'est écrit dans la Constitution.
+- #20486 **Retrouve le drapeau de ce pays : Liban** : En novembre 1943, en pleine lutte pour l'indépendance, des députés du Liban firent dessiner le drapeau au cèdre et signèrent la feuille.
+- #20487 **Liberia** : Le Liberia n'a qu'une étoile, mais onze bandes : une pour chaque signataire de sa déclaration d'indépendance, en 1847.
+- #20488 **Retrouve le drapeau de ce pays : Liberia** : Une seule étoile et onze bandes : c'est le Liberia. Sa capitale, Monrovia, porte le nom d'un président américain, James Monroe.
+- #20489 **Libye** : La Libye a eu, de 1977 à 2011, un drapeau entièrement vert, sans aucun dessin. Elle a ensuite repris celui de 1951.
+- #20490 **Retrouve le drapeau de ce pays : Libye** : La Libye se reconnaît à son croissant blanc sur du noir, entre rouge et vert. L'empereur romain Septime Sévère y est né, à Leptis Magna.
+- #20491 **Sainte-Lucie** : Les triangles du drapeau de Sainte-Lucie représentent les Pitons, deux montagnes volcaniques qui plongent dans la mer des Caraïbes.
+- #20492 **Retrouve le drapeau de ce pays : Sainte-Lucie** : Des triangles noir et jaune sur fond bleu clair : Sainte-Lucie. Cette petite île a vu naître deux prix Nobel, Arthur Lewis et Derek Walcott.
+- #20493 **Liechtenstein** : Le Liechtenstein a ajouté une couronne à son drapeau en 1937 : aux Jeux de 1936, on s'était aperçu qu'il ressemblait à celui d'Haïti.
+- #20494 **Retrouve le drapeau de ce pays : Liechtenstein** : Le Liechtenstein se repère à sa couronne dorée sur du bleu et du rouge. Il n'a pas accès à la mer, et ses deux voisins non plus.
+- #20495 **Sri Lanka** : Le lion à l'épée du Sri Lanka vient de l'ancien royaume de Kandy ; les bandes verte et orange représentent les musulmans et les Tamouls.
+- #20496 **Retrouve le drapeau de ce pays : Sri Lanka** : Un lion doré qui tient une épée : voilà le Sri Lanka. Cette île, célèbre pour son thé, s'est appelée Ceylan jusqu'en 1972.
+- #20497 **Lesotho** : Au centre du drapeau du Lesotho, on voit un mokorotlo, le chapeau conique traditionnel du peuple sotho.
+- #20498 **Retrouve le drapeau de ce pays : Lesotho** : C'est à son chapeau noir que l'on reconnaît le Lesotho, un royaume de montagnes entièrement entouré par l'Afrique du Sud.
+- #20499 **Lituanie** : Né en 1918, le drapeau de la Lituanie a été interdit pendant l'époque soviétique, puis rétabli en 1988.
+- #20500 **Retrouve le drapeau de ce pays : Lituanie** : Jaune, vert et rouge à l'horizontale : la Lituanie. Le lituanien et le letton sont les deux seules langues baltes encore parlées.
+- #20501 **Luxembourg** : Le drapeau du Luxembourg ressemble beaucoup à celui des Pays-Bas, mais son bleu est nettement plus clair.
+- #20502 **Retrouve le drapeau de ce pays : Luxembourg** : Dernier grand-duché souverain du monde, le Luxembourg porte trois bandes : rouge, blanche et bleu ciel.
+- #20503 **Lettonie** : Selon la légende, le drapeau de la Lettonie vient d'un drap blanc où l'on porta un chef blessé : son sang en tacha les deux bords.
+- #20504 **Retrouve le drapeau de ce pays : Lettonie** : Rouge sombre, avec une fine bande blanche : la Lettonie. Sa capitale, Riga, est célèbre pour ses centaines d'immeubles Art nouveau.
+- #20505 **Maroc** : Le Maroc a longtemps eu un drapeau tout rouge : l'étoile verte à cinq branches n'a été ajoutée qu'en 1915.
+- #20506 **Retrouve le drapeau de ce pays : Maroc** : Le Maroc, c'est l'étoile verte sur fond rouge. Sa capitale n'est ni Casablanca ni Marrakech, mais Rabat.
+- #20507 **Monaco** : Monaco et l'Indonésie ont presque le même drapeau, rouge en haut et blanc en bas ; celui de Monaco est simplement moins allongé.
+- #20508 **Retrouve le drapeau de ce pays : Monaco** : Rouge en haut, blanc en bas : Monaco, aux couleurs des Grimaldi. Avec ses 2 km², le pays est plus petit que Central Park, à New York.
+- #20509 **Moldavie** : L'aigle de la Moldavie porte un bouclier orné d'une tête d'aurochs, l'ancêtre sauvage de nos vaches.
+- #20510 **Retrouve le drapeau de ce pays : Moldavie** : La Moldavie se distingue par l'aigle de sa bande jaune. Ses caves à vin de Mileștii Mici s'étirent sur environ 200 km de galeries.
+- #20511 **Madagascar** : Le rouge et le blanc de Madagascar rappellent le drapeau du royaume merina, qui dominait l'île au XIXe siècle.
+- #20512 **Retrouve le drapeau de ce pays : Madagascar** : Une bande blanche verticale, puis du rouge et du vert : Madagascar. Sa langue, le malgache, est cousine de celles de Bornéo, en Asie.
+- #20513 **Maldives** : Le tout premier drapeau des Maldives était entièrement rouge ; le croissant blanc, symbole de l'islam, est arrivé au XXe siècle.
+- #20514 **Retrouve le drapeau de ce pays : Maldives** : Les Maldives ont un croissant blanc dans un rectangle vert cerné de rouge. Leurs îles dépassent la mer de 1,5 m en moyenne.
+- #20515 **Mexique** : L'aigle du Mexique dévore un serpent sur un cactus : d'après la légende, ce signe montra aux Aztèques où bâtir leur capitale.
+- #20516 **Retrouve le drapeau de ce pays : Mexique** : Vert, blanc et rouge, avec un aigle : le Mexique. Sa capitale, bâtie sur un ancien lac, s'enfonce peu à peu dans le sol.
+- #20517 **Îles Marshall** : L'étoile des îles Marshall a 24 pointes, une par municipalité ; les deux rayons figurent les deux chaînes d'îles du pays.
+- #20518 **Retrouve le drapeau de ce pays : Îles Marshall** : L'atoll de Bikini, qui a donné son nom au maillot de bain, est aux îles Marshall. Leur drapeau bleu porte deux rayons, orange et blanc.
+- #20519 **Macédoine du Nord** : La Macédoine du Nord a changé de soleil en 1995 : l'ancien, le soleil de Vergina, était revendiqué par la Grèce.
+- #20520 **Retrouve le drapeau de ce pays : Macédoine du Nord** : Mère Teresa est née à Skopje, aujourd'hui capitale de la Macédoine du Nord, le pays au grand soleil jaune sur fond rouge.
+- #20521 **Mali** : Le Mali a les mêmes bandes que la Guinée, mais dans l'ordre inverse : chez lui, le vert vient en premier.
+- #20522 **Retrouve le drapeau de ce pays : Mali** : Vert, jaune et rouge à la verticale : le Mali. On y trouve Tombouctou et la Grande Mosquée de Djenné, bâtie en terre crue.
+- #20523 **Malte** : La croix du drapeau de Malte est une vraie médaille, la croix de George, remise à l'île en 1942 pour son courage sous les bombes.
+- #20524 **Retrouve le drapeau de ce pays : Malte** : Malte ajoute une petite croix grise à son blanc et son rouge. Sa langue est cousine de l'arabe, mais s'écrit en alphabet latin.
+- #20525 **Birmanie** : La Birmanie n'a ce drapeau que depuis 2010 : une grande étoile blanche posée sur trois bandes, jaune, verte et rouge.
+- #20526 **Retrouve le drapeau de ce pays : Birmanie** : Une grande étoile blanche sur du jaune, du vert et du rouge : la Birmanie, ou Myanmar. Sa capitale est Naypyidaw, et non Rangoun.
+- #20527 **Monténégro** : L'aigle à deux têtes du Monténégro porte un lion sur la poitrine, et tout le drapeau est bordé d'or.
+- #20528 **Retrouve le drapeau de ce pays : Monténégro** : Le nom du Monténégro veut dire « montagne noire », mais son drapeau montre un aigle doré sur du rouge bordé d'or.
+- #20529 **Mongolie** : L'emblème doré de la Mongolie, le soyombo, est tiré d'un alphabet créé en 1686 par le moine Zanabazar.
+- #20530 **Retrouve le drapeau de ce pays : Mongolie** : Rouge, bleu, rouge, avec un emblème doré à gauche : la Mongolie. En hiver, sa capitale, Oulan-Bator, peut passer sous les -30 °C.
+- #20531 **Mozambique** : Le Mozambique montre sur son drapeau un fusil d'assaut AK-47, croisé avec une houe au-dessus d'un livre ouvert.
+- #20532 **Retrouve le drapeau de ce pays : Mozambique** : Le Mozambique croise un fusil et une houe sur un livre. Cette ancienne colonie portugaise a rejoint le Commonwealth en 1995.
+- #20533 **Mauritanie** : La Mauritanie a ajouté les deux bandes rouges en 2017, après un référendum, en hommage au sang versé pour défendre le pays.
+- #20534 **Retrouve le drapeau de ce pays : Mauritanie** : Croissant et étoile jaunes sur du vert bordé de rouge : la Mauritanie. L'« œil du Sahara », une structure ronde géante, s'y voit de l'espace.
+- #20535 **Île Maurice** : À l'île Maurice, le drapeau est surnommé « les Quatre Bandes » ; la bleue représente l'océan Indien qui entoure le pays.
+- #20536 **Retrouve le drapeau de ce pays : Île Maurice** : Quatre bandes de quatre couleurs, sans aucun dessin : voilà l'île Maurice, où vivait le dodo, disparu au XVIIe siècle.
+- #20537 **Malawi** : Le soleil levant du Malawi symbolise l'espoir et la liberté. De 2010 à 2012, un soleil blanc entier l'avait remplacé.
+- #20538 **Retrouve le drapeau de ce pays : Malawi** : Noir, rouge et vert, avec un demi-soleil : le Malawi. Son immense lac abrite des centaines d'espèces de poissons uniques au monde.
+- #20539 **Malaisie** : La Malaisie a 14 bandes et une étoile à 14 pointes, pour ses 13 États et son gouvernement fédéral.
+- #20540 **Retrouve le drapeau de ce pays : Malaisie** : La Malaisie a des bandes rouges et blanches, un croissant et une étoile jaunes. Neuf souverains y sont roi à tour de rôle, pour cinq ans.
+- #20541 **Namibie** : La Namibie a adopté ce drapeau le jour de son indépendance, le 21 mars 1990. Son soleil doré compte douze rayons.
+- #20542 **Retrouve le drapeau de ce pays : Namibie** : La Namibie tire son nom du Namib, l'un des plus vieux déserts du monde. Un soleil doré brille dans l'angle de son drapeau.
+- #20543 **Niger** : Le Niger a presque les couleurs de l'Inde, mais avec un disque orange au centre, là où l'Inde a une roue bleue.
+- #20544 **Retrouve le drapeau de ce pays : Niger** : Orange, blanc, vert et un disque orange : le Niger. En 1973, un camion y a renversé l'arbre du Ténéré, seul au milieu du désert.
+- #20545 **Nigéria** : Le drapeau du Nigéria a été dessiné par un étudiant, Taiwo Akinkunmi, vainqueur d'un concours en 1959.
+- #20546 **Retrouve le drapeau de ce pays : Nigéria** : Le Nigéria se contente de deux bandes vertes et d'une blanche. Depuis 1991, sa capitale n'est plus Lagos mais Abuja.
+- #20547 **Nicaragua** : Au centre du drapeau du Nicaragua, un arc-en-ciel brille au-dessus de cinq volcans : c'est l'un des rares drapeaux avec du violet.
+- #20548 **Retrouve le drapeau de ce pays : Nicaragua** : Bleu, blanc, bleu et un triangle au centre : le Nicaragua. Dans son grand lac d'eau douce vivent des requins-bouledogues.
+- #20549 **Pays-Bas** : La bande rouge des Pays-Bas était d'abord orange, en l'honneur de Guillaume d'Orange, chef de la révolte contre l'Espagne.
+- #20550 **Retrouve le drapeau de ce pays : Pays-Bas** : Aux Pays-Bas, le bleu est foncé, sous le rouge et le blanc. Environ un quart du pays se trouve sous le niveau de la mer.
+- #20551 **Norvège** : La Norvège est partie du drapeau danois, rouge à croix blanche, et y a glissé une croix bleue en 1821.
+- #20552 **Retrouve le drapeau de ce pays : Norvège** : Une croix bleue bordée de blanc sur fond rouge : la Norvège. Au Svalbard, elle conserve sous la montagne des graines du monde entier.
+- #20553 **Népal** : Le Népal a le seul drapeau national qui ne soit pas rectangulaire : deux fanions en triangle, ornés d'une lune et d'un soleil.
+- #20554 **Retrouve le drapeau de ce pays : Népal** : Impossible de confondre les deux triangles du Népal ! Huit des quatorze sommets de plus de 8 000 m s'y trouvent ou touchent sa frontière.
+- #20555 **Nauru** : Le drapeau de Nauru est une vraie carte : la ligne jaune est l'équateur, et l'étoile marque la position de l'île, juste au sud.
+- #20556 **Retrouve le drapeau de ce pays : Nauru** : Une ligne jaune et une étoile blanche juste dessous : Nauru. En 2026, cette île de 21 km² a officiellement pris le nom de Naoero.
+- #20557 **Nouvelle-Zélande** : La Nouvelle-Zélande dessine la Croix du Sud avec quatre étoiles rouges ; celles de l'Australie sont blanches et plus nombreuses.
+- #20558 **Retrouve le drapeau de ce pays : Nouvelle-Zélande** : La Nouvelle-Zélande a quatre étoiles rouges à côté de l'Union Jack. En 1893, elle fut le premier pays où les femmes purent voter aux élections nationales.
+- #20559 **Oman** : L'emblème d'Oman réunit un poignard courbe, le khanjar, et deux sabres croisés. Avant 1970, le drapeau était tout rouge.
+- #20560 **Retrouve le drapeau de ce pays : Oman** : Un poignard et deux sabres dans l'angle : Oman. Une partie du pays, Musandam, est coupée du reste par les Émirats arabes unis.
+- #20561 **Pakistan** : La bande blanche du Pakistan représente les minorités religieuses, à côté du vert de la majorité musulmane.
+- #20562 **Retrouve le drapeau de ce pays : Pakistan** : Le nom du Pakistan fut inventé en 1933 à partir de ceux de ses régions. Son drapeau vert a une bande blanche à gauche.
+- #20563 **Panama** : Au Panama, le bleu et le rouge étaient les couleurs des deux partis rivaux, et le blanc celle de la paix entre eux.
+- #20564 **Retrouve le drapeau de ce pays : Panama** : Le Panama, ce sont quatre rectangles et deux étoiles, une bleue et une rouge. Malgré son nom, le chapeau panama vient d'Équateur.
+- #20565 **Pérou** : Selon la légende, le général San Martín choisit le rouge et le blanc du Pérou en voyant s'envoler des flamants.
+- #20566 **Retrouve le drapeau de ce pays : Pérou** : Rouge, blanc, rouge à la verticale : le Pérou. C'est dans les Andes, près du lac Titicaca, que l'on a commencé à cultiver la pomme de terre.
+- #20567 **Philippines** : En temps de guerre, les Philippines retournent leur drapeau : le rouge passe alors au-dessus du bleu.
+- #20568 **Retrouve le drapeau de ce pays : Philippines** : Les Philippines ont un soleil dans un triangle blanc, du bleu en haut et du rouge en bas. L'archipel compte plus de 7 000 îles.
+- #20569 **Palaos (Palau)** : Le disque jaune des Palaos n'est pas un soleil mais une pleine lune, légèrement décalée vers la gauche.
+- #20570 **Retrouve le drapeau de ce pays : Palaos (Palau)** : Une lune jaune sur fond bleu : les Palaos. En 2009, cet archipel a créé le premier sanctuaire de requins au monde.
+- #20571 **Papouasie-Nouvelle-Guinée** : C'est une adolescente, Susan Karike, qui a dessiné le drapeau de la Papouasie-Nouvelle-Guinée et son oiseau de paradis, en 1971.
+- #20572 **Retrouve le drapeau de ce pays : Papouasie-Nouvelle-Guinée** : On parle plus de 800 langues en Papouasie-Nouvelle-Guinée, le pays à l'oiseau de paradis et à la Croix du Sud.
+- #20573 **Pologne** : Le blanc et le rouge de la Pologne viennent de ses armoiries : un aigle blanc sur un bouclier rouge.
+- #20574 **Retrouve le drapeau de ce pays : Pologne** : Marie Curie, née à Varsovie, a baptisé le polonium en l'honneur de la Pologne, dont le drapeau est blanc en haut et rouge en bas.
+- #20575 **Corée du Nord** : La Corée du Nord fait flotter un drapeau géant sur un mât de 160 m à Kijong-dong, un village collé à la frontière avec le Sud.
+- #20576 **Retrouve le drapeau de ce pays : Corée du Nord** : Une étoile rouge dans un disque blanc : la Corée du Nord. Le chantier de l'hôtel Ryugyong, pyramide de 330 m, y a commencé en 1987.
+- #20577 **Portugal** : Le globe doré du Portugal est une sphère armillaire, un instrument d'astronomie qui rappelle l'époque des grands navigateurs.
+- #20578 **Retrouve le drapeau de ce pays : Portugal** : Le Portugal porte un blason sur un globe doré, entre vert et rouge. De 1808 à 1821, sa cour était installée à Rio de Janeiro.
+- #20579 **Paraguay** : Le drapeau du Paraguay n'a pas le même emblème des deux côtés : une étoile au recto, un lion au verso.
+- #20580 **Retrouve le drapeau de ce pays : Paraguay** : Rouge, blanc et bleu, avec un emblème rond : le Paraguay. Le guarani, une langue amérindienne, y est officiel au même titre que l'espagnol.
+- #20581 **Qatar** : Le drapeau du Qatar est plus de deux fois plus long que haut. Celui de Bahreïn lui ressemble, mais il est rouge vif.
+- #20582 **Retrouve le drapeau de ce pays : Qatar** : Le Qatar se reconnaît à ses dents de scie entre blanc et bordeaux. Cette presqu'île n'a qu'un voisin terrestre, l'Arabie saoudite.
+- #20583 **Roumanie** : En Roumanie, pendant la révolution de 1989, on brandissait ce drapeau troué : l'emblème communiste avait été découpé.
+- #20584 **Retrouve le drapeau de ce pays : Roumanie** : Bleu, jaune et rouge, sans emblème : la Roumanie. Son château de Bran, en Transylvanie, attire les amateurs de Dracula.
+- #20585 **Russie** : Le drapeau blanc, bleu et rouge de la Russie remonte à Pierre le Grand. Abandonné à l'époque soviétique, il est revenu en 1991.
+- #20586 **Retrouve le drapeau de ce pays : Russie** : La Russie est si large qu'elle s'étend sur onze fuseaux horaires. Ses trois bandes : blanche, bleue et rouge, de haut en bas.
+- #20587 **Rwanda** : Le Rwanda a changé de drapeau en 2001 pour tourner la page du génocide. L'ancien portait un grand R noir.
+- #20588 **Retrouve le drapeau de ce pays : Rwanda** : Bleu, jaune et vert, avec un soleil dans l'angle : le Rwanda, surnommé le « pays des mille collines ».
+- #20589 **Arabie Saoudite** : Le drapeau de l'Arabie saoudite porte la profession de foi musulmane : par respect, on ne le met jamais en berne.
+- #20590 **Retrouve le drapeau de ce pays : Arabie Saoudite** : L'Arabie saoudite montre une inscription et un sabre blancs sur du vert. Dans cet immense pays ne coule aucun fleuve permanent.
+- #20591 **Soudan** : Avant 1970, le Soudan avait un tout autre drapeau : trois bandes, une bleue, une jaune et une verte.
+- #20592 **Retrouve le drapeau de ce pays : Soudan** : Le Soudan a plus de pyramides que l'Égypte, bâties par les rois de Koush. Son drapeau a un triangle vert à gauche.
+- #20593 **Sénégal** : Le Sénégal a les mêmes bandes que le Mali : c'est l'étoile verte au centre qui permet de les distinguer.
+- #20594 **Retrouve le drapeau de ce pays : Sénégal** : Une étoile verte sur du vert, du jaune et du rouge : le Sénégal. Le point le plus à l'ouest du continent africain se trouve à Dakar.
+- #20595 **Singapour** : Les cinq étoiles de Singapour représentent la démocratie, la paix, le progrès, la justice et l'égalité.
+- #20596 **Retrouve le drapeau de ce pays : Singapour** : Singapour veut dire « ville du lion », d'après le sanskrit. Son drapeau montre pourtant un croissant et cinq petites étoiles.
+- #20597 **Îles Salomon** : Aux îles Salomon, les cinq étoiles désignaient à l'origine cinq provinces ; la diagonale jaune, c'est le soleil entre mer et terre.
+- #20598 **Retrouve le drapeau de ce pays : Îles Salomon** : Du bleu et du vert séparés par un trait jaune : les îles Salomon. Leur nom évoque l'or du roi Salomon, que les Espagnols espéraient y trouver.
+- #20599 **Sierra Leone** : Le bleu de la Sierra Leone évoque le port naturel de Freetown, sa capitale ; le vert, ses montagnes et ses cultures.
+- #20600 **Retrouve le drapeau de ce pays : Sierra Leone** : La Sierra Leone aligne du vert, du blanc et du bleu. Sa capitale, Freetown, fut fondée en 1792 par d'anciens esclaves.
+- #20601 **Salvador** : La couronne de laurier du Salvador compte 14 bouquets de feuilles, un pour chaque département du pays.
+- #20602 **Retrouve le drapeau de ce pays : Salvador** : Bleu, blanc, bleu, avec un blason entouré de laurier : le Salvador. C'est le plus petit pays d'Amérique centrale.
+- #20603 **Saint-Marin** : Les trois tours du drapeau de Saint-Marin existent vraiment : elles dominent le pays depuis le mont Titano.
+- #20604 **Retrouve le drapeau de ce pays : Saint-Marin** : Selon la tradition, la petite république de Saint-Marin est née en l'an 301. Trois tours se dressent au centre de son drapeau.
+- #20605 **Somalie** : Les cinq branches de l'étoile de la Somalie désignent cinq régions habitées par les Somalis ; le bleu s'inspire de celui de l'ONU.
+- #20606 **Retrouve le drapeau de ce pays : Somalie** : Une seule étoile blanche sur fond bleu clair : la Somalie. Avec plus de 3 000 km, sa côte est la plus longue d'Afrique continentale.
+- #20607 **Serbie** : La Serbie a les couleurs de la Russie dans l'ordre inverse, avec en plus un aigle blanc à deux têtes.
+- #20608 **Retrouve le drapeau de ce pays : Serbie** : La Serbie a un aigle couronné sur du rouge, du bleu et du blanc. L'empereur romain Constantin est né à Niš, dans le sud du pays.
+- #20609 **Soudan du Sud** : Les bandes du Soudan du Sud rappellent celles du Kenya ; l'étoile jaune du triangle bleu symbolise l'unité de ses États.
+- #20610 **Retrouve le drapeau de ce pays : Soudan du Sud** : Un triangle bleu à étoile jaune et des bandes noire, rouge et verte : le Soudan du Sud, indépendant depuis le 9 juillet 2011.
+- #20611 **São Tomé et Príncipe** : Les deux étoiles noires de São Tomé et Príncipe représentent les deux îles principales du pays.
+- #20612 **Retrouve le drapeau de ce pays : São Tomé et Príncipe** : Une éclipse observée en 1919 à São Tomé et Príncipe, le pays aux deux étoiles noires, aida à confirmer les idées d'Einstein.
+- #20613 **Surinam** : Avant son indépendance, en 1975, le Surinam avait cinq étoiles de couleur. Une seule, jaune, unit désormais tous ses peuples.
+- #20614 **Retrouve le drapeau de ce pays : Surinam** : Une étoile jaune sur une large bande rouge : le Surinam. C'est le seul pays d'Amérique du Sud où le néerlandais est langue officielle.
+- #20615 **Slovaquie** : La Slovaquie a ajouté son blason en 1992 : sans lui, son drapeau serait le même que celui de la Russie.
+- #20616 **Retrouve le drapeau de ce pays : Slovaquie** : La Slovaquie se reconnaît à son blason à double croix. Sa capitale, Bratislava, touche à la fois l'Autriche et la Hongrie.
+- #20617 **Slovénie** : Le blason de la Slovénie montre le Triglav, son plus haut sommet, avec deux lignes ondulées pour la mer et les rivières.
+- #20618 **Retrouve le drapeau de ce pays : Slovénie** : Un petit blason à trois sommets : la Slovénie. Dans ses grottes vit le protée, une salamandre aveugle et pâle.
+- #20619 **Suède** : Selon la légende, la croix jaune de la Suède est celle que le roi Éric IX aurait vue briller dans le ciel, au XIIe siècle.
+- #20620 **Retrouve le drapeau de ce pays : Suède** : Une croix jaune sur fond bleu : la Suède. Le 3 septembre 1967, tout le pays est passé d'un coup de la conduite à gauche à la conduite à droite.
+- #20621 **Eswatini** : Le noir et le blanc du bouclier de l'Eswatini évoquent des habitants noirs et blancs vivant ensemble en paix.
+- #20622 **Retrouve le drapeau de ce pays : Eswatini** : L'Eswatini, appelé Swaziland jusqu'en 2018, a couché un bouclier et deux lances sur une bande rouge.
+- #20623 **Seychelles** : Les cinq bandes des Seychelles partent toutes du même coin ; la bleue représente le ciel et la mer qui entourent les îles.
+- #20624 **Retrouve le drapeau de ce pays : Seychelles** : Cinq rayons bleu, jaune, rouge, blanc et vert : les Seychelles. On y trouve le coco de mer, la plus grosse graine du monde végétal.
+- #20625 **Syrie** : La Syrie a officiellement repris en 2025 son drapeau de l'indépendance, à trois étoiles rouges. Le précédent en avait deux, vertes.
+- #20626 **Retrouve le drapeau de ce pays : Syrie** : Vert, blanc et noir, avec trois étoiles rouges : la Syrie, depuis 2025. Damas, sa capitale, est l'une des plus vieilles villes du monde.
+- #20627 **Tchad** : Le Tchad et la Roumanie ont des drapeaux presque identiques : le bleu du Tchad est juste un peu plus foncé.
+- #20628 **Retrouve le drapeau de ce pays : Tchad** : Le Tchad porte le nom d'un lac, qui s'est énormément réduit depuis les années 1960. Son drapeau : bleu foncé, jaune et rouge.
+- #20629 **Togo** : Le drapeau du Togo est l'œuvre d'un artiste togolais, Paul Ahyi, qui le dessina en 1960 pour l'indépendance.
+- #20630 **Retrouve le drapeau de ce pays : Togo** : Une étoile blanche sur un carré rouge, des bandes vertes et jaunes : le Togo. Ses maisons-tours en terre sont classées à l'Unesco.
+- #20631 **Thaïlande** : Avant d'adopter ces bandes, en 1917, la Thaïlande, alors appelée Siam, a longtemps eu un éléphant blanc sur fond rouge.
+- #20632 **Retrouve le drapeau de ce pays : Thaïlande** : Le nom de cérémonie de Bangkok dépasse 160 lettres ! La Thaïlande, elle, se reconnaît à sa large bande bleue au milieu.
+- #20633 **Tadjikistan** : Sept étoiles entourent la couronne du Tadjikistan : dans la tradition du pays, le sept est un symbole de perfection.
+- #20634 **Retrouve le drapeau de ce pays : Tadjikistan** : Une petite couronne dorée distingue le Tadjikistan, un pays couvert de montagnes à plus de 90 %.
+- #20635 **Turkménistan** : La bande rouge du Turkménistan est décorée comme un tapis : ses cinq motifs correspondent aux cinq grandes tribus du pays.
+- #20636 **Retrouve le drapeau de ce pays : Turkménistan** : Des motifs de tapis sur fond vert : le Turkménistan. Son cratère de gaz de Darvaza, longtemps en feu, est surnommé « la porte de l'enfer ».
+- #20637 **Timor oriental** : Adopté en 1975, juste avant l'invasion indonésienne, le drapeau du Timor oriental n'est redevenu officiel qu'en 2002.
+- #20638 **Retrouve le drapeau de ce pays : Timor oriental** : Une étoile blanche dans un triangle noir, sur du jaune et du rouge : le Timor oriental. Le portugais y est langue officielle, avec le tétoum.
+- #20639 **Tonga** : La Constitution des Tonga, écrite en 1875, prévoit que ce drapeau ne pourra jamais être modifié.
+- #20640 **Retrouve le drapeau de ce pays : Tonga** : Une croix rouge dans un rectangle blanc, sur fond rouge : les Tonga. Cet archipel est le dernier royaume polynésien indépendant.
+- #20641 **Trinité-et-Tobago** : Pour Trinité-et-Tobago, le blanc est la mer qui relie les îles, le noir la force du peuple et le rouge l'énergie du soleil.
+- #20642 **Retrouve le drapeau de ce pays : Trinité-et-Tobago** : Le steelpan, fabriqué dans des bidons de pétrole, est né à Trinité-et-Tobago, le pays à la diagonale noire sur fond rouge.
+- #20643 **Tunisie** : Le drapeau de la Tunisie est né après la bataille navale de Navarin, en 1827 : le bey voulait que l'on reconnaisse sa flotte.
+- #20644 **Retrouve le drapeau de ce pays : Tunisie** : Un croissant et une étoile rouges dans un disque blanc : la Tunisie. Sa ville de Tataouine a inspiré le nom de la planète Tatooine.
+- #20645 **Turquie** : Le croissant et l'étoile de la Turquie sont un héritage de l'Empire ottoman, qui les portait déjà sur son drapeau au XIXe siècle.
+- #20646 **Retrouve le drapeau de ce pays : Turquie** : La Turquie a un croissant et une étoile blancs sur du rouge. Istanbul s'étend sur deux continents, mais la capitale est Ankara.
+- #20647 **Tuvalu** : Tuvalu a neuf étoiles pour ses neuf îles, mais son nom signifie « huit ensemble » : l'une d'elles est restée longtemps inhabitée.
+- #20648 **Retrouve le drapeau de ce pays : Tuvalu** : L'Union Jack et neuf étoiles jaunes sur du bleu clair : Tuvalu. Ce petit archipel tire de l'argent de son adresse Internet, le « .tv ».
+- #20649 **Tanzanie** : Le drapeau de la Tanzanie mélange ceux du Tanganyika et de Zanzibar, les deux pays qui se sont unis en 1964.
+- #20650 **Retrouve le drapeau de ce pays : Tanzanie** : La Tanzanie abrite le Kilimandjaro, toit de l'Afrique à 5 895 m. Une diagonale noire bordée de jaune traverse son drapeau.
+- #20651 **Ouganda** : L'oiseau de l'Ouganda est une grue royale ; sa patte levée symbolise un pays qui va de l'avant.
+- #20652 **Retrouve le drapeau de ce pays : Ouganda** : Six bandes noires, jaunes et rouges, et une grue au centre : l'Ouganda. À Jinja, le Nil y sort du lac Victoria.
+- #20653 **Ukraine** : On lit souvent le drapeau de l'Ukraine comme un paysage : le ciel bleu au-dessus des champs de blé.
+- #20654 **Retrouve le drapeau de ce pays : Ukraine** : L'Ukraine met le bleu en haut et le jaune en bas. À Kiev, la station de métro Arsenalna est creusée à plus de 100 m sous terre.
+- #20655 **Uruguay** : Les neuf bandes de l'Uruguay représentent ses neuf premiers départements ; son soleil à visage est le « Soleil de Mai ».
+- #20656 **Retrouve le drapeau de ce pays : Uruguay** : Un soleil à visage et des bandes blanches et bleues : l'Uruguay. Il a organisé et gagné la première Coupe du monde, en 1930.
+- #20657 **États-Unis** : Les 13 bandes des États-Unis sont les 13 colonies d'origine. Les étoiles ont suivi le nombre d'États, jusqu'à 50 en 1960.
+- #20658 **Retrouve le drapeau de ce pays : États-Unis** : Les États-Unis ont acheté l'Alaska à la Russie en 1867, pour 7,2 millions de dollars. C'est l'une des cinquante étoiles du drapeau.
+- #20659 **Ouzbékistan** : Les douze étoiles de l'Ouzbékistan évoquent l'ancien calendrier solaire, et la jeune lune, l'indépendance toute neuve du pays.
+- #20660 **Retrouve le drapeau de ce pays : Ouzbékistan** : Un croissant et douze étoiles sur une bande bleue : l'Ouzbékistan. Samarcande y fut une grande étape de la route de la soie.
+- #20661 **Cité du Vatican** : La Cité du Vatican a l'un des deux seuls drapeaux nationaux carrés, avec la Suisse. Les clés sont celles de saint Pierre.
+- #20662 **Retrouve le drapeau de ce pays : Cité du Vatican** : Avec 0,44 km², la Cité du Vatican est le plus petit État du monde. Deux clés croisées ornent son drapeau jaune et blanc.
+- #20663 **Saint-Vincent-et-les-Grenadines** : Les losanges de Saint-Vincent-et-les-Grenadines forment un V, comme Vincent, et évoquent « les joyaux des Antilles ».
+- #20664 **Retrouve le drapeau de ce pays : Saint-Vincent-et-les-Grenadines** : Trois losanges verts sur du jaune : Saint-Vincent-et-les-Grenadines. Des scènes de « Pirates des Caraïbes » y ont été tournées.
+- #20665 **Venezuela** : Le Venezuela a ajouté une huitième étoile à son drapeau en 2006, comme Simón Bolívar l'avait ordonné par un décret de 1817.
+- #20666 **Retrouve le drapeau de ce pays : Venezuela** : La plus haute chute d'eau du monde, le Salto Ángel (979 m), est au Venezuela, le pays à l'arc d'étoiles blanches.
+- #20667 **Viêt Nam** : Le drapeau du Viêt Nam est apparu en 1940, lors d'un soulèvement contre la colonisation française dans le sud du pays.
+- #20668 **Retrouve le drapeau de ce pays : Viêt Nam** : Une étoile jaune sur fond rouge : le Viêt Nam. Sa grotte de Son Doong est si vaste qu'une forêt pousse à l'intérieur.
+- #20669 **Vanuatu** : Sur le drapeau du Vanuatu, une défense de sanglier enroulée entoure deux feuilles de namele, symbole de paix.
+- #20670 **Retrouve le drapeau de ce pays : Vanuatu** : Au Vanuatu, le pays au Y jaune, on saute de hautes tours avec des lianes aux chevilles : c'est l'ancêtre du saut à l'élastique.
+- #20671 **Samoa** : En 1948, le drapeau des Samoa n'avait que quatre étoiles ; la cinquième de la Croix du Sud, plus petite, est arrivée en 1949.
+- #20672 **Retrouve le drapeau de ce pays : Samoa** : La Croix du Sud sur du bleu, le reste en rouge : les Samoa. En changeant de fuseau horaire, le pays a sauté la journée du 30 décembre 2011.
+- #20673 **Yémen** : Le Yémen a choisi ces trois bandes sans emblème en 1990, quand le Nord et le Sud du pays se sont réunis.
+- #20674 **Retrouve le drapeau de ce pays : Yémen** : Trois bandes, rouge, blanche et noire : le Yémen. Le café moka tient son nom de Mokha, un port du pays.
+- #20675 **Afrique du Sud** : L'Afrique du Sud a adopté ce drapeau le 27 avril 1994, au moment de ses premières élections ouvertes à tous.
+- #20676 **Retrouve le drapeau de ce pays : Afrique du Sud** : Un grand Y vert et six couleurs : l'Afrique du Sud. Elle se partage entre trois capitales : Pretoria, Le Cap et Bloemfontein.
+- #20677 **Zambie** : La Zambie a placé son aigle à droite du drapeau, alors que la plupart des pays mettent leur emblème au centre ou à gauche.
+- #20678 **Retrouve le drapeau de ce pays : Zambie** : La Zambie partage avec le Zimbabwe les chutes Victoria. Son drapeau vert porte un aigle orange et trois bandes dans un coin.
+- #20679 **Zimbabwe** : L'oiseau du Zimbabwe reproduit des statues de pierre trouvées dans les ruines de la cité médiévale du Grand Zimbabwe.
+- #20680 **Retrouve le drapeau de ce pays : Zimbabwe** : Un oiseau sur une étoile rouge et sept bandes : le Zimbabwe. Sa Constitution de 2013 reconnaît seize langues officielles.
+
+## gastronomie_cuisine
+
+- #21033 **Malaisie** : La Malaisie sert volontiers le nasi lemak au petit déjeuner : riz au lait de coco, sauce piquante sambal, anchois frits, cacahuètes et œuf.
+- #21034 **Vietnam** : Au Vietnam, le poisson mijote souvent dans un caramel allongé de sauce de poisson : c'est le cá kho. Ici, le même principe habille une truite.
+- #21035 **Vietnam** : Au Vietnam, « gỏi cuốn » veut dire « salade roulée ». Contrairement aux nems, ces rouleaux se mangent frais, sans friture.
+- #21036 **Thaïlande** : La Thaïlande appelle ce plat pad kee mao, les « nouilles de l'ivrogne » : larges nouilles de riz sautées au piment et au basilic, sans alcool obligatoire.
+- #21037 **Canada** : Les « jam jams », biscuits moelleux fourrés à la confiture, sont très populaires à Terre-Neuve, dans l'est du Canada.
+- #21038 **Espagne** : L'Espagne doit les patatas bravas aux bars de Madrid : des pommes de terre dorées, nappées d'une sauce relevée dite « brava », c'est-à-dire féroce.
+- #21039 **Royaume-Uni** : Au Royaume-Uni, une sauce de menthe hachée, de vinaigre et de sucre accompagne l'agneau rôti, surtout le dimanche et à Pâques.
+- #21040 **Turquie** : En turc, « tavuk » veut dire poulet et « şiş » veut dire broche. On parle de yakitori au Japon, de satay en Indonésie et de souvlaki en Grèce.
+- #21041 **Portugal** : La « caldeirada de peixe » est un ragoût de poissons et de pommes de terre, traditionnel au Portugal.
+- #21043 **Italie** : L'Italie a strié ses rigatoni : leur nom vient de « rigato », rayé, et ces rainures retiennent mieux la sauce que des pâtes lisses.
+- #21044 **Turquie** : La Turquie appelle ces aubergines garnies d'oignons, d'ail et de tomates imam bayıldı : « l'imam s'est évanoui », de plaisir selon la légende.
+- #21045 **Royaume-Uni** : Au Royaume-Uni, un « hotpot » est un ragoût cuit au four sous des rondelles de pommes de terre. Le plus connu, à l'agneau, vient du Lancashire.
+- #21046 **La betterave** : La betterave : ses pigments, les bétalaïnes, colorent la pâte en rose vif.
+- #21047 **Le cerneau** : Le cerneau est la chair de la noix. La coque l'entoure, et le brou est l'enveloppe verte du fruit.
+- #21048 **Espagne** : L'Espagne fait sa tortilla avec des œufs et des pommes de terre. Faut-il y mettre de l'oignon ? Le débat divise tout le pays.
+- #21049 **Hongrie** : La Hongrie a vu naître le goulasch chez ses gardiens de bétail, les « gulyás », qui lui ont donné son nom. Le paprika n'est venu que plus tard.
+- #21050 **Pologne** : En Pologne, les kotlety mielone sont des galettes de viande hachée, panées puis poêlées. « Mielone » veut simplement dire « hachées ».
+- #21051 **Pologne** : La Pologne célèbre son bigos, ragoût de chou, de choucroute et de viandes, jusque dans « Pan Tadeusz », sa grande épopée nationale.
+- #21052 **Japon** : Au Japon, « teriyaki » réunit « teri », l'éclat, et « yaki », grillé : la sauce soja sucrée fait briller le saumon. Ici, c'est le miel qui l'adoucit.
+- #21053 **Thaïlande** : La Thaïlande vend dans ses rues des galettes de poisson frites, les tod man pla. Celles-ci, au poulet, sont relevées de piment rouge et de coriandre.
+- #21054 **Thaïlande** : La Thaïlande marie poisson et lait de coco dans le tom kha pla, un bouillon parfumé au galanga, à la citronnelle et aux feuilles de combava.
+- #21055 **Royaume-Uni** : Au Royaume-Uni, la « Scotch pie » est une petite tourte à la viande venue d'Écosse, grignotée à la mi-temps des matchs de football.
+- #21056 **Thaïlande** : Le curry vert, à base de piments verts frais, de citronnelle et de lait de coco, est typique de la cuisine thaïlandaise.
+- #21057 **Canada** : Au Canada, cette tarte des Prairies est garnie de baies de saskatoon, ou amélanches. Leur nom vient du cri, une langue autochtone.
+- #21058 **Italie** : L'Italie a fait un régal des restes : « ribollita » veut dire « rebouillie ». Cette soupe toscane mêle pain rassis, haricots et chou noir.
+- #21059 **Pologne** : Le pain de seigle au levain est un aliment de base traditionnel en Pologne, comme en Allemagne ou dans les pays nordiques.
+- #21060 **Espagne** : En Espagne, ces crevettes grésillent dans l'huile d'olive, l'ail et le piment. « Ajillo » vient de « ajo », l'ail.
+- #21061 **Royaume-Uni** : Le Royaume-Uni recycle ainsi son pain rassis : des tranches beurrées, des raisins secs et une crème aux œufs, le tout doré au four.
+- #21062 **Indonésie** : En Indonésie, le rendang vient des Minangkabau de Sumatra : le bœuf mijote des heures, jusqu'à ce que le lait de coco se soit évaporé.
+- #21063 **Philippines** : « Mechado » : ragoût de bœuf à la tomate, plat courant aux Philippines.
+- #21064 **Espagne** : L'Espagne doit l'ensaimada à l'île de Majorque. Cette brioche en spirale tire son nom du « saïm », le saindoux glissé dans sa pâte.
+- #21065 **Royaume-Uni** : Au Royaume-Uni, le Yorkshire pudding accompagne le rôti du dimanche : une pâte à crêpe salée qui gonfle au four dans la graisse brûlante.
+- #21066 **Philippines** : Aux Philippines, « talong » veut dire aubergine. Ici, elle est coupée en éventail, panée et frite.
+- #21067 **Italie** : En Italie, « budino » désigne un dessert proche du flan ou du pudding. Celui-ci est à base de ricotta, parfumé au citron, à la cannelle et au rhum.
+- #21068 **Le lait de coco** : Le lait de coco, très utilisé en Thaïlande, adoucit la soupe et le piment de la pâte de curry.
+- #21069 **Irlande** : L'Irlande, comme la Grande-Bretagne, gratine sous la purée le « shepherd's pie », plat du berger à l'agneau. Ici, des lentilles remplacent la viande.
+- #21070 **Thaïlande** : En Thaïlande, ces salades s'appellent « yam » : nouilles de riz, citron vert, sauce de poisson et piment, pour un goût acide, salé et piquant.
+- #21071 **États-Unis** : Les États-Unis l'ont adopté à New York dans les années 1970. Ce poulet est né à Taïwan vingt ans plus tôt, chez Peng Chang-kuei, chef venu du Hunan.
+- #21072 **Le ras el-hanout** : Le ras el-hanout change d'un marchand à l'autre et peut réunir plus de vingt épices.
+- #21073 **Turquie** : En Turquie, les boulettes de viande s'appellent « köfte », d'un mot persan qui veut dire « pilé ». En Suède, ce sont les « köttbullar ».
+- #21074 **Chine** : La Chine du Sud, autour de Canton, sert ces petits pains vapeur au porc laqué, les char siu bao, parmi les bouchées appelées dim sum.
+- #21075 **Kenya** : Au Kenya, l'ugali se mange avec les doigts : on roule une boulette de cette pâte de maïs, puis on la creuse du pouce pour saisir la sauce.
+- #21076 **Espagne** : L'Espagne colore son chorizo au pimentón, un paprika souvent fumé. Avec des pommes de terre et des œufs, on n'est pas loin de la tortilla.
+- #21077 **Aux crustacés qu'il mange** : Le krill et les petites crevettes contiennent un pigment, l'astaxanthine, qui colore sa chair.
+- #21078 **Jamaïque** : La Jamaïque doit la couleur de ce « brown stew chicken » au poulet bien saisi, souvent avec du sucre caramélisé, avant de mijoter dans sa sauce.
+- #21079 **Inde** : Le commerce dans l'océan Indien, puis les ouvriers indiens venus construire le chemin de fer vers 1900, ont apporté le curry et les chapatis au Kenya.
+- #21080 **Football américain** : C'est le Super Bowl, la finale du football américain : environ 1,48 milliard d'ailes de poulet étaient prévues pour l'édition 2026.
+- #21081 **Espagne** : En Espagne, les migas (« miettes ») étaient un plat de bergers : du pain rassis émietté, frit avec de l'ail et souvent du chorizo.
+- #21082 **Portugal** : Au Portugal, les sardines grillées parfument les rues de Lisbonne en juin, pendant les fêtes de la Saint-Antoine.
+- #21083 **Le chou** : C'est du chou poêlé, avec quelques feuilles de chou kale, plus foncées : deux variétés d'une même espèce.
+- #21084 **Le pois chiche** : Ce sont des pois chiches, mélangés ici à des haricots dans une sauce tomate.
+- #21085 **La tradition juive** : Dans la tradition juive, on pose deux hallot sur la table du shabbat, en souvenir de la double part de manne reçue dans le désert.
+- #21086 **Turquie** : La Turquie mêle yaourt, concombre, ail et souvent menthe dans le cacık. Le tzatziki grec tire son nom de ce mot turc.
+- #21087 **Royaume-Uni** : Au Royaume-Uni, la « fish pie » est une tourte sans pâte : le poisson en sauce blanche cuit sous une purée ou, comme ici, une croûte croustillante.
+- #21088 **Russie** : L'oukha est une soupe de poisson au bouillon clair, souvent présentée comme la soupe de poisson russe par excellence.
+- #21089 **Canada** : Au Canada, la Nouvelle-Écosse fête les premiers légumes du potager avec le hodge podge : pois, haricots et carottes dans la crème et le beurre.
+- #21090 **Royaume-Uni** : Le Royaume-Uni appelle aussi ce petit déjeuner « fry-up » : œufs, bacon, saucisses, tomate, champignons et haricots en sauce tomate.
+- #21091 **Royaume-Uni** : Au Royaume-Uni, le « spotted dick » est un pudding à la vapeur. Ses taches sont des raisins secs, et « dick » est un vieux mot pour pudding.
+- #21092 **Canada** : Au Canada, les « queues de castor » sont des beignets longs et plats, vendus depuis 1978. Leur nom vient de leur forme.
+
+## geologie_photos
+
+- #22719 **Granite** : Le granite naît d'un magma qui refroidit lentement en profondeur : ses cristaux ont le temps de grandir et se voient à l'œil nu.
+- #22720 **Basalte** : Le basalte est une lave sombre qui tapisse le fond des océans, sous les sédiments ; en refroidissant, elle peut se fendre en colonnes, les orgues.
+- #22721 **Calcaire** : Une goutte d'acide chlorhydrique suffit à trahir le calcaire : il mousse, en libérant du dioxyde de carbone.
+- #22722 **Marbre** : Le marbre est un calcaire transformé en profondeur par la chaleur et la pression ; ses veines colorées viennent d'impuretés.
+- #22723 **Ardoise** : L'ardoise est née d'argiles comprimées et chauffées en profondeur ; elle se fend en feuillets fins et étanches, parfaits pour les toits.
+- #22724 **Grès** : Le grès est un ancien sable dont les grains ont été soudés par un ciment naturel ; le rose a servi à bâtir la cathédrale de Strasbourg.
+- #22725 **Silex** : Le silex se trouve souvent en rognons dans la craie ; il casse en éclats tranchants, d'où son succès chez les tailleurs d'outils préhistoriques.
+- #22726 **Obsidienne** : L'obsidienne est un verre volcanique : cette lave riche en silice s'est figée trop vite pour que des cristaux s'y forment.
+- #22727 **Pierre ponce** : La pierre ponce est une mousse de lave figée : ses innombrables bulles la rendent si légère qu'elle flotte sur l'eau.
+- #22728 **Craie** : La craie est faite surtout de plaques microscopiques d'algues marines ; elle a donné son nom au Crétacé, du latin « creta ».
+- #22729 **Améthyste** : L'améthyste est un quartz : son violet vient de traces de fer et de la radioactivité naturelle des roches qui l'entourent.
+- #22730 **Diamant** : Le diamant est fait de carbone, comme le graphite des crayons : seul change l'assemblage des atomes, qui le rend extrêmement dur.
+- #22731 **Émeraude** : L'émeraude est un béryl coloré en vert par un peu de chrome ou de vanadium ; ses inclusions sont surnommées le « jardin ».
+- #22732 **Rubis** : Le rubis et le saphir sont un seul et même minéral, le corindon : des traces de chrome suffisent à donner le rouge du rubis.
+- #22733 **Saphir** : Le saphir n'est pas toujours bleu : il en existe des jaunes, des verts et des roses. Le bleu vient de traces de fer et de titane.
+- #22734 **Opale** : Les reflets arc-en-ciel de l'opale précieuse viennent de minuscules billes de silice, empilées si régulièrement qu'elles décomposent la lumière.
+- #22735 **Turquoise** : La turquoise doit sa couleur au cuivre, et son nom à la Turquie, par où passaient les pierres venues de Perse.
+- #22736 **Jade** : Le nom de jade cache deux pierres différentes, la jadéite et la néphrite : un minéralogiste français ne les a distinguées qu'en 1863.
+- #22737 **Lapis-lazuli** : Réduit en poudre, le lapis-lazuli donnait le bleu outremer, un pigment hors de prix ; ses paillettes dorées sont de la pyrite.
+- #22738 **Malachite** : La malachite doit son vert au cuivre qu'elle contient ; ses bandes claires et foncées se sont déposées couche après couche.
+- #22739 **Pyrite** : La pyrite, faite de fer et de soufre, a trompé bien des chercheurs d'or ; elle forme souvent des cubes presque parfaits.
+- #22740 **Galène** : La galène, principal minerai de plomb, se casse en petits cubes brillants ; un cristal équipait les premiers postes de radio.
+- #22741 **Soufre** : Le soufre cristallise en jaune vif au bord des fumerolles ; pur, il ne sent presque rien : l'odeur d'œuf pourri vient d'un gaz, le sulfure d'hydrogène.
+- #22742 **Gypse** : Le gypse est si tendre qu'on le raye avec l'ongle ; chauffé puis réduit en poudre, il donne le plâtre.
+- #22743 **Halite (sel gemme)** : La halite, ou sel gemme, est du sel de cuisine à l'état naturel : elle cristallise en cubes quand une eau salée s'évapore.
+- #22744 **Ambre** : L'ambre n'est pas un minéral mais une résine d'arbre fossilisée ; son nom grec, « elektron », a donné le mot électricité.
+
+## horreur_affiches
+
+- #22434 **Ça** : « Ça » (2017) : le regard divergent du clown Grippe-Sou n'est pas un trucage, l'acteur Bill Skarsgård sait vraiment faire ça avec ses yeux.
+- #22435 **Shining** : « Shining » (1980), de Stanley Kubrick : la chambre 217 du roman est devenue la 237, à la demande de l'hôtel filmé pour les extérieurs.
+- #22436 **Get Out** : « Get Out » (2017) est le premier film réalisé par l'humoriste Jordan Peele, qui a reçu l'Oscar du meilleur scénario original.
+- #22437 **Split** : « Split » (2017), de M. Night Shyamalan : James McAvoy y incarne un homme aux 23 personnalités, dont un petit garçon de 9 ans.
+- #22438 **World War Z** : « World War Z » (2013), avec Brad Pitt, adapte un roman de Max Brooks, le fils du réalisateur de comédies Mel Brooks.
+- #22439 **Alien, le huitième passager** : « Alien, le huitième passager » (1979), de Ridley Scott : la créature est sortie de l'imagination du peintre suisse H. R. Giger.
+- #22440 **Black Swan** : Pour « Black Swan » (2010), de Darren Aronofsky, Natalie Portman s'est entraînée à la danse pendant un an. Le rôle lui a valu un Oscar.
+- #22441 **Sans un bruit** : Pour « Sans un bruit » (2018), les acteurs ont appris la langue des signes, aidés par la jeune Millicent Simmonds, sourde comme son personnage.
+- #22442 **Prometheus** : Avec « Prometheus » (2012), Ridley Scott retrouve l'univers d'« Alien » trente-trois ans après. La cascade du début se trouve en Islande.
+- #22443 **Bienvenue à Zombieland** : Dans « Bienvenue à Zombieland » (2009), les héros se donnent des noms de villes américaines : Tallahassee, Columbus, Wichita et Little Rock.
+- #22444 **Conjuring : Les Dossiers Warren** : « Conjuring : Les Dossiers Warren » (2013), de James Wan, met en scène un vrai couple d'enquêteurs du paranormal. Lorraine Warren y apparaît.
+- #22445 **Les Dents de la mer** : « Les Dents de la mer » (1975) : le requin mécanique, surnommé Bruce, tombait sans cesse en panne, alors Steven Spielberg l'a très peu montré.
+- #22446 **Psychose** : À la sortie de « Psychose » (1960), Alfred Hitchcock interdisait l'entrée des salles aux retardataires, pour protéger le suspense.
+- #22447 **Bird Box** : « Bird Box » (2018), avec Sandra Bullock, adapte le premier roman de Josh Malerman, également chanteur du groupe de rock The High Strung.
+- #22448 **Saw** : « Saw » (2004), de James Wan, a été tourné en 18 jours. Un court métrage avait d'abord servi à convaincre les producteurs.
+- #22449 **Ça : Chapitre 2** : « Ça : Chapitre 2 » (2019) retrouve les héros vingt-sept ans plus tard. L'écrivain Stephen King y joue un vendeur d'objets d'occasion.
+- #22450 **Alien : Covenant** : « Alien : Covenant » (2017), de Ridley Scott : la planète lointaine de l'histoire a les paysages du Milford Sound, un fjord de Nouvelle-Zélande.
+- #22451 **Shaun of the Dead** : « Shaun of the Dead » (2004) parodie les films de George Romero. Ravi, il a invité les deux auteurs à jouer des zombies dans son film suivant.
+- #22452 **Annihilation** : « Annihilation » (2018), d'Alex Garland, vient d'un roman de Jeff VanderMeer, inspiré par ses randonnées dans une réserve naturelle de Floride.
+- #22453 **Conjuring 2 : Le Cas Enfield** : « Conjuring 2 : Le Cas Enfield » (2016) part d'une affaire qui a passionné la presse anglaise en 1977, dans une maison du nord de Londres.
+- #22454 **American Nightmare** : « American Nightmare » (2013) est un titre choisi pour la France : le film de James DeMonaco s'appelle « The Purge » en version originale.
+- #22455 **10 Cloverfield Lane** : « 10 Cloverfield Lane » (2016), de Dan Trachtenberg, a été tourné sous un faux titre, puis dévoilé par surprise deux mois avant sa sortie.
+- #22456 **L'Exorciste** : « L'Exorciste » (1973) : l'homme sous le réverbère, image reprise sur l'affiche, s'inspire d'un tableau de Magritte, « L'Empire des lumières ».
+- #22457 **Hérédité** : « Hérédité » (2018) est le premier long métrage d'Ari Aster. Toni Collette y joue une artiste qui fabrique des maisons miniatures.
+- #22458 **La Cabane dans les bois** : « La Cabane dans les bois » (2012), de Drew Goddard, a attendu trois ans dans un tiroir : tourné en 2009, il a subi la faillite du studio MGM.
+- #22459 **28 Jours plus tard** : « 28 Jours plus tard » (2002) : pour montrer Londres désert, Danny Boyle filmait à l'aube et faisait bloquer les rues quelques minutes.
+- #22460 **Dernier train pour Busan** : « Dernier train pour Busan » (2016) est le premier film avec de vrais acteurs du Coréen Yeon Sang-ho, venu du dessin animé.
+- #22461 **Constantine** : « Constantine » (2005) : Keanu Reeves est brun, mais le héros des bandes dessinées est un Anglais blond, dessiné d'après le chanteur Sting.
+- #22462 **En eaux troubles** : « En eaux troubles » (2018) oppose Jason Statham à un mégalodon, un requin géant qui a bien existé, mais s'est éteint il y a des millions d'années.
+- #22463 **Midsommar** : « Midsommar » (2019), d'Ari Aster : le village suédois baigné de soleil a été bâti de toutes pièces en Hongrie, près de Budapest.
+- #22464 **Us** : « Us » (2019) : Jordan Peele a tourné dans le parc d'attractions de Santa Cruz, en Californie, déjà vu dans « Génération perdue » en 1987.
+- #22465 **Scream** : « Scream » (1996), de Wes Craven : le masque se vendait déjà dans le commerce, une productrice l'a repéré en visitant une maison.
+- #22466 **The Thing** : « The Thing » (1982), de John Carpenter : Drew Struzan a peint l'affiche en une journée à peine, sans avoir vu le film.
+- #22467 **Don't Breathe : La Maison des ténèbres** : « Don't Breathe : La Maison des ténèbres » (2016), de l'Uruguayen Fede Álvarez, se passe à Detroit mais a surtout été tourné en Hongrie.
+- #22468 **Life : Origine Inconnue** : « Life : Origine Inconnue » (2017) se déroule dans la Station spatiale internationale. La créature y est baptisée Calvin après un vote d'écoliers.
+- #22469 **The Witch** : « The Witch » (2015), premier film de Robert Eggers, a révélé Anya Taylor-Joy. Ses dialogues puisent dans des écrits du XVIIe siècle.
+- #22470 **La Momie** : « La Momie » (2017) : la scène d'apesanteur avec Tom Cruise a été tournée pour de vrai, dans un avion en vol parabolique.
+- #22471 **Sans un bruit 2** : « Sans un bruit 2 » (2021) a eu son avant-première à New York en mars 2020, puis a attendu plus d'un an à cause de la pandémie.
+- #22472 **Sleepy Hollow, la légende du cavalier sans tête** : « Sleepy Hollow, la légende du cavalier sans tête » (1999), de Tim Burton : le village, bâti en Angleterre, a valu au film l'Oscar des décors.
+- #22473 **Insidious** : « Insidious » (2010), de James Wan : sous le maquillage du démon au visage rouge se cache Joseph Bishara, le compositeur de la musique.
+- #22474 **Les Autres** : Pour « Les Autres » (2001), avec Nicole Kidman, l'Espagnol Alejandro Amenábar a tout fait : scénario, réalisation et musique.
+- #22475 **La Nonne** : « La Nonne » (2018), de Corin Hardy : l'abbaye du film est un vrai château médiéval, celui de Corvin, en Transylvanie.
+- #22476 **mother !** : « mother ! » (2017), de Darren Aronofsky, n'a presque pas de musique : la partition écrite pour le film a finalement été abandonnée.
+- #22477 **Hansel & Gretel : Witch Hunters** : Dans « Hansel & Gretel : Witch Hunters » (2013), Hansel adulte doit soigner un diabète : il a mangé trop de bonbons chez la sorcière.
+- #22478 **Gremlins** : « Gremlins » (1984), de Joe Dante, a été écrit par Chris Columbus, futur réalisateur de « Maman, j'ai raté l'avion » et du premier « Harry Potter ».
+- #22479 **Resident Evil** : « Resident Evil » (2002), de Paul W. S. Anderson : Alice, l'héroïne jouée par Milla Jovovich, n'existait pas dans les jeux vidéo.
+- #22480 **It Follows** : « It Follows » (2014), de David Robert Mitchell, a été tourné à Detroit. Sa musique électronique est signée Disasterpeace, venu du jeu vidéo.
+- #22481 **L'Associé du diable** : « L'Associé du diable » (1997) : le personnage d'Al Pacino, John Milton, porte le nom du poète anglais qui a écrit « Le Paradis perdu ».
+- #22482 **Blade** : « Blade » (1998), avec Wesley Snipes, vient de chez Marvel : ce chasseur de vampires est né dans une bande dessinée de 1973.
+- #22483 **Destination finale** : « Destination finale » (2000), de James Wong : l'idée avait d'abord été imaginée pour un épisode de la série « X-Files ».
+- #22484 **American Nightmare 2 : Anarchy** : « American Nightmare 2 : Anarchy » (2014) : le premier film restait enfermé dans une maison, celui-ci court les rues de Los Angeles.
+- #22485 **Le Cercle : The Ring** : « Le Cercle : The Ring » (2002), de Gore Verbinski, est la version américaine de « Ring », film japonais de Hideo Nakata sorti en 1998.
+- #22486 **Van Helsing** : « Van Helsing » (2004), avec Hugh Jackman, réunit trois monstres historiques du studio Universal : Dracula, le loup-garou et celui de Frankenstein.
+- #22487 **Happy Birthdead** : « Happy Birthdead » (2017), de Christopher Landon : l'héroïne revit en boucle son anniversaire, clin d'œil assumé à « Un jour sans fin ».
+- #22488 **Conjuring : Sous l'emprise du Diable** : « Conjuring : Sous l'emprise du Diable » (2021) évoque un vrai procès américain de 1981, où l'avocat a voulu plaider la possession démoniaque.
+- #22489 **Annabelle** : « Annabelle » (2014) : la poupée qui a inspiré le film n'a rien d'une porcelaine, c'est une Raggedy Ann, en chiffon avec des cheveux de laine.
+- #22490 **Dracula Untold** : « Dracula Untold » (2014), tourné en Irlande du Nord, fait du vampire le prince Vlad l'Empaleur, un personnage réel du XVe siècle.
+- #22491 **Une nuit en enfer** : « Une nuit en enfer » (1996), de Robert Rodriguez : Quentin Tarantino a écrit le scénario et joue le frère de George Clooney.
+- #22492 **Entretien avec un vampire** : « Entretien avec un vampire » (1994) : la romancière Anne Rice refusait l'idée de Tom Cruise, puis a changé d'avis en voyant le film.
+- #22493 **Mister Babadook** : « Mister Babadook » (2014), de l'Australienne Jennifer Kent : le livre animé de l'histoire a été créé exprès par un illustrateur.
+- #22494 **Alien³** : « Alien³ » (1992) est le tout premier long métrage de David Fincher, futur réalisateur de « Seven » et de « Fight Club ».
+- #22495 **Warm Bodies** : « Warm Bodies » (2013), c'est Roméo et Juliette chez les zombies : les héros s'appellent R et Julie, et la scène du balcon y est.
+- #22496 **Sweeney Todd : Le Diabolique Barbier de Fleet Street** : « Sweeney Todd : Le Diabolique Barbier de Fleet Street » (2007), de Tim Burton, vient d'une comédie musicale. Johnny Depp y chante lui-même.
+- #22497 **Signes** : « Signes » (2002) : comme Hitchcock, M. Night Shyamalan aime passer devant sa caméra. Il joue ici Ray Reddy, un voisin du héros.
+- #22498 **Le Menu** : « Le Menu » (2022), de Mark Mylod : les plats ont été conçus avec Dominique Crenn, grande cheffe française installée à San Francisco.
+- #22499 **Invisible Man** : « Invisible Man » (2020), de Leigh Whannell, modernise un roman de H. G. Wells paru en 1897. Il a été tourné à Sydney, en Australie.
+- #22500 **Retour à Zombieland** : « Retour à Zombieland » (2019) rassemble, dix ans après, le même réalisateur et les quatre mêmes vedettes, dont Emma Stone.
+- #22501 **La Nuit des masques** : « La Nuit des masques » (1978), de John Carpenter : le masque est celui du capitaine Kirk, de « Star Trek », repeint en blanc.
+- #22502 **The Substance** : « The Substance » (2024) : Coralie Fargeat a recréé Hollywood en France, entre les studios d'Épinay et les palmiers de la Côte d'Azur.
+- #22503 **Sinister** : « Sinister » (2012), de Scott Derrickson, est né d'un cauchemar que son scénariste a fait juste après avoir vu « Le Cercle ».
+- #22504 **Annabelle 2 : La Création du Mal** : « Annabelle 2 : La Création du Mal » (2017), du Suédois David F. Sandberg, remonte le temps pour raconter la naissance de la poupée.
+- #22505 **Saw II** : « Saw II » (2005) : Darren Lynn Bousman avait écrit un scénario sans aucun lien, « The Desperate », transformé après coup en suite de « Saw ».
+- #22506 **The Mist** : « The Mist » (2007), d'après Stephen King : le réalisateur Frank Darabont en a aussi proposé une version en noir et blanc.
+- #22507 **Black Phone** : « Black Phone » (2022), de Scott Derrickson, adapte une nouvelle de Joe Hill, qui n'est autre que le fils de Stephen King.
+- #22508 **Dracula** : Pour « Dracula » (1992), Francis Ford Coppola a voulu des trucages à l'ancienne, réalisés devant la caméra. Les costumes ont reçu l'Oscar.
+- #22509 **Les Griffes de la nuit** : « Les Griffes de la nuit » (1984), de Wes Craven, a offert son premier rôle au cinéma à un débutant nommé Johnny Depp.
+- #22510 **Esther** : « Esther » (2009) : Isabelle Fuhrman, encore enfant ici, a rejoué le même rôle une fois adulte dans un deuxième film, en 2022.
+- #22511 **28 Semaines plus tard** : « 28 Semaines plus tard » (2007), de l'Espagnol Juan Carlos Fresnadillo, imagine Londres repeuplé à partir d'un quartier, l'île aux Chiens.
+- #22512 **Wedding Nightmare** : « Wedding Nightmare » (2019) s'appelle « Ready or Not » en anglais : c'est la formule que l'on crie en jouant à cache-cache.
+- #22513 **Alien, la résurrection** : « Alien, la résurrection » (1997), de Jean-Pierre Jeunet : Sigourney Weaver a vraiment réussi le panier de basket, de dos et sans trucage.
+
+## hymnes_nationaux
+
+- #23048 **France** : La France doit « La Marseillaise » à Rouget de Lisle, qui l'écrivit à Strasbourg en 1792 comme chant de guerre pour l'armée du Rhin.
+- #23049 **États-Unis** : Les États-Unis chantent un poème de 1814, né du bombardement d'un fort de Baltimore et posé sur l'air d'une chanson de club anglaise.
+- #23050 **Allemagne** : L'Allemagne a gardé une mélodie de Joseph Haydn, composée en 1797 à Vienne en l'honneur de l'empereur François II.
+- #23051 **Italie** : L'Italie chante les vers de Goffredo Mameli, un patriote qui n'avait que 20 ans quand il les écrivit, en 1847.
+- #23052 **Belgique** : La Belgique a pour hymne « La Brabançonne », née pendant la révolution de 1830 sous la plume d'un comédien français, Jenneval.
+- #23053 **Pays-Bas** : Aux Pays-Bas, le « Wilhelmus » cache un acrostiche : les initiales de ses quinze strophes forment le nom de Guillaume de Nassau.
+- #23054 **Suisse** : La Suisse a attendu 1981 pour officialiser le « Cantique suisse », dont la musique avait été composée en 1841 par un moine, Alberich Zwyssig.
+- #23055 **Autriche** : L'Autriche a longtemps attribué la mélodie de son hymne à Mozart ; les paroles, de 1947, sont de la poétesse Paula von Preradović.
+- #23056 **Irlande** : L'Irlande chante aujourd'hui en gaélique un hymne d'abord écrit en anglais, « The Soldier's Song », repris par les insurgés de Pâques 1916.
+- #23057 **Grèce** : La Grèce partage son « Hymne à la Liberté » avec Chypre. Le poème complet, écrit par Solomos en 1823, compte 158 strophes !
+- #23058 **Pologne** : L'hymne de la Pologne est né en Italie : cette mazurka fut écrite en 1797 pour les légions polonaises alliées à Bonaparte.
+- #23059 **Suède** : La Suède n'a jamais adopté son hymne par une loi : « Du gamla, du fria », posé sur un air populaire, s'est imposé par l'usage.
+- #23060 **Norvège** : La Norvège chante un texte de Bjørnstjerne Bjørnson, futur prix Nobel de littérature, mis en musique par son cousin Rikard Nordraak.
+- #23061 **Danemark** : Le Danemark possède deux hymnes : l'un, civil, célèbre la beauté du pays ; l'autre, royal, se joue pour la famille du souverain.
+- #23062 **Finlande** : La Finlande et l'Estonie partagent la même mélodie, composée en 1848 par Fredrik Pacius, un musicien né en Allemagne.
+- #23063 **Islande** : L'Islande a tiré son hymne d'un cantique écrit en 1874, pour fêter les mille ans du peuplement de l'île.
+- #23064 **Russie** : La Russie a repris en 2000 la musique de l'hymne soviétique de 1944. Les nouvelles paroles sont de Sergueï Mikhalkov, déjà coauteur des anciennes.
+- #23065 **Turquie** : La Turquie a choisi sa « Marche de l'indépendance » en 1921, deux ans avant la République. Le poète Mehmet Akif Ersoy refusa de garder le prix.
+- #23066 **Roumanie** : La Roumanie a pris pour hymne un chant de la révolution de 1848, que la foule entonnait de nouveau en décembre 1989 contre Ceaușescu.
+- #23067 **Hongrie** : L'hymne de la Hongrie, « Himnusz », a la forme d'une prière : un poème de Ferenc Kölcsey, de 1823, mis en musique par Ferenc Erkel.
+- #23068 **Tchéquie** : L'hymne de la Tchéquie vient du théâtre : « Où est ma patrie ? » était une chanson d'une comédie jouée à Prague en 1834.
+- #23069 **Slovaquie** : La Slovaquie doit son hymne à un étudiant de 1844 et à un air populaire. Jusqu'en 1992, il suivait l'hymne tchèque dans celui de la Tchécoslovaquie.
+- #23070 **Croatie** : En Croatie, on surnomme souvent le pays « Lijepa naša », « notre belle » : ce sont les premiers mots du titre de son hymne.
+- #23071 **Serbie** : La Serbie a emprunté « Dieu de justice » à une pièce de théâtre de 1872. Sa musique est d'un compositeur slovène, Davorin Jenko.
+- #23072 **Bulgarie** : La Bulgarie chante « Mila Rodino » (« Chère patrie »), écrit en 1885 par un étudiant, Tsvetan Radoslavov, à l'époque de la guerre contre la Serbie.
+- #23073 **Canada** : Le Canada a d'abord chanté son hymne en français : « Ô Canada » fut créé à Québec en 1880, pour la Saint-Jean-Baptiste.
+- #23074 **Mexique** : Au Mexique, la légende dit que le poète González Bocanegra, peu motivé, fut enfermé dans une pièce par sa fiancée jusqu'à ce qu'il ait fini l'hymne.
+- #23075 **Chili** : Le Chili chante depuis 1828 une musique venue d'Europe : elle est l'œuvre d'un compositeur catalan, Ramón Carnicer.
+- #23076 **Colombie** : En Colombie, le parolier de l'hymne était aussi président de la République : Rafael Núñez. La musique, de 1887, est d'un ténor italien, Oreste Síndici.
+- #23077 **Pérou** : Le Pérou a choisi son hymne par concours en 1821, l'année même de son indépendance, à l'initiative du général San Martín.
+- #23078 **Venezuela** : Le Venezuela chante un air patriotique né de la révolution de 1810, longtemps surnommé « La Marseillaise vénézuélienne ».
+- #23079 **Cuba** : L'hymne de Cuba, « La Bayamesa », fut chanté en 1868 à la prise de Bayamo par les indépendantistes. Son titre est un clin d'œil à « La Marseillaise ».
+- #23080 **Uruguay** : L'Uruguay a l'un des hymnes les plus longs du monde : plus de quatre minutes en entier. Son poète a aussi écrit celui du Paraguay.
+- #23081 **Bolivie** : La Bolivie a entendu son hymne pour la première fois à La Paz, le 18 novembre 1845. La musique est d'un Italien, Leopoldo Benedetto Vincenti.
+- #23082 **Équateur** : L'Équateur chante un poème de Juan León Mera, écrit en 1865 et mis en musique par Antonio Neumane, un compositeur né en Corse.
+- #23083 **Japon** : Le Japon a l'un des hymnes les plus courts du monde. Le poème de « Kimigayo » a plus de mille ans, mais la loi ne l'a officialisé qu'en 1999.
+- #23084 **Inde** : L'Inde chante un texte du prix Nobel Rabindranath Tagore, également auteur de l'hymne du Bangladesh. La version officielle dure environ 52 secondes.
+- #23085 **Pakistan** : Le Pakistan a eu la musique de son hymne avant les paroles : la mélodie date de 1949, le poème de 1952.
+- #23086 **Thaïlande** : En Thaïlande, l'hymne est diffusé chaque jour à 8 h et à 18 h dans les lieux publics, et les passants s'arrêtent pour l'écouter.
+- #23087 **Viêt Nam** : Le Viêt Nam chante « Tiến Quân Ca », une marche écrite en 1944 par Văn Cao, qui en a signé à la fois les paroles et la musique.
+- #23088 **Argentine** : En Argentine, l'hymne s'ouvre sur une longue introduction sans paroles… que les supporters chantent quand même à pleine voix dans les stades.
+- #23089 **Philippines** : Aux Philippines, l'hymne fut d'abord une marche sans paroles, jouée le 12 juin 1898 pour la proclamation de l'indépendance.
+- #23090 **Malaisie** : La Malaisie a choisi « Negaraku » (« Mon pays ») en 1957, sur la mélodie de l'hymne d'un de ses États, le Perak.
+- #23091 **Singapour** : Singapour chante en malais « Majulah Singapura » (« En avant, Singapour »), joué pour la première fois en 1958, à la réouverture d'un théâtre.
+- #23092 **Birmanie** : La Birmanie a un hymne en deux temps : il commence dans le style traditionnel birman, puis bascule vers un orchestre à l'occidentale.
+- #23093 **Népal** : Le Népal a changé d'hymne en 2007, un an avant l'abolition de la monarchie : le titre du nouveau parle de centaines de fleurs.
+- #23094 **Bangladesh** : Le Bangladesh chante « Mon Bengale d'or », écrit par Rabindranath Tagore en 1905 sur l'air d'un facteur qui était aussi chanteur, Gagan Harkara.
+- #23095 **Australie** : L'Australie a remplacé le « God Save the Queen » par « Advance Australia Fair » en 1984, puis en a changé un mot en 2021 par égard pour les Aborigènes.
+- #23096 **Nouvelle-Zélande** : La Nouvelle-Zélande a deux hymnes officiels : celui-ci, souvent chanté en maori puis en anglais, et le « God Save the King » britannique.
+- #23097 **Égypte** : L'Égypte doit la musique de « Bilady » (« Mon pays ») à Sayed Darwich, mort en 1923. Elle n'en a fait son hymne qu'en 1979.
+- #23098 **Maroc** : Le Maroc a mis des paroles sur son « Hymne chérifien » en 1970, après la qualification de son équipe de football pour la Coupe du monde.
+- #23099 **Algérie** : L'Algérie chante « Kassaman » (« Nous jurons »), un poème que Moufdi Zakaria écrivit en pleine guerre d'indépendance, vers 1955.
+- #23100 **Tunisie** : La Tunisie termine son hymne, « Humat al-Hima » (« Défenseurs de la patrie »), par des vers de son grand poète Abou el Kacem Chebbi.
+- #23101 **Afrique du Sud** : L'Afrique du Sud chante en cinq langues : xhosa, zoulou, sotho, afrikaans et anglais. Depuis 1997, son hymne réunit deux chants en un seul.
+- #23102 **Nigéria** : Le Nigéria est revenu en 2024 à « Nigeria, We Hail Thee », son hymne de l'indépendance, abandonné en 1978 pour « Arise, O Compatriots ».
+- #23103 **Éthiopie** : L'Éthiopie a changé d'hymne en 1992, après la chute de la dictature militaire. Son titre signifie « En avant, chère mère Éthiopie ».
+- #23104 **Ghana** : Le Ghana garde depuis son indépendance, en 1957, la musique de Philip Gbeho ; les paroles, elles, ont été remplacées dans les années 1970.
+- #23105 **Tanzanie** : La Tanzanie partage sa mélodie avec la Zambie : c'est « Nkosi Sikelel' iAfrika », cantique sud-africain composé en 1897 par Enoch Sontonga.
+- #23106 **Ouganda** : L'Ouganda a l'un des hymnes les plus courts du monde : sa partition tient en huit mesures, si bien qu'on enchaîne souvent plusieurs couplets.
+- #23107 **Arabie Saoudite** : L'Arabie saoudite doit sa musique à un compositeur égyptien, en 1947. Les paroles actuelles, d'Ibrahim Khafaji, ne sont arrivées qu'en 1984.
+- #23108 **Israël** : Israël chante « Hatikvah » (« L'Espoir »), dont la mélodie ressemble à « La Moldau » de Smetana : toutes deux rappellent un vieil air italien.
+- #23109 **Iran** : L'Iran a adopté cet hymne en 1990, à l'issue d'un concours. Très bref, il est l'œuvre du compositeur Hassan Riyahi.
+- #23110 **Syrie** : La Syrie a adopté « Humat ad-Diyar » (« Gardiens de la patrie ») en 1938. Sa musique est de Mohammed Flayfel, qui a aussi signé celle de l'hymne irakien.
+- #23111 **Jordanie** : La Jordanie joue d'ordinaire une version courte de son hymne royal, adopté en 1946 ; la version complète est gardée pour les grandes occasions.
+- #23112 **Liban** : Le Liban a choisi son hymne par concours : Rachid Nakhlé, le poète vainqueur, avait participé sous un pseudonyme. Il est officiel depuis 1927.
+- #23113 **Émirats arabes unis** : Les Émirats arabes unis ont adopté « Ishy Bilady » (« Vive mon pays ») à leur création, en 1971, mais les paroles ne sont venues que bien plus tard.
+- #23114 **Qatar** : Le Qatar a changé d'hymne en décembre 1996, après l'arrivée au pouvoir d'un nouvel émir. Son titre signifie « Salut à l'émir ».
+- #23115 **Koweït** : Le Koweït a fait entendre cet hymne pour la première fois le 25 février 1978, jour de sa fête nationale. Il remplaçait le « Salut à l'émir ».
+- #23116 **Yémen** : Le Yémen a gardé, lors de sa réunification en 1990, l'hymne que le Yémen du Sud utilisait depuis 1979.
+- #23117 **Kazakhstan** : Le Kazakhstan a pris pour hymne, en 2006, une chanson populaire de 1956, « Mon Kazakhstan », dont le texte fut un peu remanié.
+- #23118 **Ouzbékistan** : L'Ouzbékistan a gardé la mélodie de son hymne soviétique, composée par Mutal Burhonov en 1947 ; seules les paroles ont changé, en 1992.
+- #23119 **Azerbaïdjan** : L'Azerbaïdjan doit sa marche à Uzeyir Hajibeyov, pionnier de l'opéra dans son pays. Écrite vers 1919, elle est redevenue l'hymne en 1992.
+- #23120 **Géorgie** : La Géorgie a tiré son hymne de deux opéras de Zakaria Paliachvili. Adopté en 2004, il s'appelle « Tavisupleba », « Liberté ».
+- #23121 **Arménie** : L'Arménie a retrouvé en 1991 « Mer Hayrenik » (« Notre patrie »), déjà l'hymne de sa première république en 1918.
+- #23122 **Angola** : L'Angola a adopté « Angola Avante » (« En avant, Angola ») en 1975, à l'indépendance. Ses paroles sont de l'écrivain Manuel Rui.
+- #23123 **Albanie** : L'Albanie chante son « Hymne au drapeau » sur l'air d'un chant patriotique roumain, composé par Ciprian Porumbescu.
+- #23124 **Andorre** : L'hymne d'Andorre parle à la première personne : la principauté y raconte sa propre légende, où elle doit sa naissance à Charlemagne.
+- #23125 **Antigua-et-Barbuda** : Antigua-et-Barbuda a adopté son hymne en 1967, quatorze ans avant l'indépendance. Sa musique est d'un organiste d'église, Walter Chambers.
+- #23126 **Bénin** : Le Bénin s'appelait Dahomey quand il adopta « L'Aube nouvelle », en 1960 ; le nom du pays fut corrigé dans les paroles en 1975.
+- #23127 **Bahreïn** : Bahreïn a remanié les paroles et la musique de « Bahrainona » (« Notre Bahreïn ») en 2002, quand l'émirat est devenu un royaume.
+
+## jeux_video_affiches
+
+- #22101 **Grand Theft Auto V** : Grand Theft Auto V se joue à Los Santos, une ville calquée sur Los Angeles, avec trois héros entre lesquels on bascule : Michael, Franklin et Trevor.
+- #22102 **The Witcher 3: Wild Hunt** : The Witcher 3: Wild Hunt vient de Pologne : le studio CD Projekt Red y prolonge les romans de son compatriote Andrzej Sapkowski.
+- #22103 **Portal 2** : Dans Portal 2 (2011), un mode à deux met en scène les robots Atlas et P-body, qui doivent combiner leurs portails pour avancer.
+- #22104 **Counter-Strike: Global Offensive** : Counter-Strike: Global Offensive, sorti en 2012, a laissé la place en 2023 à Counter-Strike 2, qui a récupéré les armes décorées des joueurs.
+- #22105 **Tomb Raider** : L'héroïne de Tomb Raider a failli s'appeler Laura Cruz : elle a pris le nom plus britannique de Lara Croft avant la sortie du premier jeu, en 1996.
+- #22106 **Portal** : Portal (2007) descend de Narbacular Drop, un projet d'étudiants qui a tant plu à Valve que toute l'équipe a été embauchée.
+- #22107 **Left 4 Dead 2** : Left 4 Dead 2 (2009) traverse le sud des États-Unis, de Savannah à La Nouvelle-Orléans, avec des poêles et des guitares en guise d'armes.
+- #22108 **Red Dead Redemption 2** : Red Dead Redemption 2 se passe en 1899, avant le premier épisode : Arthur Morgan y fuit la loi avec le gang de Dutch van der Linde.
+- #22109 **The Elder Scrolls V: Skyrim** : Le thème de The Elder Scrolls V: Skyrim est chanté en langue des dragons, un idiome inventé pour le jeu, avec son propre alphabet.
+- #22110 **Half-Life 2** : L'arme vedette de Half-Life 2 (2004) est un pistolet à gravité : il attrape caisses, barils ou lames de scie et les projette sur l'ennemi.
+- #22111 **BioShock Infinite** : BioShock Infinite quitte les fonds marins pour le ciel : en 1912, Booker DeWitt cherche la jeune Elizabeth à Columbia, une ville volante.
+- #22112 **Borderlands 2** : Borderlands 2 (2012) lance ses chasseurs de trésors sur la planète Pandore, contre le patron masqué de la société Hyperion.
+- #22113 **Life is Strange** : Life is Strange (2015) est né à Paris, chez Dontnod : Max, étudiante en photographie, y découvre qu'elle peut remonter le temps.
+- #22114 **BioShock** : BioShock (2007) explore Rapture, une cité sous-marine fondée par Andrew Ryan, dont le nom est un clin d'œil à la romancière Ayn Rand.
+- #22115 **God of War (2018)** : God of War (2018) est filmé comme un seul plan-séquence : la caméra suit Kratos et son fils sans la moindre coupe, du début à la fin.
+- #22116 **Destiny 2** : Destiny 2 (2017) est l'œuvre de Bungie, le studio américain qui avait auparavant inventé Halo et son Master Chief.
+- #22117 **Fallout 4** : Dans Fallout 4 (2015), Boston est une terre irradiée : Fenway Park, son vrai stade de baseball, y est devenu la ville de Diamond City.
+- #22118 **Limbo** : Limbo (2010), premier jeu du studio danois Playdead, suit un petit garçon aux yeux blancs dans un monde tout en noir et gris.
+- #22119 **PAYDAY 2** : Les braqueurs de PAYDAY 2 (2013) cachent leur visage sous des masques de clown et se font appeler Dallas, Hoxton, Chains et Wolf.
+- #22120 **Team Fortress 2** : Le style de Team Fortress 2 (2007) s'inspire d'illustrateurs américains du début du XXe siècle, comme J. C. Leyendecker et Norman Rockwell.
+- #22121 **DOOM (2016)** : La musique de DOOM (2016) cache un secret : affiché sous forme de spectre sonore, un morceau dessine des pentagrammes et le nombre 666.
+- #22122 **Cyberpunk 2077** : Cyberpunk 2077 (2020) adapte un jeu de rôle sur table créé par Mike Pondsmith en 1988, et se joue à Night City, en Californie.
+- #22123 **Terraria** : Terraria (2011), du studio américain Re-Logic, se joue en deux dimensions : on creuse, on bâtit et on affronte un œil géant à la nuit tombée.
+- #22124 **Grand Theft Auto IV** : Grand Theft Auto IV (2008) suit Niko Bellic, un immigré d'Europe de l'Est qui débarque à Liberty City, la version parodique de New York.
+- #22125 **Dota 2** : Dota 2 (2013) est la suite d'une création de fans, Defense of the Ancients, une carte personnalisée du jeu de stratégie Warcraft III.
+- #22126 **Warframe** : Warframe, jeu gratuit lancé en 2013 par le studio canadien Digital Extremes, fait jouer les Tenno, des guerriers réveillés d'un très long sommeil.
+- #22127 **Rocket League** : Rocket League (2015) a un ancêtre au nom à rallonge, sorti en 2008 : Supersonic Acrobatic Rocket-Powered Battle-Cars.
+- #22128 **Horizon Zero Dawn** : Horizon Zero Dawn (2017) vient des Pays-Bas : avant Aloy et ses dinosaures mécaniques, le studio Guerrilla faisait les jeux de tir Killzone.
+- #22129 **Metro 2033** : Metro 2033 (2010) est tiré d'un roman du Russe Dmitri Gloukhovski, où les survivants d'une guerre nucléaire vivent dans le métro de Moscou.
+- #22130 **Rise of the Tomb Raider** : Dans Rise of the Tomb Raider (2015), Lara Croft cherche en Sibérie la cité perdue de Kitej, tirée d'une vraie légende russe.
+- #22131 **Batman: Arkham Knight** : Batman: Arkham Knight (2015) est le premier épisode de la série Arkham où l'on conduit la Batmobile, capable de se changer en char de combat.
+- #22132 **Metal Gear Solid V: The Phantom Pain** : Metal Gear Solid V: The Phantom Pain (2015) se déroule en 1984, d'abord en Afghanistan, puis à la frontière de l'Angola et du Zaïre.
+- #22133 **Grand Theft Auto: San Andreas** : Grand Theft Auto: San Andreas (2004) réunit dans un même État les doubles de Los Angeles, San Francisco et Las Vegas, avec CJ pour héros.
+- #22134 **The Witcher 2: Assassins of Kings Enhanced Edition** : Dans The Witcher 2: Assassins of Kings, un choix de Geralt change le lieu et les quêtes de tout le deuxième chapitre : il faut rejouer pour tout voir.
+- #22135 **Apex Legends** : Apex Legends est sorti le 4 février 2019, le jour même de son annonce officielle ; il se passe dans l'univers du jeu Titanfall.
+- #22136 **The Witcher: Enhanced Edition Director's Cut** : The Witcher, paru en 2007, tourne sur un moteur emprunté à BioWare, celui du jeu de rôle Neverwinter Nights, largement remanié.
+- #22137 **Hollow Knight** : Hollow Knight (2017) a été créé à Adélaïde, en Australie, par une poignée de personnes réunies sous le nom de Team Cherry.
+- #22138 **Middle-earth: Shadow of Mordor** : Dans Middle-earth: Shadow of Mordor (2014), un orque qui bat le héros monte en grade, se souvient de lui et se moque à la rencontre suivante.
+- #22139 **The Walking Dead: Season 1** : The Walking Dead: Season 1 (2012), de Telltale Games, confie à Lee Everett la protection de la petite Clementine, 8 ans.
+- #22140 **Half-Life 2: Lost Coast** : Half-Life 2: Lost Coast (2005) ne dure qu'un niveau : Valve l'a offert aux joueurs pour montrer son nouvel éclairage, le rendu HDR.
+- #22141 **Little Nightmares** : Little Nightmares (2017) suit Six, une fillette en ciré jaune qui tente de fuir l'Antre, un immense navire peuplé de monstres gloutons.
+- #22142 **BioShock 2** : Dans BioShock 2 (2010), on enfile le scaphandre d'un Protecteur, le colosse à foreuse qui terrorisait les joueurs du premier épisode.
+- #22143 **Half-Life** : Half-Life (1998), premier jeu de Valve, s'ouvre sur un long trajet en rame dans le centre de recherche de Black Mesa, sans un seul combat.
+- #22144 **Half-Life 2: Episode One** : Half-Life 2: Episode One (2006) reprend juste après Half-Life 2 : Gordon Freeman et Alyx Vance doivent quitter la Cité 17 avant qu'elle n'explose.
+- #22145 **Half-Life 2: Episode Two** : Half-Life 2: Episode Two est sorti en 2007 dans The Orange Box, une compilation où l'on découvrait aussi Portal et Team Fortress 2.
+- #22146 **Dark Souls III** : Dark Souls III (2016) se passe au royaume de Lothric et marque le retour aux commandes de Hidetaka Miyazaki, le créateur de la série.
+- #22147 **Half-Life 2: Deathmatch** : Dans Half-Life 2: Deathmatch (2004), le pistolet à gravité permet d'éliminer ses rivaux en leur lançant des radiateurs ou des cuvettes de toilettes.
+- #22148 **Stardew Valley** : Stardew Valley (2016) est l'œuvre d'un seul homme, Eric Barone, qui a passé plus de quatre ans à en faire le code, les dessins et la musique.
+- #22149 **BioShock Remastered** : BioShock Remastered (2016) contient un musée virtuel, où l'on se promène parmi des créatures et des idées abandonnées pendant la création du jeu.
+- #22150 **Mirror's Edge** : Dans Mirror's Edge (2008), la messagère Faith court sur les toits d'une ville toute blanche, où la couleur rouge indique le chemin à suivre.
+- #22151 **Hotline Miami** : Hotline Miami (2012), conçu par deux Suédois, se passe en 1989 et doit beaucoup au film Drive, avec Ryan Gosling.
+- #22152 **Hitman** : Le héros de Hitman, l'Agent 47, porte un code-barres tatoué sur la nuque ; il est né au Danemark, chez le studio IO Interactive.
+- #22153 **Outlast** : Outlast (2013), du studio montréalais Red Barrels, lâche un journaliste sans arme dans un asile, avec une caméra pour voir dans le noir.
+- #22154 **Far Cry 3** : Dans Far Cry 3 (2012), le pirate Vaas a la voix et le visage de Michael Mando, qu'on retrouvera dans la série Better Call Saul.
+- #22155 **Deus Ex: Mankind Divided** : Deus Ex: Mankind Divided (2016) se déroule en grande partie à Prague, en 2029, où les humains équipés de prothèses vivent à l'écart.
+- #22156 **PlayerUnknown’s Battlegrounds** : PlayerUnknown's Battlegrounds (2017) porte le pseudonyme de son créateur, l'Irlandais Brendan Greene, marqué par le film japonais Battle Royale.
+- #22157 **Path of Exile** : Path of Exile (2013), jeu gratuit, vient d'Auckland, en Nouvelle-Zélande, où trois amis fous de jeux de rôle ont fondé leur propre studio.
+- #22158 **Marvel's Spider-Man** : Marvel's Spider-Man (2018) fait voltiger les joueurs dans Manhattan ; son studio, Insomniac, avait auparavant créé le dragon Spyro.
+- #22159 **Alan Wake** : Alan Wake (2010), du studio finlandais Remedy, suit un écrivain à succès dont la meilleure arme contre les ombres est une lampe torche.
+- #22160 **Detroit: Become Human** : Detroit: Become Human (2018) est né d'une courte démonstration de 2012, Kara, réalisée par le studio parisien Quantic Dream.
+- #22161 **Wolfenstein: The New Order** : Wolfenstein: The New Order (2014) imagine l'année 1960 dans un monde où les nazis ont gagné la guerre, avec leurs propres tubes pop à la radio.
+- #22162 **Garry's Mod** : Garry's Mod porte le prénom de son auteur, l'Anglais Garry Newman, qui a commencé en 2004 par bricoler les objets de Half-Life 2.
+- #22163 **Amnesia: The Dark Descent** : Dans Amnesia: The Dark Descent (2010), on ne peut pas se battre, et rester trop longtemps dans le noir fait perdre la raison au héros.
+- #22164 **Spec Ops: The Line** : Spec Ops: The Line (2012) se passe à Dubaï, engloutie par le sable, et s'inspire du roman Au cœur des ténèbres de Joseph Conrad.
+- #22165 **Half-Life Deathmatch: Source** : Half-Life Deathmatch: Source reprend les duels en ligne du premier Half-Life, et sa célèbre carte Crossfire, avec le moteur de Half-Life 2.
+- #22166 **Saints Row: The Third** : Dans Saints Row: The Third (2011), le gang des Saints est devenu si célèbre qu'il vend sa propre boisson énergisante.
+- #22167 **Fallout: New Vegas** : Fallout: New Vegas (2010) explore le désert des Mojaves ; son studio, Obsidian, comptait des anciens des tout premiers Fallout.
+- #22168 **Prey** : Dans Prey, du studio Arkane (2017), une simple tasse à café peut cacher un extraterrestre : certains imitent les objets de la station spatiale.
+- #22169 **Borderlands** : Borderlands (2009) devait avoir un aspect réaliste : Gearbox a tout changé en cours de route pour ces contours noirs de bande dessinée.
+- #22170 **The Elder Scrolls V: Skyrim Special Edition** : The Elder Scrolls V: Skyrim Special Edition (2016) a ouvert aux joueurs sur console les mods, ces ajouts créés par les fans sur PC.
+- #22171 **Dishonored 2** : Dishonored 2 (2016), conçu à Lyon chez Arkane, laisse choisir son héros : le garde du corps Corvo ou l'impératrice Emily.
+- #22172 **Dishonored** : Dishonored (2012) se déroule à Dunwall, une ville rongée par la peste et les rats, où les machines marchent à l'huile de baleine.
+- #22173 **Don't Starve Together** : Don't Starve Together, du studio canadien Klei, est la version à plusieurs de Don't Starve : la nuit, sans feu, une créature invisible attaque.
+- #22174 **Hellblade: Senua's Sacrifice** : Pour Hellblade: Senua's Sacrifice (2017), le studio a consulté un psychiatre de Cambridge et des personnes ayant vécu des psychoses.
+- #22175 **Grand Theft Auto: Vice City** : Grand Theft Auto: Vice City (2002) parodie le Miami des années 1980 ; en anglais, Tommy Vercetti a la voix de l'acteur Ray Liotta.
+- #22176 **Company of Heroes 2** : Company of Heroes 2 (2013) se joue sur le front de l'Est : le blizzard peut tuer les soldats et la glace céder sous le poids des chars.
+- #22177 **Injustice: Gods Among Us Ultimate Edition** : Injustice: Gods Among Us (2013) est signé de l'équipe de Mortal Kombat : Superman y devient un tyran, et Batman mène la résistance.
+- #22178 **Assassin’s Creed IV: Black Flag** : Assassin's Creed IV: Black Flag (2013) suit Edward Kenway dans les Caraïbes, où il croise de vrais pirates comme Barbe Noire et Anne Bonny.
+- #22179 **Hitman: Absolution** : Hitman: Absolution (2012) a lancé le mode Contrats, où chaque joueur choisit une cible dans un niveau et met les autres au défi.
+- #22180 **Sid Meier's Civilization V** : Sid Meier's Civilization V (2010) a remplacé les cases carrées de la série par des hexagones et interdit d'empiler les armées.
+- #22181 **Control** : Control (2019), des Finlandais de Remedy, se passe dans un gratte-ciel de New York bien plus vaste à l'intérieur qu'à l'extérieur.
+- #22182 **L.A. Noire** : Pour L.A. Noire (2011), 32 caméras ont filmé le visage des acteurs : au joueur de lire sur leurs traits s'ils mentent ou non.
+- #22183 **Super Meat Boy** : Le héros de Super Meat Boy (2010) est un cube de viande sans peau, parti sauver sa fiancée en pansements des griffes du Dr. Fetus.
+- #22184 **For Honor** : For Honor (2017), conçu chez Ubisoft Montréal, imagine une guerre entre trois camps : les chevaliers, les Vikings et les samouraïs.
+- #22185 **Star Wars Jedi: Fallen Order** : Star Wars Jedi: Fallen Order (2019) se situe cinq ans après La Revanche des Sith : Cal Kestis, apprenti Jedi, s'y cache de l'Empire.
+- #22186 **Uncharted 4: A Thief’s End** : Uncharted 4: A Thief's End (2016) lance Nathan Drake sur le trésor d'Henry Avery, un pirate anglais qui a vraiment existé.
+- #22187 **Dead Space (2008)** : Le héros de Dead Space (2008), Isaac Clarke, doit son nom à deux géants de la science-fiction : Isaac Asimov et Arthur C. Clarke.
+- #22188 **Counter-Strike: Source** : Counter-Strike: Source (2004) refait le célèbre jeu de tir avec le moteur de Half-Life 2 : bidons et bouteilles y volent sous les balles.
+- #22189 **Mass Effect 2** : Mass Effect 2 (2010) peut relire la sauvegarde du premier jeu : les choix du commandant Shepard y ont encore des conséquences.
+- #22190 **Death Stranding** : Dans Death Stranding (2019), d'Hideo Kojima, le héros est un livreur à pied, qui a les traits de l'acteur Norman Reedus.
+- #22191 **Just Cause 3** : Just Cause 3 (2015) se déroule à Medici, un archipel méditerranéen imaginaire que Rico Rodriguez vient libérer d'un dictateur.
+- #22192 **Metro: Last Light Redux** : Metro: Last Light Redux (2014) est la version embellie d'un jeu de 4A Games, studio fondé à Kiev, sur la vie dans le métro de Moscou.
+- #22193 **Metro 2033 Redux** : Dans Metro 2033 Redux (2014), les balles d'avant-guerre servent de monnaie : tirer avec, c'est littéralement dépenser son argent.
+- #22194 **Borderlands: The Pre-Sequel** : Borderlands: The Pre-Sequel (2014) se joue sur la lune de la planète Pandore : on y saute très haut, mais il faut surveiller son oxygène.
+- #22195 **Counter-Strike** : Counter-Strike est né en 1999 comme une modification gratuite de Half-Life, faite par deux amateurs que Valve a ensuite recrutés.
+- #22196 **Left 4 Dead** : Dans Left 4 Dead (2008), un « réalisateur » invisible surveille le stress des joueurs et décide quand lâcher la prochaine horde.
+- #22197 **BioShock 2 Remastered** : BioShock 2 Remastered (2016) ramène les joueurs à Rapture, la cité sous-marine, en 1968, huit ans après le premier épisode.
+- #22198 **Hades** : Hades (2020) fait jouer Zagreus, fils du dieu des morts : à chaque échec, il revient chez son père et retente son évasion.
+- #22199 **Metal Gear Solid V: Ground Zeroes** : Metal Gear Solid V: Ground Zeroes (2014) est le prologue de The Phantom Pain : en 1975, Snake s'infiltre dans une base américaine à Cuba.
+- #22200 **NieR:Automata** : Yoko Taro, le créateur de NieR:Automata (2017), se montre en public coiffé d'un gros masque rond : la tête d'Emil, un personnage de la série.
+- #22201 **Mortal Kombat X** : Mortal Kombat X (2015) présente les enfants des combattants, comme Cassie Cage, la fille de Johnny Cage et de Sonya Blade.
+- #22202 **Mass Effect** : Le commandant Shepard, héros de Mass Effect (2007), doit son nom à Alan Shepard, le premier Américain dans l'espace.
+- #22203 **Minecraft** : Le Creeper de Minecraft est né d'une erreur : en modélisant un cochon, son créateur avait inversé la hauteur et la longueur.
+- #22204 **The Last Of Us Remastered** : The Last of Us Remastered (2014) a porté sur PlayStation 4 le périple de Joel et Ellie, paru un an plus tôt sur PlayStation 3.
+- #22205 **Just Cause 2** : Just Cause 2 (2010) envoie Rico Rodriguez à Panau, une île imaginaire d'Asie du Sud-Est, avec un grappin et un parachute inépuisable.
+- #22206 **Fall Guys: Ultimate Knockout** : Fall Guys: Ultimate Knockout (2020) s'inspire de jeux télévisés où l'on tombe beaucoup, comme le japonais Takeshi's Castle.
+- #22207 **ARK: Survival Of The Fittest** : ARK: Survival Of The Fittest transforme ARK: Survival Evolved en tournoi : le dernier survivant, aidé de ses dinosaures, remporte la partie.
+- #22208 **Monster Hunter: World** : Monster Hunter: World (2018) a supprimé les temps de chargement entre les zones : on y poursuit un monstre d'un bout à l'autre de la carte.
+- #22209 **Mad Max** : Mad Max (2015), du studio suédois Avalanche, n'adapte aucun des films : Max y construit une nouvelle voiture, la Magnum Opus.
+- #22210 **Resident Evil 7: Biohazard** : Resident Evil 7: Biohazard (2017) a placé la caméra dans les yeux du héros, perdu dans une ferme délabrée de Louisiane.
+- #22211 **Middle-earth: Shadow of War** : Middle-earth: Shadow of War (2017) laisse recruter ses ennemis : on y lève sa propre armée d'orques pour prendre des forteresses du Mordor.
+- #22212 **Bastion** : Bastion (2011), premier jeu de Supergiant Games, a un narrateur à la voix grave qui commente en direct tout ce que fait le joueur.
+- #22213 **Titanfall 2** : Titanfall 2 (2016) raconte l'amitié entre un soldat, Jack Cooper, et BT-7274, le robot géant qu'il pilote.
+- #22214 **Batman: Arkham City - Game of the Year Edition** : Dans Batman: Arkham City (2011), des quartiers entiers de Gotham ont été murés pour devenir une prison à ciel ouvert.
+- #22215 **Paladins** : Paladins (2018), du studio américain Hi-Rez, mêle jeu de tir et jeu de cartes : on compose un paquet pour modifier les pouvoirs de son héros.
+- #22216 **ARK: Survival Evolved** : ARK: Survival Evolved (2017) abandonne le joueur presque nu sur une île pleine de dinosaures, qu'on peut apprivoiser puis chevaucher.
+- #22217 **Bloodborne** : Bloodborne (2015) se déroule à Yharnam, une ville aux airs victoriens dont les remèdes à base de sang changent les habitants en bêtes.
+- #22218 **Cities: Skylines** : Cities: Skylines (2015) a été créé à Tampere, en Finlande, par Colossal Order, une équipe de treize personnes à peine.
+- #22219 **Journey** : Dans Journey (2012), on croise en ligne des voyageurs inconnus, mais sans pouvoir leur parler : on ne communique que par de petits chants.
+- #22220 **Undertale** : Undertale (2015), œuvre de Toby Fox, peut se finir sans tuer un seul monstre : on peut plaisanter avec eux, les flatter ou les épargner.
+- #22221 **Batman: Arkham Asylum Game of the Year Edition** : Dans Batman: Arkham Asylum (2009), le Joker a en anglais la voix de Mark Hamill, l'interprète de Luke Skywalker dans Star Wars.
+- #22222 **Unturned** : Unturned a été créé par un adolescent canadien, Nelson Sexton, qui avait 16 ans quand son jeu de zombies est arrivé sur Steam, en 2014.
+- #22223 **Warhammer: Vermintide 2** : Warhammer: Vermintide 2 (2018) réunit jusqu'à quatre joueurs contre des marées de Skavens, le peuple des hommes-rats de Warhammer.
+- #22224 **Far Cry 5** : Far Cry 5 (2018) délaisse les pays lointains de la série pour le Montana, aux États-Unis, où une secte a pris le contrôle de tout un comté.
+- #22225 **XCOM: Enemy Unknown** : XCOM: Enemy Unknown (2012) ressuscite un classique de 1994 où l'on défend la Terre contre des extraterrestres, tour après tour.
+- #22226 **Fallout** : Fallout (1997) devait utiliser les règles du jeu de rôle GURPS ; l'accord rompu, l'équipe a dû inventer les siennes en vitesse.
+- #22227 **Mafia II** : Mafia II (2010), créé en République tchèque, se déroule à Empire Bay, une ville imaginaire inspirée de New York, dans les années 1940 et 1950.
+- #22228 **Brothers: A Tale of Two Sons** : Dans Brothers: A Tale of Two Sons (2013), un seul joueur dirige deux frères à la fois, un avec chaque pouce.
+- #22229 **Watch Dogs** : Watch Dogs (2014) se passe à Chicago, où Aiden Pearce pirate feux rouges, caméras et ponts mobiles depuis son téléphone.
+- #22230 **Heavy Rain** : Heavy Rain (2010), du studio parisien Quantic Dream, fait suivre à quatre personnages la piste du « tueur aux origamis ».
+- #22231 **Shadow of the Tomb Raider** : Shadow of the Tomb Raider (2018) emmène Lara Croft du Mexique au Pérou, alors qu'une prophétie maya annonce la fin du monde.
+- #22232 **INSIDE** : Pour INSIDE (2016), le compositeur a fait passer ses sons à travers un vrai crâne humain, afin de leur donner une couleur étrange.
+- #22233 **Brutal Legend** : Le héros de Brutal Legend (2009) a la voix et l'allure de Jack Black, dans un monde qui ressemble à des pochettes de disques de metal.
+- #22234 **Sekiro: Shadows Die Twice** : Sekiro: Shadows Die Twice (2019) se passe dans le Japon des guerres de clans ; son héros a un bras artificiel garni d'outils de ninja.
+- #22235 **Metro Exodus** : Metro Exodus (2019) sort enfin du métro de Moscou : Artyom et ses compagnons traversent la Russie à bord d'une locomotive à vapeur.
+- #22236 **SEGA Mega Drive and Genesis Classics** : SEGA Mega Drive and Genesis Classics porte les deux noms d'une même console : la Mega Drive s'appelait Genesis en Amérique du Nord.
+- #22237 **Psychonauts** : Psychonauts (2005), de Tim Schafer, se déroule dans une colonie de vacances pour jeunes médiums, qui entrent dans la tête des gens.
+- #22238 **Max Payne 3** : Max Payne 3 (2012) quitte les nuits de New York pour São Paulo, au Brésil, où l'ancien policier est devenu garde du corps.
+- #22239 **Brawlhalla** : Brawlhalla (2017) tire son nom du Valhalla des Vikings et de « brawl », la bagarre : ses guerriers s'y battent pour l'éternité.
+- #22240 **Firewatch** : Firewatch (2016) se passe en 1989 dans une forêt du Wyoming : Henry, guetteur d'incendies, n'a pour compagnie qu'une voix à la radio.
+- #22241 **Assassin's Creed Odyssey** : Assassin's Creed Odyssey (2018) se déroule en Grèce antique, pendant la guerre entre Athènes et Sparte ; on peut y débattre avec Socrate.
+- #22242 **No Man's Sky** : No Man's Sky (2016) compte plus de 18 milliards de milliards de planètes : elles sont calculées par des formules, pas dessinées à la main.
+- #22243 **Saints Row IV** : Dans Saints Row IV (2013), le chef de gang des épisodes précédents est devenu président des États-Unis quand les extraterrestres débarquent.
+- #22244 **Assassin's Creed II** : Dans Assassin's Creed II (2009), Ezio parcourt l'Italie de la Renaissance, et c'est Léonard de Vinci qui lui bricole ses armes.
+- #22245 **Tom Clancy's Rainbow Six Siege** : Tom Clancy's Rainbow Six Siege (2015) réunit des agents issus de vraies unités d'élite, comme le GIGN français ou le SAS britannique.
+- #22246 **Alien: Isolation** : L'héroïne d'Alien: Isolation (2014) est Amanda, la fille d'Ellen Ripley : elle cherche sa mère quinze ans après le premier film.
+- #22247 **Elden Ring** : Le passé légendaire du monde d'Elden Ring (2022) a été écrit par George R. R. Martin, l'auteur des romans à l'origine de Game of Thrones.
+- #22248 **Disco Elysium** : Disco Elysium (2019), imaginé par une équipe venue d'Estonie, fait enquêter un policier amnésique à qui sa propre logique parle à voix haute.
+- #22249 **The Darkness II** : Dans The Darkness II (2012), tiré d'un comics, la voix des Ténèbres est celle de Mike Patton, le chanteur de Faith No More.
+- #22250 **Cuphead** : Cuphead (2017) a été dessiné à la main, image par image, comme les dessins animés américains des années 1930.
+- #22251 **Hitman 2** : Hitman 2 (2018) promène l'Agent 47 d'un circuit automobile de Miami aux rues de Mumbai, avec un déguisement pour chaque occasion.
+- #22252 **War Thunder** : Des joueurs de War Thunder ont publié sur son forum des documents militaires à diffusion restreinte, pour prouver qu'un char était mal reproduit.
+- #22253 **Batman: Arkham Origins** : Batman: Arkham Origins (2013) se déroule la veille de Noël : huit assassins y cherchent à toucher la prime offerte pour la tête de Batman.
+- #22254 **Darksiders** : Darksiders (2010) fait jouer Guerre, l'un des quatre cavaliers de l'Apocalypse, dessiné par Joe Madureira, un auteur de comics.
+- #22255 **Assassin's Creed Origins** : Assassin's Creed Origins (2017) recrée l'Égypte de Cléopâtre ; un mode sans combat permet de la visiter comme un musée.
+- #22256 **Titan Quest Anniversary Edition** : Titan Quest Anniversary Edition (2016) fête les dix ans d'un jeu qui traverse la Grèce, l'Égypte et l'Asie de la mythologie.
+- #22257 **DOOM Eternal** : DOOM Eternal est sorti le 20 mars 2020, comme le paisible Animal Crossing: New Horizons : des fans ont dessiné leurs héros en grands amis.
+- #22258 **Among Us** : Among Us est sorti en 2018 sans faire de bruit ; ce sont les vidéastes de Twitch et YouTube qui l'ont rendu célèbre, en 2020.
+- #22259 **Halo Infinite** : Halo Infinite (2021) donne un grappin au Master Chief et le lâche sur un Halo, un monde artificiel en forme d'anneau géant.
+- #22260 **Crusader Kings II** : Crusader Kings II (2012), des Suédois de Paradox, fait diriger une dynastie du Moyen Âge, où un bon mariage vaut bien une guerre.
+- #22261 **The Wolf Among Us** : Le shérif de The Wolf Among Us (2013) est le grand méchant loup en personne : le jeu adapte Fables, un comics sur les héros de contes.
+- #22262 **Transistor** : L'héroïne de Transistor (2014) est Red, une chanteuse privée de sa voix, armée d'une immense épée qui, elle, lui parle.
+- #22263 **Battlefield 1** : Malgré son numéro, Battlefield 1 (2016) n'est pas le premier de la série : le 1 renvoie à la Première Guerre mondiale.
+- #22264 **Deus Ex: Human Revolution - Director's Cut** : Dans sa version Director's Cut (2013), Deus Ex: Human Revolution a refait ses combats de boss, trop durs pour qui jouait en discrétion.
+- #22265 **Far Cry 4** : Far Cry 4 (2014) se passe au Kyrat, un pays imaginaire de l'Himalaya tenu par Pagan Min, tyran au costume rose.
+- #22266 **Layers of Fear** : Layers of Fear (2016), du studio polonais Bloober Team, enferme un peintre dans un manoir qui se transforme dès qu'on tourne le dos.
+- #22267 **GRID 2** : GRID 2 (2013) a fait râler les puristes en supprimant la vue depuis le cockpit : selon Codemasters, à peine 5 % des joueurs s'en servaient.
+- #22268 **Resident Evil 5** : Resident Evil 5 (2009) se joue à deux, avec Chris Redfield et Sheva Alomar, dans une région imaginaire d'Afrique, le Kijuju.
+- #22269 **XCOM 2** : XCOM 2 (2016) part du principe que la Terre a perdu la guerre du jeu précédent : vingt ans plus tard, on y dirige la résistance.
+- #22270 **Ori and the Blind Forest: Definitive Edition** : Ori and the Blind Forest: Definitive Edition (2016) ajoute au jeu de 2015 deux zones inédites et une ruée pour filer comme l'éclair.
+- #22271 **Counter-Strike: Condition Zero** : Counter-Strike: Condition Zero (2004) est passé entre les mains de quatre studios successifs avant de pouvoir enfin sortir.
+- #22272 **The Stanley Parable** : Dans The Stanley Parable (2013), un narrateur raconte ce que vous allez faire, et s'agace dès que vous désobéissez.
+- #22273 **Call of Duty: Modern Warfare 2** : Le thème principal de Call of Duty: Modern Warfare 2 (2009) est signé Hans Zimmer, le compositeur du Roi lion et de Gladiator.
+- #22274 **Insurgency** : Insurgency (2014) était au départ une modification gratuite de Half-Life 2 ; une ou deux balles y suffisent pour être éliminé.
+- #22275 **Saints Row 2** : Saints Row 2 (2008) s'ouvre sur un réveil : le héros sort de cinq ans de coma et découvre que son gang a disparu de Stilwater.
+- #22276 **Black Desert Online** : Black Desert Online, du studio coréen Pearl Abyss, est réputé pour son éditeur de personnage, où l'on coiffe son héros mèche par mèche.
+- #22277 **Kingdom Come: Deliverance** : Dans Kingdom Come: Deliverance (2018), en Bohême en 1403, Henry ne sait pas lire : il faut trouver un scribe pour le lui apprendre.
+- #22278 **Assassin’s Creed III** : Assassin's Creed III (2012) a pour héros Connor, de père anglais et de mère mohawk, en pleine révolution américaine.
+- #22279 **Ori and the Blind Forest** : Ori and the Blind Forest (2015) a été créé à distance : les membres de Moon Studios travaillaient chacun chez soi, dans plusieurs pays.
+- #22280 **Red Dead Redemption** : Red Dead Redemption (2010) se passe en 1911, quand le Far West s'éteint : John Marston y croise déjà des automobiles.
+- #22281 **Amnesia: A Machine for Pigs** : Amnesia: A Machine for Pigs (2013) se passe à Londres le 31 décembre 1899, dans les sous-sols d'une usine de viande.
+- #22282 **Sid Meier’s Civilization VI** : Le thème de Sid Meier's Civilization VI (2016), chanté en italien, s'inspire des écrits de Léonard de Vinci sur le vol.
+- #22283 **The Last of Us Part II** : The Last of Us Part II (2020) se déroule surtout à Seattle ; on y retrouve la guitare de l'Argentin Gustavo Santaolalla, deux fois oscarisé.
+- #22284 **Total War: SHOGUN 2** : Total War: SHOGUN 2 (2011) ramène la série au Japon des samouraïs, là où elle avait commencé en 2000 avec Shogun: Total War.
+- #22285 **Trine 2: Complete Story** : Trine 2: Complete Story, des Finlandais de Frozenbyte, fait équipe avec un magicien, un chevalier et une voleuse aux talents complémentaires.
+- #22286 **SOMA** : SOMA (2015) se passe au fond de l'océan Atlantique, dans une station où des machines sont persuadées d'être humaines.
+- #22287 **Viscera Cleanup Detail: Shadow Warrior** : Viscera Cleanup Detail: Shadow Warrior confie au joueur une serpillière : il faut nettoyer le temple après les combats du jeu Shadow Warrior.
+- #22288 **Watch Dogs 2** : Watch Dogs 2 (2016) quitte Chicago pour San Francisco, où Marcus Holloway rejoint DedSec, un groupe de pirates informatiques.
+- #22289 **Thief** : Thief a pour héros le voleur Garrett, né en 1998 dans un jeu d'infiltration que la France a connu sous le titre Dark Project.
+- #22290 **This War of Mine** : This War of Mine (2014) s'inspire du siège de Sarajevo : on y guide des civils qui cherchent à survivre, pas des soldats.
+- #22291 **Call of Juarez: Gunslinger** : Dans Call of Juarez: Gunslinger (2013), un vieux chasseur de primes enjolive ses exploits, et le décor change quand il se contredit.
+- #22292 **Grand Theft Auto III** : Grand Theft Auto III (2001) a fait passer la série de la vue de dessus à la 3D ; son héros, Claude, ne dit pas un mot.
+- #22293 **The Last Of Us** : Les infectés de The Last of Us (2013) sont inspirés d'un vrai champignon, le cordyceps, qui prend le contrôle de certaines fourmis.
+- #22294 **Dead Cells** : Dead Cells (2018) vient de Bordeaux, où le studio Motion Twin est une coopérative : tout le monde y touche le même salaire.
+- #22295 **Wolfenstein II: The New Colossus** : Wolfenstein II: The New Colossus (2017) se passe en 1961 dans une Amérique occupée par les nazis ; son titre évoque la statue de la Liberté.
+- #22296 **Call of Duty: Black Ops III** : Call of Duty: Black Ops III (2015) cache un mode zombies façon film noir des années 1940, avec Jeff Goldblum en magicien.
+- #22297 **Papers, Please** : Papers, Please (2013), de Lucas Pope, met le joueur au guichet d'un poste-frontière, à traquer les faux passeports.
+- #22298 **Killing Floor** : Killing Floor (2009) a d'abord été, en 2005, une création de fans greffée sur un autre jeu de tir, Unreal Tournament 2004.
+- #22299 **Shadowrun Returns** : Shadowrun Returns (2013) a été financé par les joueurs sur Kickstarter, à l'appel d'un des créateurs du jeu de rôle sur table de 1989.
+- #22300 **Divinity: Original Sin 2** : Divinity: Original Sin 2 (2017) vient de Gand, en Belgique : son studio, Larian, réalisera ensuite Baldur's Gate 3.
+
+## logos_images
+
+- #22627 **Nike** : Nike est la déesse grecque de la victoire. La virgule du logo a été dessinée en 1971 par une étudiante, Carolyn Davidson, payée 35 dollars.
+- #22628 **Adidas** : Adidas, c'est le surnom et le début du nom de son fondateur, le cordonnier allemand Adolf « Adi » Dassler, qui a créé la marque en 1949.
+- #22629 **Puma** : Puma a été fondée en 1948 par Rudolf Dassler, le frère du créateur d'Adidas. Les deux marques rivales ont grandi dans la même petite ville allemande.
+- #22630 **Decathlon** : Decathlon a ouvert son premier magasin en 1976 à Englos, près de Lille. Son nom vient de l'épreuve d'athlétisme en dix disciplines.
+- #22631 **Lacoste** : Le crocodile de Lacoste était le surnom du fondateur, René Lacoste, champion de tennis des années 1920, connu pour ne jamais lâcher sa proie.
+- #22632 **Apple** : La pomme d'Apple est croquée pour une raison toute simple, selon son dessinateur Rob Janoff : sans cela, on l'aurait prise pour une cerise.
+- #22633 **Samsung** : Samsung veut dire « trois étoiles » en coréen. À ses débuts, en 1938, l'entreprise vendait du poisson séché et des nouilles.
+- #22634 **Sony** : Le nom Sony mêle le latin « sonus », le son, et l'anglais « sonny », petit gars. Née à Tokyo en 1946, l'entreprise ne l'a adopté qu'en 1958.
+- #22635 **Nintendo** : Bien avant Mario, Nintendo fabriquait des cartes à jouer japonaises ornées de fleurs : l'entreprise est née à Kyoto en 1889.
+- #22636 **PlayStation** : La PlayStation est née d'un projet abandonné : Sony devait au départ fabriquer un lecteur de CD pour la Super Nintendo.
+- #22637 **Xbox** : Le X de Xbox vient de DirectX, les outils graphiques de Microsoft : le projet s'appelait au départ « DirectX Box ».
+- #22638 **Microsoft** : Microsoft contracte « microcomputer » et « software », micro-ordinateur et logiciel. Bill Gates et Paul Allen l'ont fondée en 1975.
+- #22639 **Google** : Google est un clin d'œil au « googol », le nom donné par les mathématiciens au nombre 1 suivi de cent zéros.
+- #22640 **YouTube** : La première vidéo de YouTube, mise en ligne en avril 2005, dure 19 secondes : un des fondateurs y présente les éléphants du zoo de San Diego.
+- #22641 **Netflix** : À ses débuts, à la fin des années 1990, Netflix envoyait des DVD par la poste : il fallait les regarder puis les renvoyer dans leur enveloppe.
+- #22642 **Spotify** : Spotify, né en Suède en 2006, doit son nom à un malentendu : un des fondateurs a mal compris un mot que l'autre lui criait depuis une autre pièce.
+- #22643 **Instagram** : Instagram mélange « instant camera », l'appareil photo instantané, et « telegram », le télégramme. L'application est sortie en 2010.
+- #22644 **TikTok** : Le logo de TikTok est une note de musique dont la forme rappelle un « d », comme Douyin, le nom de l'application en Chine.
+- #22645 **Snapchat** : Le fantôme de Snapchat évoque des messages qui s'effacent une fois lus. À son lancement, en 2011, l'application s'appelait Picaboo.
+- #22646 **McDonald's** : Le M doré de McDonald's vient des deux grandes arches jaunes qui encadraient les restaurants de la marque dans les années 1950.
+- #22647 **Burger King** : Le logo de Burger King glisse le nom de la marque entre deux moitiés de pain, comme un steak. La chaîne est née en Floride dans les années 1950.
+- #22648 **KFC** : Le visage de KFC est celui de son fondateur, Harland Sanders. « Colonel » n'était pas son grade : c'est un titre honorifique du Kentucky.
+- #22649 **Coca-Cola** : Coca-Cola a été inventé en 1886 par un pharmacien d'Atlanta, John Pemberton. C'est son comptable qui a trouvé le nom et tracé l'écriture du logo.
+- #22650 **Pepsi** : Pepsi s'est d'abord appelé « Brad's Drink », la boisson de Brad : il a été créé en 1893 par un pharmacien américain, Caleb Bradham.
+- #22651 **Fanta** : Fanta appartient à The Coca-Cola Company. Orangina est à Suntory et, hors des États-Unis, 7 Up est une marque de PepsiCo.
+- #22652 **Red Bull** : Red Bull, marque autrichienne lancée en 1987, s'inspire d'une boisson thaïlandaise, Krating Daeng, qui avait déjà deux taureaux rouges pour emblème.
+- #22653 **Nutella** : Nutella associe l'anglais « nut », noix ou noisette, à la terminaison italienne « -ella ». Le premier pot est sorti d'usine en Italie en 1964.
+- #22654 **Kinder** : Kinder signifie « enfants » en allemand, mais la marque est italienne : elle a été lancée en 1968 par Ferrero, la maison du Nutella.
+- #22655 **Haribo** : Haribo contracte le nom et la ville de son fondateur : HAns RIegel, de BOnn. Ce confiseur allemand s'est lancé en 1920.
+- #22656 **Danone** : Danone vient de « Danon », petit nom de Daniel, le fils du fondateur Isaac Carasso. Ses premiers yaourts ont été vendus à Barcelone en 1919.
+- #22657 **Evian** : Evian tire son nom d'Évian-les-Bains, ville thermale au bord du lac Léman. Les sommets du logo évoquent les Alpes toutes proches.
+- #22658 **Lego** : Lego vient du danois « leg godt », « joue bien ». Avant les briques en plastique, ce fabricant faisait des jouets en bois.
+- #22659 **Playmobil** : Les figurines Playmobil n'ont pas de nez : leur créateur allemand, Hans Beck, s'est inspiré des bonshommes dessinés par les enfants.
+- #22660 **Ferrari** : Le cheval cabré de Ferrari ornait l'avion de Francesco Baracca, as italien de la Première Guerre mondiale. Le jaune est la couleur de Modène.
+- #22661 **Porsche** : Le cheval au centre de l'écusson Porsche est celui de Stuttgart, la ville de la marque, dont le nom rappelle un ancien haras.
+- #22662 **Peugeot** : Le lion de Peugeot a d'abord vanté des lames de scie, au XIXe siècle : des dents solides, de la souplesse et une coupe rapide.
+- #22663 **Renault** : RG, pour Renault Group : c'est le monogramme de l'entreprise. Les voitures Renault, elles, portent le losange.
+- #22664 **Citroën** : Les deux chevrons de Citroën représentent des dents d'engrenage en V, que fabriquait André Citroën avant de se lancer dans l'automobile en 1919.
+- #22665 **Toyota** : Toyota vient de la famille Toyoda. Avec un « t », le nom s'écrit en huit traits en japonais, un chiffre réputé porter chance.
+- #22666 **Tesla** : Tesla, fondée en Californie en 2003, rend hommage à Nikola Tesla, l'ingénieur qui a fait breveter en 1888 un moteur à courant alternatif.
+- #22667 **Mercedes-Benz** : Les trois branches de l'étoile Mercedes évoquent la terre, l'eau et l'air. Mercédès était le prénom de la fille d'un grand client de la marque.
+- #22668 **Air France** : Air France est née en 1933 de la fusion de plusieurs compagnies. L'une d'elles, Air Orient, lui a légué son emblème : un hippocampe ailé.
+- #22669 **SNCF** : La SNCF, Société nationale des chemins de fer français, a vu le jour en 1938 en réunissant les grandes compagnies ferroviaires du pays.
+- #22670 **Carrefour** : Le premier supermarché Carrefour a ouvert en 1960 à Annecy, au croisement de deux avenues. Entre les flèches du logo se cache un C blanc.
+- #22671 **Ikea** : Ikea est un sigle : Ingvar Kamprad, le fondateur, puis Elmtaryd et Agunnaryd, la ferme et le village suédois de son enfance.
+- #22672 **H&M** : Le H de H&M vient de Hennes, « pour elle » en suédois : à ses débuts, en 1947, l'enseigne n'habillait que les femmes. Le M, c'est Mauritz.
+- #22673 **Louis Vuitton** : Louis Vuitton a ouvert en 1854 une boutique de malles à Paris. Le motif aux initiales LV date de 1896 et devait décourager les contrefaçons.
+- #22674 **Chanel** : Les deux C entrelacés sont les initiales de Coco Chanel, de son vrai prénom Gabrielle. Elle a débuté en 1910 en vendant des chapeaux à Paris.
+- #22675 **Rolex** : Rolex, symbole de la montre suisse, a pourtant été fondée à Londres, en 1905, avant de s'installer à Genève après la Première Guerre mondiale.
+- #22676 **Canal+** : Canal+ a commencé à émettre le 4 novembre 1984. C'était la première chaîne française payante : il fallait un décodeur pour la regarder.
+- #22677 **TF1** : TF1, pour Télévision française 1, est l'héritière de la toute première chaîne du pays. D'abord publique, elle a été privatisée en 1987.
+- #22678 **M6** : C'est l'icône de M6+, la plateforme de M6 lancée en mai 2024 à la place de 6play.
+
+## musique_classique_extraits
+
+- #22857 **La Lettre à Élise — Beethoven** : « La Lettre à Élise » fut composée vers 1810 mais publiée seulement en 1867, quarante ans après la mort de Beethoven. On ignore toujours qui était Élise.
+- #22858 **Symphonie n°5 — Beethoven** : La Symphonie n°5 de Beethoven s'ouvre sur trois brèves et une longue : le V du code morse, que la BBC utilisa comme signal de victoire pendant la guerre.
+- #22859 **L'Ode à la joie — Beethoven** : « L'Ode à la joie » conclut la Neuvième Symphonie de Beethoven, créée en 1824 alors qu'il était sourd. Sans paroles, c'est l'hymne européen.
+- #22860 **Les Quatre Saisons : le Printemps — Vivaldi** : « Le Printemps » de Vivaldi suit un sonnet vers par vers : les violons y imitent les oiseaux, le ruisseau, puis l'orage.
+- #22861 **Toccata et fugue en ré mineur — Bach** : La Toccata et fugue en ré mineur, célèbre pièce d'orgue attribuée à Bach, ouvre le film « Fantasia » de Disney (1940), dans une version pour orchestre.
+- #22862 **Une petite musique de nuit — Mozart** : « Une petite musique de nuit » fut achevée par Mozart à Vienne en août 1787. Son titre vient du catalogue où il notait ses œuvres.
+- #22863 **L'air de la Reine de la Nuit — Mozart** : L'air de la Reine de la Nuit, dans « La Flûte enchantée », grimpe jusqu'au contre-fa. Mozart l'écrivit en 1791 pour sa belle-sœur, Josepha Hofer.
+- #22864 **Requiem : Lacrimosa — Mozart** : Du « Lacrimosa » de son Requiem, Mozart n'a écrit que les huit premières mesures avant de mourir, en 1791. Son élève Süssmayr termina la page.
+- #22865 **La Marche turque — Mozart** : « La Marche turque » de Mozart est la fin de sa Sonate pour piano n°11 : elle imite les fanfares des janissaires, les soldats du sultan.
+- #22866 **Le Boléro — Ravel** : « Le Boléro » de Ravel, ballet créé en 1928 pour la danseuse Ida Rubinstein, garde le même rythme de caisse claire du début à la fin.
+- #22867 **Clair de lune — Debussy** : « Clair de lune » de Debussy, publié en 1905 dans la « Suite bergamasque », accompagne les fontaines de Las Vegas dans « Ocean's Eleven ».
+- #22868 **Gymnopédie n°1 — Satie** : La Gymnopédie n°1 de Satie date de 1888. Son titre étrange évoque des danses de jeunes gens dans la Sparte antique.
+- #22869 **Le Lac des cygnes — Tchaïkovski** : « Le Lac des cygnes » fut mal accueilli à Moscou en 1877. Son triomphe vint en 1895, avec une nouvelle chorégraphie, après la mort de Tchaïkovski.
+- #22870 **La Danse de la fée Dragée — Tchaïkovski** : La Danse de la fée Dragée, dans « Casse-Noisette » (1892), doit son timbre cristallin au célesta, instrument que Tchaïkovski avait découvert à Paris.
+- #22871 **Le Beau Danube bleu — Johann Strauss** : « Le Beau Danube bleu » fut d'abord chanté par un chœur d'hommes, à Vienne en 1867. Un siècle plus tard, il fait valser les vaisseaux de « 2001 ».
+- #22872 **La Chevauchée des Walkyries — Wagner** : « La Chevauchée des Walkyries » ouvre le troisième acte d'un opéra de Wagner créé en 1870. Au cinéma, elle suit les hélicoptères d'« Apocalypse Now ».
+- #22873 **Carmen : Habanera — Bizet** : La Habanera de « Carmen » (1875) n'est pas tout à fait de Bizet : il reprit une chanson de Sebastián Iradier en la croyant traditionnelle.
+- #22874 **Ainsi parlait Zarathoustra — Richard Strauss** : « Ainsi parlait Zarathoustra » (1896), inspiré d'un livre de Nietzsche, commence par un lever de soleil. Kubrick en a fait l'ouverture de « 2001 ».
+- #22875 **Dans l'antre du roi de la montagne — Grieg** : « Dans l'antre du roi de la montagne » accompagne une fuite devant des trolls : Grieg l'a écrit pour « Peer Gynt », pièce d'Ibsen jouée en 1876.
+- #22876 **Nocturne op. 9 n°2 — Chopin** : Chopin avait à peine plus de vingt ans quand il composa son Nocturne op. 9 n°2. Il est dédié à une pianiste célèbre de l'époque, Marie Pleyel.
+- #22877 **La Marche funèbre — Chopin** : « La Marche funèbre » vient de la Sonate pour piano n°2 de Chopin. On la joua, arrangée pour orchestre, à ses propres obsèques à Paris, en 1849.
+- #22878 **Le Cygne (Carnaval des animaux) — Saint-Saëns** : « Le Cygne » est la seule pièce du « Carnaval des animaux » que Saint-Saëns accepta de publier de son vivant. C'est le violoncelle qui chante.
+- #22879 **La Danse macabre — Saint-Saëns** : Dans « La Danse macabre » (1874) de Saint-Saëns, le violon est celui de la Mort, et le xylophone fait s'entrechoquer les os des squelettes.
+- #22880 **Le Canon de Pachelbel — Pachelbel** : Le Canon de Pachelbel fait jouer la même mélodie à trois violons décalés, sur une basse répétée. Un disque de Jean-François Paillard le relança en 1968.
+- #22881 **Les Noces de Figaro : ouverture — Mozart** : « Les Noces de Figaro » furent créées à Vienne en 1786, alors que la pièce de Beaumarchais dont Mozart s'inspirait y était interdite de scène.
+- #22882 **Guillaume Tell : ouverture — Rossini** : « Guillaume Tell » (1829) est le dernier opéra de Rossini, qui vécut encore près de quarante ans. Son galop est devenu le thème du « Lone Ranger ».
+- #22883 **L'Apprenti sorcier — Dukas** : « L'Apprenti sorcier » de Dukas (1897) suit une ballade de Goethe. Mickey et ses balais ensorcelés l'ont rendu célèbre dans « Fantasia ».
+- #22884 **La Symphonie du Nouveau Monde — Dvořák** : « La Symphonie du Nouveau Monde » porte bien son nom : le Tchèque Dvořák l'écrivit à New York, où elle fut créée en 1893.
+- #22885 **Ave Maria — Schubert** : L'« Ave Maria » de Schubert (1825) n'était pas la prière latine : c'est la chanson d'une héroïne de Walter Scott, traduite en allemand.
+- #22886 **Le Messie : Hallelujah — Haendel** : « Le Messie » fut composé par Haendel en 24 jours, en 1741, et créé à Dublin. Le public anglais a coutume de se lever pour l'« Hallelujah ».
+- #22887 **La Traviata : Libiamo — Verdi** : « Libiamo » est l'air à boire de « La Traviata », opéra que Verdi tira en 1853 de « La Dame aux camélias » d'Alexandre Dumas fils.
+- #22888 **Nessun dorma (Turandot) — Puccini** : « Nessun dorma » vient de « Turandot », opéra que Puccini laissa inachevé en 1924. Pavarotti en fit un tube mondial avec la Coupe du monde 1990.
+- #22889 **Carmina Burana : O Fortuna — Orff** : « O Fortuna » ouvre « Carmina Burana » (1937) de Carl Orff, d'après des poèmes du Moyen Âge retrouvés dans une abbaye de Bavière.
+- #22890 **Pierre et le Loup — Prokofiev** : Dans « Pierre et le Loup » (1936) de Prokofiev, chaque personnage a son instrument : la clarinette pour le chat, trois cors pour le loup.
+
+## musique_populaire_extraits
+
+- #22758 **Dai Dai — Shakira** : « Dai Dai », « allez, allez » en italien, est la chanson officielle de la Coupe du monde 2026 : Shakira la partage avec le Nigérian Burna Boy.
+- #22759 **Dracula (JENNIE Remix) — Tame Impala** : Pour ce remix de « Dracula » sorti en février 2026, Tame Impala invite JENNIE, du groupe coréen Blackpink, qui y ajoute un couplet rappé.
+- #22760 **Pilé (Gospel) — Mauvais Djo** : « Pilé (Gospel) », sorti en mai 2026, réinvente le tube de Mauvais Djo avec les voix d'une chorale, le Kano Choir.
+- #22761 **Self Aware — Temper City** : « Self Aware » est le tout premier single de Temper City, en 2026 : le groupe l'avait annoncé sur TikTok en se filmant dans le désert.
+- #22762 **Pineapple — Leto** : « Pineapple », « ananas » en anglais, est un single de Leto sorti en avril 2026. Le rappeur parisien s'est fait connaître dans le duo PSO Thug.
+- #22763 **ONE TRACK MIND — Naïka** : Avec « ONE TRACK MIND » (2026), la Franco-Haïtienne Naïka marie la pop au konpa, une musique de danse née en Haïti.
+- #22764 **Talk To You (ft. 54 Ultra) — ANOTR** : « Talk To You » (2026) réunit ANOTR, un duo de DJ néerlandais, et le chanteur 54 Ultra, venu du New Jersey, aux États-Unis.
+- #22765 **Soleil — GIMS** : « Soleil » est un single de GIMS sorti au printemps 2026. L'ancien membre de Sexion d'Assaut l'a coécrit avec le rappeur H Magnum.
+- #22766 **Maladie — Mauvais Djo** : « Maladie » (2026), de Mauvais Djo, a voyagé jusqu'en Colombie : une seconde version invite Ryan Castro, chanteur de reggaeton de Medellín.
+- #22767 **Pilé — Mauvais Djo** : Sorti en août 2025, « Pilé » est devenu un tube en 2026. Mauvais Djo y chante sans ses deux complices du trio Triangle des Bermudes.
+- #22768 **Sexy Nana — Aya Nakamura** : « Sexy Nana » (2026) est un duo d'Aya Nakamura avec le rappeur La Rvfleuze, ajouté à la réédition de son album « Destinée ».
+- #22769 **Billie Jean — Michael Jackson** : C'est en chantant « Billie Jean » dans une émission de télévision américaine, en 1983, que Michael Jackson a dévoilé son célèbre moonwalk.
+- #22770 **Get Lucky — Daft Punk** : La guitare de « Get Lucky » (2013) est jouée par Nile Rodgers, du groupe Chic : Daft Punk l'a invité aux côtés du chanteur Pharrell Williams.
+- #22771 **Jamaican (Bam Bam) — HUGEL** : La voix de « Jamaican (Bam Bam) » est celle de Sister Nancy en 1982 : HUGEL et SOLTO ont rebâti son classique « Bam Bam » en 2025.
+- #22772 **Beat It — Michael Jackson** : Le solo de guitare de « Beat It », sur l'album « Thriller » (1982), est signé Eddie Van Halen, qui l'a joué gratuitement pour Michael Jackson.
+- #22773 **melodrama — disiz** : Disiz et Theodora ont écrit « melodrama » ensemble. Ce duo de 2025 a ouvert la voie à l'album de Disiz « on s'en rappellera pas ».
+- #22774 **NUEVAYoL — Bad Bunny** : « NUEVAYoL » (2025) s'ouvre sur un extrait d'« Un verano en Nueva York », une salsa de 1975 : Bad Bunny y rend hommage à New York.
+- #22775 **Parfum quartier — Jul** : « Parfum quartier » vient de l'« Album gratuit vol. 4 » de Jul, offert au public en 2017 à raison d'un morceau par jour.
+- #22776 **Four To The Floor — Ofenbach** : Avec « Four To The Floor » (2026), le duo français Ofenbach remet à neuf une chanson de 2003 des Anglais de Starsailor, associés au projet.
+- #22777 **J'irai où tu iras (with Jean-Jacques Goldman) — Céline Dion** : Jean-Jacques Goldman a écrit « J'irai où tu iras » et la chante avec Céline Dion sur « D'eux », album paru en 1995.
+- #22778 **Zoo (De "Zootopie 2") — Shakira** : Dans « Zootopie 2 » (2025), « Zoo » est chantée par Gazelle, la pop star à cornes doublée par Shakira. Ed Sheeran a coécrit le morceau.
+- #22779 **SPA — GIMS** : « SPA », single afropop de janvier 2026, réunit GIMS et Theodora : le duo avait été annoncé pendant des semaines avant sa sortie.
+- #22780 **Comme Caroline (feat. MC Solaar) — Zaho** : « Comme Caroline » (2026) répond à « Caroline », classique de MC Solaar de 1991 : Zaho y prend le point de vue de la femme, Solaar en invité.
+- #22781 **ALGO TÚ — Shakira** : « ALGO TÚ » (2026) est un duo de Shakira avec Beéle : tous deux viennent de Barranquilla, grand port des Caraïbes colombiennes.
+- #22782 **Another Love — Tom Odell** : « Another Love » a lancé l'Anglais Tom Odell, premier homme à recevoir le prix de la critique des Brit Awards, en 2013.
+- #22783 **Skyfall — Adele** : « Skyfall », d'Adele, est la première chanson d'un James Bond à avoir remporté l'Oscar de la meilleure chanson originale, en 2013.
+- #22784 **VIVE LA MONNAIE — GIMS** : « VIVE LA MONNAIE », sorti en juillet 2026, réunit GIMS et Mauvais Djo, la voix de « Pilé » et l'un des trois membres de Triangle des Bermudes.
+- #22785 **Pocahontas — PLK** : « Pocahontas », de l'album « Grand Garçon » de PLK (2026), porte le nom d'une Amérindienne du XVIIe siècle, héroïne d'un Disney de 1995.
+- #22786 **I Just Might — Bruno Mars** : Dans le clip de « I Just Might » (2026), Bruno Mars se dédouble jusqu'à former tout un orchestre à lui seul.
+- #22787 **C'est la cité — Jul** : Sur « C'est la cité », Jul invite Naps, autre rappeur marseillais. Le morceau figure sur l'album « Demain ça ira », sorti en 2021.
+- #22788 **Movin' To The Sun — HUGEL** : HUGEL a joué « Movin' To The Sun » au festival Coachella avant sa sortie, en mai 2026. On y entend Ultra Naté, voix du tube « Free » de 1997.
+- #22789 **Stargazing — Myles Smith** : « Stargazing » (2024), « regarder les étoiles », a valu à l'Anglais Myles Smith un prix Ivor Novello : celui de l'œuvre la plus jouée.
+- #22790 **Wonderwall — Oasis** : Oasis a trouvé le titre de « Wonderwall » (1995) chez un Beatles : George Harrison avait sorti l'album « Wonderwall Music » en 1968.
+- #22791 **Pepas — Farruko** : « Pepas » (2021) figure sur « La 167 », un album qui porte le nom d'une route de Porto Rico près de laquelle Farruko a grandi.
+- #22792 **Timber — Pitbull** : L'harmonica de « Timber » (2013) reprend un air de « San Francisco Bay », de Lee Oskar. Pitbull y partage le micro avec Kesha.
+- #22793 **Melrose Place — KeBlack** : « Melrose Place » (2025), duo de KeBlack avec Guy2Bezbar, porte le nom d'une série américaine des années 1990 située à Los Angeles.
+- #22794 **La recette — Jeck** : « La recette » est un duo de Jeck avec la chanteuse Carla, tiré d'« Oxygène », l'album qu'ils ont enregistré à deux en 2025.
+- #22795 **ELLE VOULAIT — RnBoi** : « ELLE VOULAIT » (2026) est une chanson de RnBoi, premier artiste signé par Aya Nakamura sur le label qu'elle a fondé.
+- #22796 **La pétasse — Aya Nakamura** : « La pétasse » est un inédit de la réédition de « Destinée », parue fin mai 2026, pendant les trois concerts d'Aya Nakamura au Stade de France.
+- #22797 **Halo — Beyoncé** : Beyoncé a coécrit « Halo » (2008) avec Ryan Tedder, le chanteur du groupe OneRepublic, et le parolier Evan Bogart.
+- #22798 **How Deep Is Your Love — Calvin Harris** : La voix de « How Deep Is Your Love » (2015) est celle de la Norvégienne Ina Wroldsen, non créditée aux côtés de Calvin Harris et Disciples.
+- #22799 **Le monde est à moi — Jul** : « Le monde est à moi » est tiré d'« Oubliez-moi », un album de Jul sorti en mai 2026 : 21 titres, dont un duo avec Houari.
+- #22800 **DtMF — Bad Bunny** : « DtMF » (2025) abrège « Debí tirar más fotos », « j'aurais dû prendre plus de photos ». Bad Bunny y joue avec la plena, musique de Porto Rico.
+- #22801 **End of Beginning — Djo** : Derrière Djo et « End of Beginning » (2022) se cache l'acteur Joe Keery, alias Steve dans la série « Stranger Things ».
+- #22802 **Le Petit Pêcheur — Manon Lisa** : « Le Petit Pêcheur » (2026) vient d'une fable que Manon Lisa entendait enfant : que faut-il vraiment pour être riche et heureux ?
+- #22803 **Asalto — Jul** : « Asalto », « assaut » en espagnol, est tiré de « La zone en personne », un double album de 40 morceaux que Jul a sorti fin 2018.
+- #22804 **Pour que tu m'aimes encore — Céline Dion** : Écrite par Jean-Jacques Goldman, « Pour que tu m'aimes encore » (1995) de Céline Dion s'est classée jusqu'au Royaume-Uni, chantée en français.
+- #22805 **Sous la lune — Jul** : Jamais sorti en single, « Sous la lune » (2019) de Jul a resurgi en 2024 grâce à une vidéo où l'actrice Adèle Exarchopoulos le chantait.
+- #22806 **Soirée mondaine — Oria** : Pour « Soirée mondaine » (2025), Oria dit s'être inspirée de Jacques Brel et de sa façon de raconter la vie des autres.
+- #22807 **Chérie coco — Leto** : « Chérie coco » (2026) figure sur « Rue André Bréchet », un album de Leto qui porte le nom d'une rue du 17e arrondissement de Paris.
+- #22808 **VIANO — RK** : « VIANO », de RK et Genezio, est sorti en juillet 2025 avec un autre duo, « Encore ». Le Viano est aussi un grand monospace de Mercedes.
+- #22809 **KYKY2BONDY — Hamza** : « KYKY2BONDY » (2025), du rappeur belge Hamza, reprend un surnom de Kylian Mbappé : « Kyky de Bondy », la ville où il a grandi.
+- #22810 **Balek — TRIANGLE DES BERMUDES** : « Balek » (2026) associe Aya Nakamura au trio Triangle des Bermudes : MC Yoshi, Mauvais Djo et Kokosvoice.
+- #22811 **Bande organisée — 13 Organisé** : Huit rappeurs de Marseille se relaient sur « Bande organisée » (2020). Le 13 de 13 Organisé est le numéro des Bouches-du-Rhône.
+- #22812 **RENÉ CAOVILLA — Gambi** : « RENÉ CAOVILLA » (2026), du rappeur Gambi, porte le nom d'un chausseur italien de luxe, célèbre pour ses sandales enroulées à la cheville.
+- #22813 **Picasso — Bigflo & Oli** : Dans « Picasso », tiré de l'album « Karma » (2026), les Toulousains Bigflo & Oli adoptent une ambiance latine et un refrain en espagnol.
+- #22814 **Smooth Criminal (Remastered Radio Edit) — Michael Jackson** : Dans le clip de « Smooth Criminal » (1988), Michael Jackson et ses danseurs se penchent à 45 degrés sans tomber : un trucage resté célèbre.
+- #22815 **Jalouse — Werenoi** : Sur « Jalouse » (2025), Werenoi partage le micro avec SDM et Vacra. Le titre figure sur l'album « Diamant Noir ».
+- #22816 **À tes côtés — Djadja & Dinaz** : « À tes côtés » (2026) est signé Djadja & Dinaz, duo de Meaux. Jungeli et Lénie avaient sorti une chanson du même titre un an plus tôt.
+- #22817 **Frérot — Jérémy Frerot** : Jérémy Frerot joue sur son propre nom avec « Frérot » (2026), une chanson adressée à un proche qui va mal.
+- #22818 **Emprise — GIMS** : GIMS a publié « Emprise » en avril 2026, trois semaines seulement après « Soleil » : il a enchaîné les singles cette année-là.
+- #22819 **B.M.S (by my side) — Rambo Goyard** : Sortie en décembre 2025, « B.M.S (by my side) », « à mes côtés », a révélé Rambo Goyard, un chanteur de Rennes, grâce à une vidéo virale.
+- #22820 **J'oublie tout — Jul** : « J'oublie tout » figure sur « Dans ma paranoïa », le tout premier album de Jul, sorti en février 2014.
+- #22821 **Golden — HUNTR/X** : Chantée par HUNTR/X, le groupe fictif du film « KPop Demon Hunters » (2025), « Golden » a valu à la K-pop son premier Grammy Award.
+- #22822 **Something Just Like This — The Chainsmokers & Coldplay** : Achille, Hercule, Batman et Spider-Man défilent dans « Something Just Like This » (2017), signé The Chainsmokers et Coldplay.
+- #22823 **Séminaire — Bello&Dallas** : « Séminaire » est tiré de « Sarah B. » (2026), album de Bello&Dallas, deux rappeurs de Rennes réunis en duo depuis 2021.
+- #22824 **Phénoménal — Jul** : « Phénoménal » annonçait « D&P à vie », l'album que Jul a sorti en avril 2025, la veille de son premier concert au Stade de France.
+- #22825 **Unstoppable — Sia** : « Unstoppable » (2016) vient de « This Is Acting », un album où Sia chante des titres écrits au départ pour d'autres stars.
+- #22826 **WHERE IS MY HUSBAND! — Raye** : Dans « WHERE IS MY HUSBAND! » (2025), la voix qui vient rassurer Raye est celle de sa propre grand-mère.
+- #22827 **Briller (Golden - version française) — HUNTR/X** : « Briller » est la version française de « Golden ». Alexiane Broque, Jeanne Jérosme et Clotilde Verry y prêtent leur voix au trio HUNTR/X.
+- #22828 **Save Me Tonight — Jennifer Lopez** : Jennifer Lopez chantait déjà « Save Me Tonight » sur scène en 2025, des mois avant la sortie de ce duo avec David Guetta, en mars 2026.
+- #22829 **What You Want — Angèle** : Angèle a créé « What You Want » (2026) avec Justice, duo de la French touch. Le clip est signé du collectif de danse (La)Horde.
+- #22830 **Hotel Room Service — Pitbull** : « Hotel Room Service » (2009) de Pitbull repose sur « Push the Feeling On », tube house des années 1990 du groupe écossais Nightcrawlers.
+- #22831 **Juste un peu — Jungeli** : Un défi lancé en direct dans « Danse avec les stars » a fait naître « Juste un peu » (2026), duo de Jungeli et Emma, prêt en trois semaines.
+- #22832 **À l'aise — TRIANGLE DES BERMUDES** : Sur « À l'aise » (2026), le trio Triangle des Bermudes invite un autre trio, L2B. L'album s'appelle « 404 », le code des pages web introuvables.
+- #22833 **RUINART — R2** : « RUINART » a fait connaître le rappeur R2 en 2025. Son titre est aussi le nom d'une maison de champagne fondée en 1729.
+- #22834 **Mood — KeBlack** : Sorti en single en février 2025, « Mood » figure aussi sur « Focus Mentalité », la réédition de « Focus », album de KeBlack paru fin 2024.
+- #22835 **New Religion — Bebe Rexha** : « New Religion » (2026), de Bebe Rexha, reprend des sons d'« Insomnia », tube de 1995 de Faithless. Le groupe britannique cosigne le morceau.
+- #22836 **NINAO — GIMS** : La mélodie de « NINAO » (2025) vient du Caucase : GIMS a repris « Gandagana », un chant traditionnel de Géorgie.
+- #22837 **Cheap Thrills (feat. Sean Paul) — Sia** : Sia avait d'abord écrit « Cheap Thrills » pour Rihanna. Elle l'a finalement gardée et sortie en 2016, avec le Jamaïcain Sean Paul en invité.
+- #22838 **Soleil Bleu — Luiza** : Sur « Soleil Bleu » (2025), du duo Bleu Soleil, on entend Luiza : elle a enregistré sa voix dans une chambre, avec un micro à 20 euros.
+- #22839 **YAPAQUE — Farruko** : Farruko et Greeicy ont dévoilé « YAPAQUE » sur scène à Miami, en mars 2026, pendant le concert du DJ Steve Aoki au festival Ultra.
+- #22840 **Trophée — M. Pokora** : « Trophée » est un hymne de supporters : M. Pokora et le trio L2B l'ont sorti en juin 2026 pour soutenir les Bleus à la Coupe du monde.
+- #22841 **Should I Stay or Should I Go (Remastered) — The Clash** : Sortie en 1982, « Should I Stay or Should I Go » de The Clash n'a été numéro un au Royaume-Uni qu'en 1991, grâce à une publicité pour des jeans.
+- #22842 **PARISIENNE — GIMS** : Le clip de « PARISIENNE » (2025) promène GIMS et La Mano 1.9 dans les beaux quartiers de Paris, jusqu'à la place du Trocadéro.
+- #22843 **Ain't No Mountain High Enough — Marvin Gaye** : « Ain't No Mountain High Enough » (1967) est un duo de Marvin Gaye avec Tammi Terrell. Diana Ross en a fait un nouveau tube en 1970.
+- #22844 **MON BÉBÉ — RnBoi** : Après le succès de « MON BÉBÉ » (2025), RnBoi en a sorti une seconde version avec la chanteuse nigériane Ayra Starr.
+- #22845 **Un monde à l'autre — GIMS** : « Un monde à l'autre » est l'hymne du GP Explorer 2025, course de Formule 4 créée par Squeezie au Mans. GIMS, SCH et La Mano 1.9 le chantent.
+- #22846 **Full — Bilouki** : « Full » figure sur « 24 KARA » (2026), de Bilouki. Ce rappeur a compté trois albums en carats, comme l'or : « 14 KARA », « 18 KARA », « 24 KARA ».
+- #22847 **méli-mélo — kulturr** : « méli-mélo » (2025) est signé kulturr, chanteur et rappeur de Saint-Denis. Le titre vient de « HOPE. : Imani », volet d'une série de disques.
+- #22848 **Je suis love — Jul** : Sur « Je suis love » (2025), Jul invite Naza et Salima Chica. Le morceau figure sur son double album « TP sur TP ».
+- #22849 **Hier encore — Charles Aznavour** : « Hier encore » (1964), de Charles Aznavour, a fait le tour du monde en anglais sous le titre « Yesterday, When I Was Young ».
+- #22850 **OG — Genezio** : En argot américain, un « OG » est un ancien qu'on respecte. Genezio partage « OG » avec Niska, sur l'album « Les dents du bonheur » (2025).
+- #22851 **Pour un violet — Jul** : Le « violet », c'est le surnom du billet de 500 euros, qui n'est plus émis depuis 2019. Jul a sorti « Pour un violet » fin 2018.
+- #22852 **ZOU BISOU — Theodora** : « ZOU BISOU » réunit Theodora et Jul sur « MEGA BBL » (2025). Ces trois lettres abrègent « Bad Boy Lovestory », sa mixtape de 2024.
+- #22853 **Dracula — Tame Impala** : En studio, Tame Impala est un seul homme, l'Australien Kevin Parker. « Dracula » vient de son album « Deadbeat », sorti en 2025.
+- #22854 **Champagne — Anyme023** : Connu pour ses directs sur Twitch, le streamer Anyme023 chante « Champagne » (2026) avec Meryl, artiste venue de Martinique.
+- #22855 **Highway to Hell — AC/DC** : « Highway to Hell » ouvre l'album du même nom (1979), le dernier qu'AC/DC a enregistré avec Bon Scott au chant.
+- #22856 **Réanymé — Tayc** : Avec « Réanymé » (2026), Tayc glisse le nom de son invité dans le mot « réanimé » : le streamer Anyme023 chante à ses côtés.
+
+## peinture_sculpture
+
+- #20950 **Rembrandt** : Rembrandt a peint cette « Flore », déesse du printemps, vers 1654, vingt ans après avoir représenté sa femme Saskia dans le même rôle. (Source : The Met, domaine public.)
+- #20951 **Johannes Vermeer** : Sous « La Jeune Fille assoupie » (vers 1656-1657) de Johannes Vermeer, la radiographie révèle un homme et un chien que le peintre a effacés. (Source : The Met, domaine public.)
+- #20952 **Pierre Paul Rubens** : Pierre Paul Rubens a peint vers 1625-1627 ce « Portrait de femme », sans doute Susanna Lunden, dont il épousera la jeune sœur, Hélène Fourment. (Source : The Met, domaine public.)
+- #20953 **Antoon van Dyck** : Antoon van Dyck peint « Sainte Rosalie intercédant pour les pestiférés de Palerme » (1624) dans la ville en quarantaine, par-dessus un autoportrait ébauché. (Source : The Met, domaine public.)
+- #20954 **Le Greco** : Le Greco, « le Grec », est né en Crète. Dans « L'Adoration des bergers » (vers 1605-1610), la lumière semble jaillir de l'Enfant Jésus. (Source : The Met, domaine public.)
+- #20955 **Titien** : Titien n'a jamais terminé « Vénus et le joueur de luth » (vers 1565-1570) : seul le paysage du fond est entièrement achevé de sa main. (Source : The Met, domaine public.)
+- #20956 **Le Caravage** : Le Caravage s'est glissé dans « Les Musiciens » (1597) : le jeune homme du fond, qui tient un cornet, est son autoportrait. (Source : The Met, domaine public.)
+- #20957 **Nicolas Poussin** : Nicolas Poussin a peint « Le Christ au jardin des Oliviers » (1626-1627) sur une plaque de cuivre, un support qu'il n'a presque jamais utilisé. (Source : The Met, domaine public.)
+- #20958 **Albrecht Dürer** : Dans « La Vierge et l'Enfant avec sainte Anne » (sans doute 1519), Albrecht Dürer a pris sa propre femme, Agnès, comme modèle de sainte Anne. (Source : The Met, domaine public.)
+- #20959 **Frans Hals** : Frans Hals a daté de 1623 « Jeune homme et jeune femme dans une auberge ». Plus de deux siècles après, sa touche vive fascinera Manet. (Source : The Met, domaine public.)
+- #20960 **Georges de La Tour** : Dans « La Diseuse de bonne aventure » (sans doute années 1630) de Georges de La Tour, le jeune homme se fait voler pendant qu'on lui prédit l'avenir. (Source : The Met, domaine public.)
+- #20961 **Sandro Botticelli** : Sandro Botticelli a logé l'ange, Marie et tout un palais en perspective de « L'Annonciation » (vers 1490) sur un panneau grand comme une feuille A4. (Source : The Met, domaine public.)
+- #20962 **Paul Véronèse** : Dans « Mars et Vénus unis par l'Amour » (années 1570) de Paul Véronèse, un Amour attache les amants avec un ruban, un autre retient le cheval. (Source : The Met, domaine public.)
+- #20963 **Jean-Honoré Fragonard** : Jean-Honoré Fragonard a peint « Le Baiser gagné » vers 1760, pendant son séjour en Italie : ce baiser est l'enjeu d'une partie de cartes. (Source : The Met, domaine public.)
+- #20964 **François Boucher** : François Boucher peint « La Vierge à l'Enfant avec le jeune saint Jean-Baptiste et des anges » en 1765, l'année où il prend la tête de l'Académie royale. (Source : The Met, domaine public.)
+- #20965 **Jean Siméon Chardin** : Dans « Les Bulles de savon » (vers 1733-1734) de Jean Siméon Chardin, la bulle prête à éclater rappelle combien la vie est fragile. (Source : The Met, domaine public.)
+- #20966 **Gérard David** : Gérard David a placé Bruges, la ville où il travaillait, derrière « La Vierge et l'Enfant avec quatre anges » (vers 1510-1515) : on reconnaît ses églises. (Source : The Met, domaine public.)
+- #20967 **Jean-Auguste-Dominique Ingres** : Jean-Auguste-Dominique Ingres a peint « Madame Jacques-Louis Leblanc » à Florence en 1823. Degas, son grand admirateur, acheta plus tard le tableau. (Source : The Met, domaine public.)
+- #20968 **Eugène Delacroix** : Van Gogh admirait l'auréole jaune citron du dormeur dans « Le Christ endormi pendant la tempête » (vers 1853), d'Eugène Delacroix. (Source : The Met, domaine public.)
+- #20969 **Francisco de Goya** : Francisco de Goya a signé « Manuel Osorio Manrique de Zúñiga » (1787-1788) avec malice : la pie tient la carte du peintre dans son bec. (Source : The Met, domaine public.)
+- #20970 **John Constable** : John Constable a glissé son ami l'évêque dans « La Cathédrale de Salisbury vue du parc de l'évêché » (vers 1825) : il se tient en bas à gauche. (Source : The Met, domaine public.)
+- #20971 **Camille Corot** : Pour « Agar dans le désert » (1835), Camille Corot a planté en pleine scène biblique un chêne étudié dans la forêt de Fontainebleau. (Source : The Met, domaine public.)
+- #20972 **Gustave Courbet** : Gustave Courbet, chef de file du réalisme, peint « La Femme à la vague » (1868) sans l'idéaliser, loin des Vénus lisses à la mode. (Source : The Met, domaine public.)
+- #20973 **Édouard Manet** : Édouard Manet commençait « La Famille Monet au jardin à Argenteuil » (1874) quand Renoir arriva, emprunta des couleurs et peignit la même scène. (Source : The Met, domaine public.)
+- #20974 **Auguste Renoir** : Auguste Renoir peint « Madame Georges Charpentier et ses enfants » en 1878. L'enfant près d'elle est un garçon, Paul, habillé comme sa sœur. (Source : The Met, domaine public.)
+- #20975 **Edgar Degas** : Edgar Degas a fait trois versions de cette « Répétition d'un ballet sur la scène » (vers 1874). L'une figurait à la première exposition impressionniste. (Source : The Met, domaine public.)
+- #20976 **Camille Pissarro** : Camille Pissarro a peint « Le Boulevard Montmartre, matin d'hiver » (1897) depuis une chambre d'hôtel, d'où il a fait toute une série de vues. (Source : The Met, domaine public.)
+- #20977 **Paul Cézanne** : Paul Cézanne a peint cinq versions des « Joueurs de cartes ». Pour celle-ci (1890-1892), des ouvriers agricoles de la région d'Aix ont posé. (Source : The Met, domaine public.)
+- #20978 **Vincent van Gogh** : Vincent van Gogh a peint « Champ de blé avec cyprès » en 1889, à Saint-Rémy. Il trouvait ces arbres beaux comme un obélisque égyptien. (Source : The Met, domaine public.)
+- #20979 **Paul Gauguin** : Paul Gauguin transporte Marie et Jésus à Tahiti dans « Ia Orana Maria » (1891), dont le titre reprend en tahitien le salut de l'ange : « Je vous salue, Marie ». (Source : The Met, domaine public.)
+- #20980 **Georges Seurat** : Georges Seurat peint avec « Parade de cirque » (1887-1888) sa première scène de nuit : des becs de gaz éclairent les musiciens du cirque Corvi. (Source : The Met, domaine public.)
+- #20981 **Henri de Toulouse-Lautrec** : Henri de Toulouse-Lautrec a pris pour modèle de « L'Anglais au Moulin Rouge » (1892) un ami peintre, William Tom Warrener, natif de Lincoln. (Source : The Met, domaine public.)
+- #20982 **Gustave Caillebotte** : Gustave Caillebotte, jardinier passionné, cultivait lui-même les fleurs de ses « Chrysanthèmes dans le jardin du Petit-Gennevilliers » (1893). (Source : The Met, domaine public.)
+
+## plantes_photos
+
+- #22389 **Coquelicot** : Les graines du coquelicot peuvent patienter des décennies dans le sol : elles germent quand la terre est remuée, dans un champ ou un chantier.
+- #22390 **Tournesol** : Le tournesol ne suit le soleil que pendant sa croissance ; une fois ouvert, son cœur fait de centaines de petites fleurs reste tourné vers l'est.
+- #22391 **Lavande vraie** : La lavande vraie ne porte en général qu'un épi par tige, alors que le lavandin, son hybride très cultivé en Provence, en porte souvent trois.
+- #22392 **Pissenlit** : Le pissenlit doit son nom à son effet diurétique ; ses fruits s'envolent au vent, suspendus à un petit parachute de soies.
+- #22393 **Marguerite** : La marguerite n'est pas une fleur mais des centaines : le cœur jaune en rassemble de minuscules, et chaque « pétale » blanc en est une aussi.
+- #22394 **Bleuet** : En France, le bleuet est la fleur du souvenir des combattants, comme le coquelicot l'est au Royaume-Uni depuis la Grande Guerre.
+- #22395 **Muguet** : Tout est toxique dans le muguet, des clochettes aux baies rouges : il contient des substances qui agissent sur le cœur.
+- #22396 **Tulipe** : La tulipe des jardins est arrivée en Europe occidentale au XVIe siècle, depuis l'Empire ottoman, où on la cultivait déjà.
+- #22397 **Jonquille** : La jonquille est un narcisse : on la reconnaît à sa couronne jaune en trompette, entourée de six pièces souvent plus pâles.
+- #22398 **Perce-neige** : Du perce-neige, des chimistes ont tiré la galantamine, un médicament utilisé contre les symptômes de la maladie d'Alzheimer.
+- #22399 **Ortie** : Les poils urticants de l'ortie ont une pointe cassante comme du verre : elle se brise dans la peau et y injecte un liquide irritant.
+- #22400 **Fougère aigle** : Coupé en biais à la base, le pétiole de la fougère aigle montre un dessin qui évoque un aigle à deux têtes : d'où son nom.
+- #22401 **Trèfle des prés** : Le trèfle des prés enrichit la terre : ses racines hébergent des bactéries qui captent l'azote de l'air.
+- #22402 **Chardon commun** : Le chardon commun nourrit le chardonneret, qui doit son nom à cette plante : son bec pointu en extrait les graines.
+- #22403 **Edelweiss** : Les « pétales » blancs de l'edelweiss sont des feuilles couvertes d'un duvet laineux ; les vraies fleurs, minuscules, sont au centre.
+- #22404 **Genêt à balais** : Les rameaux souples du genêt à balais servaient vraiment à balayer ; l'été, ses gousses mûres éclatent et projettent leurs graines.
+- #22405 **Bruyère commune** : La bruyère commune, ou callune, fleurit à la fin de l'été ; les abeilles en tirent un miel si épais qu'il prend en gelée.
+- #22406 **Chêne pédonculé** : Chez le chêne pédonculé, le gland pend au bout d'une longue queue, le pédoncule, alors que la feuille n'en a presque pas.
+- #22407 **Hêtre** : Le hêtre garde une écorce grise et lisse, même âgé ; ses fruits à trois faces, les faînes, nourrissent les animaux de la forêt.
+- #22408 **Bouleau** : Le bouleau doit la blancheur de son écorce à une substance, la bétuline ; il est l'un des premiers arbres à coloniser un terrain nu.
+- #22409 **Érable sycomore** : Les fruits de l'érable sycomore vont par deux, chacun muni d'une aile : en tombant, ils tournoient comme des hélicoptères.
+- #22410 **Saule pleureur** : Le saule pleureur vient à l'origine de Chine, et non de Babylone comme le laisse croire son nom latin, Salix babylonica.
+- #22411 **Peuplier noir** : Le « coton » que sèment les peupliers noirs femelles à la fin du printemps n'est pas du pollen : ces flocons transportent leurs graines.
+- #22412 **Olivier** : Olives vertes et olives noires viennent du même arbre, l'olivier : les vertes sont simplement cueillies avant d'être mûres.
+- #22413 **Pin parasol** : Le pin parasol produit les pignons que l'on mange ; il lui faut environ trois ans pour mûrir ses gros cônes.
+- #22414 **Sapin blanc** : Les cônes du sapin blanc se dressent sur les branches et se défont sur place ; ceux de l'épicéa pendent et tombent entiers.
+- #22415 **Cyprès** : Le cyprès sert de coupe-vent en Provence : planté en rangs serrés, il abrite les cultures du mistral avec son feuillage dense.
+- #22416 **Palmier dattier** : Le palmier dattier a des pieds mâles et des pieds femelles : depuis l'Antiquité, on pollinise les femelles à la main pour récolter des dattes.
+- #22417 **Baobab** : Le baobab stocke l'eau dans le bois spongieux de son énorme tronc, et perd ses feuilles à la saison sèche.
+- #22418 **Séquoia géant** : L'écorce du séquoia géant, épaisse de plusieurs dizaines de centimètres, le protège du feu, dont la chaleur aide ses cônes à libérer leurs graines.
+- #22419 **Bambou** : Le bambou n'est pas un arbre mais une graminée géante, cousine du blé ; certaines espèces gagnent près d'un mètre en un jour.
+- #22420 **Cactus saguaro** : Le cactus saguaro prend son temps : il lui faut en général plus de 50 ans pour former son premier bras.
+- #22421 **Aloe vera** : L'aloe vera n'est pas un cactus : le gel transparent de ses feuilles charnues lui sert de réserve d'eau.
+- #22422 **Figuier** : On ne voit jamais le figuier en fleur : ses centaines de fleurs minuscules tapissent l'intérieur de la figue.
+- #22423 **Vigne** : Au XIXe siècle, un minuscule insecte, le phylloxéra, a ravagé la vigne européenne ; on l'a sauvée en la greffant sur des racines américaines.
+- #22424 **Lierre** : Le lierre n'est pas un parasite : ses crampons lui servent seulement à s'accrocher, et il puise son eau dans le sol.
+- #22425 **Gui** : Le gui n'est parasite qu'à moitié : il prend l'eau et les sels minéraux de son arbre, mais ses feuilles vertes fabriquent ses propres sucres.
+- #22426 **Houx** : Seuls les pieds femelles du houx portent des baies rouges ; en hauteur, les feuilles ont souvent bien moins de piquants.
+
+## pokemon_silhouette
+
+- #20681 **Bulbizarre** : C'est Bulbizarre ! De type Plante et Poison, il ouvre la marche : c'est le numéro 1 du Pokédex national.
+- #20682 **Herbizarre** : C'est Herbizarre ! Bulbizarre prend cette forme au niveau 16, et le bulbe de son dos devient un gros bouton de fleur.
+- #20683 **Florizarre** : C'est Florizarre ! Au Japon, il ornait la boîte de Pokémon Version Verte, l'un des deux tout premiers jeux, en 1996.
+- #20684 **Salamèche** : C'est Salamèche ! Son nom mêle « salamandre » et « flammèche », comme le feu qui brûle au bout de sa queue.
+- #20685 **Reptincel** : C'est Reptincel ! Son nom réunit « reptile » et « étincelle ». Patience : il devient Dracaufeu au niveau 36.
+- #20686 **Dracaufeu** : C'est Dracaufeu ! Malgré son allure, il est de type Feu et Vol. Sa Méga-Évolution X, elle, devient Feu et Dragon.
+- #20687 **Carapuce** : C'est Carapuce ! Dans le dessin animé, celui de Sacha menait d'abord une bande de garnements à lunettes noires.
+- #20688 **Carabaffe** : C'est Carabaffe ! Sa grande queue touffue fonce avec les années : un bon moyen de deviner son âge.
+- #20689 **Tortank** : C'est Tortank ! Son nom dit tout : une tortue et un tank, avec deux canons à eau logés dans la carapace.
+- #20690 **Chenipan** : C'est Chenipan ! Dans le dessin animé, cette petite chenille est le tout premier Pokémon sauvage capturé par Sacha.
+- #20691 **Chrysacier** : C'est Chrysacier ! Ne vous fiez pas à l'« acier » de son nom : cette chrysalide est seulement de type Insecte.
+- #20692 **Papilusion** : C'est Papilusion ! La poudre qui couvre ses ailes repousse l'eau : ce papillon peut voler même sous la pluie.
+- #20693 **Aspicot** : C'est Aspicot ! Son nom rappelle l'asticot, mais attention au dard planté sur sa tête : il est venimeux.
+- #20694 **Coconfort** : C'est Coconfort ! Ce cocon de type Insecte et Poison ne bouge presque pas : il attend de devenir Dardargnan, au niveau 10.
+- #20695 **Dardargnan** : C'est Dardargnan ! Son nom croise « dard » et « d'Artagnan » : une guêpe mousquetaire, armée de trois dards.
+- #20696 **Roucool** : C'est Roucool ! Son nom vient du roucoulement des pigeons. Ce petit oiseau est de type Normal et Vol.
+- #20697 **Roucoups** : C'est Roucoups ! Dans le dessin animé, Sacha en capture un au début de son voyage, juste après Chenipan.
+- #20698 **Roucarnage** : C'est Roucarnage ! Le Pokédex lui prête une vitesse de pointe de Mach 2, soit deux fois celle du son.
+- #20699 **Rattata** : C'est Rattata ! Sa forme d'Alola a le pelage noir et change de type : Ténèbres et Normal.
+- #20700 **Rattatac** : C'est Rattatac ! Ses incisives poussent sans arrêt : comme un vrai rongeur, il doit grignoter pour les user.
+- #20701 **Piafabec** : C'est Piafabec ! Dès le premier épisode du dessin animé, toute une nuée de Piafabec en colère poursuit Sacha et Pikachu.
+- #20702 **Rapasdepic** : C'est Rapasdepic ! Son nom cache un rapace et un pic. Piafabec prend cette forme au niveau 20.
+- #20703 **Abo** : C'est Abo ! Lisez son nom à l'envers : « boa ». L'astuce marche aussi en anglais, où Ekans donne « snake ».
+- #20704 **Arbok** : C'est Arbok ! Lu à l'envers, son nom donne « kobra », comme le serpent à coiffe dont il a l'allure.
+- #20705 **Pikachu** : C'est Pikachu ! Son nom vient de deux bruits japonais : « pika », l'éclat d'une étincelle, et « chu », le cri de la souris.
+- #20706 **Raichu** : C'est Raichu ! Il faut une Pierre Foudre pour l'obtenir. Le Pikachu de Sacha, lui, a refusé de l'utiliser.
+- #20707 **Sabelette** : C'est Sabelette ! Son nom unit « sable » et « belette », mais son corps cuirassé rappelle plutôt le pangolin.
+- #20708 **Sablaireau** : C'est Sablaireau ! À Alola, il a quitté le désert pour la neige : sa forme locale est de type Glace et Acier.
+- #20709 **Nidoran♀** : C'est Nidoran♀ ! Femelle et mâle comptent comme deux Pokémon distincts : elle porte le numéro 29 du Pokédex, et Nidoran♂ le 32.
+- #20710 **Nidorina** : C'est Nidorina ! Drôle de règle des jeux : Nidoran♀ peut avoir des œufs à la pension, mais plus une fois devenue Nidorina.
+- #20711 **Nidoqueen** : C'est Nidoqueen ! Une Pierre Lune transforme Nidorina en cette reine cuirassée, qui ajoute le type Sol au type Poison.
+- #20712 **Nidoran♂** : C'est Nidoran♂ ! Un coup d'œil à sa corne suffit : plus elle est grande, plus son venin est puissant.
+- #20713 **Nidorino** : C'est Nidorino ! C'est lui qui affronte Ectoplasma dans la séquence d'ouverture de Pokémon Version Rouge.
+- #20714 **Nidoking** : C'est Nidoking ! Gare à sa queue : d'un seul coup, elle peut casser un poteau téléphonique, selon le Pokédex.
+- #20715 **Mélofée** : C'est Mélofée ! Dans le manga comique Pocket Monsters, c'est Mélofée, et non Pikachu, le premier compagnon du héros.
+- #20716 **Mélodelfe** : C'est Mélodelfe ! Longtemps de type Normal, il est passé au type Fée quand celui-ci est apparu, dans X et Y.
+- #20717 **Goupix** : C'est Goupix ! Son nom réunit « goupil », l'ancien mot pour dire renard, et « six », comme ses six queues.
+- #20718 **Feunard** : C'est Feunard ! Il s'inspire du kitsune, le renard des légendes japonaises, qui peut avoir jusqu'à neuf queues.
+- #20719 **Rondoudou** : C'est Rondoudou ! Dans le dessin animé, sa berceuse endort tout le monde. Vexé, il gribouille le visage des dormeurs.
+- #20720 **Grodoudou** : C'est Grodoudou ! Une Pierre Lune suffit pour que Rondoudou devienne ce gros lapin rond, de type Normal et Fée.
+- #20721 **Nosferapti** : C'est Nosferapti ! Son nom salue Nosferatu, le vampire du cinéma muet. Sans yeux, il se guide aux ultrasons.
+- #20722 **Nosferalto** : C'est Nosferalto ! S'il s'attache assez à son dresseur, il évolue en Nostenfer, une chauve-souris à quatre ailes.
+- #20723 **Mystherbe** : C'est Mystherbe ! Le jour, il reste planté dans le sol, feuilles à l'air. La nuit venue, il part se promener.
+- #20724 **Ortide** : C'est Ortide ! Deux destins possibles : une Pierre Plante donne Rafflesia, une Pierre Soleil donne Joliflor.
+- #20725 **Rafflesia** : C'est Rafflesia ! Il porte le nom d'une vraie plante d'Asie du Sud-Est, connue pour ses fleurs géantes et malodorantes.
+- #20726 **Paras** : C'est Paras ! Les champignons de son dos vivent à ses dépens, un peu comme le cordyceps, qui parasite de vrais insectes.
+- #20727 **Parasect** : C'est Parasect ! Le vrai patron, c'est le champignon géant : il a pris le contrôle de l'insecte qui le porte.
+- #20728 **Mimitoss** : C'est Mimitoss ! Ses énormes yeux rouges regroupent une foule d'yeux minuscules, comme chez les vrais insectes.
+- #20729 **Aéromite** : C'est Aéromite ! Piège classique : ce papillon de nuit a des ailes, mais il est de type Insecte et Poison, pas Vol.
+- #20730 **Taupiqueur** : C'est Taupiqueur ! Que cache-t-il sous la terre ? Le bas de son corps, toujours enfoui, intrigue les joueurs depuis 1996.
+- #20731 **Triopikeur** : C'est Triopikeur ! À Alola, ses trois têtes portent de longues mèches blondes, et il gagne le type Acier.
+- #20732 **Miaouss** : C'est Miaouss ! La pièce d'or de son front rappelle le maneki-neko, le chat japonais qui porte chance.
+- #20733 **Persian** : C'est Persian ! Dans le dessin animé, ce félin élégant se prélasse aux côtés de Giovanni, le chef de la Team Rocket.
+- #20734 **Psykokwak** : C'est Psykokwak ! Ce canard migraineux a des pouvoirs psychiques, mais il est seulement de type Eau.
+- #20735 **Akwakwak** : C'est Akwakwak ! Ses mains palmées et ses talents de nageur rappellent le kappa, une créature des rivières du Japon.
+- #20736 **Férosinge** : C'est Férosinge ! Dans le dessin animé, l'un d'eux chipe la casquette de Sacha, et la course-poursuite commence.
+- #20737 **Colossinge** : C'est Colossinge ! Depuis Écarlate et Violet, sa rage peut le mener jusqu'à Courrousinge, de type Combat et Spectre.
+- #20738 **Caninos** : C'est Caninos ! Fidèle et courageux, il sert de chien policier à l'agent Jenny dans le dessin animé.
+- #20739 **Arcanin** : C'est Arcanin ! Le Pokédex le classe « Pokémon Légendaire », alors qu'une simple Pierre Feu suffit à l'obtenir.
+- #20740 **Ptitard** : C'est Ptitard ! La spirale de son ventre n'est pas un dessin : ce sont ses organes, vus à travers sa peau très fine.
+- #20741 **Têtarte** : C'est Têtarte ! Une Pierre Eau en fait Tartard ; un échange avec une Roche Royale donne plutôt Tarpaud, la grenouille verte.
+- #20742 **Tartard** : C'est Tartard ! Le petit têtard est devenu lutteur : il est de type Eau et Combat, et s'obtient avec une Pierre Eau.
+- #20743 **Abra** : C'est Abra ! Il dort 18 heures par jour, et peut se téléporter loin du danger sans même se réveiller.
+- #20744 **Kadabra** : C'est Kadabra ! Après une plainte de l'illusionniste Uri Geller, il a disparu des cartes à jouer pendant une vingtaine d'années.
+- #20745 **Alakazam** : C'est Alakazam ! Le Pokédex lui attribue un quotient intellectuel de 5 000. Son nom est une formule de magicien.
+- #20746 **Machoc** : C'est Machoc ! Il a la taille d'un petit enfant, mais assez de muscles pour lancer une centaine d'adultes.
+- #20747 **Machopeur** : C'est Machopeur ! Sa ceinture n'est pas un trophée : elle bride sa force, trop grande pour être maîtrisée.
+- #20748 **Mackogneur** : C'est Mackogneur ! Machopeur évolue quand on l'échange avec un autre joueur, et y gagne une deuxième paire de bras.
+- #20749 **Chétiflor** : C'est Chétiflor ! Dans Or et Argent, une tour entière lui est consacrée à Mauville : la Tour Chétiflor.
+- #20750 **Boustiflor** : C'est Boustiflor ! Son nom mélange « boustifaille » et « flore » : logique, pour une plante carnivore aussi gourmande.
+- #20751 **Empiflor** : C'est Empiflor ! Dans le dessin animé, celui de James, de la Team Rocket, a la manie de gober la tête de son dresseur.
+- #20752 **Tentacool** : C'est Tentacool ! Cette méduse est surtout faite d'eau : échouée au soleil, elle se dessèche complètement.
+- #20753 **Tentacruel** : C'est Tentacruel ! Il possède jusqu'à 80 tentacules, qu'il allonge ou raccourcit à volonté pour piéger ses proies.
+- #20754 **Racaillou** : C'est Racaillou ! Son nom mêle « racaille » et « caillou ». Immobile sur un sentier, il passe pour une simple pierre.
+- #20755 **Gravalanch** : C'est Gravalanch ! Son nom annonce une avalanche de gravats : il dévale les montagnes en roulant, sans freiner.
+- #20756 **Grolem** : C'est Grolem ! Son nom vient du golem, géant d'argile des légendes juives. Lui est de type Roche et Sol.
+- #20757 **Ponyta** : C'est Ponyta ! Sa crinière de flammes ne brûle pas tout le monde : ceux à qui il fait confiance peuvent le monter.
+- #20758 **Galopa** : C'est Galopa ! Dix foulées lui suffisent pour atteindre sa vitesse de pointe, 240 km/h selon le Pokédex.
+- #20759 **Ramoloss** : C'est Ramoloss ! Champion de la lenteur : pincez-lui la queue, et il mettra cinq secondes à sentir la douleur.
+- #20760 **Flagadoss** : C'est Flagadoss ! Le coquillage accroché à sa queue est un Kokiyas : c'est sa morsure qui a fait évoluer Ramoloss.
+- #20761 **Magnéti** : C'est Magnéti ! Simple type Électrik au départ, il a reçu le type Acier dès que celui-ci a été créé, dans Or et Argent.
+- #20762 **Magnéton** : C'est Magnéton ! Comptez bien : ce sont trois Magnéti réunis, attirés les uns vers les autres par leurs aimants.
+- #20763 **Canarticho** : C'est Canarticho ! Son poireau vient d'un dicton japonais : un canard qui arrive avec son poireau, c'est une aubaine.
+- #20764 **Doduo** : C'est Doduo ! Cet oiseau à deux têtes préfère la course au ciel, et pourtant les jeux lui permettent d'apprendre Vol !
+- #20765 **Dodrio** : C'est Dodrio ! À chaque tête son humeur : l'une est joyeuse, l'autre triste et la troisième en colère.
+- #20766 **Otaria** : C'est Otaria ! Il adore la banquise, mais il est seulement de type Eau : le type Glace arrive avec Lamantine.
+- #20767 **Lamantine** : C'est Lamantine ! Son nom français évoque le lamantin, son nom anglais, Dewgong, le dugong : deux mammifères marins cousins.
+- #20768 **Tadmorv** : C'est Tadmorv ! Une origine peu ragoûtante : une boue polluée, animée par des rayons X venus de la Lune.
+- #20769 **Grotadmorv** : C'est Grotadmorv ! Sa forme d'Alola, bariolée de couleurs vives, se nourrit d'ordures. Elle est de type Poison et Ténèbres.
+- #20770 **Kokiyas** : C'est Kokiyas ! Il nage à reculons, propulsé par les claquements de sa coquille, toujours la langue dehors.
+- #20771 **Crustabri** : C'est Crustabri ! Une Pierre Eau change Kokiyas en cette forteresse à pointes, qui gagne au passage le type Glace.
+- #20772 **Fantominus** : C'est Fantominus ! Presque entièrement fait de gaz, ce spectre a un ennemi inattendu : le vent, qui le disperse.
+- #20773 **Spectrum** : C'est Spectrum ! Ses mains flottent toutes seules, détachées du corps. Il évolue quand on l'échange avec un autre joueur.
+- #20774 **Ectoplasma** : C'est Ectoplasma ! Un froid soudain dans la pièce ? Ce farceur se cache peut-être dans votre ombre.
+- #20775 **Onix** : C'est Onix ! Ce serpent de pierre de près de 9 mètres est le Pokémon fétiche de Pierre, le champion d'Argenta.
+- #20776 **Soporifik** : C'est Soporifik ! Il s'inspire du baku, une créature des légendes japonaises qui dévore les rêves.
+- #20777 **Hypnomade** : C'est Hypnomade ! Ne fixez pas son pendule : avec lui, il endort n'importe qui. Normal, pour un type Psy.
+- #20778 **Krabby** : C'est Krabby ! Une pince perdue au combat ? Aucun souci : elle repousse, comme chez les vrais crabes.
+- #20779 **Krabboss** : C'est Krabboss ! Sa pince géante a la puissance de 10 000 chevaux, mais elle est si lourde qu'il a du mal à viser.
+- #20780 **Voltorbe** : C'est Voltorbe ! Dans les premiers jeux, on croit ramasser une Poké Ball par terre… et c'est lui qui attaque.
+- #20781 **Électrode** : C'est Électrode ! On dirait une Poké Ball à l'envers, blanche en haut et rouge en bas. Prudence : il adore exploser.
+- #20782 **Noeunoeuf** : C'est Noeunoeuf ! Six œufs ? Non, plutôt des graines : il est de type Plante et Psy, et le groupe communique par télépathie.
+- #20783 **Noadkoko** : C'est Noadkoko ! Sous le soleil d'Alola, son cou s'allonge comme un palmier : il y mesure près de 11 mètres.
+- #20784 **Osselait** : C'est Osselait ! Le crâne qui lui sert de casque est celui de sa mère, dont il garde ainsi le souvenir.
+- #20785 **Ossatueur** : C'est Ossatueur ! À Alola, il danse avec un os enflammé aux deux bouts, et devient de type Feu et Spectre.
+- #20786 **Kicklee** : C'est Kicklee ! Son nom associe « kick », le coup de pied anglais, et Bruce Lee, la légende du kung-fu.
+- #20787 **Tygnon** : C'est Tygnon ! Son nom mêle « gnon » et Tyson, comme le boxeur Mike Tyson. Sa spécialité : les coups de poing.
+- #20788 **Excelangue** : C'est Excelangue ! Sa langue atteint deux mètres : elle est bien plus longue que lui, qui mesure 1,20 m.
+- #20789 **Smogo** : C'est Smogo ! Son nom vient du smog, ce brouillard pollué qui stagne au-dessus des grandes villes.
+- #20790 **Smogogo** : C'est Smogogo ! À Galar, ses deux têtes portent de hautes cheminées en guise de chapeaux, et il gagne le type Fée.
+- #20791 **Rhinocorne** : C'est Rhinocorne ! Il charge tout droit, mais son cerveau est si petit qu'il oublie en chemin pourquoi il court.
+- #20792 **Rhinoféros** : C'est Rhinoféros ! Selon le dessinateur Ken Sugimori, il fait partie des tout premiers Pokémon jamais créés.
+- #20793 **Leveinard** : C'est Leveinard ! Dans le dessin animé, ce Pokémon tout rose, toujours femelle, épaule l'infirmière Joëlle au Centre Pokémon.
+- #20794 **Saquedeneu** : C'est Saquedeneu ! Lisez son nom à voix haute : « sac de nœuds » ! Impossible de mieux décrire ce tas de lianes.
+- #20795 **Kangourex** : C'est Kangourex ! Quand il Méga-Évolue, le petit grandit d'un coup, sort de la poche et combat avec sa mère.
+- #20796 **Hypotrempe** : C'est Hypotrempe ! Cet hippocampe est un tireur d'élite : depuis la surface, son jet d'encre abat des insectes en plein vol.
+- #20797 **Hypocéan** : C'est Hypocéan ! Échangé avec une Écaille Draco, il évolue en Hyporoi, de type Eau et Dragon.
+- #20798 **Poissirène** : C'est Poissirène ! Ses nageoires ondulent comme une robe de bal, mais sa corne rappelle qu'il sait se défendre.
+- #20799 **Poissoroy** : C'est Poissoroy ! À l'automne, il remonte rivières et torrents pour se reproduire, un peu comme le saumon.
+- #20800 **Stari** : C'est Stari ! Une branche coupée ? Elle repousse, comme chez l'étoile de mer, tant que son cœur rouge est intact.
+- #20801 **Staross** : C'est Staross ! C'est l'atout maître d'Ondine, la championne d'arène d'Azuria. Il est de type Eau et Psy.
+- #20802 **M. Mime** : C'est M. Mime ! Ses murs invisibles sont bien réels ! Dans le dessin animé, l'un d'eux aide la mère de Sacha au ménage.
+- #20803 **Insécateur** : C'est Insécateur ! Son nom combine « insecte » et « sécateur » : ses deux bras sont des lames tranchantes.
+- #20804 **Lippoutou** : C'est Lippoutou ! Son nom promet un « poutou », un bisou : gare à son attaque Grobisou, qui endort l'adversaire.
+- #20805 **Élektek** : C'est Élektek ! Il rôde près des centrales pour se gaver de courant : en cas de panne, c'est le suspect idéal.
+- #20806 **Magmar** : C'est Magmar ! Son corps rougeoie comme un brasier : au milieu des flammes, il devient presque impossible à voir.
+- #20807 **Scarabrute** : C'est Scarabrute ! Son nom marie « scarabée » et « brute ». Ses cornes en tenaille rappellent le lucane cerf-volant.
+- #20808 **Tauros** : C'est Tauros ! Avant de charger, ce taureau se fouette lui-même avec ses trois queues pour se mettre en colère.
+- #20809 **Magicarpe** : C'est Magicarpe ! Dans une légende chinoise, la carpe qui remonte la cascade devient dragon. Lui devient Léviator !
+- #20810 **Léviator** : C'est Léviator ! D'ordinaire bleu, il attend les joueurs d'Or et Argent en version rouge, au Lac Colère.
+- #20811 **Lokhlass** : C'est Lokhlass ! Son nom évoque le loch Ness et son monstre, mais celui-ci est doux : il transporte volontiers des passagers.
+- #20812 **Métamorph** : C'est Métamorph ! Il peut copier n'importe quel Pokémon, mais un fou rire suffit à lui faire perdre son déguisement.
+- #20813 **Évoli** : C'est Évoli ! Aucun Pokémon n'a autant d'évolutions possibles. Les trois premières : Aquali, Voltali et Pyroli.
+- #20814 **Aquali** : C'est Aquali ! Évoli et une Pierre Eau suffisent. Il peut ensuite se fondre dans l'eau au point d'y disparaître.
+- #20815 **Voltali** : C'est Voltali ! Évoli le devient avec une Pierre Foudre. Chargés d'électricité, ses poils se dressent en aiguilles.
+- #20816 **Pyroli** : C'est Pyroli ! Évoli prend cette forme avec une Pierre Feu. Sa température peut grimper jusqu'à 900 °C.
+- #20817 **Porygon** : C'est Porygon ! Son nom vient de « polygone », la pièce de base des images en 3D : il est fait de code informatique.
+- #20818 **Amonita** : C'est Amonita ! Ranimé à partir du Fossile Nautile, il ressemble aux ammonites, disparues à la même époque que les dinosaures.
+- #20819 **Amonistar** : C'est Amonistar ! Sa coquille, devenue trop lourde pour chasser, serait la cause de sa disparition.
+- #20820 **Kabuto** : C'est Kabuto ! En japonais, le « kabuto » est le casque des samouraïs. Sa carapace rappelle aussi la limule.
+- #20821 **Kabutops** : C'est Kabutops ! Ce chasseur aux bras en forme de faux commençait à quitter la mer, sur la piste de ses proies.
+- #20822 **Ptéra** : C'est Ptéra ! Comme les dinosaures de Jurassic Park, il renaît grâce à de l'ADN conservé dans de l'ambre.
+- #20823 **Ronflex** : C'est Ronflex ! Dans les premiers jeux, il dort en travers de la route : seule la Poké Flûte peut le réveiller.
+- #20824 **Artikodin** : C'est Artikodin ! Son nom mêle « arctique » et Odin, le dieu nordique. Cet oiseau légendaire est de type Glace et Vol.
+- #20825 **Électhor** : C'est Électhor ! Son nom cache Thor, le dieu nordique du tonnerre : idéal pour un oiseau de type Électrik et Vol.
+- #20826 **Sulfura** : C'est Sulfura ! En anglais, les oiseaux légendaires comptent en espagnol (uno, dos, tres) : Articuno, Zapdos et lui, Moltres.
+- #20827 **Minidraco** : C'est Minidraco ! Ce petit dragon ne cesse de grandir : il doit donc changer de peau régulièrement, comme un serpent.
+- #20828 **Draco** : C'est Draco ! Les perles de son cou et de sa queue lui donnent un don précieux : changer le temps qu'il fait.
+- #20829 **Dracolosse** : C'est Dracolosse ! Malgré sa carrure, il ferait le tour du monde en seize heures. C'est le favori de Peter, le maître des dragons.
+- #20830 **Mewtwo** : C'est Mewtwo ! Créé en laboratoire à partir des gènes de Mew, il est la vedette du premier film Pokémon, sorti en 1998 au Japon.
+- #20831 **Mew** : C'est Mew ! Le programmeur Shigeki Morimoto l'a glissé dans les premiers jeux à la toute fin du développement, comme une farce.
+
+## series_affiches
+
+- #21801 **Game of Thrones** : « Game of Thrones » (2011) adapte les romans « Le Trône de fer » de George R. R. Martin ; la ville croate de Dubrovnik y prête ses remparts à Port-Réal.
+- #21802 **Stranger Things** : Hawkins, la petite ville de l'Indiana où se passe « Stranger Things » (2016), n'existe pas : les frères Duffer l'ont inventée pour la série.
+- #21803 **La casa de papel** : Dans « La casa de papel » (2017), les braqueurs portent un masque de Salvador Dalí et des noms de villes : Tokyo, Berlin, Nairobi…
+- #21804 **Breaking Bad** : « Breaking Bad » (2008), créée par Vince Gilligan, se déroule à Albuquerque, au Nouveau-Mexique, où un professeur de chimie bascule dans le crime.
+- #21805 **The Walking Dead** : Avant d'arriver à la télévision en 2010, « The Walking Dead » était une bande dessinée en noir et blanc écrite par Robert Kirkman.
+- #21806 **Squid Game** : « Squid Game » (2021) doit son titre à un jeu d'enfants coréen, le jeu du calamar, qui se joue sur un terrain tracé au sol.
+- #21807 **Lucifer** : Le diable de « Lucifer » (2016), patron d'une boîte de nuit à Los Angeles, vient des comics « Sandman » écrits par Neil Gaiman.
+- #21808 **Riverdale** : Archie, Betty, Veronica et Jughead n'ont pas attendu « Riverdale » (2017) : ces héros des Archie Comics sont nés au début des années 1940.
+- #21809 **The Boys** : « The Boys » (2019) est tirée des comics de Garth Ennis et Darick Robertson, où les super-héros sont des vedettes sans scrupules.
+- #21810 **Good Doctor** : « Good Doctor » (2017) adapte une série sud-coréenne de 2013 ; la version américaine est signée David Shore, le créateur de « Dr House ».
+- #21811 **WandaVision** : Le premier épisode de « WandaVision » (2021), en noir et blanc, a été tourné devant un public, comme certaines sitcoms des années 1950.
+- #21812 **The Big Bang Theory** : Sheldon et Leonard, les deux physiciens de « The Big Bang Theory » (2007), doivent leurs prénoms au producteur de télévision Sheldon Leonard.
+- #21813 **Loki** : Dans « Loki » (2021), le dieu de la malice, joué par Tom Hiddleston, est arrêté par une administration chargée de surveiller le temps.
+- #21814 **Flash** : Avant d'avoir sa propre série en 2014, le « Flash » de Grant Gustin est d'abord apparu dans deux épisodes de « Arrow ».
+- #21815 **Peaky Blinders** : « Peaky Blinders » (2013) emprunte son nom à un vrai gang de Birmingham, actif dès la fin du XIXe siècle, avant l'époque de la série.
+- #21816 **Rick et Morty** : « Rick et Morty » (2013) est née d'un court métrage qui parodiait Doc et Marty, les héros de « Retour vers le futur ».
+- #21817 **The Mandalorian** : Beaucoup de paysages de « The Mandalorian » (2019) s'affichaient, pendant le tournage, sur un immense mur d'écrans dressé autour des acteurs.
+- #21818 **Grey's Anatomy** : Le titre « Grey's Anatomy » (2005) joue sur le nom de l'héroïne, Meredith Grey, et sur celui d'un célèbre manuel d'anatomie, « Gray's Anatomy ».
+- #21819 **Euphoria** : « Euphoria » (2019), portée par Zendaya, est l'adaptation américaine d'une série israélienne du même nom.
+- #21820 **Les Simpson** : Pour « Les Simpson » (1989), Matt Groening a donné à Homer, Marge, Lisa et Maggie les prénoms de ses parents et de ses sœurs.
+- #21821 **Mercredi** : L'héroïne de « Mercredi » (2022) vient de la famille Addams, imaginée par Charles Addams dans des dessins du « New Yorker » à partir de 1938.
+- #21822 **Umbrella Academy** : « Umbrella Academy » (2019) adapte des comics écrits par Gerard Way, le chanteur du groupe de rock My Chemical Romance.
+- #21823 **Vampire Diaries** : Mystic Falls, la ville de « Vampire Diaries » (2009), se visite presque en vrai : la série a surtout été filmée à Covington, en Géorgie (États-Unis).
+- #21824 **Élite** : Au lancement d'« Élite » (2018), trois acteurs sortaient tout juste de « La casa de papel » : Miguel Herrán, María Pedraza et Jaime Lorente.
+- #21825 **Friends** : New-Yorkais à l'écran, les héros de « Friends » (1994) étaient filmés en Californie, dans les studios Warner, le plus souvent devant un public.
+- #21826 **Falcon et le Soldat de l'hiver** : L'un des deux héros de « Falcon et le Soldat de l'hiver » (2021), le Faucon, est apparu en 1969 dans les comics Captain America.
+- #21827 **Naruto Shippuden** : « Naruto Shippuden » (2007) reprend deux ans et demi après « Naruto » ; le mot « Shippuden » évoque des « chroniques de l'ouragan ».
+- #21828 **Les 100** : Dans « Les 100 » (2014), cent jeunes prisonniers sont envoyés depuis l'espace sur une Terre ravagée 97 ans plus tôt par une guerre nucléaire.
+- #21829 **Supernatural** : La voiture des frères Winchester dans « Supernatural » (2005) est une Chevrolet Impala noire de 1967, presque un personnage à part entière.
+- #21830 **Chernobyl** : « Chernobyl » (2019) a été tournée en grande partie en Lituanie ; la centrale à l'arrêt d'Ignalina y remplace celle de Tchernobyl.
+- #21831 **Sex Education** : Moordale, le lycée des premières saisons de « Sex Education » (2019), était un ancien campus universitaire à Caerleon, au pays de Galles.
+- #21832 **Vikings** : La Scandinavie de « Vikings » (2013) est souvent irlandaise : la série sur le légendaire Ragnar Lodbrok a surtout été tournée dans le comté de Wicklow.
+- #21833 **Dr House** : « Dr House » (2004) est un cousin de Sherlock Holmes : comme le détective, le médecin boiteux habite au numéro 221B.
+- #21834 **Dark** : « Dark » (2017) a été la première série originale allemande de Netflix ; des enfants y disparaissent dans la ville fictive de Winden.
+- #21835 **L'Attaque des Titans** : Hajime Isayama, l'auteur de « L'Attaque des Titans » (anime de 2013), a eu l'idée des Titans face à un client ivre, dans un cybercafé où il travaillait.
+- #21836 **Demon Slayer : Kimetsu no Yaiba** : « Demon Slayer : Kimetsu no Yaiba » (2019) se déroule dans le Japon de l'ère Taisho, au début du XXe siècle, entre sabres et trains à vapeur.
+- #21837 **The Last of Us** : Le champignon de « The Last of Us » (2023) s'inspire d'un vrai parasite, le cordyceps, qui prend le contrôle de certaines fourmis.
+- #21838 **Cobra Kai** : « Cobra Kai » (2018) reprend l'histoire de « Karaté Kid » (1984) plus de trente ans après, avec les mêmes acteurs, Ralph Macchio et William Zabka.
+- #21839 **The Witcher** : Bien avant les jeux vidéo et la série de 2019, « The Witcher » est née dans les nouvelles de l'écrivain polonais Andrzej Sapkowski.
+- #21840 **Better Call Saul** : Le nom du héros de « Better Call Saul » (2015), Saul Goodman, sonne en anglais comme « It's all good, man » : « tout va bien, mon vieux ».
+- #21841 **House of the Dragon** : « House of the Dragon » (2022) se déroule près de deux siècles avant « Game of Thrones » et s'appuie sur « Feu et Sang » de George R. R. Martin.
+- #21842 **Sherlock** : Le 221B Baker Street de « Sherlock » (2010) a été filmé dans une autre rue de Londres, North Gower Street, plus calme que la vraie.
+- #21843 **Arrow** : « Arrow » (2012) met en scène Green Arrow, l'archer masqué de DC Comics, apparu dans les bandes dessinées en 1941.
+- #21844 **Black Mirror** : Le « Black Mirror » (2011) du titre, c'est l'écran noir d'un téléphone ou d'une télé éteints, où l'on aperçoit son propre reflet.
+- #21845 **Westworld** : « Westworld » (2016) s'inspire de « Mondwest », film de 1973 écrit et réalisé par Michael Crichton, l'auteur de « Jurassic Park ».
+- #21846 **American Horror Story** : La plupart des saisons d'« American Horror Story » (2011) racontent une nouvelle histoire, souvent avec les mêmes acteurs dans d'autres rôles.
+- #21847 **Naruto** : « Naruto » (2002) porte le nom d'une garniture de ramen : une rondelle de pâte de poisson ornée d'une spirale rose.
+- #21848 **Arcane** : « Arcane » (2021), tirée du jeu « League of Legends », a été animée par Fortiche, un studio français dont le siège est à Paris.
+- #21849 **Prison Break** : La première saison de « Prison Break » (2005) a été tournée dans une vraie prison désaffectée, celle de Joliet, près de Chicago.
+- #21850 **INVINCIBLE** : « Invincible » (2021) est tirée de comics de Robert Kirkman, lancés en 2003, la même année que son autre succès, « The Walking Dead ».
+- #21851 **How I Met Your Mother** : Le bar de « How I Met Your Mother » (2005) s'inspire d'un vrai pub de Manhattan, le McGee's, que fréquentaient les deux créateurs.
+- #21852 **Suits, avocats sur mesure** : Les gratte-ciel de « Suits, avocats sur mesure » (2011) trompent leur monde : l'action est à New York, mais le tournage avait lieu à Toronto.
+- #21853 **Dexter** : « Dexter » (2006), expert en traces de sang pour la police de Miami, est d'abord le héros d'un roman de Jeff Lindsay.
+- #21854 **Le Jeu de la dame** : Pour que les parties du « Jeu de la dame » (2020) sonnent juste, l'ancien champion du monde Garry Kasparov a conseillé la production.
+- #21855 **Mr. Robot** : Les épisodes de « Mr. Robot » (2015) portent des titres de fichiers informatiques : le premier s'appelle « eps1.0_hellofriend.mov ».
+- #21856 **One Piece** : Dans « One Piece » (1999), le sabreur Roronoa Zoro doit son nom à un vrai pirate français du XVIIe siècle, François l'Olonnais.
+- #21857 **My Hero Academia** : Dans le monde de « My Hero Academia » (2016), environ 80 % des humains ont un super-pouvoir ; Izuku, le héros, est né sans.
+- #21858 **The Office** : « The Office » (2005) est la version américaine d'une série britannique de Ricky Gervais et Stephen Merchant, lancée en 2001.
+- #21859 **Dragon Ball Super** : « Dragon Ball Super » (2015) commence par raconter à nouveau deux films sortis peu avant, dont « Battle of Gods », puis passe à des aventures inédites.
+- #21860 **Marvel's Daredevil** : « Marvel's Daredevil » (2015) suit Matt Murdock, avocat aveugle qui protège la nuit Hell's Kitchen, un vrai quartier de New York.
+- #21861 **Rebelde** : Tirée d'une série argentine, la telenovela mexicaine « Rebelde » (2004) a lancé un vrai groupe de pop, RBD, formé par ses acteurs.
+- #21862 **Fear the Walking Dead** : « Fear the Walking Dead » (2015) commence à Los Angeles, aux tout premiers jours d'une épidémie que « The Walking Dead » avait à peine montrés.
+- #21863 **The Act** : Tirée d'une histoire vraie, « The Act » (2019) oppose Patricia Arquette à Joey King, qui s'est rasé la tête pour le rôle.
+- #21864 **The Seven Deadly Sins** : « The Seven Deadly Sins » (2014) pioche dans la légende du roi Arthur : Meliodas, son héros, porte le nom du père de Tristan.
+- #21865 **Lost : Les Disparus** : L'épave de « Lost : Les Disparus » (2004) était un véritable avion de ligne, un Lockheed TriStar démonté et posé sur une plage d'Hawaï.
+- #21866 **South Park** : Le tout premier épisode de « South Park » (1997) a été animé à la main avec du papier découpé, un style que l'ordinateur a ensuite imité.
+- #21867 **Les Griffin** : Seth MacFarlane, créateur des « Griffin » (1999), prête sa voix en version originale à Peter, au bébé Stewie et au chien Brian.
+- #21868 **Death Note** : Dans « Death Note » (2006), un lycéen trouve un carnet qui tue ceux dont on y écrit le nom ; le manga est dessiné par Takeshi Obata.
+- #21869 **Avatar : Le Dernier Maître de l'air** : Dans « Avatar : Le Dernier Maître de l'air » (2005), chaque élément a ses gestes, empruntés à un art martial chinois : le tai-chi pour l'eau.
+- #21870 **Anne** : « Anne » (2017) adapte un classique canadien de 1908, « Anne... la maison aux pignons verts », situé sur l'Île-du-Prince-Édouard.
+- #21871 **Dragon Ball Z** : Le Z de « Dragon Ball Z » (1989) est la dernière lettre de l'alphabet : Akira Toriyama voulait annoncer que la fin approchait.
+- #21872 **Malcolm** : Le générique de « Malcolm » (2000), « Boss of Me », chanté par They Might Be Giants, a remporté un Grammy Award en 2002.
+- #21873 **Teen Wolf** : « Teen Wolf » (2011) reprend l'idée d'une comédie de 1985 où Michael J. Fox jouait un lycéen loup-garou, mais en bien plus sombre.
+- #21874 **What If...?** : « What If...? » (2021) reprend le principe de comics Marvel lancés en 1977 : imaginer la suite si un seul détail de l'histoire changeait.
+- #21875 **Miraculous, les aventures de Ladybug et Chat Noir** : « Miraculous, les aventures de Ladybug et Chat Noir » (2015) se passe à Paris, mais la Corée du Sud l'a vue quelques semaines avant la France.
+- #21876 **13 Reasons Why** : Adaptée d'un roman de Jay Asher, « 13 Reasons Why » (2017) suit Clay, un lycéen qui écoute des cassettes audio laissées par une camarade.
+- #21877 **Jujutsu Kaisen** : Sukuna, le fléau de « Jujutsu Kaisen » (2020), porte le nom d'un être à deux visages cité dans une chronique japonaise de l'an 720.
+- #21878 **Smallville** : Les créateurs de « Smallville » (2001) s'étaient fixé une règle pour leur jeune Clark Kent : ni collants, ni vol.
+- #21879 **Mentalist** : Patrick Jane, héros de « Mentalist » (2008), se faisait passer pour un médium avant de mettre son sens de l'observation au service de la police.
+- #21880 **Supergirl** : Helen Slater, la mère adoptive de « Supergirl » (2015), avait elle-même porté la cape de l'héroïne dans le film de 1984.
+- #21881 **All of Us Are Dead** : « All of Us Are Dead » (2022) adapte un webtoon de Joo Dong-geun ; la première saison piège des lycéens coréens dans leur établissement envahi de zombies.
+- #21882 **New York Unité Spéciale** : « New York Unité Spéciale » (1999) est dérivée de « New York, police judiciaire » ; Mariska Hargitay y joue Olivia Benson dès le premier épisode.
+- #21883 **Sombre désir** : Maite Perroni, l'héroïne de « Sombre désir » (2020), s'était fait connaître dans une autre série mexicaine, « Rebelde », et dans le groupe RBD.
+- #21884 **Frères d'armes** : Produite par Steven Spielberg et Tom Hanks, « Frères d'armes » (2001) suit une vraie compagnie de parachutistes américains de 1942 à 1945.
+- #21885 **True Detective** : La première saison de « True Detective » (2014) se passe en Louisiane ; son quatrième épisode contient un plan-séquence d'environ six minutes.
+- #21886 **Chucky** : « Chucky » (2021) est signée Don Mancini, qui a imaginé la poupée tueuse pour le film « Jeu d'enfant », sorti en 1988.
+- #21887 **One-Punch Man** : Avant l'anime de 2015, « One-Punch Man » était une bande dessinée mise en ligne par un auteur amateur, ONE, puis redessinée par Yusuke Murata.
+- #21888 **Scorpion** : Le génie de « Scorpion » (2014) porte le nom d'un véritable informaticien irlandais, Walter O'Brien, dont la série s'inspire très librement.
+- #21889 **Esprits criminels** : Les profileurs d'« Esprits criminels » (2005) appartiennent à une unité du FBI qui existe vraiment, basée à Quantico, en Virginie.
+- #21890 **Love, Death & Robots** : Produite par David Fincher et Tim Miller, « Love, Death & Robots » (2019) change d'histoire à chaque épisode, et souvent de style d'animation.
+- #21891 **Brooklyn Nine-Nine** : Annulée par la chaîne Fox en mai 2018, « Brooklyn Nine-Nine » (2013) a été sauvée dès le lendemain par sa concurrente NBC.
+- #21892 **FROM** : Le shérif de « FROM » (2022), dans une ville dont on ne peut pas repartir, est joué par Harold Perrineau, déjà naufragé dans « Lost ».
+- #21893 **You** : « You » (2018), tirée d'un roman de Caroline Kepnes, se vit dans la tête de Joe, un libraire obsessionnel qui commente tout en voix off.
+- #21894 **Under the Dome** : Dans « Under the Dome » (2013), d'après un roman de Stephen King, un dôme invisible coupe soudain la ville de Chester's Mill du monde.
+- #21895 **Marvel : Les Agents du S.H.I.E.L.D.** : Phil Coulson, héros de « Marvel : Les Agents du S.H.I.E.L.D. » (2013), ne vient pas des comics : il a été inventé pour le film « Iron Man ».
+- #21896 **Futurama** : « Futurama » (1999) tire son nom d'une attraction de l'Exposition universelle de New York, en 1939, qui montrait le monde du futur.
+- #21897 **Le Seigneur des anneaux : Les Anneaux de pouvoir** : « Le Seigneur des anneaux : Les Anneaux de pouvoir » (2022) se déroule au Deuxième Âge, des milliers d'années avant l'aventure de Frodon.
+- #21898 **Les Nouvelles Aventures de Sabrina** : Comme « Riverdale », « Les Nouvelles Aventures de Sabrina » (2018) vient des Archie Comics, où la jeune sorcière est apparue en 1962.
+- #21899 **Hawkeye** : « Hawkeye » (2021) se passe à New York à l'approche de Noël ; Jeremy Renner y fait équipe avec une jeune archère, Hailee Steinfeld.
+- #21900 **Gotham** : « Gotham » (2014) raconte la ville avant Batman : James Gordon y est un jeune inspecteur et Bruce Wayne encore un enfant.
+
+## silhouettes_pays
+
+- #21135 **Afghanistan** : L'Afghanistan tend vers la Chine un doigt de terre, le corridor de Wakhan, tracé au XIXe siècle pour séparer les empires russe et britannique.
+- #21136 **Angola** : L'Angola possède un morceau détaché au nord, le Cabinda, séparé du reste du pays par une étroite bande de la RD Congo.
+- #21137 **Albanie** : L'Albanie n'est qu'à un peu plus de 70 km de l'Italie : le canal d'Otrante les sépare, à l'entrée de la mer Adriatique.
+- #21138 **Émirats arabes unis** : Les Émirats arabes unis réunissent sept émirats, mais un seul d'entre eux, Abou Dhabi, couvre plus de 80 % du territoire.
+- #21139 **Argentine** : L'Argentine s'étire sur environ 3 700 km du nord au sud, des hauts plateaux des Andes jusqu'à la Terre de Feu.
+- #21140 **Arménie** : L'Arménie n'a pas d'accès à la mer, mais elle abrite un très grand lac de montagne, le Sevan, perché à environ 1 900 m d'altitude.
+- #21141 **Australie** : La grande échancrure au nord de l'Australie est le golfe de Carpentarie ; la longue pointe qui le borde à l'est est la péninsule du cap York.
+- #21142 **Autriche** : L'Autriche tend vers l'ouest un long bras étroit, le Tyrol puis le Vorarlberg, qui va toucher la Suisse et le Liechtenstein.
+- #21143 **Azerbaïdjan** : L'Azerbaïdjan est en deux morceaux : le Nakhitchevan est coupé du reste du pays par le sud de l'Arménie.
+- #21144 **Burundi** : Le Burundi borde au sud-ouest le lac Tanganyika, le deuxième lac le plus profond du monde après le Baïkal.
+- #21145 **Belgique** : La Belgique n'a que 65 km de côte environ, sur la mer du Nord : un seul tramway suffit à la longer d'un bout à l'autre.
+- #21146 **Bénin** : Le Bénin est une longue bande verticale : environ 700 km du fleuve Niger à l'Atlantique, mais seulement 120 km de côte environ.
+- #21147 **Burkina Faso** : Le Burkina Faso s'appelait autrefois la Haute-Volta : c'est là que naissent les trois Volta, la Noire, la Blanche et la Rouge.
+- #21148 **Bangladesh** : La côte en dentelle du Bangladesh est un immense delta, le plus vaste du monde, formé par le Gange et le Brahmapoutre.
+- #21149 **Bulgarie** : Au nord de la Bulgarie, c'est le Danube qui dessine la plus grande partie de la frontière avec la Roumanie.
+- #21150 **Bahamas** : Les Bahamas s'éparpillent en quelque 700 îles, dont une trentaine seulement sont habitées.
+- #21151 **Bosnie-Herzégovine** : La Bosnie-Herzégovine ne touche la mer que sur une vingtaine de kilomètres, à Neum : de quoi couper la côte croate en deux.
+- #21152 **Biélorussie** : La Biélorussie n'a ni mer ni montagne : son point culminant, le mont Dzerjinski, s'arrête à 345 m.
+- #21153 **Belize** : Au large du Belize s'ouvre le Grand Trou bleu, un gouffre marin presque parfaitement rond, large d'environ 300 m.
+- #21154 **Bolivie** : La Bolivie a perdu son accès à la mer face au Chili à la fin du XIXe siècle, mais elle entretient toujours une marine.
+- #21155 **Brésil** : Le Brésil touche presque tous les pays d'Amérique du Sud : seuls le Chili et l'Équateur n'ont pas de frontière avec lui.
+- #21156 **Brunei** : Le Brunei est coupé en deux morceaux : entre eux s'enfonce une vallée de Malaisie, le Limbang.
+- #21157 **Bhoutan** : Le Bhoutan grimpe, du sud au nord, d'une centaine de mètres d'altitude à plus de 7 500 m, au cœur de l'Himalaya.
+- #21158 **Botswana** : Au nord du Botswana, le fleuve Okavango n'atteint jamais la mer : il se perd dans les sables en formant un immense delta.
+- #21159 **République centrafricaine** : La République centrafricaine doit une partie de sa frontière sud à l'Oubangui, la rivière qui baigne sa capitale, Bangui.
+- #21160 **Canada** : Le Canada a le plus long littoral du monde, plus de 200 000 km, à cause des milliers d'îles de son archipel arctique.
+- #21161 **Suisse** : La pointe qui descend au sud de la Suisse est le Tessin, le seul canton où l'italien est l'unique langue officielle.
+- #21162 **Chili** : Le Chili s'étire sur environ 4 300 km du nord au sud, mais il fait en moyenne moins de 200 km de large.
+- #21163 **Chine** : La Chine a la forme d'un coq, apprennent les enfants chinois : sa tête est au nord-est, du côté de la Corée.
+- #21164 **Côte d'Ivoire** : À l'est, la côte de la Côte d'Ivoire est doublée de lagunes : Abidjan est bâtie autour de l'une d'elles, la lagune Ébrié.
+- #21165 **Cameroun** : Le Cameroun part du golfe de Guinée et se termine tout au nord par une pointe étroite qui va toucher le lac Tchad.
+- #21166 **Congo (Rép. dém.)** : La République démocratique du Congo, géante, n'atteint l'océan que par un étroit couloir, à l'embouchure du fleuve Congo.
+- #21167 **Congo** : Le Congo fait face à l'autre Congo : leurs capitales, Brazzaville et Kinshasa, se regardent d'une rive à l'autre du fleuve.
+- #21168 **Colombie** : La Colombie est le seul pays d'Amérique du Sud à avoir une côte sur l'océan Pacifique et une autre sur la mer des Caraïbes.
+- #21169 **Costa Rica** : Les deux crochets du Costa Rica, côté Pacifique, sont des péninsules : Nicoya au nord et Osa au sud.
+- #21170 **Cuba** : Cuba est souvent comparée à un crocodile allongé : l'île, la plus grande des Caraïbes, mesure environ 1 250 km de long.
+- #21171 **Chypre** : Chypre se reconnaît à sa péninsule de Karpas, au nord-est, longue et fine comme un doigt pointé vers le continent.
+- #21172 **Tchéquie** : Les contours ouest de la Tchéquie suivent des montagnes : elles entourent la Bohême comme les bords d'une cuvette.
+- #21173 **Allemagne** : L'Allemagne touche neuf pays et deux mers, la mer du Nord et la Baltique, séparées par la presqu'île qui monte vers le Danemark.
+- #21174 **Djibouti** : Djibouti s'enroule autour du golfe de Tadjourah et abrite le lac Assal, le point le plus bas d'Afrique.
+- #21175 **Danemark** : Le Danemark réunit la péninsule du Jutland et quelque 400 îles portant un nom, dont Seeland, où se trouve Copenhague.
+- #21176 **République dominicaine** : La République dominicaine occupe l'est de l'île d'Hispaniola et porte le plus haut sommet des Caraïbes, le pic Duarte, à plus de 3 000 m.
+- #21177 **Algérie** : L'Algérie est le plus grand pays d'Afrique depuis le partage du Soudan en 2011 ; le Sahara en couvre plus de 80 %.
+- #21178 **Équateur** : L'Équateur porte le nom de la ligne imaginaire qui le traverse, tout près de sa capitale, Quito.
+- #21179 **Égypte** : L'Égypte a deux frontières presque tracées à la règle : au sud, le 22e parallèle ; à l'ouest, le 25e méridien.
+- #21180 **Érythrée** : L'Érythrée s'effile le long de la mer Rouge ; son indépendance, en 1993, a privé l'Éthiopie de tout accès à la mer.
+- #21181 **Espagne** : L'Espagne occupe la plus grande part de la péninsule Ibérique, que le géographe grec Strabon comparait à une peau de bœuf étalée.
+- #21182 **Estonie** : L'Estonie compte plus de 2 000 îles et îlots ; à l'est, le lac Peïpous la sépare de la Russie.
+- #21183 **Éthiopie** : La grande pointe de l'Éthiopie qui s'avance à l'est vers la Somalie s'appelle l'Ogaden, une vaste région aride.
+- #21184 **Finlande** : Les Finlandais voient dans la Finlande une demoiselle au bras levé ; l'autre bras, Petsamo, a été cédé à l'URSS en 1944.
+- #21185 **Fidji** : Les Fidji comptent plus de 300 îles, dont deux grandes, Viti Levu et Vanua Levu ; le 180e méridien traverse l'archipel.
+- #21186 **France** : La France métropolitaine est surnommée l'Hexagone : sur ses six côtés, trois donnent sur la mer.
+- #21187 **Gabon** : Le Gabon se confond en grande partie avec le bassin d'un seul fleuve, l'Ogooué, et l'équateur le traverse.
+- #21188 **Royaume-Uni** : Le Royaume-Uni, c'est la Grande-Bretagne plus l'Irlande du Nord, ce morceau posé au nord-est de l'île voisine.
+- #21189 **Géorgie** : La Géorgie s'adosse au nord à la chaîne du Caucase, où le mont Chkhara, à la frontière russe, dépasse 5 000 m.
+- #21190 **Ghana** : Le Ghana abrite le lac Volta, l'un des plus vastes lacs artificiels du monde, né d'un barrage construit dans les années 1960.
+- #21191 **Guinée** : La Guinée s'enroule en croissant autour de la Sierra Leone ; c'est dans ses hauteurs que naît le fleuve Niger.
+- #21192 **Gambie** : La Gambie n'est qu'un ruban de terre le long du fleuve du même nom, large de moins de 50 km et enveloppé par le Sénégal.
+- #21193 **Guinée-Bissau** : La Guinée-Bissau se prolonge en mer par l'archipel des Bijagos : 88 îles et îlots, dont une vingtaine seulement sont habités.
+- #21194 **Guinée équatoriale** : La Guinée équatoriale est éclatée : un rectangle sur le continent et l'île volcanique de Bioko, au large du Cameroun.
+- #21195 **Grèce** : La main à trois doigts, au nord de la Grèce, est la Chalcidique ; le doigt le plus à l'est porte le mont Athos et ses monastères.
+- #21196 **Guatemala** : Le bloc presque carré au nord du Guatemala est le Petén : ses frontières y ont été tracées en lignes droites.
+- #21197 **Guyana** : Au cœur du Guyana, les chutes Kaieteur tombent d'un seul jet sur plus de 220 m, en pleine forêt tropicale.
+- #21198 **Honduras** : Le Honduras a deux côtes bien inégales : une longue sur la mer des Caraïbes, une minuscule sur le Pacifique, au golfe de Fonseca.
+- #21199 **Croatie** : La Croatie a la forme d'un boomerang replié autour de la Bosnie-Herzégovine, avec plus de 1 000 îles et îlots au large.
+- #21200 **Haïti** : Haïti ressemble à une pince ouverte vers l'ouest : ses deux péninsules enserrent le golfe et l'île de la Gonâve.
+- #21201 **Hongrie** : La Hongrie est coupée en deux par le Danube et possède le lac Balaton, le plus grand d'Europe centrale.
+- #21202 **Indonésie** : L'Indonésie est le plus grand pays-archipel du monde : plus de 17 000 îles étalées sur environ 5 000 km d'ouest en est.
+- #21203 **Inde** : L'Inde tient à ses États du nord-est par le corridor de Siliguri, large d'une vingtaine de kilomètres et surnommé « le cou de poulet ».
+- #21204 **Irlande** : L'Irlande occupe environ les cinq sixièmes de son île ; le creux au nord-est est la place de l'Irlande du Nord.
+- #21205 **Iran** : On compare souvent l'Iran à un chat assis : sa tête est au nord-ouest et son dos se creuse le long de la mer Caspienne.
+- #21206 **Irak** : L'Irak n'a qu'une soixantaine de kilomètres de côte, au fond du golfe Persique, où arrivent réunis le Tigre et l'Euphrate.
+- #21207 **Islande** : La grosse patte au nord-ouest de l'Islande, les fjords de l'Ouest, ne tient au reste de l'île que par un isthme de quelques kilomètres.
+- #21208 **Israël** : Israël s'effile vers le sud : la pointe du désert du Néguev va toucher la mer Rouge à Eilat.
+- #21209 **Italie** : L'Italie est la célèbre botte : les Pouilles forment le talon et la Calabre la pointe, prête à shooter dans la Sicile.
+- #21210 **Jamaïque** : La Jamaïque est une île très montagneuse : les Blue Mountains, connues pour leur café, y dépassent 2 200 m.
+- #21211 **Jordanie** : L'angle aigu à l'est de la Jordanie est surnommé « le hoquet de Winston » : selon la légende, Churchill l'aurait tracé après un repas arrosé.
+- #21212 **Japon** : Le Japon aligne quatre grandes îles, Hokkaido, Honshu, Shikoku et Kyushu, et des milliers de petites.
+- #21213 **Kazakhstan** : Le Kazakhstan est le plus vaste pays du monde sans accès à l'océan, même s'il borde la mer Caspienne, un immense lac salé.
+- #21214 **Kenya** : La frontière du Kenya avec la Tanzanie est toute droite, sauf un crochet qui laisse le Kilimandjaro côté tanzanien.
+- #21215 **Kirghizistan** : Le Kirghizistan se referme comme une pince sur la vallée de Ferghana, qu'il partage avec l'Ouzbékistan et le Tadjikistan.
+- #21216 **Cambodge** : Au centre du Cambodge, le lac Tonlé Sap gonfle à chaque mousson, quand la rivière qui le vide se met à couler à l'envers.
+- #21217 **Corée du Sud** : La Corée du Sud s'arrête au nord à la zone démilitarisée, une bande large de 4 km créée par l'armistice de 1953.
+- #21218 **Koweït** : Le Koweït, tout au fond du golfe Persique, est entaillé par une large baie qui abrite sa capitale.
+- #21219 **Laos** : Le Laos est le seul pays d'Asie du Sud-Est sans accès à la mer ; le Mékong trace une grande partie de sa frontière avec la Thaïlande.
+- #21220 **Liban** : Le Liban forme un étroit rectangle entre la Méditerranée et l'Anti-Liban, la chaîne de montagnes qui le sépare de la Syrie.
+- #21221 **Liberia** : Le Liberia se termine au sud-est par le cap des Palmes, là où la côte d'Afrique tourne vers l'est et entre dans le golfe de Guinée.
+- #21222 **Libye** : La Libye se reconnaît au golfe de Syrte, le grand creux de sa côte, et à ses frontières rectilignes en plein Sahara.
+- #21223 **Sri Lanka** : Le Sri Lanka a la forme d'une goutte d'eau ; un chapelet de bancs de sable, le pont d'Adam, le relie presque à l'Inde.
+- #21224 **Lesotho** : Le Lesotho, entièrement entouré par l'Afrique du Sud, est le seul pays du monde situé en totalité au-dessus de 1 000 m.
+- #21225 **Lituanie** : La Lituanie partage avec la Russie l'isthme de Courlande, une mince flèche de sable de près de 100 km sur la Baltique.
+- #21226 **Luxembourg** : Le Luxembourg, seul grand-duché du monde, tient dans environ 80 km de haut et moins de 60 km de large.
+- #21227 **Lettonie** : La morsure ronde au nord de la Lettonie est le golfe de Riga ; la capitale se trouve tout au fond.
+- #21228 **Maroc** : Au nord du Maroc, l'Espagne n'est qu'à 14 km environ, de l'autre côté du détroit de Gibraltar.
+- #21229 **Moldavie** : La Moldavie ne touche le Danube que sur environ 500 m, tout au sud : assez pour y avoir un port.
+- #21230 **Madagascar** : Madagascar était collée à l'Inde avant de s'en détacher, il y a près de 90 millions d'années.
+- #21231 **Mexique** : Le Mexique a deux bras : à l'ouest, la Basse-Californie, longue d'environ 1 200 km ; à l'est, la péninsule du Yucatan.
+- #21232 **Macédoine du Nord** : La Macédoine du Nord partage avec l'Albanie le lac d'Ohrid, vieux de plus d'un million d'années, l'un des plus anciens d'Europe.
+- #21233 **Mali** : Le Mali ressemble à un papillon : une aile au nord, en plein Sahara, une autre au sud-ouest, et la boucle du fleuve Niger au milieu.
+- #21234 **Malte** : Malte est un petit archipel à environ 90 km au sud de la Sicile : l'île principale, Gozo et la minuscule Comino.
+- #21235 **Birmanie** : La Birmanie fait penser à un cerf-volant : sa longue queue, le Tenasserim, descend entre la Thaïlande et la mer d'Andaman.
+- #21236 **Monténégro** : La côte du Monténégro s'ouvre sur les bouches de Kotor, un golfe sinueux cerné de montagnes, souvent comparé à un fjord.
+- #21237 **Mongolie** : La Mongolie n'a que deux voisins, la Russie et la Chine ; à l'ouest, le Kazakhstan n'est pourtant qu'à une quarantaine de kilomètres.
+- #21238 **Mozambique** : Le Mozambique déroule plus de 2 000 km de côte face à Madagascar et enveloppe tout le sud du Malawi.
+- #21239 **Mauritanie** : La Mauritanie cache « l'œil de l'Afrique », la structure de Richat : des anneaux de roche de 40 km environ, visibles depuis l'espace.
+- #21240 **Malawi** : Le Malawi s'étire le long du lac du même nom, long de plus de 500 km et logé dans la vallée du Grand Rift.
+- #21241 **Malaisie** : La Malaisie est en deux morceaux séparés par la mer de Chine méridionale : une péninsule et le nord de l'île de Bornéo.
+- #21242 **Namibie** : Le long doigt au nord-est de la Namibie est la bande de Caprivi, obtenue par l'Allemagne en 1890 pour atteindre le Zambèze.
+- #21243 **Niger** : Le Niger porte le nom d'un fleuve qui n'en traverse que la pointe sud-ouest ; presque tout le reste est désertique.
+- #21244 **Nigéria** : Un Y géant traverse le Nigéria : le Niger et la Bénoué s'y rejoignent, puis filent vers un immense delta sur la côte.
+- #21245 **Nicaragua** : Dans le grand lac du Nicaragua, le plus vaste d'Amérique centrale, on a trouvé des requins-bouledogues remontés de la mer par un fleuve.
+- #21246 **Pays-Bas** : Les Pays-Bas ont gagné sur l'eau une province entière, le Flevoland, asséchée au XXe siècle dans un ancien golfe.
+- #21247 **Norvège** : En comptant fjords et îles, la côte de la Norvège mesure environ 100 000 km : deux fois et demie le tour de la Terre.
+- #21248 **Népal** : Huit des quatorze sommets de plus de 8 000 m se dressent au Népal ou sur ses frontières, dont l'Everest.
+- #21249 **Nouvelle-Zélande** : La Nouvelle-Zélande se compose surtout de deux grandes îles ; le détroit de Cook qui les sépare fait à peine plus de 20 km au plus étroit.
+- #21250 **Oman** : Oman possède un morceau à part, la péninsule de Musandam, qui surveille le détroit d'Ormuz au-delà des Émirats arabes unis.
+- #21251 **Pakistan** : Le Pakistan suit le cours de l'Indus, qui le traverse du nord au sud, des hautes montagnes du Karakoram à la mer d'Arabie.
+- #21252 **Panama** : Le Panama ondule comme un S couché : sur son canal, on va de l'Atlantique au Pacifique en naviguant vers le sud-est !
+- #21253 **Pérou** : On associe le Pérou aux Andes, mais la forêt amazonienne couvre plus de la moitié de son territoire.
+- #21254 **Philippines** : Les Philippines comptent plus de 7 000 îles, mais deux d'entre elles, Luçon et Mindanao, couvrent environ les deux tiers du pays.
+- #21255 **Papouasie-Nouvelle-Guinée** : La frontière ouest de la Papouasie-Nouvelle-Guinée suit de près le 141e méridien, sauf un petit crochet le long du fleuve Fly.
+- #21256 **Pologne** : La Pologne a glissé vers l'ouest en 1945 : depuis, l'Oder et la Neisse dessinent sa frontière avec l'Allemagne.
+- #21257 **Corée du Nord** : La Corée du Nord est séparée de la Chine par deux fleuves, le Yalou et le Tumen, nés sur les pentes du même volcan, le Paektu.
+- #21258 **Portugal** : Le Portugal forme presque un rectangle ; sa frontière avec l'Espagne, fixée pour l'essentiel en 1297, est l'une des plus vieilles d'Europe.
+- #21259 **Paraguay** : Le Paraguay est coupé en deux par la rivière Paraguay : à l'ouest, le Chaco, immense et presque vide ; à l'est, presque tous les habitants.
+- #21260 **Qatar** : Le Qatar est une presqu'île en forme de pouce, longue d'environ 160 km, dressée vers le nord dans le golfe Persique.
+- #21261 **Roumanie** : La Roumanie est traversée par le grand arc des Carpates et s'achève sur la mer Noire par le delta du Danube.
+- #21262 **Russie** : La Russie s'étale sur onze fuseaux horaires et possède un morceau détaché, Kaliningrad, entre la Pologne et la Lituanie.
+- #21263 **Rwanda** : Le Rwanda est surnommé « le pays des mille collines » ; à l'ouest, sa frontière suit le lac Kivu.
+- #21264 **Arabie Saoudite** : L'Arabie saoudite occupe la plus grande partie de la péninsule Arabique, et pas un seul fleuve permanent n'y coule.
+- #21265 **Soudan** : Au Soudan, le Nil Blanc et le Nil Bleu se rejoignent à Khartoum, puis le fleuve dessine un grand S dans le désert.
+- #21266 **Soudan du Sud** : Le Soudan du Sud n'est sur les cartes que depuis 2011 ; le Nil Blanc s'y étale dans le Sudd, l'un des plus vastes marais du monde.
+- #21267 **Sénégal** : La pointe du Sénégal, près de Dakar, est l'endroit le plus à l'ouest du continent africain ; l'entaille plus au sud, c'est la Gambie.
+- #21268 **Îles Salomon** : Les îles Salomon s'alignent en deux chaînes parallèles ; la plus grande, Guadalcanal, fut l'enjeu d'une longue bataille en 1942-1943.
+- #21269 **Sierra Leone** : La Sierra Leone, presque ronde, doit son nom de « montagne du Lion » aux navigateurs portugais qui longeaient ses hauteurs.
+- #21270 **Salvador** : Le Salvador est le plus petit pays d'Amérique centrale, et le seul qui ne touche pas la mer des Caraïbes.
+- #21271 **Somalie** : La Somalie dessine un grand 7 : c'est la Corne de l'Afrique, avec le plus long littoral du continent, hors îles.
+- #21272 **Serbie** : La Serbie n'a pas de mer, mais le Danube la traverse et franchit, face à la Roumanie, le défilé des Portes de Fer.
+- #21273 **Surinam** : Le Surinam est le plus petit État d'Amérique du Sud, et il a une frontière avec la France : celle de la Guyane.
+- #21274 **Slovaquie** : La capitale de la Slovaquie, Bratislava, est collée à deux frontières à la fois : celles de l'Autriche et de la Hongrie.
+- #21275 **Slovénie** : La Slovénie est souvent comparée à une poule qui court ; sa côte sur l'Adriatique mesure moins de 50 km.
+- #21276 **Suède** : La Suède s'étire sur près de 1 600 km ; au sud-est, deux longues îles l'accompagnent dans la Baltique, Öland et Gotland.
+- #21277 **Eswatini** : L'Eswatini, appelé Swaziland jusqu'en 2018, est un petit pays presque rond, niché entre l'Afrique du Sud et le Mozambique.
+- #21278 **Syrie** : La pointe nord-est de la Syrie est surnommée « le bec de canard » : elle va toucher le Tigre, entre la Turquie et l'Irak.
+- #21279 **Tchad** : Le Tchad doit son nom au grand lac de sa frontière ouest, qui s'est fortement rétréci à partir des années 1960.
+- #21280 **Togo** : Étroit comme un couloir, le Togo n'a qu'une cinquantaine de kilomètres de côte pour environ 600 km de long.
+- #21281 **Thaïlande** : Les Thaïlandais comparent la Thaïlande à une tête d'éléphant, dont la trompe descend vers la Malaisie.
+- #21282 **Tadjikistan** : Le Tadjikistan est montagneux à plus de 90 % ; tout l'est est occupé par le Pamir, surnommé « le toit du monde ».
+- #21283 **Turkménistan** : Un désert couvre environ 70 % du Turkménistan : le Karakoum, dont le nom signifie « sable noir ».
+- #21284 **Timor oriental** : Le Timor oriental occupe l'est de l'île de Timor, plus une enclave, Oecussi, isolée dans la partie indonésienne.
+- #21285 **Trinité-et-Tobago** : Trinité-et-Tobago n'est qu'à une dizaine de kilomètres du Venezuela : la Trinité faisait jadis partie du continent.
+- #21286 **Tunisie** : La Tunisie possède le point le plus au nord du continent africain, le cap Angela, non loin de Bizerte.
+- #21287 **Turquie** : La Turquie est à cheval sur deux continents : le Bosphore et les Dardanelles séparent sa petite part d'Europe de l'Anatolie.
+- #21288 **Tanzanie** : La Tanzanie est calée entre trois des plus grands lacs d'Afrique : Victoria au nord, Tanganyika à l'ouest, Malawi au sud.
+- #21289 **Ouganda** : Au sud, l'Ouganda plonge dans le lac Victoria, le plus grand d'Afrique, d'où le Nil Blanc s'échappe vers le nord.
+- #21290 **Ukraine** : L'Ukraine est le plus vaste pays situé entièrement en Europe ; le Dniepr la traverse du nord au sud jusqu'à la mer Noire.
+- #21291 **Uruguay** : L'Uruguay est presque entouré d'eau : le fleuve Uruguay à l'ouest, le Río de la Plata au sud, l'océan Atlantique à l'est.
+- #21292 **États-Unis** : Les États-Unis doivent leur longue frontière droite du nord au 49e parallèle, adopté en 1818 puis prolongé jusqu'au Pacifique en 1846.
+- #21293 **Ouzbékistan** : L'Ouzbékistan est doublement enclavé : tous ses voisins sont eux aussi privés d'océan. Seul le Liechtenstein est dans le même cas.
+- #21294 **Venezuela** : L'échancrure au nord-ouest du Venezuela mène au lac de Maracaibo, l'un des endroits du monde où il y a le plus d'éclairs.
+- #21295 **Viêt Nam** : Le Viêt Nam, en forme de S, est comparé à une palanche portant deux paniers de riz : les deltas du fleuve Rouge et du Mékong.
+- #21296 **Vanuatu** : Le Vanuatu aligne environ 80 îles, pour la plupart volcaniques, qui dessinent un grand Y dans le Pacifique Sud.
+- #21297 **Yémen** : La pointe sud-ouest du Yémen garde l'entrée de la mer Rouge : le détroit de Bab-el-Mandeb, large d'une trentaine de kilomètres.
+- #21298 **Afrique du Sud** : L'Afrique du Sud a un trou dans sa silhouette : le Lesotho, un pays entier enfermé dans son territoire.
+- #21299 **Zambie** : La Zambie est pincée en son milieu par un doigt de terre de la RD Congo, un tracé hérité du partage colonial.
+- #21300 **Zimbabwe** : Le Zimbabwe a pour frontière nord le Zambèze, qui plonge aux chutes Victoria sur environ 1 700 m de large.
+
+## superheros_affiches
+
+- #22514 **Avengers** : Une partie de la bataille de New York, dans « Avengers » (2012), a en fait été tournée dans les rues de Cleveland, dans l'Ohio.
+- #22515 **The Dark Knight : Le Chevalier noir** : Heath Ledger a reçu un Oscar posthume pour son Joker dans « The Dark Knight : Le Chevalier noir » (2008), filmé en grande partie à Chicago.
+- #22516 **Deadpool** : « Deadpool » (2016) doit beaucoup à une fuite : un essai filmé, apparu sur Internet en 2014, a tellement plu que le studio a lancé le film.
+- #22517 **Avengers : Infinity War** : « Avengers : Infinity War » (2018) a été filmé entièrement avec des caméras numériques Imax, tout comme sa suite, tournée dans la foulée.
+- #22518 **Iron Man** : « Iron Man » (2008) a ouvert l'univers cinématographique Marvel ; une bonne partie des dialogues a été improvisée, avec Robert Downey Jr. en tête.
+- #22519 **Avengers : Endgame** : La phrase « I love you 3000 », dans « Avengers : Endgame » (2019), vient des enfants de Robert Downey Jr., qui la disaient à leur père.
+- #22520 **Avengers : L'Ère d'Ultron** : La base ennemie d'« Avengers : L'Ère d'Ultron » (2015) est une vraie forteresse des Alpes italiennes, le fort de Bard, en vallée d'Aoste.
+- #22521 **The Dark Knight Rises** : Pour « The Dark Knight Rises » (2012), des milliers de figurants ont rempli le stade de Pittsburgh, transformé en stade de Gotham.
+- #22522 **Captain America : Civil War** : C'est dans « Captain America : Civil War » (2016) que Tom Holland enfile pour la première fois le costume de Spider-Man.
+- #22523 **Black Panther** : « Black Panther » (2018), de Ryan Coogler, a été le premier film de super-héros nommé à l'Oscar du meilleur film.
+- #22524 **Doctor Strange** : Certaines scènes de « Doctor Strange » (2016) ont été tournées à Katmandou, au Népal, avec Benedict Cumberbatch au milieu de la foule.
+- #22525 **Iron Man 3** : « Iron Man 3 » (2013) se passe à Noël, une habitude de son réalisateur Shane Black, qui avait aussi écrit « L'Arme fatale ».
+- #22526 **Spider-Man : Homecoming** : Le méchant de « Spider-Man : Homecoming » (2017), le Vautour, est joué par Michael Keaton, qui avait été Batman en 1989.
+- #22527 **Les Gardiens de la Galaxie Vol. 2** : La danse de Bébé Groot au début des « Gardiens de la Galaxie Vol. 2 » (2017) copie les pas du réalisateur, James Gunn, filmé en train de danser.
+- #22528 **Captain America : First Avenger** : Le héros de « Captain America : First Avenger » (2011) frappe Hitler sur la couverture de son tout premier numéro, daté de mars 1941.
+- #22529 **Batman Begins** : L'Himalaya de « Batman Begins » (2005) se trouve en Islande : l'entraînement de Bruce Wayne sur la glace a été filmé sur un glacier.
+- #22530 **Iron Man 2** : Scarlett Johansson joue la Veuve noire pour la première fois dans « Iron Man 2 » (2010), dont une scène se déroule au Grand Prix de Monaco.
+- #22531 **Thor** : « Thor » (2011) a été confié à Kenneth Branagh, grand habitué de Shakespeare, à l'aise avec les querelles de rois et de princes.
+- #22532 **Spider-Man : No Way Home** : Dans « Spider-Man : No Way Home » (2021), Alfred Molina retrouve les tentacules du Docteur Octopus, dix-sept ans après « Spider-Man 2 ».
+- #22533 **Suicide Squad** : « Suicide Squad » (2016) a remporté l'Oscar des meilleurs maquillages et coiffures, grâce entre autres à la peau d'écailles de Killer Croc.
+- #22534 **Thor : Ragnarok** : Dans « Thor : Ragnarok » (2017), la voix et les gestes de Korg, le gladiateur de pierre, sont ceux du réalisateur, Taika Waititi.
+- #22535 **Wonder Woman** : L'île des Amazones de « Wonder Woman » (2017) a été filmée dans le sud de l'Italie, notamment à Matera et sur la côte amalfitaine.
+- #22536 **Ant-Man** : Paul Rudd ne fait pas que jouer « Ant-Man » (2015) : il est aussi l'un des scénaristes du film.
+- #22537 **Spider-Man** : Dans « Spider-Man » (2002), Tobey Maguire rattrape vraiment tout le repas sur son plateau : un peu de colle, aucune image de synthèse et beaucoup de prises.
+- #22538 **Logan** : « Logan » (2017) a été nommé à l'Oscar du meilleur scénario adapté, une vraie rareté pour un film de super-héros.
+- #22539 **Captain America : Le Soldat de l'hiver** : Avec Robert Redford au générique, « Captain America : Le Soldat de l'hiver » (2014) rend hommage aux thrillers d'espionnage des années 1970.
+- #22540 **Deadpool 2** : En 2018, Josh Brolin a joué deux personnages de Marvel : Cable dans « Deadpool 2 » et Thanos dans « Avengers : Infinity War ».
+- #22541 **Batman v Superman : L'Aube de la Justice** : « Batman v Superman : L'Aube de la Justice » (2016) s'inspire en partie de « The Dark Knight Returns », BD de Frank Miller parue en 1986.
+- #22542 **Les Indestructibles** : Dans la version originale des « Indestructibles » (2004), la styliste Edna Mode a la voix d'un homme : Brad Bird, le réalisateur du film.
+- #22543 **The Amazing Spider-Man** : Le héros de « The Amazing Spider-Man » (2012) fabrique lui-même ses lance-toiles, comme dans les comics, alors que celui de 2002 s'en passait.
+- #22544 **Thor : Le Monde des ténèbres** : La grande bataille de « Thor : Le Monde des ténèbres » (2013) a pour décor Greenwich, le quartier de Londres connu pour son méridien.
+- #22545 **Spider-Man : New Generation** : « Spider-Man : New Generation » (2018) a reçu l'Oscar du film d'animation ; son héros, Miles Morales, est né dans les comics en 2011.
+- #22546 **Venom** : Dans « Venom » (2018), Tom Hardy se donne la réplique à lui-même : il joue Eddie Brock et fait aussi la voix du symbiote.
+- #22547 **Spider-Man : Far From Home** : « Spider-Man : Far From Home » (2019) envoie Peter Parker en voyage de classe en Europe, avec des étapes à Venise, Prague et Londres.
+- #22548 **Captain Marvel** : Quatre chats roux se sont partagé le rôle de Goose dans « Captain Marvel » (2019), dont l'actrice principale, Brie Larson, est allergique aux chats.
+- #22549 **Les Nouveaux Héros** : « Les Nouveaux Héros » (2014) se passe à San Fransokyo, une ville inventée par Disney en mariant San Francisco et Tokyo.
+- #22550 **Spider-Man 2** : Le combat sur le métro aérien de « Spider-Man 2 » (2004) est censé se passer à New York, mais ses décors ont été filmés à Chicago.
+- #22551 **X-Men : Days of Future Past** : « X-Men : Days of Future Past » (2014) adapte un récit de comics de 1981 et réunit à l'écran les deux générations d'acteurs de la saga.
+- #22552 **Man of Steel** : Dans « Man of Steel » (2013), le « S » sur la poitrine de Superman n'est pas une lettre : c'est un symbole de Krypton qui signifie « espoir ».
+- #22553 **Spider-Man 3** : Pour donner vie à l'Homme-sable de « Spider-Man 3 » (2007), l'équipe des effets visuels a passé environ six mois à faire des essais de sable.
+- #22554 **Aquaman** : Les scènes sous-marines d'« Aquaman » (2018) ont surtout été tournées au sec, avec des acteurs suspendus et des cheveux flottants ajoutés par ordinateur.
+- #22555 **Men in Black** : Avant le film de 1997, « Men in Black » était une petite série de comics de Lowell Cunningham, nourrie des rumeurs sur les hommes en noir.
+- #22556 **The Amazing Spider-Man : Le Destin d'un héros** : Pour « The Amazing Spider-Man : Le Destin d'un héros » (2014), Hans Zimmer a composé la musique avec Pharrell Williams et Johnny Marr.
+- #22557 **Ant-Man et la Guêpe** : Réunis au cinéma dans « Ant-Man et la Guêpe » (2018), les deux héros comptent parmi les fondateurs des Avengers dans les comics de 1963.
+- #22558 **X-Men : Apocalypse** : Méconnaissable sous le maquillage, Oscar Isaac joue dans « X-Men : Apocalypse » (2016) un mutant venu de l'Égypte antique.
+- #22559 **Les Indestructibles 2** : Sorti quatorze ans après le premier film, « Les Indestructibles 2 » (2018) reprend pourtant l'histoire exactement là où elle s'était arrêtée.
+- #22560 **Justice League** : « Justice League » (2017) porte à l'écran une équipe née en 1960 dans les comics DC, avec déjà Batman, Wonder Woman, Flash et Aquaman.
+- #22561 **Birdman** : Monté pour ressembler à un seul long plan, « Birdman » (2014) confie à Michael Keaton, ancien Batman, le rôle d'un ex-super-héros de cinéma.
+- #22562 **X-Men : Le Commencement** : « X-Men : Le Commencement » (2011) glisse ses mutants dans un vrai épisode de la guerre froide : la crise des missiles de Cuba, en 1962.
+- #22563 **L'Incroyable Hulk** : Lou Ferrigno, le géant vert de la série des années 1970, prête sa voix au monstre dans « L'Incroyable Hulk » (2008), avec Edward Norton.
+- #22564 **Kick-Ass** : Dans « Kick-Ass » (2010), Nicolas Cage imite, sous le masque de Big Daddy, la diction d'Adam West, le Batman télé des années 1960.
+- #22565 **X-Men** : Hugh Jackman a décroché Wolverine dans « X-Men » (2000) au dernier moment : Dougray Scott était retenu par « Mission : Impossible 2 ».
+- #22566 **The Batman** : Sous les prothèses du Pingouin, dans « The Batman » (2022), se cache l'acteur irlandais Colin Farrell, totalement méconnaissable.
+- #22567 **The Mask** : Cameron Diaz a tenu son tout premier rôle au cinéma dans « The Mask » (1994), face à un Jim Carrey au visage vert.
+- #22568 **X-Men Origins : Wolverine** : Ryan Reynolds joue déjà Wade Wilson dans « X-Men Origins : Wolverine » (2009), sept ans avant d'avoir son propre film, « Deadpool ».
+- #22569 **Venom : Let There Be Carnage** : « Venom : Let There Be Carnage » (2021) est réalisé par Andy Serkis, l'acteur qui a donné ses gestes et sa voix à Gollum.
+- #22570 **X-Men 2** : « X-Men 2 » (2003) s'ouvre sur l'assaut de la Maison-Blanche par Diablo, un mutant à la peau bleue capable de se téléporter.
+- #22571 **Zack Snyder's Justice League** : « Zack Snyder's Justice League » (2021) dure environ quatre heures ; cette version a vu le jour après une longue campagne de fans.
+- #22572 **Birds of Prey et la fantabuleuse histoire de Harley Quinn** : « Birds of Prey et la fantabuleuse histoire de Harley Quinn » (2020) suit une héroïne née dans un dessin animé, la série « Batman » de 1992.
+- #22573 **Men in Black II** : Michael Jackson fait une courte apparition dans « Men in Black II » (2002) : il y supplie qu'on l'engage comme « agent M ».
+- #22574 **Shang-Chi et la Légende des Dix Anneaux** : Le héros de « Shang-Chi et la Légende des Dix Anneaux » (2021) est né dans les comics Marvel en 1973, en pleine vogue des films de kung-fu.
+- #22575 **Doctor Strange in the Multiverse of Madness** : « Doctor Strange in the Multiverse of Madness » (2022) est signé Sam Raimi, le réalisateur d'« Evil Dead » et des « Spider-Man » avec Tobey Maguire.
+- #22576 **X-Men : L'Affrontement final** : Dans « X-Men : L'Affrontement final » (2006), Magneto arrache le pont du Golden Gate de San Francisco pour s'en servir de passerelle.
+- #22577 **Wolverine : Le Combat de l'immortel** : « Wolverine : Le Combat de l'immortel » (2013) emmène Logan au Japon, comme les comics de 1982 de Chris Claremont et Frank Miller.
+- #22578 **Hancock** : Joué par Will Smith, « Hancock » (2008) ne sort d'aucun comics : ce héros grognon vient d'un scénario original écrit dans les années 1990.
+- #22579 **Shazam!** : « Shazam! » (2019) cache six noms dans son cri magique : Salomon, Hercule, Atlas, Zeus, Achille et Mercure.
+- #22580 **Alita : Battle Angel** : « Alita : Battle Angel » (2019), réalisé par Robert Rodriguez et produit par James Cameron, adapte le manga « Gunnm » de Yukito Kishiro.
+- #22581 **Les 4 Fantastiques** : Avant de devenir Captain America, Chris Evans a joué un autre héros Marvel : la Torche humaine des « 4 Fantastiques » (2005).
+- #22582 **Incassable** : « Incassable » (2000) se passe à Philadelphie, comme « Sixième Sens », sorti un an plus tôt avec le même réalisateur et le même Bruce Willis.
+- #22583 **The Suicide Squad** : Dans « The Suicide Squad » (2021), de James Gunn, le requin King Shark parle en version originale avec la voix de Sylvester Stallone.
+- #22584 **Les Éternels** : Pour « Les Éternels » (2021), la réalisatrice Chloé Zhao a privilégié les décors naturels, notamment les paysages volcaniques des Canaries.
+- #22585 **Glass** : « Glass » (2019) a été tourné en partie dans un véritable hôpital psychiatrique fermé, à Allentown, en Pennsylvanie.
+- #22586 **Wonder Woman 1984** : Le centre commercial de « Wonder Woman 1984 » (2020) était à l'abandon, près de Washington : l'équipe l'a remis aux couleurs des années 1980.
+- #22587 **Deadpool & Wolverine** : Dans « Deadpool & Wolverine » (2024), Hugh Jackman porte enfin le costume jaune des comics, vingt-quatre ans après le premier « X-Men ».
+- #22588 **Spider-Man : Across the Spider-Verse** : Dans « Spider-Man : Across the Spider-Verse » (2023), le monde de Gwen ressemble à une aquarelle dont les couleurs suivent ses émotions.
+- #22589 **Thor : Love and Thunder** : Dans « Thor : Love and Thunder » (2022), Natalie Portman manie à son tour le marteau, une idée venue des comics de 2014.
+- #22590 **Batman** : Pour le « Batman » de Tim Burton (1989), avec Jack Nicholson en Joker, le chanteur Prince a composé un album entier.
+- #22591 **La Grande Aventure LEGO** : « La Grande Aventure LEGO » (2014) est en images de synthèse, mais imite de vraies briques filmées image par image, rayures comprises.
+- #22592 **Les Gardiens de la Galaxie : Volume 3** : « Les Gardiens de la Galaxie : Volume 3 » (2023) s'ouvre sur une version acoustique de « Creep », de Radiohead, qui accompagne Rocket.
+- #22593 **Les 4 Fantastiques et le Surfer d'argent** : Dans « Les 4 Fantastiques et le Surfer d'argent » (2007), le Surfer a le corps de Doug Jones et la voix de Laurence Fishburne.
+
+## villes_monuments
+
+- #21093 **Tour Eiffel** : La tour Eiffel, bâtie pour l'Exposition universelle de 1889, devait disparaître au bout de vingt ans. Son rôle d'antenne radio l'a sauvée. (Image : Wikimedia Commons.)
+- #21094 **Colisée** : Le Colisée tirerait son nom d'une statue géante de Néron, le Colosse, dressée tout près. Les Romains parlaient de l'amphithéâtre flavien. (Image : Wikimedia Commons.)
+- #21095 **Tour de Pise** : La tour de Pise a commencé à pencher dès sa construction, au XIIe siècle : le sol, trop mou, s'enfonçait d'un côté sous son poids. (Image : Wikimedia Commons.)
+- #21096 **Statue de la Liberté** : La statue de la Liberté est arrivée de France en pièces détachées, en 1885 : environ 350 morceaux rangés dans plus de 200 caisses. (Image : Wikimedia Commons.)
+- #21097 **Big Ben** : Big Ben est d'abord le surnom de la grosse cloche, qui pèse plus de 13 tonnes. La tour, elle, s'appelle Elizabeth Tower depuis 2012. (Image : Wikimedia Commons.)
+- #21098 **Sagrada Família** : La Sagrada Família, commencée en 1882, a occupé Antoni Gaudí jusqu'à sa mort, en 1926. Ses colonnes se ramifient comme des arbres. (Image : Wikimedia Commons.)
+- #21099 **Pyramide de Khéops** : La pyramide de Khéops, haute de près de 147 mètres à l'origine, est la seule des Sept Merveilles du monde antique encore debout. (Image : Wikimedia Commons.)
+- #21100 **Taj Mahal** : Le Taj Mahal n'est pas un palais mais un tombeau : l'empereur moghol Shah Jahan l'a fait bâtir au XVIIe siècle pour son épouse Mumtaz Mahal. (Image : Wikimedia Commons.)
+- #21101 **Machu Picchu** : Le Machu Picchu a été bâti par les Incas au XVe siècle, à plus de 2 400 mètres d'altitude. Ses plus beaux murs tiennent sans mortier. (Image : Wikimedia Commons.)
+- #21102 **Christ Rédempteur** : Le Christ Rédempteur de Rio, inauguré en 1931, est l'œuvre du sculpteur français Paul Landowski. Une mosaïque de stéatite, pierre tendre et claire, le recouvre. (Image : Wikimedia Commons.)
+- #21103 **Mont Saint-Michel** : Le Mont Saint-Michel, célèbre pour son abbaye, a aussi servi de prison jusqu'en 1863 : on le surnommait la « Bastille des mers ». (Image : Wikimedia Commons.)
+- #21104 **Château de Versailles** : Le château de Versailles était au départ un simple pavillon de chasse de Louis XIII. Sa galerie des Glaces compte 357 miroirs. (Image : Wikimedia Commons.)
+- #21105 **Notre-Dame de Paris** : Notre-Dame de Paris a vu ses 28 rois de façade décapités à la Révolution : on les prenait pour des rois de France, c'étaient ceux de la Bible. (Image : Wikimedia Commons.)
+- #21106 **Arc de triomphe de l’Étoile** : L'Arc de triomphe de l'Étoile sortait à peine de terre en 1810 : pour le mariage de Napoléon, on dressa une copie grandeur nature en bois et en toile. (Image : Wikimedia Commons.)
+- #21107 **Basilique du Sacré-Cœur de Montmartre** : La basilique du Sacré-Cœur de Montmartre reste blanche grâce à sa pierre : sous la pluie, elle libère de la calcite, qui blanchit en séchant. (Image : Wikimedia Commons.)
+- #21108 **Golden Gate Bridge** : Le Golden Gate Bridge a failli être rayé noir et jaune : la marine américaine voulait que ses navires le voient dans le brouillard. (Image : Wikimedia Commons.)
+- #21109 **Opéra de Sydney** : L'Opéra de Sydney a été dessiné par le Danois Jørn Utzon. Fâché, il quitta le chantier en 1966 et ne revint jamais voir le bâtiment terminé. (Image : Wikimedia Commons.)
+- #21110 **Grande Muraille de Chine** : La Grande Muraille de Chine servait aussi de télégraphe : de tour en tour, on donnait l'alerte par la fumée le jour et par le feu la nuit. (Image : Wikimedia Commons.)
+- #21111 **Kremlin de Moscou** : Le Kremlin de Moscou a un air d'Italie : Ivan III fit venir des architectes italiens, et ses murs portent des créneaux en queue d'hirondelle. (Image : Wikimedia Commons.)
+- #21112 **Basilique Saint-Pierre** : La basilique Saint-Pierre a demandé plus d'un siècle de travaux, de 1506 à 1626. Michel-Ange, déjà septuagénaire, en dessina la coupole. (Image : Wikimedia Commons.)
+- #21113 **Parthénon** : Le Parthénon a tenu plus de deux mille ans avant d'exploser en 1687 : les Ottomans y stockaient de la poudre, un tir vénitien l'a touché. (Image : Wikimedia Commons.)
+- #21114 **Angkor Vat** : Angkor Vat, bâti au XIIe siècle pour le dieu hindou Vishnou, est devenu un temple bouddhiste. Ses tours figurent sur le drapeau du Cambodge. (Image : Wikimedia Commons.)
+- #21115 **Alhambra** : L'Alhambra doit son nom à l'arabe « al-hamra », la rouge, comme ses murailles. Les sultans nasrides de Grenade y avaient leurs palais. (Image : Wikimedia Commons.)
+- #21116 **Stonehenge** : Stonehenge n'a pas été bâti qu'avec des pierres du coin : ses « pierres bleues » viennent du pays de Galles, à plus de 200 kilomètres. (Image : Wikimedia Commons.)
+- #21117 **Château de Neuschwanstein** : Le château de Neuschwanstein joue au Moyen Âge, mais Louis II de Bavière l'a lancé en 1869. Il a inspiré le château de la Belle au bois dormant de Disney. (Image : Wikimedia Commons.)
+- #21118 **Porte de Brandebourg** : La porte de Brandebourg s'est fait voler son char : Napoléon emporta le quadrige à Paris en 1806, et Berlin ne le récupéra qu'en 1814. (Image : Wikimedia Commons.)
+- #21119 **Burj Khalifa** : Le Burj Khalifa, inauguré à Dubaï en 2010, culmine à 828 mètres. Vu du ciel, son plan forme un Y qui l'aide à résister au vent. (Image : Wikimedia Commons.)
+- #21120 **Mont Rushmore** : Le mont Rushmore a été sculpté en grande partie à la dynamite, de 1927 à 1941. Chaque visage de président mesure environ 18 mètres. (Image : Wikimedia Commons.)
+- #21121 **Empire State Building** : L'Empire State Building a poussé à toute allure : ses 102 étages ont été bâtis en un peu plus d'un an, avant l'inauguration de 1931. (Image : Wikimedia Commons.)
+- #21122 **Tower Bridge** : Le Tower Bridge cache une ossature d'acier sous ses pierres, choisies pour s'accorder avec la Tour de Londres, juste à côté. (Image : Wikimedia Commons.)
+- #21123 **Atomium** : L'Atomium, construit à Bruxelles pour l'Exposition de 1958, représente une maille de cristal de fer agrandie 165 milliards de fois. (Image : Wikimedia Commons.)
+- #21124 **Sphinx de Gizeh** : Le Sphinx de Gizeh est taillé directement dans la roche. Napoléon n'a pas cassé son nez : un voyageur l'avait dessiné abîmé dès 1737. (Image : Wikimedia Commons.)
+- #21125 **Chichén Itzá** : Chichén Itzá est connue pour sa pyramide de Kukulcán : ses quatre escaliers et sa plateforme totalisent 365 marches, comme les jours de l'année. (Image : Wikimedia Commons.)
+- #21126 **Tour de Londres** : La Tour de Londres a abrité une ménagerie royale. Au XIIIe siècle, un ours blanc offert par le roi de Norvège pêchait dans la Tamise, au bout d'une corde. (Image : Wikimedia Commons.)
+- #21127 **Palais de Buckingham** : Le palais de Buckingham n'est devenu la résidence officielle des souverains britanniques à Londres qu'en 1837, avec la reine Victoria. (Image : Wikimedia Commons.)
+- #21128 **Cathédrale Saint-Basile** : La cathédrale Saint-Basile a été voulue par Ivan le Terrible pour fêter la prise de Kazan, au XVIe siècle. Ses couleurs vives sont venues plus tard. (Image : Wikimedia Commons.)
+- #21129 **Cathédrale Santa Maria del Fiore** : La cathédrale Santa Maria del Fiore, à Florence, doit sa coupole géante à Brunelleschi, qui l'éleva sans la charpente de soutien habituelle. (Image : Wikimedia Commons.)
+- #21130 **Tours Petronas** : Les tours Petronas, à Kuala Lumpur, sont reliées par une passerelle à 170 mètres du sol. Leur plan part d'une étoile à huit branches. (Image : Wikimedia Commons.)
+- #21131 **Acropole d’Athènes** : L'Acropole d'Athènes porte bien son nom, « ville haute » en grec. Six statues de femmes, les cariatides, y portent le porche de l'Érechthéion. (Image : Wikimedia Commons.)
+- #21132 **Château de Chambord** : Le château de Chambord, lancé par François Ier en 1519, a un escalier à double hélice : deux personnes peuvent s'y apercevoir sans jamais se croiser. (Image : Wikimedia Commons.)
+- #21133 **Pont du Gard** : Le pont du Gard, haut de près de 49 mètres, portait l'eau vers Nîmes. Sur 50 kilomètres, l'aqueduc romain ne descendait que d'une douzaine de mètres. (Image : Wikimedia Commons.)
+- #21134 **Aqueduc de Ségovie** : L'aqueduc de Ségovie tient sans une goutte de mortier : ses blocs de granit, empilés par les Romains, s'élèvent jusqu'à 28 mètres. (Image : Wikimedia Commons.)
