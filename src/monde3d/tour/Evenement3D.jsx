@@ -83,7 +83,7 @@ function Evenement({ e, team, teams, currentTeam }) {
   return (
     <Cadre nom="evt" titre={titre}>
       <div className={`scene-evt${tourbillon ? ' tourbillon' : ''}${large ? ' large' : ''}`}>
-        <Volume genre="miroir" className="miroir" v={{ image: estImage(img) ? img : null, signe: event?.icon, ouvert: tourbillon ? 0 : 1, glisse: true }} />
+        <Volume genre="miroir" className="miroir" v={{ anim: { cle: key, icone: event?.icon }, image: estImage(img) ? img : null, signe: event?.icon, ouvert: tourbillon ? 0 : 1, glisse: true }} />
         <div className="cote" key={phase}>{corps}{gestes && <footer>{gestes}</footer>}</div>
       </div>
     </Cadre>

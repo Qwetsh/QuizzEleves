@@ -1,0 +1,43 @@
+/* L'écran des événements : boîtier + vitre bombée par-dessus la toile animée. */
+.ecr { position: relative; aspect-ratio: 4 / 3; width: 100%; }
+.ecr-boitier { position: absolute; inset: 0; }
+.ecr-toile { display: block; width: 100%; height: 100%; background: #000; }
+.ecr-verre { position: absolute; pointer-events: none; }
+
+/* Fenêtre classique : moniteur de bord sci-fi */
+.ecr--hud .ecr-boitier {
+  border-radius: 14px; padding: 7px;
+  background: linear-gradient(160deg, #46527a 0%, #1a2038 38%, #10142a 62%, #2a3456 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(140, 214, 240, 0.6), 0 0 16px rgba(90, 200, 240, 0.45), 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+.ecr--hud .ecr-toile { border-radius: 9px; }
+.ecr--hud .ecr-verre { inset: 7px; border-radius: 9px; }
+.ecr-verre {
+  inset: 0;
+  background:
+    linear-gradient(152deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 26%, rgba(255, 255, 255, 0) 40%),
+    radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.38) 100%);
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(160, 232, 255, 0.22);
+}
+.ecr-led {
+  position: absolute; right: 16px; bottom: 1.5px; width: 5px; height: 5px; border-radius: 50%;
+  background: #4aff9a; box-shadow: 0 0 6px #4aff9a, 0 0 2px #fff;
+  animation: ecr-led 2.4s steps(1, end) infinite;
+}
+@keyframes ecr-led { 0%, 70% { opacity: 1; } 85% { opacity: 0.25; } }
+
+/* Téléphone : cadre doré (même habit que l'ancien tableau) */
+.ecr--or .ecr-boitier {
+  padding: 9px; border-radius: 16px;
+  background: linear-gradient(#ffe08a, #c07a22 45%, #8a4a14);
+  box-shadow: inset 0 0 0 2px #5a2c0b, 0 12px 26px #0a031ca0;
+}
+.ecr--or .ecr-toile { border-radius: 9px; box-shadow: 0 0 0 2px #5a2c0b; }
+.ecr--or .ecr-verre { inset: 9px; border-radius: 9px; }
+
+/* Vitre seule */
+.ecr--nu .ecr-toile, .ecr--nu .ecr-verre { border-radius: 10px; }
+
+@media (prefers-reduced-motion: reduce) { .ecr-led { animation: none; } }

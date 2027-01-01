@@ -144,8 +144,11 @@ if (import.meta.env.VITE_OFFLINE === '1') {
 
 // Panneau d'essai du Monde 3D (?essai) : serveur de développement seulement.
 const PanneauEssai = import.meta.env.DEV && params.has('essai') ? lazy(() => import('./monde3d/essai/PanneauEssai')) : null;
+// Aperçu des animations d'événements (?anims) : serveur de développement seulement.
+const ApercuAnims = import.meta.env.DEV && params.has('anims') ? lazy(() => import('./anims/evenements/Apercu')) : null;
 
 function Root() {
+  if (ApercuAnims) return <Suspense fallback={null}><ApercuAnims /></Suspense>;
   if (PanneauEssai) return <><App /><Suspense fallback={null}><PanneauEssai /></Suspense></>;
   if (import.meta.env.VITE_OFFLINE === '1') return <App />;
   if (calibrateMode) return <Suspense fallback={null}><MapCalibrator /></Suspense>;
