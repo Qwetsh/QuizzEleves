@@ -1,0 +1,11 @@
+/* TOUSSAINT LOUVERTURE. Février 1794 : la Convention abolit l'esclavage dans les colonies, que les insurgés de Saint-Domingue avaient déjà brisé les armes à la main. Le général, en grand uniforme, sur son cheval Bel-Argent, sous les palmes ; autour de lui, une famille libre et un officier qui lève le drapeau. Une scène droite, sans plaisanterie. */
+import { N, PI, sin, cos, cheval, hampe, drapeau, rev, tore } from './base.js';
+import { quidam, scene, pose, officier, bicorne, femme, garde, enfant, sansculotte, ACHEVAL, O } from './gens.js';
+export function socle(k, V) { const f = k.fins; for (const [r, y, c] of [[1.2, -.1, N.pierre2], [1.06, .04, N.creme]]) k.cyl('pierre', c, r, r + .04, .16, 26, 0, y, -.1); k.dans(-.05, .2, -.1, -PI + .25, 1.25, () => cheval(k, 1, { selle: N.bleu, lev: .75 })); hampe(k, 1.4, 0, .15, 2.0); drapeau(V, k, 1.43, 1.95, .15, .95, .58, 3); void f; }
+export const general = k => scene(k, [
+  [-.03, .98, -.1, -PI / 2 + .25, officier({ p: 4, cv: 'gris', coif: 'court', c: N.bleu, tient: O.epee, tete: q => bicorne(q, { galon: N.or, plume: N.rouge }), bouche: 'serre' }), t => ({ ...ACHEVAL, h: .26, md: [-.2, .44 + .01 * sin(t * 1.2), .14], coude: [[-1, .1, .1], null], od: { d: [-.15, 1, .25] }, mg: [.06, .1, .22], t: [.5 + .15 * sin(t * .4), 0] })],
+  [1.5, 0, .42, .1, garde({ p: 3, cv: 'noir', bouche: 'serre' }), t => pose('ferme', { md: [-.02, .3, .0 - .02], mg: [.05, .2, .04], coude: [[-1, 0, .3], [1, 0, .3]], t: [.3 * sin(t * .5), -.05] })],
+  [-1.45, 0, .55, .55, femme({ p: 4, c: '#f0c03a', t: null, f: N.blanc, cv: 'noir', tete: q => { q.boule('lisse', N.rouge, 1.1, 0, .34, -.12, { n: 11, sy: .85 }); q.boule('lisse', N.rouge, .42, .2, 1.12, .2, { n: 8 }); tore(q, 'lisse', N.blanc, 1.05, .09, 0, .36, -.1, { rx: PI / 2 - .1, n: 14 }); } }), t => pose('debout', { md: [-.13, .05, .1], mg: [.12, .1 + .01 * sin(t), .16], t: [.3, -.25] })],
+  [-1.0, 0, 1.0, .25, enfant({ p: 4, cv: 'noir', coif: 'boucles', c: N.blanc, b: N.bleu, tete: null }), t => pose('leve', { md: [-.2, .46 + .03 * sin(t * 3), .05], t: [.3, -.3] })],
+  [.95, 0, 1.0, -.25, sansculotte({ p: 3, cv: 'noir', c: N.blanc, b: N.creme, echarpe: null, bouche: 'sourire' }), t => pose('hanches', { t: [-.3 + .1 * sin(t * .6), -.25] })]]);
+void cos; void rev; void quidam;

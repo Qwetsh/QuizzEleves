@@ -1,0 +1,28 @@
+/* LE PLAN DE L'ÎLE : LA ROUTE DE LA SOIE EST UNE VRAIE SOIE. Devant à gauche, dans la cour du caravansérail de Samarcande, un rouleau de soie rouge tombe d'un chameau et se déroule ; le vent l'emporte, elle s'envole, devient DRAGON, survole toute l'Asie par-derrière et vient souffler le « vent divin » sur la flotte mongole, devant à droite.
+   Au fond, de gauche à droite : la yourte géante du Khan et ses bœufs, l'arbre d'argent de Karakorum, le palais de Kubilaï et sa planche à billets, l'alchimiste et sa poudre, l'horloge à eau de Su Song, le grand Bouddha de Kamakura sous les cerisiers. Devant : Samarcande, la princesse lutteuse Khutulun, le pont arc-en-ciel de Kaifeng, les imprimeurs coréens, Angkor et son fossé, la plage des samouraïs et le portique dans la mer.
+   Emplacements [x, z, altitude, rotation]. */
+import { lisse, fbm, distPolyligne, lisserPoints } from '../../socle/index.js';
+export const YOURTE = [-16.0, -5.4, .25, 0], GALOP = [-12.4, -.95, .12, 0], ARBRE = [-7.5, -7.9, .2, 0], PALAIS = [0, -7.3, .14, 0], POUDRE = [5.25, -4.3, .14, -.15], HORLOGE = [8.5, -7.4, .16, -.05], BOUDDHA = [14.6, -6.7, .2, -.12], GENJI = [18.7, -3.6, .2, -.35],
+  SAMARCANDE = [-15.6, 6.5, .14, .12], CARAVANE = [-12.9, 9.3, .1, 0], LUTTE = [-7.6, 5.5, .12, .05], PONT = [-1.6, 7.9, .1, 0], GORYEO = [4.1, 2.15, .14, 0], ANGKOR = [5.75, 7.9, .1, 0], DELHI = [-6.9, 10.3, .1, .05], RELAIS = [-11.1, 5.0, .12, .1], GO = [9.5, 2.6, .13, .15], PLAGE = [14.2, 1.55, .16, 0], MER = [14.4, 6.5];
+export const AMPLITUDE = -2.2, ONDES = 1;
+export const zRoute = x => AMPLITUDE * Math.sin(x / 22 * Math.PI) * (1 - .55 * Math.abs(x / 22) ** 4);
+export const RIVIERE = [[-1.5, 2.75, 0], [-1.6, 4.2, 0], [-1.65, 6.0, 0], [-1.6, 7.9, 0], [-1.55, 9.8, 0], [-1.4, 11.8, 0], [-1.3, 13.9, -.05]], LRIV = 2.1;
+export const LAC = { x: MER[0], z: MER[1], rx: 4.75, rz: 3.1, y: 0, creux: 1.3 };
+export const CHEMINS = [ // [points, largeur, dallé ?]
+  [[[0, -.9], [0, -2.2], [0, -4.2]], 2.0, 1], [[[-7.4, .6], [-7.3, -2.0], [-7.4, -5.6]], 1.3, 0], [[[8.4, -3.2], [8.5, -4.2], [8.5, -5.4]], 1.4, 1], [[[14.0, -2.9], [14.2, -3.8], [14.3, -4.8]], 1.3, 1],
+  [[[-15.4, 2.9], [-15.5, 4.2], [-15.5, 5.4]], 1.4, 0], [[[-7.8, 3.4], [-7.8, 4.2], [-7.7, 4.8]], 1.1, 0], [[[-4.4, 2.4], [-4.9, 4.5], [-4.8, 6.4], [-4.3, 7.6]], 1.3, 0], [[[1.1, 7.9], [1.9, 6.4], [1.9, 3.4], [2.0, .9]], 1.1, 0], [[[4.1, -.1], [4.1, .6], [4.1, 1.1]], 1.0, 1], [[[11.8, -.9], [12.0, .2], [12.4, .9]], 1.2, 0]
+].map(([p, l, d]) => { const q = lisserPoints(p, 12), X = q.map(a => a[0]), Z = q.map(a => a[1]); return { p: q, l, d, b: [Math.min(...X) - 1, Math.max(...X) + 1, Math.min(...Z) - 1, Math.max(...Z) + 1] }; });
+export const relief = (x, z) => .05 + .5 * (fbm(x * .16 + 8, z * .16 + 3, 2) - .42) + .9 * Math.exp(-(((x + 19.5) / 2.4) ** 2) - (((z + 1.5) / 3) ** 2)) * 0;
+export const PLATS = [[-17.0, -5.4, .25, 3.0], [-13.6, -5.0, .25, 2.4], [-11.0, -4.6, .25, 1.6], [-14.8, -1.1, .12, 1.3], [-12.4, -1.1, .12, 1.3], [-10.0, -1.1, .12, 1.3], [...ARBRE.slice(0, 3), 2.5], [-2.4, -7.4, .14, 2.9], [2.4, -7.4, .14, 2.9], [0, -5, .14, 2.4], [...POUDRE.slice(0, 3), 1.4], [...HORLOGE.slice(0, 3), 2.4], [...BOUDDHA.slice(0, 3), 2.9], [...GENJI.slice(0, 3), 1.3], [...SAMARCANDE.slice(0, 3), 2.6], [...CARAVANE.slice(0, 3), 2.3], [-9.6, 9.0, .1, 1.3], [...DELHI.slice(0, 3), 2.3], [...RELAIS.slice(0, 3), 1.3], [...GO.slice(0, 3), 1.4], [-4.1, 11.0, .1, .8], [...LUTTE.slice(0, 3), 2.3], [-4.2, 7.9, .14, 1.0], [1.0, 7.9, .14, 1.0], [...GORYEO.slice(0, 3), 1.7], [4.2, 7.9, .1, 2.5], [6.0, 7.9, .1, 2.7], [7.8, 7.9, .1, 2.5], [5.9, 11.0, .1, 1.2], [12.4, 1.35, .16, 1.1], [14.4, 1.35, .16, 1.1], [16.4, 1.35, .16, 1.1]].map(([x, z, h, r]) => ({ x, z, h, r, marge: .9, reserve: false }));
+const oval = (x, z, a, b, u, v) => Math.hypot((x - a) / u, (z - b) / v), carre = (x, z, a, b, u, v) => Math.max(Math.abs(x - a) / u, Math.abs(z - b) / v);
+export function sol(x, z) {
+  let t = 0, d = 0; for (const { p, l, d: dal, b } of CHEMINS) if (x > b[0] && x < b[1] && z > b[2] && z < b[3]) { const q = 1 - lisse(l * .5 - .14, l * .5 + .18, distPolyligne(p, x, z)[0] + .25 * (fbm(x * 2, z * 2, 2) - .5)); dal ? d = Math.max(d, q) : t = Math.max(t, q); }
+  const n = .2 * (fbm(x * 1.2, z * 1.2, 2) - .5), a = (P, u, v, dx = 0, dz = 0) => 1 - lisse(.9, 1.08, oval(x, z, P[0] + dx, P[1] + dz, u, v) + n), c = (P, u, v, dx = 0, dz = 0) => 1 - lisse(.97, 1.04, carre(x, z, P[0] + dx, P[1] + dz, u, v));
+  d = Math.max(d, c(PALAIS, 4.9, 3.6, 0, .6), c(HORLOGE, 2.0, 1.9, 0, .2), a(ARBRE, 2.5, 2.1), c(GORYEO, 1.7, 1.2), c(ANGKOR, 3.6, 2.7), .9 * a(DELHI, 2.3, 1.6), c(BOUDDHA, 2.2, 1.9, 0, .5) * .8);
+  t = Math.max(t, .55 * a(YOURTE, 3.6, 2.6), .7 * a(RELAIS, 1.5, .9), .8 * a(GALOP, 4.0, 1.0), .85 * a(LUTTE, 2.2, 1.5), .7 * a(POUDRE, 1.4, 1.0), .5 * a(PONT, 1.4, 1.2, -3.1), .5 * a(PONT, 1.3, 1.2, 2.9));
+  const s = Math.max(lisse(-10.2, -12.2, x + 6 * n) * lisse(3.4, 5.0, z + 5 * n), a(PLAGE, 4.2, 1.0, 0, .35), 1 - lisse(1.05, 1.3, oval(x, z, LAC.x, LAC.z, LAC.rx, LAC.rz))), r = Math.max(t, d, s);
+  const bois = lisse(9.8, 11.5, x) * lisse(-2.6, -4.4, z);
+  return { terre: 1.1 * t * (1 - Math.max(d, s)), dalle: 1.35 * d * (1 - .6 * s), sable: 1.3 * s * (1 - d), foret: (.35 * lisse(.55, .75, fbm(x * .35 + 4, z * .35 + 9, 2)) + .5 * bois) * (1 - r) };
+}
+/* Le chemin du dragon dans le ciel : du ballot du chameau au-dessus de la mer */
+export const SOIE = [[-11.9, .32, 9.75], [-12.5, .2, 9.95], [-14.0, .22, 10.15], [-16.4, 1.0, 9.9], [-19.6, 2.9, 6.6], [-21.2, 4.3, 2.6], [-21.4, 5.6, -1.6], [-18.0, 7.3, -8.0], [-12.2, 7.9, -10.6], [-6.0, 7.6, -11.2], [0, 8.6, -10.8], [6.0, 7.9, -11.0], [11.4, 8.2, -10.6], [17.0, 7.9, -8.0], [20.4, 6.6, -3.4], [20.6, 5.3, 1.2], [18.6, 4.6, 4.4]];

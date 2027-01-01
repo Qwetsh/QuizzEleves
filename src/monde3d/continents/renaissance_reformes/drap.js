@@ -1,0 +1,28 @@
+/* LE CAMP DU DRAP D'OR, juin 1520. François Ier et Henri VIII avaient juré de ne pas se mesurer l'un à l'autre. Ils ont lutté quand même, et François a fait tomber Henri d'un croc-en-jambe. Tentes dorées, fontaine de vin, deux reines qui lèvent les yeux au ciel. */
+import { Q, PI, TAU, sin, cos, abs, max, mix, lisse, rev, tore, perche, tente, ecu, fanions, mobile, vif, ancre } from './base.js';
+import { acteur, pose, noble, dame, scene, suisse, T, couronne, beret } from './gens.js';
+const V = '#3f9a5a';
+export function camp(k, Vo) {
+  const f = k.fins; tente(k, -1.95, -1.35, 1.12, 1.1, 2.75, [Q.or, '#ffdc7a'], { porte: .35, lambrequin: Q.bleu, pommeau: Q.or }); tente(k, 1.95, -1.4, 1.12, 1.1, 2.75, [Q.or, V, Q.lin, V], { porte: -.35, lambrequin: Q.lin, pommeau: Q.or }); tente(k, .0, -2.15, .72, .8, 1.95, [Q.or, Q.rouge], { porte: 0, lambrequin: Q.lin, n: 12 });
+  for (const [x, c, c2] of [[-1.95, Q.bleu, Q.or], [1.95, Q.rouge, Q.lin], [0, Q.or, Q.rouge]]) { const z = x ? (x < 0 ? -1.35 : -1.4) : -2.15, h = x ? 3.1 : 2.3; perche(k, Q.boisC, [x, h - .2, z], [x, h + .35, z], .018, .014, 'lisse', 4); Vo.fanion(k, x, h + .2, z, .8, .32, c, c2, x); } ecu(k, -2.75, 1.0, .05, .36, Q.bleu, Q.or, .3); ecu(k, 2.75, 1.0, .0, .36, Q.rouge, Q.or, -.3, 'lion'); for (const s of [-1, 1]) perche(k, Q.bois, [s * 2.75, 0, -.02], [s * 2.75, 1.1, -.02], .03, .03, 'lisse', 5);
+  /* lice ronde, corde rouge et or */
+  k.cyl('lisse', '#f6dca0', 1.32, 1.38, .06, 30, 0, 0, 1.15); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + .31, b = a + TAU / 10; if (i === 2 || i === 1) { k.cyl('lisse', Q.or, .035, .04, .42, 6, sin(a) * 1.5, 0, 1.15 + cos(a) * 1.5); } k.cyl('lisse', i % 2 ? Q.rouge : Q.lin, .035, .04, .42, 6, sin(a) * 1.5, 0, 1.15 + cos(a) * 1.5); f.boule('lisse', Q.or, .05, sin(a) * 1.5, .45, 1.15 + cos(a) * 1.5, { n: 6 }); perche(f, Q.rouge, [sin(a) * 1.5, .36, 1.15 + cos(a) * 1.5], [sin(b) * 1.5, .36, 1.15 + cos(b) * 1.5], .016, .016, 'lisse', 4); }
+  /* deux tabourets de velours pour les couronnes, qu'on a posées avant de se battre */ for (const s of [-1, 1]) { k.cyl('lisse', Q.or, .13, .15, .34, 9, s * 1.72, 0, .6); f.boite('lisse', Q.rougeF, .36, .08, .36, s * 1.72, .34, .6, .3); }
+  /* fontaine où coule du vin */
+  k.dans(0, 0, -.95, 0, 1, () => { k.cyl('lisse', Q.marbre, .46, .5, .26, 8, 0, 0, 0); f.cyl('lisse', '#8a1a3a', .4, .4, .02, 16, 0, .25, 0); rev(k, 'lisse', Q.or, [[.09, .2], [.06, .5], [.24, .62], [.22, .68], [.05, .66], [.05, .9], [.1, .94], [0, 1.0]], 12); f.boule('lisse', Q.or, .1, 0, 1.08, 0, { n: 8 }); for (let i = 0; i < 4; i++) { const a = i * PI / 2 + .5; f.tube('lisse', '#a82048', [[sin(a) * .22, .66, cos(a) * .22], [sin(a) * .33, .58, cos(a) * .33], [sin(a) * .36, .26, cos(a) * .36]], .018, 8, 4); } });
+  fanions(k, [-1.95, 1.9, -.4], [0, 1.75, -1.6], [Q.bleu, Q.or, Q.lin], { creux: .2, t: .13 }); fanions(k, [0, 1.75, -1.6], [1.95, 1.9, -.4], [Q.rouge, V, Q.lin], { creux: .2, t: .13 });
+}
+/* La lutte : douze secondes, toujours le même vainqueur */
+export function lutte(k) {
+  const G = ancre(k, 0, .05, 1.15), A = acteur(noble({ p: 0, c: Q.lin, c2: Q.bleu, b: Q.bleu, bonnet: null, cv: 'noir', coif: 'carre', barbe: 'courte', bouche: 'serre', sourcils: .5, col: 0 }), { s: 1.24 }), B = acteur(noble({ p: 5, c: Q.lin, c2: Q.rouge, b: Q.lin, bonnet: null, cv: 'roux', coif: 'court', barbe: 'courte', ventre: 1.5, bouche: 'oh', yeux: 'ronds', col: 0 }), { s: 1.26 }); G.add(A.g, B.g); const C = [-1, 1].map(s => { const c = mobile(q => couronne(q), {}); c.scale.setScalar(.15); c.position.set(s * 1.72, .255, -.55); G.add(c); return c; }); void C;
+  return { groupe: G, maj(t) { const u = (t / 11 + .42) % 1, chute = lisse(.5, .6, u) * (1 - lisse(.84, .9, u)), vol = sin(PI * lisse(.5, .6, u)) * (u < .61 ? 1 : 0), m = sin(t * 2.4) * (1 - chute), tourne = .35 * sin(t * .5), e = .27, c = cos(tourne), s = sin(tourne);
+    A.g.position.set(-e * c - .12 * chute, 0, e * s); A.g.rotation.y = PI / 2 + tourne; B.g.position.set(e * c + .5 * chute, .12 * chute + .5 * vol, -e * s); B.g.rotation.set(0, -PI / 2 + tourne, 0);
+    A.place(chute > .5 ? pose('hourra', { h: .34 + .02 * abs(sin(t * 6)), t: [0, -.15] }) : pose('ferme', { pen: .42 + .05 * m, md: [-.14, .28, .3], mg: [.15, .2, .32], pd: [-.13, .045, -.14 + .05 * m], pg: [.12, .045, .14], t: [.2, -.2] }));
+    const q = chute; B.place({ ...pose('ferme'), h: mix(.33, .13, q), pen: mix(.42 - .05 * m, -1.45, q), md: [mix(-.14, -.24, q), mix(.24, .3, q), mix(.3, .02, q)], mg: [mix(.15, .24, q), mix(.2, .3, q), mix(.32, .02, q)], pd: [-.13, mix(.045, .48 + .05 * sin(t * 7), q), mix(-.14, .2, q)], pg: [.13, mix(.045, .42 - .05 * sin(t * 7), q), mix(.14, .26, q)], t: [0, mix(-.2, .1, q)] }); } };
+}
+const reine = (o) => dame({ ...o, tete: q => couronne(q) });
+export const spectateurs = k => scene(k, [
+  [-.98, 0, -.35, .5, reine({ p: 0, c: Q.bleu, c2: Q.or, cv: 'chatain', bouche: 'moue' }), t => pose('croise', { t: [.3 + .5 * lisse(.6, .9, sin(t * .5)), -.3 * lisse(.2, .8, sin(t * .5))] }), 1.15], [1.0, 0, -.35, -.5, reine({ p: 1, c: Q.rouge, c2: Q.lin, cv: 'roux', bouche: 'moue' }), t => pose('hanches', { md: [-.07, .36, .17], t: [-.2, .1 - .35 * lisse(.2, .8, sin(t * .5 + .4))] }), 1.15],
+  [-2.15, 0, 1.3, 1.5, noble({ p: 2, c: Q.bleu, c2: Q.or, b: Q.lin, cv: 'brun', bouche: 'rit' }), t => pose('hourra', { h: .34 + .07 * abs(sin(t * 4)), pd: [-.08, .045 + .07 * abs(sin(t * 4)), 0], pg: [.08, .045 + .07 * abs(sin(t * 4)), 0] })], [2.15, 0, 1.3, -1.5, noble({ p: 0, c: V, c2: Q.lin, b: Q.lin, cv: 'blond', bouche: 'oh', yeux: 'ronds', sourcils: -.8 }), t => pose('tete', { t: [.25 * sin(t * 1.7), 0] })]
+]);
+void rev; void tore; void vif; void suisse; void beret;
