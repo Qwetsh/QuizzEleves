@@ -13,9 +13,9 @@ import {
 import {
   fetchQuestionRows, saveQuestionRow, deleteQuestionRow, refreshQuestions, uploadQuestionMedia,
 } from '../../logic/questionsConfig';
-import { currentAdmin, signInAdmin, signOutAdmin } from '../../logic/adminAuth';
 import { useGameStore } from '../../store/gameStore';
 import ThemesEditor from './ThemesEditor';
+import { useAdmin, LoginBar, BoutonDeconnexion, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 import { imageTranche } from '../Chambre/images';
 import '../../styles/editeurs.css';
@@ -75,32 +75,6 @@ function MediaPicker({ url, onChange, label, compact }) {
   );
 }
 
-// Connexion : lire est libre, enregistrer demande un compte autorisé (quete_admins).
-function LoginBar({ onLogin }) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState(null);
-  const submit = async (e) => {
-    e.preventDefault();
-    if (busy) return;
-    setBusy(true); setErr(null);
-    try { onLogin(await signInAdmin(email, password)); }
-    catch (ex) { setErr(ex.message || 'Connexion impossible'); setPassword(''); setBusy(false); }
-  };
-  return (
-    <form className="qed-toolbar ed-serrure" onSubmit={submit}>
-      <span><Pic n="cadenas" /> Lecture seule. Connecte-toi pour modifier les questions.</span>
-      <input className="qed-search" type="email" required autoComplete="username" placeholder="Adresse e-mail"
-        aria-label="Adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input className="qed-search" type="password" required autoComplete="current-password" placeholder="Mot de passe"
-        aria-label="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
-      <button type="submit" className="ed-touche ed-touche--go" disabled={busy}>{busy ? 'Connexion…' : 'Se connecter'}</button>
-      {err && <span className="qed-err" role="alert">{err}</span>}
-    </form>
-  );
-}
-
 // Validation : énoncé + 2 réponses mini, et la bonne réponse non vide.
 function validate(d) {
   if (!d.q.trim() || !d.rep_a.trim() || !d.rep_b.trim()) return false;
@@ -127,9 +101,9 @@ export default function QuestionsEditor({ onClose }) {
   const [draft, setDraft] = useState(null);   // question éditée (ou null)
   const [busy, setBusy] = useState(false);
   const [showEn, setShowEn] = useState(false);
-  const [admin, setAdmin] = useState(null);   // adresse du compte connecté (ou null)
+  const admin = useAdmin();
 
-  useEffect(() => { load(); currentAdmin().then(setAdmin).catch(() => {}); }, []);
+  useEffect(() => { load(); }, []);
   async function load() {
     setError(null);
     try { setRows(await fetchQuestionRows()); }
@@ -293,14 +267,11 @@ export default function QuestionsEditor({ onClose }) {
           <button className="ed-touche" onClick={load} disabled={busy}>
             <Pic n="relire" /> Recharger
           </button>
-          {admin && (
-            <button className="ed-touche" title={admin} disabled={busy}
-              onClick={async () => { await signOutAdmin(); setAdmin(null); setError(null); }}><Pic n="sortir" /> Se déconnecter</button>
-          )}
+          <BoutonDeconnexion disabled={busy} />
           <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
 
-        {!admin && <LoginBar onLogin={setAdmin} />}
+        <LoginBar quoi="les questions" />
 
         {showThemes && <ThemesEditor onClose={() => { setShowThemes(false); load(); }} />}
 
@@ -536,7 +507,7 @@ export default function QuestionsEditor({ onClose }) {
                 )}
                 <button className="ed-touche" onClick={() => setDraft(null)} disabled={busy}>Annuler</button>
                 {!validate(draft) && <span className="qed-err">Énoncé, 2 réponses min. et bonne réponse requise.</span>}
-                {!admin && <span className="qed-err">Connecte-toi (en haut) pour enregistrer.</span>}
+                <RappelConnexion />
                 {error && <span className="qed-err">{error}</span>}
               </div>
             </div>

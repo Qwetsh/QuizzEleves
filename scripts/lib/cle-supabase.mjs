@@ -1,4 +1,5 @@
-// Clé Supabase des scripts. L'écriture dans quete_questions est fermée à la clé
+// Clé Supabase des scripts. L'écriture dans les tables de contenu (quete_questions,
+// quete_items, quete_themes…) et les buckets quete-* est fermée à la clé
 // publique : il faut la clé SECRÈTE, gardée hors du dépôt dans `.env.local`
 // (ignoré par git), sur une ligne :
 //   SUPABASE_SERVICE_ROLE_KEY=sb_secret_...

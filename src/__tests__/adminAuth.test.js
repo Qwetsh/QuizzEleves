@@ -8,10 +8,10 @@ vi.mock('../logic/supabaseClient.js', () => ({
     from: () => ({ delete: () => ({ eq: () => ({ select: h.del }) }) }),
   },
 }));
-import { signInAdmin } from '../logic/adminAuth.js';
+import { signInAdmin, signOutAdmin, currentAdmin, subscribeAdmin } from '../logic/adminAuth.js';
 import { deleteQuestionRow } from '../logic/questionsConfig.js';
 
-describe('connexion de l’éditeur de questions', () => {
+describe('connexion des éditeurs', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     h.signIn.mockResolvedValue({ data: { user: { email: 'prof@example.test' } }, error: null });
@@ -22,6 +22,19 @@ describe('connexion de l’éditeur de questions', () => {
     expect(await signInAdmin(' prof@example.test ', 'x')).toBe('prof@example.test');
     expect(h.signIn).toHaveBeenCalledWith({ email: 'prof@example.test', password: 'x' });
     expect(h.signOut).not.toHaveBeenCalled();
+  });
+
+  it('partage la connexion entre les éditeurs, puis la ferme pour tous', async () => {
+    const vu = [];
+    const arreter = subscribeAdmin(() => vu.push(currentAdmin()));
+    h.rpc.mockResolvedValue({ data: true, error: null });
+    await signInAdmin('prof@example.test', 'x');
+    await signOutAdmin();
+    h.rpc.mockResolvedValue({ data: false, error: null });
+    await expect(signInAdmin('eleve@example.test', 'x')).rejects.toThrow();
+    arreter();
+    expect(vu).toEqual(['prof@example.test', null, null]);
+    expect(currentAdmin()).toBe(null);
   });
 
   it('refuse et déconnecte un compte non autorisé', async () => {

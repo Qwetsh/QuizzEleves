@@ -6,9 +6,10 @@
 // UPSERT par clé (préfixe `pe`) — n'écrase QUE ces objets. Idempotent.
 //   node scripts/seed-pool-themes.mjs
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const supabase = createClient(URL, KEY, { auth: { persistSession: false } });
 
 // [key, name, icon, img, slot, rarity, price, desc, effects]
