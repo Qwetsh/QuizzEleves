@@ -1,0 +1,19 @@
+/* LES GENS DE LA PRÉHISTOIRE, du premier qui marche debout au premier qui ouvre son pain. Le corps vient de « Rome antique » ; ici on l'habille de peaux cousues, de fourrures, de perles et, à droite, de lin et de laine teinte.
+   lucy, peaux, chasseuse, nordique, paysan… rendent une tenue pour quidam (immobile) ou acteur (animé). */
+import { PI, TAU, sin, cos, R, O, tore, perche, fonce, une, geo } from './base.js';
+import { homme, femme, enfant, quidam, acteur, scene, pose, pas, souffle, cape, T } from '../rome_antique/gens.js';
+export { homme, femme, enfant, quidam, acteur, scene, pose, pas, souffle, cape, T };
+/* Col de fourrure : touffes autour du cou */
+export const col = (q, c = '#e6c99a', r = .1, y = .25) => { for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; q.boule('lisse', i % 2 ? c : fonce(c, .85), .052, sin(a) * r, y - .012 * (i % 2), cos(a) * r * .85, { n: 5 }); } };
+const bord = (q, c) => { for (let i = 0; i < 11; i++) { const a = i / 11 * TAU; q.cone('lisse', i % 2 ? c : fonce(c, .82), .045, .1, 4, sin(a) * .185, -.1, cos(a) * .16, { rx: PI }); } };
+const collier = q => { for (let i = -3; i < 4; i++) q.boule('lisse', i % 2 ? O.craie : O.ocre, .016, sin(i * .3) * .088, .225 - .035 * cos(i * .42), .03 + cos(i * .3) * .088, { n: 4 }); };
+const TEINTES = [O.peau, O.peau2, '#a85a30', '#7a4630', '#c98a4a'];
+export const peaux = ({ i = 0, c = TEINTES[i % 5], ruff = '#e6c99a', plus = null, ...o } = {}) => homme({ p: [1, 2, 3, 2, 0][i % 5], c, g: O.boisF, manche: 'sans', cv: ['brun', 'noir', 'roux', 'chatain'][i % 4], coif: ['boucles', 'long', 'court', 'tresses'][i % 4], pieds: O.peau2, ...o, plus: q => { if (ruff) col(q, ruff); bord(q, c); collier(q); if (plus) plus(q); } });
+/* Parka cousue, capuche de fourrure : les gens du froid */
+export const nordique = ({ i = 0, c = ['#c8753a', '#9a4a2c', '#d9a05a', '#7a4a3a'][i % 4], plus = null, tete = null, ...o } = {}) => homme({ p: [2, 1, 3][i % 3], c, g: O.craie, manche: 'longue', long: true, bas: fonce(c, .7), pieds: O.boisF, cv: 'noir', coif: 'chauve', gants: O.peau2, ...o, plus: q => { col(q, '#fff0d6', .11, .255); tore(q, 'lisse', O.craie, .185, .022, 0, -.1, 0, { rx: PI / 2, n: 12, sy: .86, f: 4 }); if (plus) plus(q); }, tete: q => { q.dome('lisse', c, 1.16, 0, .1, -.16, { n: 11, sy: 1.1 }); for (let j = 0; j < 11; j++) { const a = -.6 + j / 10 * (PI + 1.2); q.boule('lisse', j % 2 ? '#fff6e4' : '#ead2a8', .2, cos(a) * 1.02, .12 + sin(a) * 1.02, .22, { n: 5 }); } if (tete) tete(q); } });
+/* Ceux d'avant : Lucy et les siens, pelage brun, museau court ; petits et bien droits */
+export const lucy = ({ c = '#7a4a30', ...o } = {}) => ({ peau: '#8f5c40', c, manche: 'sans', bas: c, long: true, cm: c, pieds: '#8f5c40', semelle: '#5a3626', cv: c, coif: 'court', sourcils: -.1, ...o, chaussettes: null, surtete: q => { q.boule('lisse', '#a8745a', .44, 0, -.42, .62, { n: 9, sy: .8, sz: .8 }); tore(q, 'lisse', '#5a2a22', .22, .035, 0, -.36, .93, { arc: 2.3, rz: PI + .42, n: 8, f: 4 }); for (const v of [-1, 1]) q.boule('lisse', '#4a2a20', .04, v * .1, -.16, .96, { n: 4 }); q.boule('lisse', '#8a563c', .66, 0, .31, .34, { n: 9, sy: .2, sz: .88 }); } });
+/* Ceux des villages : lin écru, laine teinte, perles */
+export const paysan = ({ i = 0, c = [O.lin, O.ocreC, '#8fae5a', '#e8c070', '#7fa8c0'][i % 5], ...o } = {}) => homme({ p: [1, 2, 0, 3][i % 4], c, g: O.ocre, cl: null, manche: 'courte', cv: ['brun', 'noir', 'chatain'][i % 3], coif: ['court', 'boucles'][i % 2], pieds: O.peau, ...o });
+export const paysanne = ({ i = 0, c = [O.ocre, '#e8b04a', '#6f9fb8', O.lin][i % 4], ...o } = {}) => femme({ p: [2, 1, 3, 0][i % 4], c, g: O.craie, cv: ['noir', 'brun', 'roux'][i % 3], coif: ['tresses', 'chignon', 'long'][i % 3], pieds: O.peau, ...o, plus: q => { collier(q); if (o.plus) o.plus(q); } });
+void cos; void R; void perche; void une; void geo;

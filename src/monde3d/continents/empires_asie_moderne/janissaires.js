@@ -1,0 +1,21 @@
+/* LA MARMITE DES JANISSAIRES. Chez eux le chaudron est sacré : le colonel porte le titre de « soupier » et commande à la louche. Quatre hauts bonnets blancs défilent écuelle en main, une cuillère plantée au chapeau ; un cinquième boude, assis sur sa marmite renversée : c'est ainsi qu'on fait savoir au sultan qu'on est en grève. */
+import { A, PI, TAU, sin, cos, abs, max, rev, tore, perche, buches, fumee, ancre, mobile, vif, fonce, nappe } from './base.js';
+import { scene, pose, pas, janissaire } from './gens.js';
+const marmite = (k, s, c = A.cuivre, t = {}) => rev(k, 'lisse', c, [[0, 0], [.55 * s, .05 * s], [.8 * s, .3 * s], [.82 * s, .6 * s], [.68 * s, .82 * s], [.74 * s, .9 * s], [.68 * s, .9 * s], [.6 * s, .78 * s], [0, .78 * s]], 22, 0, 0, 0, t);
+export function camp(k, V) {
+  const f = k.fins; for (const [x, c, s] of [[-1.75, A.turq, 1], [1.75, A.rouge, 1]]) k.dans(x, 0, -.95, 0, s, () => { rev(k, 'lisse', A.nacre, [[.82, 0], [.8, .7]], 16); for (let i = 0; i < 8; i++) rev(k, 'lisse', i % 2 ? c : A.nacre, [[.96, .66], [.45, 1.1], [0, 1.65]], 2, 0, 0, 0, { a0: i / 8 * TAU, a1: (i + 1) / 8 * TAU }); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; f.boule('lisse', i % 2 ? A.or : c, .075, sin(a) * .95, .63, cos(a) * .95, { n: 5, sz: .5 }); } f.plaque('lisse', A.encre, [[-.22, 0], [.22, 0], [0, .66]], .02, 0, 0, .82); f.boule('lisse', A.or, .08, 0, 1.7, 0, { n: 7 }); V.fanion(k, 0, 1.95, 0, .55, .22, c, A.or, x); perche(f, A.boisF, [0, 1.6, 0], [0, 2.1, 0], .016, .016, 'lisse', 4); });
+  /* le grand chaudron sur son feu */
+  buches(k, 0, 0, .0, .9); for (let i = 0; i < 3; i++) { const a = i / 3 * TAU + .5; k.boite('lisse', A.grisF, .16, .34, .16, sin(a) * .5, 0, cos(a) * .5, a); } k.pousse(0, .32, 0); marmite(k, 1); for (const y of [.35, .58]) tore(f, 'lisse', A.or, .825, .022, 0, y, 0, { rx: PI / 2, n: 24, f: 4 }); for (const v of [-1, 1]) tore(k, 'lisse', A.cuivreF, .16, .035, v * .86, .55, 0, { n: 12 }); rev(f, 'lisse', '#f0b85a', [[.63, .8], [0, .83]], 18); for (let i = 0; i < 9; i++) f.boule('lisse', ['#ff8a3a', '#6fb84a', '#fff0cf'][i % 3], .07, sin(i * 2.4) * (.15 + .045 * i), .83, cos(i * 2.4) * (.15 + .045 * i), { n: 6, sy: .6 }); k.tire();
+  k.boite('lisse', A.boisF, .6, .5, .5, 0, 0, -1.0); f.boite('lisse', A.boisC, .64, .05, .54, 0, .46, -1.0);
+  /* la marmite de la grève, à l'envers */
+  k.dans(1.75, .5, .95, 0, .55, () => { k.penche(0, 0, 0, PI, 0, 0, () => marmite(k, 1, A.cuivreF)); }); rev(f, 'lisse', '#f0b85a', [[.75, .0], [.6, .02], [0, .02]], 12, 1.9, 0, 1.05, { sz: .6 });
+}
+export const vapeur = k => { const p = ancre(k); fumee(p, 0, 1.3, .2, { couleur: '#fbe6d2', taille: .6, monte: 1.8, n: 6, opacite: .16 }); return { groupe: p, maj() {} }; };
+const ecuelle = q => { rev(q, 'lisse', A.cuivre, [[.05, 0], [.12, .07], [.11, .07], [0, .04]], 10, 0, -.01, .02); };
+const louche = q => { perche(q, A.boisC, [0, -.95, 0], [0, .5, 0], .022, .022, 'lisse', 6); q.boule('lisse', A.or, .13, 0, -1.02, 0, { n: 9, sy: .7 }); };
+export const regiment = k => scene(k, [
+  [0, .5, -.95, 0, janissaire({ c: A.vertF, p: 1, cv: 'gris', ventre: 1.3, bouche: 'crie', sourcils: .6, tient: louche, s: 1 }), t => { const a = t * 1.1; return pose('ferme', { md: [-.12 + .1 * sin(a), .2 + .03 * cos(a), .26 + .05 * cos(a)], mg: [.1 + .1 * sin(a), .1, .25 + .05 * cos(a)], od: { d: [-.15 * sin(a), .9, -.35 - .1 * cos(a)] }, t: [.3 * sin(t * .7), .1] }); }, 1.2],
+  ...[0, 1, 2, 3].map(i => [0, 0, 0, 0, janissaire({ c: [A.rouge, A.bleu, A.rouge, A.bleu][i], p: i, bouche: ['serre', 'sourire', 'serre', 'rit'][i], tient: ecuelle }), (t, g) => { const a = t * .3 + i * .42 - .4; g.position.set(1.95 * cos(a) * 1.0, 0, .35 + 1.25 * sin(a)); g.rotation.y = Math.atan2(-1.95 * sin(a), 1.25 * cos(a)); return pas(t * 5.2, .12, { md: [-.06, .15, .22], od: { d: [0, 1, 0] }, mg: [.1, .13, .2] }); }]),
+  [1.75, .32, .95, .35, janissaire({ c: '#c8503a', p: 2, bouche: 'moue', sourcils: .8 }), t => pose('assis', { h: .24, pd: [-.09, -.26, .2], pg: [.09, -.26, .2], md: [.05, .12, .14], mg: [-.05, .1, .15], coude: [[-1, -.3, .1], [1, -.3, .1]], t: [.5 + .25 * (sin(t * .5) > .6 ? 1 : 0), -.05] })]
+]);
+void abs; void max; void mobile; void vif; void fonce; void nappe;

@@ -1,0 +1,21 @@
+/* LE CODE CIVIL, 1804, ET LES LYCÉES. Un énorme livre rouge et or ouvert sur son lutrin : une seule loi pour tout le pays. Un juriste à perruque lit l'article du jour à la baguette, deux lycéens en uniforme prennent la dictée, et un troisième dort sur son tambour. À côté, la ruche impériale : l'abeille remplace la fleur de lys, et elle ne demande l'avis de personne. */
+import { N, PI, TAU, sin, cos, abs, hach, barre, rev, tore, mobile, vif, sac, allege } from './base.js';
+import { quidam, scene, pose, habit, garde, bicorne, O } from './gens.js';
+export function livre(k) {
+  const f = k.fins; k.boite('planches', N.boisF, 1.5, .5, .5, 0, 0, -.45); k.boite('lisse', N.or, 1.6, .07, .6, 0, .5, -.45); k.boite('planches', N.boisF, 2.4, .1, .8, 0, -.02, -.4);
+  k.pousse(0, .56, -.3, 0, 1, -.42); for (const v of [-1, 1]) { k.pousse(v * .02, 0, 0, v * -.16); k.boite('lisse', '#c8203a', 1.3, 1.62, .08, v * .66, 0, -.06); k.boite('lisse', '#fff3d4', 1.2, 1.5, .14, v * .62, .06, .03); f.boite('lisse', N.or, .1, 1.64, .09, v * 1.28, -.01, -.06); for (const y of [0, 1.46]) f.boule('lisse', N.orF, .09, v * 1.26, y + .08, .0, { n: 7, sz: .6 });
+    for (let j = 0; j < 10; j++) { const t = j === 0 && v < 0, l = t ? .6 : .92 - .25 * hach(j, v + 2), x = v * .64 - (t ? 0 : (.92 - l) / 2); if (v > 0 && j > 5) continue; f.boite('lisse', t ? '#c8203a' : '#6a5a6e', l, t ? .07 : .035, .012, x, 1.38 - j * .125, .102); }
+    if (v > 0) { f.boule('lisse', N.or, .1, .64, .42, .1, { n: 10, sy: 1.3, sz: .25 }); for (const s of [-1, 1]) for (let i = 0; i < 4; i++) f.boule('lisse', i % 2 ? N.or : N.orF, .05, .64 + s * (.16 + .03 * sin(i * 1.2)), .26 + i * .1, .1, { n: 6, sx: .6, sy: 1.3, sz: .25, rz: s * -.5 }); } k.tire(); }
+  f.boite('lisse', N.bleu, .07, 1.9, .02, 0, -.3, .09); f.boite('lisse', N.rouge, .05, 1.8, .025, .03, -.25, .1); k.tire();
+  /* la ruche de paille, son toit d'or, ses pots */
+  k.dans(2.05, 0, .1, 0, 1, () => { k.boite('planches', N.boisC, .72, .3, .6, 0, 0, 0); for (let i = 0; i < 6; i++) tore(k, 'lisse', i % 2 ? '#e0a840' : '#f0c468', .3 * Math.sqrt(1 - (i / 6.6) ** 2), .065, 0, .37 + i * .1, 0, { rx: PI / 2, n: 18, f: 6 }); f.boule('lisse', '#f0c468', .25, 0, .75, 0, { n: 10, sy: .8 }); f.boule('lisse', N.or, .07, 0, .99, 0, { n: 7 }); f.boule('lisse', '#4a2a1a', .09, 0, .42, .33, { n: 8, sz: .4, sy: .8 }); });
+  for (const [x, z] of [[1.55, .55], [1.75, .75]]) { k.cyl('lisse', '#ffb52a', .09, .08, .17, 9, x, 0, z); f.cyl('lisse', N.creme, .1, .1, .04, 9, x, .17, z); }
+  for (const [x, z] of [[-.75, 1.05], [.15, 1.15]]) k.boite('planches', N.bois, .44, .22, .26, x, 0, z);
+}
+const eleve = o => garde({ enfant: true, c: N.bleuF, ep: N.rouge, b: N.bleuF, tete: q => bicorne(q), ...o });
+export const lecon = k => scene(k, [
+  [-1.72, 0, .25, .95, habit({ p: 0, c: N.noir, g: N.noir, b: N.noir, bouche: 'crie', tient: q => q.cyl('lisse', N.boisC, .01, .014, .85, 5, 0, -.05, 0) }), t => pose('debout', { md: [-.02, .34 + .04 * sin(t * 1.4), .24], od: { d: [-.1, .6 + .2 * sin(t * 1.4), -.25] }, mg: [.13, .05, .1], t: [-.5 + .6 * abs(sin(t * .4)), -.1] })],
+  [-.75, .18, 1.0, PI - .15, eleve({ p: 0, tient: O.plume, porte: O.feuille }), t => pose('assis', { h: .25, md: [-.03 + .04 * sin(t * 6), .17, .26], od: { d: [.1, .9, .3] }, mg: [.07, .13, .24], og: { d: [0, .8, -.5], n: [0, .5, .8] }, t: [.1, .3 - .6 * abs(sin(t * .5))] })],
+  [.15, .18, 1.1, PI + .1, eleve({ p: 3, tient: O.plume, porte: O.feuille }), t => pose('leve', { h: .25, pd: [-.07, .0, .24], pg: [.07, .0, .24], md: [-.18, .46 + .05 * abs(sin(t * 4)), .06], mg: [.07, .13, .24], t: [0, -.25] })]], G => {
+    const A = Array.from({ length: allege() ? 3 : 5 }, (_, i) => { const g = vif(G); g.add(mobile(q => { q.boule('lisse', '#ffc22a', .05, 0, 0, 0, { n: 7, sx: 1.5 }); q.boite('lisse', '#3a2218', .025, .102, .102, -.01, -.051, 0); for (const v of [-1, 1]) q.boule('lisse', '#eaf4ff', .04, 0, .06, v * .05, { n: 5, sy: .3, sx: .8 }); })); return g; }); return t => A.forEach((g, i) => { const a = t * (1.1 + .13 * i) + i * 1.3, r = .5 + .12 * sin(t * .7 + i); g.position.set(2.05 + r * cos(a), .75 + .28 * sin(a * 1.7 + i), .1 + r * .8 * sin(a)); g.rotation.y = -a - PI / 2; }); });
+void TAU; void barre; void rev; void sac; void quidam;
