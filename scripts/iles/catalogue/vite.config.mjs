@@ -32,6 +32,31 @@ const sansObjets = () => ({
   },
 });
 
+// Les pions en volume savent porter les pièces 3D des joueurs (page/heros.js charge menus/inventaire/pion-vetu.js) ;
+// la visite n'équipe personne, et ce chargement embarquerait tout le catalogue des objets et ses images (~65 Mo).
+const sansPiecesPortees = () => ({
+  name: 'sans-pieces-portees',
+  enforce: 'pre',
+  load(id) {
+    if (!chemin(id).endsWith('/monde3d/menus/inventaire/pion-vetu.js')) return null;
+    return 'export async function vetir() {}';
+  },
+});
+
+// Les cartes de hasard du plateau 3D jouent les animations peintes des événements (tour/volumes/hasards.js) ; une page
+// seule embarquerait les 56 scènes et leurs peintures (~60 Mo) pour une visite qui n'en tire aucune. Sans lecteur, la carte
+// se rabat sur son image, comme dans un navigateur qui ne sait pas dessiner hors de l'écran.
+const sansAnimations = () => ({
+  name: 'sans-animations',
+  enforce: 'pre',
+  load(id) {
+    if (!chemin(id).endsWith('/src/anims/evenements/moteur.js')) return null;
+    return ['export const CLES_ANIMEES = [];', 'export const aUneScene = () => false;', 'export const sceneEnCache = () => null;',
+      'export const generique = null;', 'export const chargerScene = () => Promise.resolve(null);', 'export const passeEcran = () => {};',
+      'export const creerPeintre = () => null;', 'export const animerToile = () => () => {};', 'export const creerLecteurHorsEcran = () => null;'].join('\n');
+  },
+});
+
 // L'habillage du jeu déclare toutes ses images : la visite n'emploie que la plaque du nom et le bois des boutons.
 const GARDEES = ['--h-plaque', '--h-or', '--h-bois', '--h-bois3']; // --h-or : sans elle, les boutons perdent leur cadre
 const habillageUtile = () => ({
@@ -47,7 +72,7 @@ export default defineConfig({
   root: import.meta.dirname,
   base: './',
   cacheDir: resolve(import.meta.dirname, '../../../node_modules/.vite-catalogue'), // hors du dépôt
-  plugins: [sansOuvriers(), sansObjets(), habillageUtile(), viteSingleFile()],
+  plugins: [sansOuvriers(), sansObjets(), sansPiecesPortees(), sansAnimations(), habillageUtile(), viteSingleFile()],
   css: { postcss: { plugins: [] } },
   build: { target: 'esnext', outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 100000, reportCompressedSize: false,
     rollupOptions: { input: resolve(import.meta.dirname, 'catalogue-des-iles.html') } },
