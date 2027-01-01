@@ -19,6 +19,8 @@ export function meche(pts, r0, r1, { fin = 1.3, gonfle = .5, n = 9, stries = 5, 
 }
 /* grossier(g, f) : tout ce que f sculpte l'est g fois plus lâche (pièces du catalogue portées par le héros, vues de plus loin que leur icône) */
 let GRAIN = 1; export function grossier(g, f) { const a = GRAIN; GRAIN = g; try { return f(); } finally { GRAIN = a; } }
+/* finesse(n, min) : un nombre de segments, moins élevé dans grossier() : les formes tournées suivent les formes sculptées */
+export const finesse = (n, min = 4) => GRAIN === 1 ? n : Math.max(min, Math.round(n / Math.sqrt(GRAIN)));
 export function sculpte(f, B, pas, { couleur = () => [1, 1, 1], ombre = .5, lache = 1.35 } = {}) {
   pas *= GRAIN;
   const Q = 4, G = 3, D = [0, 1, 2].map(a => Math.ceil((B[a + 3] - B[a]) / pas / Q / G) * G), nx = D[0] * Q, ny = D[1] * Q, nz = D[2] * Q, X = nx + 1, XY = X * (ny + 1), V = new Float32Array(XY * (nz + 1)).fill(9), I = new Int32Array(XY * (nz + 1)).fill(-1), bl = [], [x0, y0, z0] = B, L = Q * pas * .87 * lache, q = Q * pas, g3 = G * q;

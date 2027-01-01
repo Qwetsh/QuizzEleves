@@ -13,9 +13,9 @@ import * as flore from '../monde3d/objets/familles/ingredients-flore.js';
 import * as mineraux from '../monde3d/objets/familles/ingredients-mineraux.js';
 import * as potions from '../monde3d/objets/familles/potions.js';
 
-/* Les consommables, ingrédients et potions n'existent en 3D que pour la cuisson de leurs icônes (scripts/objets/photo.mjs) :
-   le jeu ne lit que les PNG obj3d-<clé>.png. On vérifie que toutes les familles s'assemblent ensemble (aucun gabarit homonyme)
-   et que chaque objet a son icône cuite. */
+/* Les consommables, ingrédients et potions ont un modèle 3D, qui sert à cuire leurs icônes (scripts/objets/photo.mjs) :
+   le jeu lit les PNG obj3d-<clé>.png ; seul le laboratoire d'alchimie montre les modèles eux-mêmes (menus/alchimie/modeles.js).
+   On vérifie que toutes les familles s'assemblent ensemble (aucun gabarit homonyme) et que chaque objet a son icône cuite. */
 const NOUVELLES = { fioles, bibelots, drones, modules, tresors, grimoires, 'ingredients-flore': flore, 'ingredients-mineraux': mineraux, potions };
 const icone = (cle) => existsSync(fileURLToPath(new URL(`../assets/items/obj3d-${cle}.png`, import.meta.url)));
 
@@ -34,7 +34,7 @@ describe('icônes 3D des consommables, ingrédients et potions', () => {
   it('toutes les familles s’assemblent avec l’équipement', () => {
     expect(Object.keys(OBJETS3D).length).toBe(Object.keys(catalogue.OBJETS3D).length + 70 + 20 + 120);
   });
-  it('le jeu ne charge pas ces familles en 3D', () => {
+  it('l’équipement porté ne charge pas ces familles', () => {
     for (const k of [...CONSOMMABLES, ...INGREDIENTS]) expect(catalogue.OBJETS3D[k]).toBeUndefined();
   });
   it.each([...CONSOMMABLES, ...INGREDIENTS])('%s : modèle et icône', (k) => {

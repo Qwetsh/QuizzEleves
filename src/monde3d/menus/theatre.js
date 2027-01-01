@@ -18,6 +18,7 @@
    E.anime(duree, k => …, courbe) → promesse, en temps de scène ; E.attends(s) ; E.quand(() => vrai ?, max) : attend que le jeu ait répondu (en ligne, l'hôte répond après un aller-retour) → true ou false
    E.ecoute(window, 'keydown', f, true) : écouteur retiré à la fermeture du monde ; E.libre : vrai si l'écran est devant et qu'on a le droit d'y toucher
    E.lent = 1 / 15 : le lieu ne se peint plus que quinze fois par seconde (quand un mini-jeu le couvre presque entièrement) ; 0 : à chaque image
+   E.compiler() : promesse ; la carte graphique prépare, sans figer l'image, les matières ajoutées à la scène depuis l'ouverture (à attendre dans ouvrir(), ces objets encore invisibles)
    E.nuit({ haut, bas, etoiles }) : ciel étoilé autour ; E.fermer() (sans effet, et sans enseigne de sortie, si le composant ne passe pas de `fermer`) ; E.dire('texte', 'oui' | 'non') : courte annonce en bas. */
 import { THREE, borne, hasard } from '../socle/index.js';
 import { texture, visuel, cadre } from './visuels.js';
@@ -56,7 +57,7 @@ export function creerTheatre(R, { hote: parent, L: LARGE, H: HAUT, traduire: T, 
       anime(d, f, courbe = doux) { return new Promise(ok => { const a = { t: 0, d: calme ? .001 : d, f, courbe, ok }; anims.add(a); f(0); }); }, attends(s) { return E.anime(s, () => {}); },
       nuit({ haut = '#2a1560', bas = '#0d0722', etoiles = 700, rayon = 150 } = {}) { const g = new THREE.Group(), s = new THREE.Mesh(new THREE.SphereGeometry(rayon, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new THREE.Color(haut) }, b: { value: new THREE.Color(bas) } }, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 a,b;varying vec3 p;void main(){float n=sin(p.x*4.+sin(p.y*5.)*1.7)*sin(p.z*3.+p.y*2.);gl_FragColor=vec4(mix(b,a,smoothstep(-.35,.75,p.y+n*.22)),1.);}' })); s.userData.menu = true; const r = hasard(5), P = [], C = []; for (let i = 0; i < etoiles; i++) { const q = new THREE.Vector3(r(-1, 1), r(-.5, 1), r(-1, 1)).normalize().multiplyScalar(rayon * .95), f = r(.3, 1.6); P.push(...q); C.push(f, f * .95, f * 1.1); } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.add(s, new THREE.Points(G, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, fog: false, transparent: true }))); s.renderOrder = -10; scene.add(g); return g; },
       dire(mot, ton = '') { let a = dom.querySelector('.annonce'); if (!a) { a = document.createElement('p'); a.className = 'annonce'; a.setAttribute('role', 'status'); dom.append(a); } a.textContent = mot; a.dataset.ton = ton; a.classList.remove('passe'); void a.offsetWidth; a.classList.add('passe'); },
-      fermer: () => voulu?.fermer?.() };
+      compiler: () => compiler(scene, camera), fermer: () => voulu?.fermer?.() };
     const sortie = document.createElement('button'); sortie.className = 'sortie'; sortie.type = 'button'; sortie.append(Object.assign(document.createElement('span'), { textContent: T('m3d.back') })); sortie.onclick = () => E.fermer(); dom.append(sortie);
     const fait = D.construire(E) || {}; let reste = typeof fait.next === 'function' ? fait : null;
     const e = { D, E, o: reste ? null : fait, dom, tranches: [],
@@ -73,9 +74,10 @@ export function creerTheatre(R, { hote: parent, L: LARGE, H: HAUT, traduire: T, 
   function accorderTaille() { const z = reduit(); if (z === tasse) return; tasse = z; hote.classList.toggle('tasse', z < 1); hote.style.cssText = z < 1 ? `inset:0 auto auto 0;width:${100 / z}%;height:${100 / z}%;transform:scale(${z});transform-origin:0 0` : ''; }
   accorderTaille();
   const pause = (ms) => (calme || vite ? Promise.resolve() : dors(ms));
+  async function compiler(scene, camera) { const c = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }), avant = R.rendu.getRenderTarget(); R.rendu.setRenderTarget(c); const f = R.rendu.compileAsync(scene, camera); R.rendu.setRenderTarget(avant); try { await f; } finally { c.dispose(); } }
   async function preparer(e) { // la carte graphique prépare ses matières avant que l'on regarde
     if (e.pret) return; const t0 = performance.now(); await document.fonts.load("96px 'Lilita 3D'");
-    const c = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); R.rendu.setRenderTarget(c); const f = R.rendu.compileAsync(e.scene, e.camera); R.rendu.setRenderTarget(null); await f; c.dispose(); e.pret = true; e.msPret = Math.round(performance.now() - t0);
+    await compiler(e.scene, e.camera); e.pret = true; e.msPret = Math.round(performance.now() - t0);
   }
   // La même chose sans figer le plateau : matières, images puis une première image, par petites tranches. S'arrête dès qu'un menu s'ouvre : l'ouverture finit le travail.
   async function preparerDoucement(e) {
