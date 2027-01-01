@@ -29,6 +29,7 @@ import { useGameStore } from '../../store/gameStore';
 import { TriggerCard, AmountInput, DEFAULT_DICE, makeTrigger, ActionList, defaultAction, describeAction } from './EffectBuilder';
 import AlchemyRecipeForm, { recipeLine } from './AlchemyRecipeForm';
 import { describeItemEffects, itemEffectLines } from '../../logic/effectText';
+import { useAdmin, LoginBar, BoutonDeconnexion, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 import { imageTranche } from '../Chambre/images';
 import '../../styles/editeurs.css';
@@ -93,7 +94,8 @@ const isDynamicVal = (v) => typeof v === 'string' || (v != null && typeof v === 
 const GROUPS = [
   { slot: 'head', label: 'Coiffes', pic: 'chapeau' },
   { slot: 'body', label: 'Armures', pic: 'bouclier' },
-  { slot: 'feet', label: 'Amulettes', pic: 'collier' },
+  { slot: 'boots', label: 'Bottes', pic: 'botte' },
+  { slot: 'feet', label: 'Accessoires', pic: 'collier' },   // clé historique feet = Accessoire
   { slot: 'consumable', label: 'Consommables', pic: 'sac' },
 ];
 // Filtres de la liste (puces) — « Tout » + un par slot.
@@ -286,6 +288,7 @@ const MAGIC_FIELDS = [
 ];
 
 function SpellsTab({ ov, setOv, setStatus }) {
+  const admin = useAdmin();
   const D = DEFAULTS.magic;
   const m = { ...D, ...(ov.magic || {}) };
   const setMagic = (k, v) => { setStatus(null); setOv((p) => ({ ...p, magic: { ...(p.magic || {}), [k]: v } })); };
@@ -512,9 +515,10 @@ function SpellsTab({ ov, setOv, setStatus }) {
               </div>
 
               <div className="ed-ligne">
-                <button className="ed-touche ed-touche--go" onClick={save} disabled={busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
+                <button className="ed-touche ed-touche--go" onClick={save} disabled={!admin || busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
                 <button className="ed-touche" onClick={duplicate} disabled={busy}><Pic n="copier" /> Dupliquer</button>
-                {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={del} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
+                {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={del} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>}
+                <RappelConnexion />
                 {!valid && <span className="qed-err">{!draft.name.trim() ? 'Un nom est requis.' : 'Il faut 2 à 4 runes.'}</span>}
                 {msg && <span className={msg.startsWith('Erreur') ? 'qed-err' : 'ed-ok'}>{msg}</span>}
               </div>
@@ -782,6 +786,7 @@ function SetBonusEditor({ effects, onChange }) {
 }
 
 export default function BalanceEditor({ onClose }) {
+  const admin = useAdmin();
   const syncEnabled = useGameStore((s) => s.syncEnabledItems);
   const [tab, setTab] = useState('items');
   const [rows, setRows] = useState(null);
@@ -945,7 +950,7 @@ export default function BalanceEditor({ onClose }) {
   const addSet = () => {
     const k = 'set_' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
     setStatus(null);
-    setOv((prev) => ({ ...prev, sets: { ...(prev.sets || {}), [k]: { custom: true, name: 'Nouveau set', name_en: 'New set', icon: '⚜️', color: '#a8771a', size: 2, bonus2: [], bonus3: [] } } }));
+    setOv((prev) => ({ ...prev, sets: { ...(prev.sets || {}), [k]: { custom: true, name: 'Nouveau set', name_en: 'New set', icon: '⚜️', color: '#a8771a', size: 2, bonus2: [], bonus3: [], bonus4: [] } } }));
     setSelSet(k);
   };
   const deleteSet = (k) => {
@@ -1080,8 +1085,9 @@ export default function BalanceEditor({ onClose }) {
   // Pied commun aux onglets de réglages : enregistrer, puis le retour aux valeurs d'origine.
   const pied = (retour) => (
     <div className="bal-detail-foot">
-      <button className="ed-touche ed-touche--go" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré')}</button>
+      <button className="ed-touche ed-touche--go" onClick={handleSaveBalance} disabled={!admin || busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré')}</button>
       {retour}
+      <RappelConnexion />
       {ovDirty && <span className="ed-voyant">non enregistré</span>}
       {status && <span className={statusCls}>{status}</span>}
     </div>
@@ -1105,8 +1111,13 @@ export default function BalanceEditor({ onClose }) {
               : `${Object.keys(ov.loot || {}).length} réglage(s) modifié(s)`}
             {status && <span className={statusCls === 'qed-err' ? 'qed-err' : ''}> · {status}</span>}
           </span>
-          <button className="ed-touche ed-pousse" onClick={handleClose}><Pic n="non" /> Fermer</button>
+          <div className="ed-ligne ed-pousse">
+            <BoutonDeconnexion disabled={busy} />
+            <button className="ed-touche" onClick={handleClose}><Pic n="non" /> Fermer</button>
+          </div>
         </div>
+
+        <LoginBar quoi="les réglages et les objets" />
 
         <div className="qed-toolbar">
           <div className="qed-tabs">
@@ -1301,7 +1312,7 @@ export default function BalanceEditor({ onClose }) {
 
                       <div className="bal-row">
                         <span className="bal-label">Taille</span>
-                        {[2, 3].map((n) => (
+                        {[2, 3, 4].map((n) => (
                           <button key={n} type="button" className="ed-touche" aria-pressed={size === n} onClick={() => setSetField(k, 'size', n)}>{n} objets</button>
                         ))}
                         <span className="bal-default">nombre de pièces du set</span>
@@ -1313,6 +1324,12 @@ export default function BalanceEditor({ onClose }) {
                         <>
                           <h3 className="ed-titre">Bonus à 3 pièces équipées</h3>
                           <SetBonusEditor effects={setVal(k, 'bonus3') || []} onChange={(e) => setSetField(k, 'bonus3', e)} />
+                        </>
+                      )}
+                      {size >= 4 && (
+                        <>
+                          <h3 className="ed-titre">Bonus à 4 pièces équipées</h3>
+                          <SetBonusEditor effects={setVal(k, 'bonus4') || []} onChange={(e) => setSetField(k, 'bonus4', e)} />
                         </>
                       )}
                     </>
@@ -1614,7 +1631,7 @@ export default function BalanceEditor({ onClose }) {
                               <img src={assetUrl(k)} alt={k} />
                             </button>
                           ))}
-                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} title="Envoyer une image">{busy ? '…' : <Pic n="envoyer" />}</button>
+                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} disabled={!admin || busy} title={admin ? 'Envoyer une image' : 'Connecte-toi pour envoyer une image'}>{busy ? '…' : <Pic n="envoyer" />}</button>
                           <input ref={fileRef} type="file" accept="image/*" hidden onChange={(ev) => handleUpload(ev.target.files?.[0])} />
                         </div>
                       )}
@@ -1622,13 +1639,16 @@ export default function BalanceEditor({ onClose }) {
                       <div className="bal-row">
                         <span className="bal-label">Emplacement</span>
                         <select className="qed-select fx-blank" value={draft.slot}
-                          onChange={(ev) => set({ slot: ev.target.value, effects: [] })}>
-                          <option value="head">Coiffe</option>
-                          <option value="body">Armure</option>
-                          <option value="feet">Amulette</option>
+                          onChange={(ev) => {
+                            // Les effets d'équipement et de consommable n'ont pas le même catalogue : on ne les efface
+                            // qu'en passant de l'un à l'autre ; d'une pièce d'équipement à une autre, ils sont gardés.
+                            const v = ev.target.value, bascule = (v === 'consumable') !== (draft.slot === 'consumable');
+                            set(bascule ? { slot: v, effects: [] } : { slot: v });
+                          }}>
+                          {Object.entries(SLOTS).map(([k, s]) => <option key={k} value={k}>{s.name}</option>)}
                           <option value="consumable">Consommable</option>
                         </select>
-                        <span className="bal-default">changer d’emplacement efface les effets</span>
+                        <span className="bal-default">passer d’équipement à consommable (ou l’inverse) efface les effets</span>
                       </div>
 
                       <div className="bal-row">
@@ -1897,12 +1917,13 @@ export default function BalanceEditor({ onClose }) {
 
                 {/* Pied d'action collé en bas */}
                 <div className="bal-detail-foot">
-                  <button className="ed-touche ed-touche--go" onClick={handleSave} disabled={busy || !validate(draft) || !dirty}>
+                  <button className="ed-touche ed-touche--go" onClick={handleSave} disabled={!admin || busy || !validate(draft) || !dirty}>
                     {busy ? 'Enregistrement…' : (draft._isNew ? 'Créer' : (dirty ? 'Enregistrer' : 'Enregistré'))}
                   </button>
                   {!draft._isNew && (
-                    <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={busy}><Pic n="jeter" /> Supprimer</button>
+                    <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>
                   )}
+                  <RappelConnexion />
                   {dirty && <span className="ed-voyant">modifications non enregistrées</span>}
                   {!validate(draft) && <span className="qed-err">Un nom est requis.</span>}
                   {status && <span className={statusCls}>{status}</span>}

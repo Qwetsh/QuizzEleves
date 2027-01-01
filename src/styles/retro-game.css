@@ -641,7 +641,7 @@
    INVENTAIRE rétro (rgi-) — remplace l'habillage PNG (panel.png).
    Maquette « Écran de jeu.dc.html » : panneau bois à lattes,
    plaque crème 🎒 INVENTAIRE, chip équipe LCD, colonne équipement
-   bois sombre (slots 74px + légendes VT323), sac parchemin 4×3.
+   bois sombre (4 slots 64px + légendes VT323, sans défilement), sac parchemin 4×3.
    Le drag & drop réutilise .inv-item/.inv-ghost (inventory.css).
    ============================================================ */
 .rgi-panel {
@@ -711,8 +711,8 @@
 .rgi-body { position: relative; z-index: 2; flex: 1; min-height: 0; display: flex; gap: 14px; }
 .rgi-equip {
   flex: 0 0 auto; width: 220px;
-  display: flex; flex-direction: column; align-items: center; gap: 11px;
-  padding: 12px; border-radius: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 12px; border-radius: 12px;
   background: linear-gradient(#5f3f22, #4a3019);
   border: 3px solid #2a1b0e;
   box-shadow: inset 0 3px 0 rgba(255,255,255,.1);
@@ -722,10 +722,10 @@
   font-family: 'Archivo Black', var(--font-display), sans-serif;
   font-size: 14px; letter-spacing: 1px; color: #e8d9bb; text-align: center;
 }
-.rgi-eqcell { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; }
-.rgi-eqcell__cap { font-family: 'VT323', monospace; font-size: 15px; letter-spacing: 1px; color: #e8c88a; }
+.rgi-eqcell { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.rgi-eqcell__cap { font-family: 'VT323', monospace; font-size: 14px; line-height: 1; letter-spacing: 1px; color: #e8c88a; }
 .rgi-eqcell__name {
-  font-size: 12px; color: #cdb98f; min-height: 15px; max-width: 100%;
+  font-size: 11px; color: #cdb98f; min-height: 13px; max-width: 100%;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
 }
 .rgi-bag {
@@ -757,7 +757,7 @@
   transition: transform 140ms cubic-bezier(.34,1.56,.64,1), filter 140ms ease;
 }
 .rgi-slot--equip {
-  width: 74px; height: 74px; border-radius: 12px;
+  width: 64px; height: 64px; border-radius: 12px;
   background: linear-gradient(#2a1d0c, #21160a);
   border: 3px solid #2a1b0e;
   box-shadow: inset 0 3px 7px rgba(0,0,0,.5);

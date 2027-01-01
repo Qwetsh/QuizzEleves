@@ -23,6 +23,7 @@ import '../../styles/inventory.css';
 const SLOT_GLYPHS = {
   head: '<ellipse cx="32" cy="44" rx="27" ry="9"/><path d="M15 44 C15 22 22 9 32 9 C42 9 49 22 49 44 Z"/>',
   body: '<rect x="11" y="4" width="6" height="56" rx="3"/><path d="M17 8 C29 4 41 12 55 8 L55 26 C41 30 29 22 17 26 Z"/>',
+  boots: '<path d="M18 6 H34 V34 L52 41 C56 42.5 58 45 58 49 V54 H10 L14 36 Z"/><rect x="10" y="56" width="48" height="4" rx="2"/>',
   feet: '<path fill-rule="evenodd" d="M32 6 C16 6 8 20 8 34 C8 44 12 52 18 58 L26 51 C21 46 17 40 17 34 C17 24 23 14 32 14 C41 14 47 24 47 34 C47 40 43 46 38 51 L46 58 C52 52 56 44 56 34 C56 20 48 6 32 6 Z"/>',
 };
 

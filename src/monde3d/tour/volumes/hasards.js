@@ -3,6 +3,7 @@ import { THREE, Kit, U, BRUIT, borne, coul } from '../../socle/index.js';
 import { cercle, etoile, finir, corne, gemme, adoucir } from '../../plateau/pieces/formes.js';
 import { gerbe, lueur } from '../../menus/commun/objets.js';
 import { de as fabriquerDe } from '../../menus/forge/tuiles.js';
+import { creerLecteurHorsEcran } from '../../../anims/evenements/moteur.js';
 
 const OR = '#ffc552';
 /* Plateau à dés : bois tourné, feutre de nuit, jonc d'or */
@@ -41,8 +42,9 @@ const de = {
   },
 };
 
-/* Le miroir des événements : un grand cadre d'or et de pierre ; l'image de l'événement y apparaît après un tourbillon.
-   v : { image (adresse) ou signe, ouvert (0 : tourbillon seul, 1 : image nette) } */
+/* Le miroir des événements : un grand cadre d'or et de pierre ; l'animation de l'événement y apparaît après un tourbillon.
+   v : { anim : { cle, icone } (animation jouée en direct, cf. anims/evenements) ou image (adresse) ou signe,
+         ouvert (0 : tourbillon seul, 1 : image nette) } */
 const L = 2.0; const Hm = 1.5; const rect = (x, y, r, n = 6) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].flatMap(([a, b], i) => Array.from({ length: n + 1 }, (_, j) => { const w = (i + j / n) * P2; return [a * (x - r) + Math.cos(w) * r, b * (y - r) + Math.sin(w) * r]; }));
 function cadre() {
   const k = new Kit(23); k.varie = 0.03; const trou = (x, y, r) => [rect(x, y, r).reverse()];
@@ -59,7 +61,7 @@ function cadre() {
 }
 const vide = () => { const t = new THREE.DataTexture(new Uint8Array([24, 12, 60, 255]), 1, 1); t.needsUpdate = true; return t; };
 const miroir = {
-  faire() {
+  faire(v, O) {
     const G = new THREE.Group(); const M = new THREE.Group(); M.add(cadre()); G.add(M); M.position.y = Hm + 0.74; const u = { uT: U.t, m: { value: vide() }, k: { value: 0 }, r: { value: new THREE.Vector2(1, 1) }, vif: { value: 0 } };
     const g = new THREE.ShapeGeometry(new THREE.Shape(rect(L + 0.02, Hm + 0.02, 0.2).map((p) => new THREE.Vector2(...p)))); const eau = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, fog: false, vertexShader: 'varying vec2 v;void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform sampler2D m;uniform float uT,k,vif;uniform vec2 r;varying vec2 v;${BRUIT}
 void main(){vec2 p=v/vec2(${L.toFixed(2)},${Hm.toFixed(2)});float d=length(v)/1.9,a=atan(v.y,v.x);float w=a+(1.-k)*(3.2/(d+.25))-uT*(1.-k)*2.2;vec2 q=vec2(cos(w),sin(w))*d;
@@ -68,9 +70,17 @@ void main(){vec2 p=v/vec2(${L.toFixed(2)},${Hm.toFixed(2)});float d=length(v)/1.
  float o=smoothstep(0.,1.,clamp(k*1.7-d*.5+(n-.5)*.7*(1.-k),0.,1.));vec3 g=mix(t,f,o);float b=max(abs(p.x),abs(p.y));g+=vec3(.45,.3,1.)*smoothstep(.84,1.02,b)*(.28+.25*(1.-k));float y=v.x*.7+v.y-3.4*fract(uT*.09)*2.+3.4;g+=vec3(.5,.55,.8)*exp(-y*y*14.)*.35*o;g+=vec3(1.,.95,.8)*vif*1.6;gl_FragColor=vec4(g,1.);}` })); eau.position.z = 0.02; eau.userData.menu = true; M.add(eau);
     const h = lueur(6.4, '#8a5bff', 0.5); h.position.z = -0.8; M.add(h); const charge = new THREE.TextureLoader(); charge.setCrossOrigin('anonymous'); let vue = null; const images = new Map(); const o = { groupe: G, haut: 2 * Hm + 1.9, large: 2 * (L + 0.5), pente: 0.04, feu: { couleur: '#9a7bff', force: 6, y: 2.2, z: 2.2 } };
     const peindre = (w) => { const c = document.createElement('canvas'); c.width = 512; c.height = 384; const x = c.getContext('2d'); const q = x.createRadialGradient(256, 192, 20, 256, 192, 320); q.addColorStop(0, '#6a44c8'); q.addColorStop(1, '#160a3a'); x.fillStyle = q; x.fillRect(0, 0, 512, 384); x.font = "190px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(w, 256, 206); return new THREE.CanvasTexture(c); };
-    const mettre = (w) => { const cle = w.image || w.signe || '✨'; if (cle === vue) return; vue = cle; const pose1 = (t) => { if (vue !== cle) return; t.colorSpace = THREE.SRGBColorSpace; u.m.value = t; const a = t.image.width / t.image.height; const b = L / Hm; u.r.value.set(a > b ? b / a : 1, a > b ? 1 : a / b); }; if (images.has(cle)) pose1(images.get(cle)); else if (w.image) charge.load(w.image, (t) => { images.set(cle, t); pose1(t); }, undefined, () => pose1(peindre(w.signe || '✨'))); else { const t = peindre(cle); images.set(cle, t); pose1(t); } };
-    o.arrive = (w) => { u.k.value = w.ouvert ? 1 : 0; u.vif.value = 0; }; let etait = 0;
-    o.maj = (t, dt, w) => { mettre(w); const b = w.ouvert ? 1 : 0; if (b && !etait && u.k.value < 0.5) u.vif.value = 1; etait = b; u.k.value += (b - u.k.value) * Math.min(1, dt * 2.6); u.vif.value = Math.max(0, u.vif.value - dt * 1.7); M.rotation.y = 0.035 * Math.sin(t * 0.6); M.rotation.z = (1 - u.k.value) * 0.012 * Math.sin(t * 31); h.material.uniforms.f.value = 0.4 + 0.5 * (1 - u.k.value) + u.vif.value; o.feu.force = 5 + 9 * (1 - u.k.value); };
+    // L'animation : une toile 2D hors écran, repeinte à chaque image et posée en texture (temps compté depuis l'ouverture).
+    let lecteur = null; let toileAnim = null; let cleAnim = null; let tAnim = 0;
+    const animer = (w) => {
+      if (!lecteur) { lecteur = creerLecteurHorsEcran(640, 480); if (!lecteur) return false; toileAnim = new THREE.CanvasTexture(lecteur.canvas); toileAnim.colorSpace = THREE.SRGBColorSpace; }
+      if (cleAnim !== w.anim.cle) { cleAnim = w.anim.cle; lecteur.jouer(w.anim.cle, { icone: w.anim.icone }); tAnim = 0; }
+      if (u.m.value !== toileAnim) { u.m.value = toileAnim; const b = L / Hm; const a = 4 / 3; u.r.value.set(a > b ? b / a : 1, a > b ? 1 : a / b); vue = null; }
+      return true;
+    };
+    const mettre = (w) => { if (w.anim && animer(w)) return; const cle = w.image || w.signe || '✨'; if (cle === vue) return; vue = cle; const pose1 = (t) => { if (vue !== cle) return; t.colorSpace = THREE.SRGBColorSpace; u.m.value = t; const a = t.image.width / t.image.height; const b = L / Hm; u.r.value.set(a > b ? b / a : 1, a > b ? 1 : a / b); }; if (images.has(cle)) pose1(images.get(cle)); else if (w.image) charge.load(w.image, (t) => { images.set(cle, t); pose1(t); }, undefined, () => pose1(peindre(w.signe || '✨'))); else { const t = peindre(cle); images.set(cle, t); pose1(t); } };
+    o.arrive = (w) => { u.k.value = w.ouvert ? 1 : 0; u.vif.value = 0; cleAnim = null; }; let etait = 0;
+    o.maj = (t, dt, w) => { mettre(w); if (w.anim && lecteur && u.m.value === toileAnim) { tAnim = w.ouvert ? tAnim + dt : 0; lecteur.peindre(O.calme ? lecteur.pose() : tAnim); toileAnim.needsUpdate = true; } const b = w.ouvert ? 1 : 0; if (b && !etait && u.k.value < 0.5) u.vif.value = 1; etait = b; u.k.value += (b - u.k.value) * Math.min(1, dt * 2.6); u.vif.value = Math.max(0, u.vif.value - dt * 1.7); M.rotation.y = 0.035 * Math.sin(t * 0.6); M.rotation.z = (1 - u.k.value) * 0.012 * Math.sin(t * 31); h.material.uniforms.f.value = 0.4 + 0.5 * (1 - u.k.value) + u.vif.value; o.feu.force = 5 + 9 * (1 - u.k.value); };
     return o;
   },
 };

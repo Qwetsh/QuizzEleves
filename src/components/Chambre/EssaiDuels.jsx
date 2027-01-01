@@ -1,4 +1,4 @@
-// « Duels » du menu : tous les mini-jeux, rangés par façon de jouer. Un toucher lance un duel entre
+// « Duels » du menu : tous les mini-jeux, rangés par façon de jouer, sur l'écran de la télé. Un toucher lance un duel entre
 // deux équipes d'essai (devStartFight : ni sauvegarde, ni statistiques). Le duel fini, ou quitté,
 // on revient à cette liste ; la partie d'essai reste ouverte dessous, pour enchaîner sans attendre.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -12,6 +12,8 @@ import { OFFLINE } from '../../logic/offline';
 import { tg } from '../../i18n';
 import { imageFace } from './images';
 import { avancerDuel } from '../Game/AvancePlateau';
+import Decor from './Decor';
+import EcranTele from './EcranTele';
 import '../../styles/duels.css';
 
 const FAMILLES = [
@@ -42,18 +44,16 @@ function Liste({ lancer, onFermer, surface, setSurface }) {
     const t = (e) => { if (e.key === 'Escape') { e.stopPropagation(); onFermer(); } };
     window.addEventListener('keydown', t, true); return () => window.removeEventListener('keydown', t, true);
   }, [onFermer]);
+  // La même chambre, posée par-dessus : après un duel, le jeu d'essai est encore ouvert dessous.
   return createPortal(
-    <div className="cu-root du" role="dialog" aria-modal="true" aria-label="Duels">
-      <header>
-        <button type="button" className="du-retour" onClick={onFermer} autoFocus>Retour</button>
-        <h2>Duels</h2>
-        <p>Touche une cassette : le duel commence tout de suite, sans toucher à ta partie.</p>
-        {!OFFLINE && (
-          <div className="du-surfaces" role="group" aria-label="Où jouer">
-            {SURFACES.map(([id, nom, aide]) => <button key={id} type="button" aria-pressed={surface === id} title={aide} onClick={() => setSurface(id)}>{nom}</button>)}
-          </div>
-        )}
-      </header>
+    <div className="du-hote" role="dialog" aria-modal="true" aria-label="Duels">
+    <Decor cible="ecran" fixe>
+    <EcranTele className="du" entete={{ titre: 'Duels', onRetour: onFermer, outils: !OFFLINE && (
+      <div className="du-surfaces" role="group" aria-label="Où jouer">
+        {SURFACES.map(([id, nom, aide]) => <button key={id} type="button" aria-pressed={surface === id} title={aide} onClick={() => setSurface(id)}>{nom}</button>)}
+      </div>
+    ) }}>
+      <p className="du-aide">Touche une cassette : le duel commence tout de suite, sans toucher à ta partie.</p>
       <div className="du-rayons">
         {familles.map(([titre, l]) => (
           <section key={titre}>
@@ -69,6 +69,8 @@ function Liste({ lancer, onFermer, surface, setSurface }) {
           </section>
         ))}
       </div>
+    </EcranTele>
+    </Decor>
     </div>, document.body,
   );
 }

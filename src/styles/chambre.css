@@ -17,6 +17,9 @@
 .ch-cadre { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; }
 .ch-avance .ch-cadre { transition: transform 2.2s cubic-bezier(.6, 0, .3, 1); }
 .ch-aller .ch-cadre, .ch-revient .ch-cadre { transition: transform 1.2s cubic-bezier(.6, 0, .4, 1); }
+/* Un écran s'ouvre dans la télé (EcranTele) : la caméra s'approche, puis recule. */
+.ch-bouge .ch-cadre { transition: transform .7s cubic-bezier(.45, 0, .2, 1); }
+.ch-approche .ch-tube { opacity: .5; }
 /* Lancement : on entre dans l'écran de la télé. */
 .ch-plonge .ch-cadre { transition: transform 1.25s cubic-bezier(.62, 0, .5, 1); }
 .ch-plonge .ch-ecran { transition: border-radius 1.25s ease-in; }
@@ -169,12 +172,6 @@
 .ch-mode { margin-left: .6em; font: 400 1.05em/1 var(--titre); color: #ffe2b0; cursor: default; }
 .ch-barre .cu-idees { left: 0; right: auto; top: calc(100% + 8px); width: min(440px, 92vw); }
 
-/* ---------- panneaux et fenêtres par-dessus la chambre (contenu : menu.css) ---------- */
-.ch-dessus.cu-root { position: absolute; background: none; z-index: 40; }
-.ch-dessus.cu-root > .cu-scene { background: none; }
-.ch-dessus--panneau.cu-root { z-index: 20; top: calc(1.3vh + var(--b) * 3.4); }
-.ch-dessus--panneau::before { content: ''; position: fixed; inset: 0; background: rgba(26, 12, 10, .62); backdrop-filter: blur(9px); }
-
 .ch-mot { position: absolute; left: 50%; bottom: 24px; transform: translate(-50%, 20px); max-width: min(92vw, 40em); padding: .8em 1.25em; border-radius: 10px; background: #f7eed8; color: #2a1610; font-size: calc(var(--b) * 1.1); opacity: 0; pointer-events: none !important; transition: .2s; z-index: 80; text-align: center; }
 .ch-mot--la { opacity: 1; transform: translate(-50%, 0); }
 .ch-charge { position: absolute; left: 50%; bottom: 5vh; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 10px 20px; border-radius: 10px; background: rgba(20, 10, 14, .78); font: 400 26px/1 var(--cristal); color: #ffe2b0; }
@@ -191,13 +188,11 @@
 .ch-etroit .ch-barre > button:not([aria-pressed=true]) .cu-i + span, .ch-etroit .ch-dev, .ch-etroit .ch-mode { display: none; }
 .ch-etroit:not(.ch-debout) .ch-barre > button .cu-i + span { display: none; }
 .ch-etroit .ch-barre:has(.ch-mode) { max-width: 98vw; }
-.ch-etroit .ch-dessus--panneau.cu-root { top: 50px; }
 .ch-debout .ch-barre, .ch-debout .ch-barre:has(.ch-mode) { left: 0; right: 0; top: auto; bottom: 0; max-width: none; min-height: 60px; padding: 8px; background: #2c140a; justify-content: center; }
 /* En ligne, la barre porte jusqu'à huit boutons : une seule rangée, sinon elle passe sur « Lancer ». */
 .ch-debout .ch-barre:has(.ch-bascule) { flex-wrap: nowrap; gap: 4px; }
 .ch-debout .ch-barre:has(.ch-bascule) > button { flex: 1 1 0; min-width: 0; padding-inline: 0; justify-content: center; }
 .ch-debout .ch-barre:has(.ch-bascule) > button .cu-i + span { display: none; }
-.ch-debout .ch-dessus--panneau.cu-root { top: 0; bottom: 60px; }
 .ch-debout .ch-barre .cu-idees { top: auto; bottom: calc(100% + 8px); left: 8px; }
 .ch-etroit:not(.ch-debout) .ch-consigne { left: 0; top: 0; width: var(--bac); max-width: none; border-radius: 0; }
 .ch-debout .ch-consigne { left: 0; right: 0; top: auto; bottom: 0; max-width: none; min-height: 60px; padding: 8px 16px; border-radius: 0; background: #2c140a; justify-content: center; font-size: 16px; }

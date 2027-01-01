@@ -10,7 +10,8 @@ import { ITEMS, SLOTS, RARITIES } from '../../data/items';
 import { merchantPrice } from '../../store/eventHandlers';
 import { canReceiveItem, cellKey, objetsAPrendre } from '../../store/itemHandlers';
 import { EVENTS } from '../../data/events';
-import { EVENT_IMG } from '../../data/eventAssets';
+import EcranEvenement from '../../anims/evenements/EcranEvenement';
+import { chargerScene } from '../../anims/evenements/moteur';
 import ItemIcon from './ItemIcon';
 import TeamAvatar from '../TeamAvatar';
 import { soundClick, soundHyperspace } from '../../logic/sounds';
@@ -18,7 +19,6 @@ import '../../styles/event-modal.css';
 import { aiguiller } from './aiguiller';
 
 const DICE_FACES = [null, '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-const isImgSrc = (v) => typeof v === 'string' && v.includes('/');
 
 // Bouton « case colorée » (asset peint). tone : green (accepter/bon) · yellow
 // (neutre/spécial) · red (refuser/risqué). L'icône +/★/☠ est peinte dans l'asset.
@@ -33,8 +33,8 @@ function EvBtn({ tone = 'green', label, sub, onClick, disabled }) {
   );
 }
 
-// Cadre HUD réutilisable : visuel à gauche, boutons au-dessus, contenu à droite.
-function EventFrame({ leftSrc, leftEmoji, actions, children }) {
+// Cadre HUD réutilisable : l'écran animé de l'événement à gauche, boutons au-dessus, contenu à droite.
+function EventFrame({ eventKey, leftEmoji, actions, children }) {
   const T = useT();
   return (
     <div className="evm-overlay">
@@ -47,9 +47,7 @@ function EventFrame({ leftSrc, leftEmoji, actions, children }) {
       >
         <div className="evm-header">{T('modal.event.tag')}</div>
         <div className="evm-left">
-          {isImgSrc(leftSrc)
-            ? <img src={leftSrc} alt="" />
-            : <div className="evm-left-emoji">{leftEmoji}</div>}
+          <EcranEvenement cle={eventKey} icone={leftEmoji} className="evm-ecran" />
         </div>
         {actions && actions.length > 0 && (
           <div className="evm-btns">
@@ -89,14 +87,13 @@ function EventModalClassique() {
   const team = teams?.[currentTeam];
   if (isOpen && !team) return null;
 
-  const leftSrc = EVENT_IMG[key];
   const leftEmoji = event?.icon;
 
   // Révélation : saut hyperspatial (cinématique plein écran) → puis l'événement.
   if (isOpen && phase === 'roulette') {
     return (
       <AnimatePresence>
-        <HyperspacePhase onDone={revealEvent} />
+        <HyperspacePhase eventKey={key} onDone={revealEvent} />
       </AnimatePresence>
     );
   }
@@ -144,7 +141,7 @@ function EventModalClassique() {
   return (
     <AnimatePresence>
       {isOpen && (
-        <EventFrame leftSrc={leftSrc} leftEmoji={leftEmoji} actions={actions}>
+        <EventFrame eventKey={key} leftEmoji={leftEmoji} actions={actions}>
           {panelBody}
         </EventFrame>
       )}
@@ -166,8 +163,10 @@ const measureTvFrame = () => {
   if (!r.width || !r.height) return null;
   return { left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: getComputedStyle(el).borderRadius };
 };
-function HyperspacePhase({ onDone }) {
+function HyperspacePhase({ eventKey, onDone }) {
   const T = useT();
+  // l'animation de l'événement se télécharge pendant le saut : elle est prête à la sortie
+  useEffect(() => { if (eventKey) chargerScene(eventKey); }, [eventKey]);
   const canvasRef = useRef(null);
   // Mesuré AVANT le premier rendu (initialiseur) : le canvas monte directement
   // à la bonne taille — pas de starfield étiré au premier frame.
@@ -368,7 +367,7 @@ function ItemOpt({ itemKey, priceLabel, disabled, onClick }) {
       <span style={{ flex: 1, minWidth: 0 }}>
         <b style={{ color: '#eaf6ff' }}>{locName(item)}</b>
         <span style={{ display: 'block', fontSize: 11, color: rc }}>
-          {RARITIES[item.rarity]?.name} · {item.slot === 'consumable' ? T('modal.event.consumable') : SLOTS[item.slot]?.name}
+          {RARITIES[item.rarity]?.name} · {item.slot === 'consumable' ? T('modal.event.consumable') : locName(SLOTS[item.slot])}
         </span>
       </span>
       {priceLabel != null && <span style={{ flexShrink: 0, fontFamily: 'var(--font-display)' }}>{priceLabel}</span>}

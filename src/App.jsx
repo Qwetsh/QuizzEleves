@@ -44,19 +44,21 @@ export default function App() {
     playMusic(phase === 'game' ? 'game' : 'menu');
   }, [phase]);
 
+  // Accueil, cassettes et salon en ligne : un seul décor, la caméra va de l'un à l'autre.
+  const chambre = phase === 'home' || phase === 'setup' || (phase === 'onlineLobby' && !CLASSIC_SETUP);
+
   return (
     <div className="absolute inset-0 no-select" style={{ fontFamily: 'var(--font-ui)' }}>
       {/* Fond sombre derrière la chambre, le temps qu'elle s'affiche. */}
-      {(phase === 'home' || phase === 'setup') && !CLASSIC_SETUP && <div className="absolute inset-0" style={{ background: '#120b10' }} />}
+      {chambre && !CLASSIC_SETUP && <div className="absolute inset-0" style={{ background: '#120b10' }} />}
       <AnimatePresence mode="wait">
-        {/* Accueil et cassettes : un seul décor, la caméra va de l'un à l'autre. */}
-        {(phase === 'home' || phase === 'setup') && (
+        {chambre && (
           <motion.div key="chambre" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
             {/* ?classic n'a pas d'accueil : l'ancien Setup tout-en-un directement. */}
             {CLASSIC_SETUP ? <Setup /> : <Suspense fallback={null}><Chambre /></Suspense>}
           </motion.div>
         )}
-        {phase === 'onlineLobby' && (
+        {phase === 'onlineLobby' && CLASSIC_SETUP && (
           <motion.div key="onlineLobby" variants={pageVariants} initial="initial" animate="animate" exit="exit" transition={pageTransition} className="absolute inset-0">
             <Suspense fallback={null}><OnlineLobby /></Suspense>
           </motion.div>

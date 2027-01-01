@@ -1,0 +1,31 @@
+/* LA GRANDE ZIGGOURAT. Cinq étages de brique crue et cuite, le dernier et son temple en bleu lapis, trois escaliers qui se rejoignent. Une chaîne de porteurs monte les briques, le dernier a gardé la sienne en équilibre sur la tête ; tout en haut, deux astronomes comptent les étoiles par soixante sous l'astre à huit branches d'Ishtar. */
+import { O, PI, TAU, sin, cos, abs, max, mix, lisse, fonce, merlons, ceinture4, rosettes, escalier, etendard, mobile, vif, geo, une, tour, allege, rev, perche, THREE } from './base.js';
+import { scene, babylo, bonnet, pose, pas, T, quidam, souffle } from './gens.js';
+export const ETAGES = [[6.4, 5.2, 1.5, O.cru], [5.0, 4.0, 1.25, O.brique], [3.8, 3.0, 1.05, O.cru], [2.75, 2.15, .9, O.cru3], [1.95, 1.5, .8, O.lapis]];
+export function ziggourat(k, V) {
+  const f = k.fins; let y = 0; ETAGES.forEach(([l, p, h, c], j) => {
+    k.boite('brique', c, l, h, p, 0, y - (j ? 0 : .2), 0); if (!j) k.boite('brique', c, l, .2, p, 0, h - .2, 0); k.boite('lisse', j === 4 ? O.or : O.creme, l + .1, .1, p + .1, 0, y + h - .1, 0); f.boite('lisse', j === 4 ? O.or : O.lapis, l + .06, .09, p + .06, 0, y + .02, 0);
+    /* redans : les contreforts plats de tous les murs de Mésopotamie */
+    const n = [11, 9, 7, 5, 3][j], m = [8, 6, 5, 4, 2][j]; for (let i = 0; i < n; i++) k.boite('brique', fonce(c, 1.07), l / n * .48, h - .12, .09, -l / 2 + (i + .5) * l / n, y, p / 2 + .03); for (const v of [-1, 1]) for (let i = 0; i < m; i++) k.boite('brique', fonce(c, 1.07), .09, h - .12, p / m * .48, v * (l / 2 + .03), y, -p / 2 + (i + .5) * p / m);
+    if (j === 1 || j === 3) rosettes(k, l, 0, y + h - .34, p / 2 + .085, { h: .18 }); y += h; if (j < 4 && j !== 1) ceinture4(k, l - .05, p - .05, y, { c, c2: O.lapis, s: .8 - .08 * j, e: .12, pas: .46 });
+  });
+  const Y = y; k.boite('lisse', O.lapisC, 1.25, .95, .95, 0, Y, -.05); for (const v of [-1, 1]) k.boite('lisse', O.lapis, .3, 1.15, .22, v * .48, Y, .42); f.boite('lisse', O.nuit, .4, .68, .03, 0, Y, .44); f.boite('lisse', O.or, .5, .07, .05, 0, Y + .68, .44); rosettes(k, .9, 0, Y + .78, .435, { h: .14 }); k.boite('lisse', O.or, 1.4, .1, 1.1, 0, Y + .95, -.05); merlons(k, 1.3, 0, Y + 1.05, .4, { s: .6, e: .1 }); merlons(k, 1.3, 0, Y + 1.05, -.5, { s: .6, e: .1 }); for (const v of [-1, 1]) for (let i = 0; i < 3; i++) perche(f, O.or, [v * (.62 + i * .05), Y + 1.05 + i * .12, .42], [v * (.66 + i * .07), Y + 1.2 + i * .12, .42], .03, .012, 'lisse', 5);
+  /* les trois escaliers et leur pavillon */
+  const z = 2.6; escalier(k, O.creme, 1.05, 2.75, 2.5, 18, 0, 0, z + 1.9, 0, O.cru2); for (const v of [-1, 1]) { const n = allege() ? 8 : 13; for (let i = 0; i < n; i++) k.boite('brique', i % 2 ? O.creme : fonce(O.creme, .93), 2.4 / n + .005, 1.5 * (i + 1) / n, .55, v * (3.15 - (i + .5) * 2.4 / n), 0, z + .32); for (let i = 0; i < 5; i++) { k.boite('brique', O.cru, .49, 1.5 * (i + 1) / 5 + .12, .1, v * (3.15 - (i + .5) * .48), 0, z + .62); k.boite('lisse', O.lapis, .5, .08, .14, v * (3.15 - (i + .5) * .48), 1.5 * (i + 1) / 5 + .06, z + .62); } etendard(k, V, v * 1.0, 1.5, z - .1, 1.3, O.lapis, O.or, v, .55); }
+  for (let j = 2; j < 5; j++) { const b = ETAGES.slice(0, j).reduce((a, e) => a + e[2], 0), e = ETAGES[j], d = ETAGES[j - 1][1] / 2 - .04; escalier(k, O.creme, .62 - .07 * (j - 2), e[2], d - e[1] / 2, 7, 0, b, d); }
+}
+/* étoile d'Ishtar à huit branches */
+const etoile8 = (q, R, c, c2) => { q.eclat = 1.15; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; q.add('lumineux', une('oa-branche', () => geo([-.16, .2, 0, .16, .2, 0, 0, 1, 0, .16, .2, 0, -.16, .2, 0, 0, 1, 0])), i % 2 ? c2 : c, { rz: a, sx: R, sy: R, sz: R }); } q.boule('lumineux', c2, R * .26, 0, 0, 0, { n: 10, sz: .5 }); };
+export function vieZiggourat(k) {
+  const Yt = [0, 1.5, 2.75, 3.8, 4.7, 5.5], brique = c => q => q.boite('lisse', c, .26, .13, .16, 0, -.06, .08);
+  const L = [[-.78, 5.5, .62, .7, babylo({ p: 1, c: '#f6e6c0', c2: O.lapis, chef: bonnet(), bouche: 'oh', cb: 'gris' }), t => pose('leve', { md: [-.2, .48 + .03 * sin(t * 2), .1], t: [-.3, -.45], mg: [.14, .05, .1] }), .85], [.78, 5.5, .62, -.5, babylo({ p: 2, c: O.turq, c2: O.or, chef: bonnet(O.or, O.lapis), porte: T.tablette, tient: T.stylet }), t => pose('debout', { md: [.02 + .02 * sin(t * 9), .14, .2], mg: [.08, .1, .18], t: [-.2, .1 - .5 * lisse(.6, 1, sin(t * .7))] }), .85]];
+  return scene(k, [...L,
+    /* la chaîne des briques sur l'escalier central : chacun tourne et passe */
+    ...[0, 1, 2, 3].map(i => [(i % 2 ? .2 : -.2), [.15, .92, 1.68, 2.75][i], [4.25, 3.55, 2.85, 1.85][i], [2.6, .5, 2.6, .4][i], babylo({ p: 1 + i % 3, c: [O.cru2, O.lapisC, O.creme, O.rouge][i], court: true, bouche: i === 3 ? 'crie' : 'serre', barbe: i % 2 ? 'longue' : 'courte', surtete: null, chef: i === 2 ? q => q.boite('lisse', O.brique, 1.9, .6, 1.1, 0, 1.0, -.08) : undefined }), t => { const s = sin(t * 1.5 + i * PI); return pose('ferme', { vr: .5 * s, md: [-.08 + .1 * s, .1, .22], mg: [.08 + .1 * s, .1, .22], t: [.3 * s, .1] }); }, .9])
+  ], (G, A) => {
+    const B = [0, 1, 2].map(i => { const b = mobile(q => brique(i % 2 ? O.cru2 : O.brique)(q)); G.add(b); return b; }), e = vif(G); e.add(mobile(q => etoile8(q, .62, O.or, '#fff3c0'))); e.position.set(0, 7.75, 0); const g = mobile(q => etoile8(q, .26, '#bfe0ff', '#ffffff')); G.add(g);
+    return t => { e.rotation.z = .25 * sin(t * .5); e.position.y = 7.75 + .08 * sin(t * 1.2); e.scale.setScalar(1 + .07 * sin(t * 2.6)); const a = t * .5; g.position.set(1.5 * cos(a), 7.6 + .5 * sin(a), .5 * sin(a)); g.rotation.z = t; B.forEach((b, i) => { const u = (t * 1.5 / TAU * 2 + i * .5) % 1, P = [[-.2, .15, 4.25], [.2, .92, 3.55], [-.2, 1.68, 2.85], [.2, 2.75, 1.85]], p = P[i], q = P[i + 1], v = lisse(.2, .8, u); b.position.set(mix(p[0], q[0], v), mix(p[1], q[1], v) + .46 + .08 * sin(v * PI), mix(p[2], q[2], v) + .18); b.rotation.y = v * 2; }); };
+  });
+}
+export function pied(k) { quidam(k, 2.5, 0, 4.35, -2.4, pose('sol'), babylo({ p: 2, c: O.cru2, court: true, barbe: 'courte', bouche: 'oh', yeux: 'dort' })); const f = k.fins; for (let j = 0; j < 4; j++) for (let i = 0; i < 5 - j; i++) k.boite('lisse', (i + j) % 3 ? O.brique : O.cru2, .3, .14, .2, 2.25 + (i + j * .5) * .32, j * .145, 3.9, .03 * (i % 3)); void f; }
+void max; void abs; void rev; void THREE; void pas; void souffle;

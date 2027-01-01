@@ -243,10 +243,10 @@ export function getTeamEffects(team, lang = getLang()) {
       name: info.name(b, lang), desc: `${info.desc(b, lang)}${suffix}` });
   });
 
-  // --- Sets d'équipement actifs (2/3 ou 3/3) ---
+  // --- Sets d'équipement actifs (X/taille, taille 2 à 4) ---
   for (const a of activeSets(team)) {
     const sn = locName(a.set, lang) || a.key;
-    const sz = a.set.size || 3;
+    const sz = a.size;
     const cnt = Math.min(a.count, sz); // un set Taille 2 ne montre jamais « 3/2 »
     push({ key: `set-${a.key}`, tone: 'buff', icon: a.set.icon || '⚜️', color: a.set.color || '#a8771a', link: { type: 'set', key: a.key },
       name: L(lang, `Set ${sn}`, `${sn} set`),

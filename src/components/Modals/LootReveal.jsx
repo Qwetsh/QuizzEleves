@@ -31,7 +31,7 @@ export function LootCard({ item, subtitle, compact = false }) {
   if (!item) return null;
   const r = RARITIES[item.rarity] || { color: '#888', soft: '#ddd', name: '' };
   const img = itemImg(item);
-  const slotLabel = item.slot === 'consumable' ? T('modal.loot.consumable') : SLOTS[item.slot]?.name;
+  const slotLabel = item.slot === 'consumable' ? T('modal.loot.consumable') : locName(SLOTS[item.slot]);
 
   return (
     <div className={'loot-card' + (compact ? ' is-compact' : '')}>

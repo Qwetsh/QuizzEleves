@@ -6,7 +6,7 @@
 // Les règles (coût, puissance, plafonds) restent dans data/enchantPalette et store/itemHandlers.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useGameStore } from '../../store/gameStore';
-import { ITEMS } from '../../data/items';
+import { ITEMS, SLOT_KEYS } from '../../data/items';
 import { SUBJECTS, LV2_SUBJECTS, FORCED_SUBJECT_KEYS } from '../../data/subjects';
 import {
   ENCHANT_EFFECTS, EFFECT_BY_ID, clampValue, effectPower, enchantCost, totalPower, validateParchment,
@@ -17,7 +17,7 @@ import { enchantEffectLines } from '../../logic/effectText';
 import { metierAllows } from '../../logic/metier';
 import { locName } from '../../i18n/content';
 
-export const EMPLACEMENTS = ['head', 'body', 'feet'];
+export const EMPLACEMENTS = SLOT_KEYS;   // coiffe, armure, bottes, accessoire (feet)
 export const FACES_MAX = 3; // faces du dé retenues par un déclencheur « dé »
 
 const nomMatiere = (k, en) => locName(SUBJECTS[k], en ? 'en' : 'fr') || k;

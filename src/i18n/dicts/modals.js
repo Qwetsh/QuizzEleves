@@ -114,7 +114,7 @@ export default {
   'modal.shop.unlock': { fr: '🔓 Débloquer', en: '🔓 Unlock' },
   'modal.shop.empty': { fr: 'La boutique n\'a plus rien à vendre pour le moment.', en: 'The shop has nothing left to sell for now.' },
   'modal.shop.consumable': { fr: 'Consommable', en: 'Consumable' },
-  'modal.shop.slotTaken': { fr: '{slot} occupée → ira dans le sac', en: '{slot} taken → goes to the bag' },
+  'modal.shop.slotTaken': { fr: 'Emplacement {slot} pris → ira dans le sac', en: '{slot} slot taken → goes to the bag' },
   'modal.shop.bagFull': { fr: 'Sac plein !', en: 'Bag full!' },
   'modal.shop.addCharge': { fr: '+1 Charge', en: '+1 Charge' },
   'modal.shop.chargeFull': { fr: '⚡ Au max', en: '⚡ Full' },
@@ -221,7 +221,7 @@ export default {
   'modal.set.pieces': { fr: '{n} pièces', en: '{n} pieces' },
   'modal.set.active': { fr: '✓ actif', en: '✓ active' },
   'modal.set.need': { fr: 'encore {n} pièce(s)', en: '{n} more piece(s)' },
-  'modal.set.piecesEquipped': { fr: '{n} pièces sur 3 équipées', en: '{n} of 3 pieces equipped' },
+  'modal.set.piecesEquipped': { fr: '{n} pièces sur {max} équipées', en: '{n} of {max} pieces equipped' },
 
   // ---- ItemActionCard ----
   'modal.item.consumable': { fr: 'Consommable', en: 'Consumable' },

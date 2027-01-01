@@ -30,6 +30,8 @@ const ILES = [
   [['film_animation', 'Films d’animation', 'francais'], ['livre_jeunesse', 'Contes et livres jeunesse', 'anglais'], ['rome_antique', 'Rome antique', 'histoire'], ['film_muet_age_or', 'Cinéma muet et âge d’or', 'geographie'], ['histoire_ages', 'À travers les âges', 'maths'], ['livre_epopees', 'Épopées et mythes', 'svt']],
   [['film_polar', 'Polars et thrillers', 'francais'], ['star_wars', 'Star Wars', 'anglais'], ['film_action_aventure', 'Action et aventure', 'histoire'], ['film_francais', 'Cinéma français', 'geographie'], ['film_comedie_romance', 'Comédies et romances', 'maths'], ['seigneur_des_anneaux', 'Le Seigneur des anneaux', 'svt']],
   [['super_heros', 'Super-héros', 'francais'], ['film_annees_80_90', 'Films cultes 80-90', 'anglais'], ['film_monde', 'Cinémas du monde', 'histoire'], ['film_depuis_2000', 'Films depuis 2000', 'geographie'], ['film_coulisses', 'Coulisses du cinéma', 'maths'], ['cinema_affiches', 'Affiches de films', 'svt']],
+  [['prehistoire', 'Préhistoire', 'histoire'], ['orient_antique', 'Mésopotamie, Perse, Inde et Chine', 'geographie'], ['grece_antique', 'Grèce antique', 'francais'], ['chevaliers_croisades', 'Rois, chevaliers et croisades', 'anglais'], ['asie_medievale', 'Mongols et Asie médiévale', 'maths'], ['empires_afrique_amerique', 'Empires d’Afrique et d’Amérique', 'svt']],
+  [['renaissance_reformes', 'Renaissance et Réformes', 'histoire'], ['grandes_decouvertes', 'Grandes découvertes', 'geographie'], ['absolutisme_lumieres', 'Rois absolus et Lumières', 'francais'], ['empires_asie_moderne', 'Ottomans, Moghols, Qing et Edo', 'anglais'], ['revolution_empire', 'Révolution et Napoléon', 'maths'], ['guerre_froide', 'Guerre froide', 'svt']],
 ];
 const NOM = Object.fromEntries(ILES.flat().map(([id, nom]) => [id, nom]));
 const EQUIPES = [['Les Rouges', '#d63a3a', '🦊'], ['Les Bleus', '#2f7fd6', '🐋'], ['Les Verts', '#2f9d5a', '🐸'], ['Les Ors', '#e0a02f', '🦁'], ['Les Violets', '#8a4fc9', '🦄'], ['Les Roses', '#d6559b', '🌸']];
@@ -37,13 +39,16 @@ const GROUPES = Array.from({ length: Math.ceil(CHARACTERS.length / 6) }, (_, i) 
 const FENETRES = { showShop: false, showInventory: false, showForge: false, showAlchemy: false, showScribe: false, showSpellTable: false, showMetierPicker: false, showSpecPicker: null, showStarterChest: false, lastStarterReward: null, showShopPrompt: false, showQuestion: null, showEvent: null, showFight: null, showTargetPicker: null, showDuelChoice: null, showSubjectPicker: null, showInvestPicker: null, investResult: null, showChargePicker: null, showEnchantPicker: null, lootReveal: null, inspectTrap: null, finished: false };
 const SAC = ['chapeauPaille', { key: 'parcheminVierge', n: 3 }, 'potionHate', 'capeOmbre', 'pegase', 'heaumeRenvoi'];
 
-// Des équipes déjà riches et équipées, pour que chaque écran ait quelque chose à montrer
+// La première de ces clés qui va bien à l'emplacement, sinon n'importe quelle pièce de cet emplacement, sinon rien (pas encore de bottes en base : boots reste vide)
+const pourPlace = (slot, ...cles) => { const I = OBJETS.ITEMS; return cles.find((k) => I[k]?.slot === slot) || Object.keys(I).find((k) => I[k].slot === slot && !I[k].lootOnly) || null; };
+// Des équipes déjà riches et équipées (une pièce par emplacement), pour que chaque écran ait quelque chose à montrer
 function garnir() {
   const ingredients = Object.keys(ALCHIMIE.INGREDIENTS).slice(0, 6).map((key) => ({ key, n: 3 }));
   OBJETS.setItemsData({ ...OBJETS.ITEMS, ...ALCHIMIE.INGREDIENTS, ...ALCHIMIE.POTIONS });
   RECETTES.setCustomRecipes([].concat(Array.isArray(ALCHIMIE.ALCHEMY_RECIPES) ? ALCHIMIE.ALCHEMY_RECIPES : Object.values(ALCHIMIE.ALCHEMY_RECIPES)));
   const stock = pickFaceStock(); const s = G.getState();
-  G.setState({ ...FENETRES, shopFaceStock: stock, teams: s.teams.map((t) => ({ ...t, starterChestOpened: true, money: 900, bag: [...SAC, ...ingredients], faceStock: pickFaceStock().slice(0, 3), equipment: { head: 'plumeScribe', body: 'armureGarde', feet: 'bottesUsees' }, powers: { ...t.powers, bouclier: { charges: 4, level: 4 } } })) });
+  const equipment = OBJETS.fullEquipment({ head: pourPlace('head', 'plumeScribe'), body: pourPlace('body', 'armureGarde'), boots: pourPlace('boots', 'bottesUsees', 'bottesMontagne'), feet: pourPlace('feet', 'bottesUsees', 'grappinVoyageur') });
+  G.setState({ ...FENETRES, shopFaceStock: stock, teams: s.teams.map((t) => ({ ...t, starterChestOpened: true, money: 900, bag: [...SAC, ...ingredients], faceStock: pickFaceStock().slice(0, 3), equipment: { ...equipment }, powers: { ...t.powers, bouclier: { charges: 4, level: 4 } } })) });
 }
 function lancer(lot, groupe, affichage) {
   useUiStore.getState().setAffichage(affichage);
@@ -142,7 +147,7 @@ export default function PanneauEssai() {
             <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} onClick={fait(() => changer(g))}>{persos(g)}</button>)}</div>
           </>)}
           <h3>{enJeu ? 'Recommencer une partie' : 'Préparer une partie'}</h3>
-          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Le deuxième lot', 'Le troisième lot', 'Le quatrième lot', 'Le cinquième lot', 'Le sixième lot', 'Le septième lot', 'Le huitième lot', 'Le neuvième lot', 'Films, livres, histoire (1)', 'Films, livres, histoire (2)'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
+          <div className="grille">{['Les six premières îles', 'Les six suivantes', 'Le deuxième lot', 'Le troisième lot', 'Le quatrième lot', 'Le cinquième lot', 'Le sixième lot', 'Le septième lot', 'Le huitième lot', 'Le neuvième lot', 'Films, livres, histoire (1)', 'Films, livres, histoire (2)', 'Histoire (1)', 'Histoire (2)'].map((n, i) => <button type="button" key={n} aria-pressed={lot === i} onClick={() => setLot(i)}>{n}</button>)}</div>
           <div className="grille trois">{[['beau', 'Beau'], ['allege', 'Allégé'], ['classique', 'Classique']].map(([k, n]) => <button type="button" key={k} aria-pressed={choix === k} onClick={() => setChoix(k)}>{n}</button>)}</div>
           {!enJeu && <div className="liste">{GROUPES.map((_, g) => <button type="button" key={g} aria-pressed={groupe === g} onClick={() => setGroupe(g)}>{persos(g)}</button>)}</div>}
           <button type="button" className="go" onClick={fait(() => lancer(lot, groupe, choix))}>Lancer la partie</button>

@@ -3,6 +3,7 @@ import { ITEMS } from '../../../data/items';
 import { SETS } from '../../../data/sets';
 import { POWERS, MAX_CHARGES } from '../../../data/powers';
 import { describeEffect, itemEffectLines } from '../../../logic/effectText';
+import { setTiers } from '../../../logic/itemEffects';
 
 export const echappe = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const bouton = (fait, mot, prix, { avant = null, sombre = false, eteint = false } = {}) => `<button type="button" class="bouton${sombre ? ' sombre' : ''}" data-fait="${fait}"${eteint ? ' disabled' : ''}>${echappe(mot)}${prix == null ? '' : ` <i class="prix">${avant == null ? '' : `<s>${avant}</s>`}${prix}</i>`}</button>`;
@@ -11,7 +12,7 @@ function ensemble(E, item) {
   const s = SETS[item.set]; if (!s) return ''; const { T, jeu: J } = E;
   const n = Object.values(J.team.equipment || {}).filter((p) => ITEMS[p?.key ?? p]?.set === item.set).length;
   const ligne = (q, L) => { const mots = (L || []).map((fx) => describeEffect(fx)).filter(Boolean); return mots.length ? `<span${n >= q ? '' : ' class="eteint"'}>${echappe(T('m3d.boutique.pieces', { n: q }))} : ${echappe(mots.join(', '))}</span>` : ''; };
-  return `<p class="ensemble"><b>${echappe(T('m3d.boutique.ensemble', { nom: J.nomDe(s), n }))}</b>${ligne(2, s.bonus2)}${ligne(3, s.bonus3)}</p>`;
+  return `<p class="ensemble"><b>${echappe(T('m3d.boutique.ensemble', { nom: J.nomDe(s), n }))}</b>${setTiers(s).map((t) => ligne(t.n, t.effects)).join('')}</p>`;
 }
 
 // Beaucoup d'objets n'ont qu'un effet, déjà dit par leur description : on ne le répète pas.

@@ -18,10 +18,11 @@
 //
 // IDEMPOTENT : delete-then-insert de tout l'univers 'terre_du_milieu_atlas'.
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from '../lib/cle-supabase.mjs';
 import { ATLAS_SPOTS as SPOTS } from './arda-atlas-spots.mjs';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase({ ecriture: !process.argv.includes('--dry-run') });
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const UNIVERSE = 'terre_du_milieu_atlas';

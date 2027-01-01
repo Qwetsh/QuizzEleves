@@ -24,12 +24,14 @@ export default {
   'm3d.inventaire.distiller': { fr: 'Aller distiller', en: 'Go brew it' },
   'm3d.inventaire.sur.head': { fr: 'Sur la coiffe', en: 'On the headgear' },
   'm3d.inventaire.sur.body': { fr: 'Sur l’armure', en: 'On the armor' },
-  'm3d.inventaire.sur.feet': { fr: 'Sur l’amulette', en: 'On the amulet' },
+  'm3d.inventaire.sur.boots': { fr: 'Sur les bottes', en: 'On the boots' },
+  'm3d.inventaire.sur.feet': { fr: 'Sur l’accessoire', en: 'On the accessory' },
 
   'm3d.inventaire.remplace': { fr: 'Remplace : {nom}.', en: 'Replaces: {nom}.' },
   'm3d.inventaire.manque.head': { fr: 'Ton équipe ne porte pas encore de coiffe.', en: 'Your team is not wearing any headgear yet.' },
   'm3d.inventaire.manque.body': { fr: 'Ton équipe ne porte pas encore d’armure.', en: 'Your team is not wearing any armor yet.' },
-  'm3d.inventaire.manque.feet': { fr: 'Ton équipe ne porte pas encore d’amulette.', en: 'Your team is not wearing any amulet yet.' },
+  'm3d.inventaire.manque.boots': { fr: 'Ton équipe ne porte pas encore de bottes.', en: 'Your team is not wearing any boots yet.' },
+  'm3d.inventaire.manque.feet': { fr: 'Ton équipe ne porte pas encore d’accessoire.', en: 'Your team is not wearing any accessory yet.' },
   'm3d.inventaire.viergeSans': { fr: 'Ton équipe ne peut pas graver de parchemin, mais tu peux le vendre.', en: 'Your team cannot inscribe scrolls, but you can sell this one.' },
   'm3d.inventaire.viergeAutel': { fr: 'Ce parchemin est vierge : grave-le d’abord à l’autel.', en: 'This scroll is blank: inscribe it at the altar first.' },
 

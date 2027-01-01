@@ -6,7 +6,7 @@ import '../../styles/pouvoirs.css';
 import '../../styles/manette.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { randomToken, sendIntent } from '../../logic/sessionConfig';
-import { ITEMS } from '../../data/items';
+import { ITEMS, SLOTS } from '../../data/items';
 import { itemImg } from '../../logic/itemAssets';
 import { itemEffectLines } from '../../logic/effectText';
 import { locDesc, locName } from '../../i18n/content';
@@ -149,7 +149,7 @@ function Sac({ team, T, busy, ouvert, onFerme, onUse, onEquipe }) {
       {it ? (
         <div className="mn-fiche">
           <div><b>{locName(it)}</b>{locDesc(it) && <p>{locDesc(it)}</p>}{itemEffectLines(it).map((l) => <p key={l} className="mn-effet">{l}</p>)}{seServir && bloques > 0 && <p className="mn-rouge">{T('mobile.ctrlConsoBlocked', { n: bloques })}</p>}</div>
-          {seServir ? <Bouton disabled={busy || !ouvert || bloques > 0} onClick={() => onUse(sel)}>{T('mobile.ctrlUseItem')}</Bouton> : ['head', 'body', 'feet'].includes(it.slot) && <Bouton bois onClick={onEquipe}>{T('mobile.ctrlWear')}</Bouton>}
+          {seServir ? <Bouton disabled={busy || !ouvert || bloques > 0} onClick={() => onUse(sel)}>{T('mobile.ctrlUseItem')}</Bouton> : SLOTS[it.slot] && <Bouton bois onClick={onEquipe}>{T('mobile.ctrlWear')}</Bouton>}
         </div>
       ) : <p className="mn-fiche">{T('mobile.ctrlBagEmpty')}</p>}
     </section>

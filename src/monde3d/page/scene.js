@@ -137,6 +137,7 @@ export async function ouvrirScene(hote, { board, plan, couleurDe, leger, equipes
     liste.forEach((e, i) => {
       const cle = `${e.perso?.id}|${e.couleur}`; let q = P[i];
       if (!q || q.cle !== cle) { q?.h.groupe.removeFromParent(); const h = F.heros.get(cle) || heros(e.perso, e.couleur, e.emoji, R.camera, calme); F.heros.delete(cle); h.groupe.scale.setScalar(GRAND); R.scene.add(h.groupe); q = P[i] = { ...(q || { p: null, marche: null }), cle, h }; }
+      q.h.porter?.(e.equipement); // ses pièces portées (rien ne change si l'équipement est le même)
       if (!M.cases[e.pos]) return; const k = par[e.pos].indexOf(i); const n = par[e.pos].length; const saut = q.pos !== undefined && q.pos !== e.pos; q.pos = e.pos; q.rang = k; q.nb = n;
       if (!q.p) q.p = place(e.pos, k, n); else if (saut && !q.marche) { q.eclipse = 0; } // déplacé sans marcher (téléportation, échange) : il disparaît et réapparaît
     });

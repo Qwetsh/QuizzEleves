@@ -13,7 +13,7 @@ import { bindMirrorTurnActions } from '../../logic/onlineMirror';
 import { buildPerimeter } from '../../logic/perimeter';
 import { useReserve } from '../Game/AvancePlateau';
 import OnlineController from './OnlineController';
-import OnlineLobby from './OnlineLobby';
+import { SalonInvite } from './OnlineLobby';
 import PorteEnLigne from './PorteEnLigne';
 
 const chargeThemes = () => import('./OnlineThemeClient');
@@ -149,7 +149,7 @@ export default function OnlineClient({ code }) {
     }
     // Sinon lobby (variante client : pas de bouton thèmes / lancer / retrait),
     // avec MA création d'équipe intégrée.
-    return <OnlineLobby client code={code} token={token} lv2Mode={!!data.lv2Mode} englishMode={!!data.englishMode} />;
+    return <SalonInvite code={code} token={token} lv2Mode={!!data.lv2Mode} englishMode={!!data.englishMode} />;
   }
 
   // --- Phase JEU : plateau en direct + ma manette / gestion d'équipe ---

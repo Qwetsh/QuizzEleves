@@ -54,6 +54,8 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; overflow: hidden; text-align: center;
 }
+/* L'écran animé (anims/evenements) : 4:3, tient dans la zone sans la déborder */
+.evm-left .evm-ecran { width: auto; height: 94%; max-width: 99%; }
 .evm-left img {
   max-width: 97%; max-height: 90%; object-fit: contain;
   border-radius: 12px;

@@ -1,5 +1,5 @@
-// Salle d'attente du mode TÉLÉPHONE (QR en classe), en plein écran par-dessus la
-// chambre. Ouvre la session, suit les équipes en direct, puis démarre la partie (les
+// Salle d'attente du mode TÉLÉPHONE : le QR code et les équipes qui arrivent, affichés
+// dans la télé de la chambre (ou en plein écran hors de la chambre). Ouvre la session, suit les équipes en direct, puis démarre la partie (les
 // index jeton ↔ équipe sont écrits pour que chaque téléphone retrouve la sienne).
 // Le jeu en ligne a son propre écran, bâti sur le même tableau : Online/OnlineLobby.
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -11,11 +11,16 @@ import {
 import { completeFiches, fichesVives } from '../../logic/lobbyTeams';
 import { useT } from '../../i18n';
 import { sansAnimation } from '../Menu/useScene';
+import { useChambre } from '../Chambre/Decor';
+import DansTele from './DansTele';
 import { oublie } from '../Pouvoirs/planches';
 import Tableau, { CopierLien } from './Tableau';
 import { dodo } from './effets';
 
 let ouverture = null; // une seule création de session à la fois, même si l'écran se remonte
+
+const SousLaBarre = ({ children }) => <DansTele barre>{children}</DansTele>;
+const PleinEcran = ({ children }) => createPortal(<div className="sa-plein">{children}</div>, document.body);
 
 /**
  * @param getPerimeter  thèmes composés avec les cassettes (ou null : matières cochées)
@@ -23,6 +28,7 @@ let ouverture = null; // une seule création de session à la fois, même si l'�
  */
 export default function SalleAttente({ getPerimeter = null, onRetour }) {
   const T = useT();
+  const chambre = useChambre(), Cadre = chambre ? SousLaBarre : PleinEcran;
   const code = useGameStore((s) => s.sessionCode);
   const lignes = useGameStore((s) => s.lobbyTeams);
   const extensions = useGameStore((s) => s.extensions);
@@ -77,16 +83,19 @@ export default function SalleAttente({ getPerimeter = null, onRetour }) {
     if (plonge || !prets) return;
     if (!tous && !demande) { setDemande(true); return; }
     setPlonge(true);
+    if (chambre) chambre.plonger(() => partir()); // la caméra entre dans la télé, comme pour les autres modes
+    else partir(sansAnimation() ? 60 : 1250);
+  };
+  const partir = async (attente = 0) => {
     const fraiches = Promise.race([fetchLobbyTeams(code).catch(() => null), dodo(4000)]);
-    await dodo(sansAnimation() ? 60 : 1250);
+    await dodo(attente);
     const equipes = completeFiches(fichesVives((await fraiches) || useGameStore.getState().lobbyTeams));
     await Promise.race([assignLobbyIndices(code, Object.fromEntries(equipes.map((r, i) => [r.token, i]))).catch(() => {}), dodo(4000)]);
     if (!vivant.current) return;
     const s = useGameStore.getState();
     s.setLobbyTeams(equipes);
     s.startFromLobby(getPerimeter ? getPerimeter() : null);
-    await dodo(1000);
-    if (vivant.current && ['home', 'setup'].includes(useGameStore.getState().phase)) setPlonge(false); // rien n'a démarré : on ressort
+    setTimeout(() => { if (vivant.current && ['home', 'setup'].includes(useGameStore.getState().phase)) setPlonge(false); }, 1000); // rien n'a démarré : on ressort
   };
 
   useEffect(() => {
@@ -97,9 +106,9 @@ export default function SalleAttente({ getPerimeter = null, onRetour }) {
   }, [plonge, onRetour]);
 
   const url = code ? joinUrl(code) : null, reste = n - prets;
-  return createPortal(
-    <div className="sa-plein">
-      <Tableau
+  return (
+    <Cadre>
+      <Tableau dansTele={!!chambre && !chambre.etroit}
         T={T} code={code} url={url} fiches={fiches} charge={charge} lv2Mode={lv2Mode} plonge={plonge} erreur={erreur}
         titre={T(tous ? 'setup.roomAllReady' : 'setup.roomJoin')} sousTitre={T(tous ? 'setup.roomStillOpen' : 'setup.roomHow')}
         onRetirer={(r) => {
@@ -108,9 +117,11 @@ export default function SalleAttente({ getPerimeter = null, onRetour }) {
           removeLobbyTeam(r.id).catch(() => {});
         }}
         coins={(<>
-          <div className="sa-coin sa-gauche">
-            <button type="button" className="sa-pilule" onClick={onRetour}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{T('setup.roomBack')}</span></button>
-          </div>
+          {!chambre && (
+            <div className="sa-coin sa-gauche">
+              <button type="button" className="sa-pilule" onClick={onRetour}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg><span>{T('setup.roomBack')}</span></button>
+            </div>
+          )}
           <div className="sa-coin sa-droite">
             {erreur && !code ? <button type="button" className="sa-pilule" onClick={ouvrir}><span>{T('setup.roomRetry')}</span></button> : <CopierLien T={T} url={url} />}
           </div>
@@ -130,8 +141,7 @@ export default function SalleAttente({ getPerimeter = null, onRetour }) {
           </button>
         )}
       />
-    </div>,
-    document.body,
+    </Cadre>
   );
 }
 

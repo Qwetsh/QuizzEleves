@@ -104,6 +104,62 @@
   .sa-foule .sa-nom svg{position:absolute;right:-.45em;top:-.55em;margin:0}
 }
 
+/* ---------- dans la télé de la chambre : le code à même l'écran, les îles autour ---------- */
+.sa-chambre{position:absolute;inset:0;z-index:3}
+.sa-chambre.sa-etroit{z-index:20;top:50px}.ch-debout .sa-chambre.sa-etroit{top:0;bottom:60px}
+.sa-dans>*{--u:min(1cqw,1.3333cqh)}
+.sa-dans .sa-ciel{background:linear-gradient(rgba(18,6,52,.55),rgba(18,6,52,.75)),url('../assets/chambre/ciel.webp') center/cover}
+.sa-dans .sa-scene{height:calc(75*var(--u))}.sa-dans .sa-camera{transform-origin:50% 50%}
+.sa-dans .cp-bob{will-change:auto}
+.sa-dans>header{top:calc(50cqh - 34.6*var(--u))}
+.sa-tableau.sa-dans h1{font-size:calc(4.7*var(--u))}.sa-dans>header p{font-size:calc(2.15*var(--u))}
+.sa-dans .sa-tele{width:calc(31*var(--u));height:calc(41*var(--u));left:calc(34.5*var(--u));top:calc(16.5*var(--u));transform-origin:50% 50%}
+.sa-dans .sa-tele .cp-bob{height:100%;animation:none}
+.sa-tableau.sa-dans .sa-vitre{inset:0;left:0;top:0;width:100%;height:100%;border-radius:calc(2.2*var(--u));padding:calc(1.6*var(--u)) calc(1.6*var(--u)) calc(2*var(--u));gap:calc(1.4*var(--u));background:#fffaf0;box-shadow:0 0 calc(6*var(--u)) rgba(200,160,255,.45);text-align:center}
+.sa-dans .sa-qr{width:100%;height:auto}.sa-dans .sa-code{font-size:calc(7*var(--u))}
+.sa-dans .sa-ouvre{font-size:calc(2.6*var(--u));align-self:center}
+.sa-dans.sa-vide .sa-tele{transform:translateY(calc(3.5*var(--u))) scale(1.26)}
+.sa-dans.sa-gros .sa-tele{transform:translateY(calc(.5*var(--u))) scale(1.7)}
+.sa-dans .sa-bas{bottom:calc(50cqh - 34.5*var(--u))}
+.sa-tableau.sa-dans .sa-lancer{min-width:calc(31*var(--u));padding:calc(1.1*var(--u)) calc(2*var(--u)) calc(1.3*var(--u));border-radius:calc(1.4*var(--u));background:#f4c93f;color:#2a1045;box-shadow:none;text-align:center}
+.sa-tableau.sa-dans .sa-lancer:disabled{background:rgba(255,255,255,.14);color:#cfc2f5}.sa-tableau.sa-dans .sa-sur{background:#ffe9a0}
+.sa-dans .sa-lancer b{font-size:calc(3.1*var(--u))}.sa-dans .sa-lancer small{font-size:calc(1.95*var(--u))}
+.sa-dans .sa-coin{top:calc(2*var(--u))}.sa-dans .sa-droite{right:calc(2*var(--u))}
+.sa-tableau.sa-dans .sa-pilule{min-height:0;padding:.65em .9em .7em;border-radius:.6em;background:rgba(255,255,255,.14);box-shadow:none;font-size:calc(1.9*var(--u))}
+.sa-tableau.sa-dans .sa-nom{font-size:calc((.7 + var(--l)*.062)*var(--u))}.sa-dans .sa-etat{top:87%;font-size:calc((.7 + var(--l)*.052)*var(--u))}
+.sa-tableau.sa-dans .sa-retirer button{font-size:calc(2*var(--u))}
+.sa-dans .sa-essais span{display:none}.sa-dans .sa-essais{left:calc(2*var(--u));top:calc(2*var(--u));bottom:auto;font-size:calc(1.4*var(--u))}.sa-tableau.sa-dans .sa-essais button{width:1.9em;height:1.9em;text-align:center}
+.sa-dans.sa-plonge .sa-camera{transform:none}.sa-dans.sa-plonge .sa-noir{opacity:0}
+
+/* jeu en ligne : la salle à gauche, mon équipe à droite comme sur un téléphone */
+.sa-chambre.sa-seul,.ch-debout .sa-chambre.sa-seul{z-index:40;inset:0}
+.sa-chambre .sa-enligne{position:absolute}
+.sa-duo{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 36%;background:#130830}
+.sa-duo>div{position:relative;overflow:hidden}.sa-a-l-echelle{position:absolute;left:0;top:0;transform-origin:0 0}
+.sa-duo>.sa-mienne::after{content:'';position:absolute;z-index:70;left:0;top:0;bottom:0;width:3px;background:rgba(200,180,255,.3);pointer-events:none}
+.sa-duo .sa-tel .sa-ciel{background:linear-gradient(rgba(18,6,52,.72),rgba(18,6,52,.82)),url('../assets/chambre/ciel.webp') center/cover}
+.sa-duo .sa-tel button{text-align:center}.sa-duo .sa-tel .sa-choix button{text-align:left}
+.sa-duo .sa-tel .sa-gros-b,.sa-duo .sa-tel .sa-gros-b:active:not(:disabled){background:#f4c93f;color:#2a1045;box-shadow:none}
+.sa-duo .sa-tel .sa-gros-b:is(:disabled,.sa-clair){background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+.sa-tableau.sa-demi>*{--u:min(1.6667cqw,1.4286cqh)!important}
+.sa-demi .sa-scene{width:calc(60*var(--u));height:calc(70*var(--u))}
+.sa-demi>header{top:calc(50cqh - 28.4*var(--u))}
+.sa-tableau.sa-demi h1{font-size:calc(3.9*var(--u))}.sa-demi>header p{font-size:calc(1.8*var(--u))}
+.sa-demi .sa-tele{width:calc(21*var(--u));height:calc(28*var(--u));left:calc(19.5*var(--u));top:calc(23*var(--u))}
+.sa-tableau.sa-demi .sa-vitre{padding:calc(1.2*var(--u)) calc(1.2*var(--u)) calc(1.5*var(--u));gap:calc(1*var(--u));border-radius:calc(1.7*var(--u))}
+.sa-demi .sa-code{font-size:calc(4.7*var(--u))}
+.sa-demi.sa-vide .sa-tele{transform:scale(1.2)}.sa-demi.sa-gros .sa-tele{transform:translateY(calc(-2*var(--u))) scale(2.1)}
+.sa-demi .sa-bas{bottom:calc(50cqh - 33.6*var(--u))}
+.sa-tableau.sa-demi .sa-lancer{min-width:calc(27*var(--u));padding:calc(.9*var(--u)) calc(1.8*var(--u)) calc(1.1*var(--u))}
+.sa-demi .sa-lancer b{font-size:calc(2.6*var(--u))}.sa-demi .sa-lancer small{font-size:calc(1.6*var(--u))}
+.sa-tableau.sa-demi .sa-attente{font-size:calc(1.7*var(--u));background:rgba(255,255,255,.14)}.sa-tableau.sa-demi .sa-attente.sa-parti{background:#7a2a1c}
+.sa-demi .sa-coin{top:calc(1.5*var(--u))}.sa-demi .sa-gauche{left:calc(2*var(--u))}.sa-demi .sa-droite{right:calc(1.5*var(--u))}
+.sa-tableau.sa-demi .sa-pilule{font-size:calc(1.6*var(--u))}
+.sa-tableau.sa-demi .sa-nom{max-width:calc(18.6*var(--u));font-size:calc((.62 + var(--l)*.057)*var(--u))}.sa-demi .sa-etat{font-size:calc((.62 + var(--l)*.06)*var(--u))}
+/* dès 7 équipes, l'état tient sous son île, sur deux lignes s'il le faut */
+.sa-tableau.sa-demi.sa-foule .sa-nom{max-width:98%}.sa-demi.sa-foule .sa-etat{width:100%;white-space:normal;text-align:center;line-height:1.05}
+.sa-tableau.sa-demi .sa-retirer button{font-size:calc(1.6*var(--u))}
+
 /* ---------- le téléphone ---------- */
 .sa-tel>*{--u:2cqw}
 .sa-page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden auto;scrollbar-width:none;padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));text-align:center}.sa-page::-webkit-scrollbar{display:none}

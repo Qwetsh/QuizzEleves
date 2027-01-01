@@ -22,6 +22,7 @@
 //  doublé est un no-op — propriété de robustesse sur laquelle on s'appuie.
 // ============================================================
 import { POWERS } from '../data/powers.js';
+import { SLOT_KEYS } from '../data/items.js';
 import { METIER_IDS } from './metier.js';
 
 // Profils de difficulté : p = probabilité de viser la bonne réponse ;
@@ -206,7 +207,7 @@ function eventChoiceDecision(state, ev, team, teamIdx) {
 // format `pick` attendu par eventPillageApply, ou null.
 function firstItemPick(team) {
   if (!team) return null;
-  for (const slot of ['head', 'body', 'feet']) {
+  for (const slot of SLOT_KEYS) {
     const cell = team.equipment?.[slot];
     const key = typeof cell === 'string' ? cell : cell?.key;
     if (key) return { kind: 'equipment', slot };

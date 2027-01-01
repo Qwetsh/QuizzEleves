@@ -1,0 +1,2644 @@
+{
+ "corrections": [
+  {
+   "id": 25725,
+   "sujet": "ameriques_xixe",
+   "avant": {
+    "e": "Il lança son « cri de Dolores » devant ses paroissiens. Le président mexicain rejoue la scène chaque année pour la fête nationale."
+   },
+   "apres": {
+    "e": "Il lança son « cri de Dolores » devant ses paroissiens. Chaque année, le chef de l'État mexicain rejoue la scène pour la fête nationale."
+   },
+   "note": "Fondé (Claudia Sheinbaum préside) ; version courte, qui ne se périmera pas.",
+   "source": "https://www.wlrn.org/americas/2025-09-16/for-the-first-time-in-215-years-a-woman-leads-mexicos-cry-of-independence"
+  },
+  {
+   "id": 2312,
+   "sujet": "anglais",
+   "avant": {
+    "e": "« Child » est un pluriel irrégulier : « children »."
+   },
+   "apres": {
+    "e": "« Child » a un pluriel irrégulier : « children »."
+   },
+   "note": "Fondé : « child » a un pluriel irrégulier, il n'en est pas un."
+  },
+  {
+   "id": 25376,
+   "sujet": "annees_90_2000",
+   "avant": {
+    "e": "Cette forêt primaire abrite les derniers bisons d'Europe. Gorbatchev n'a été prévenu qu'après la signature."
+   },
+   "apres": {
+    "e": "Cette forêt primaire abrite la plus grande population de bisons d'Europe. Gorbatchev n'a été prévenu qu'après la signature."
+   },
+   "note": "Fondé : des troupeaux libres vivent dans plusieurs pays, Belovej garde la plus grande population libre (UICN 2025).",
+   "source": "https://worldheritageoutlook.iucn.org/node/963"
+  },
+  {
+   "id": 25378,
+   "sujet": "annees_90_2000",
+   "avant": {
+    "e": "Reconstruit avec la pierre d'origine, le « Vieux Pont » rouvre en 2004. Les jeunes de la ville en plongent chaque été."
+   },
+   "apres": {
+    "e": "Reconstruit avec une pierre tirée des carrières de la région, le « Vieux Pont » rouvre en 2004. Les jeunes de la ville en plongent chaque été."
+   },
+   "note": "Fondé : blocs repêchés trop abîmés, pierre neuve de carrières locales ; « la même pierre de la région » était bancal.",
+   "source": "https://en.wikipedia.org/wiki/Stari_Most"
+  },
+  {
+   "id": 25505,
+   "sujet": "annees_90_2000",
+   "avant": {
+    "q": "En janvier 1990, comment l'armée américaine harcèle-t-elle Manuel Noriega, réfugié à l'ambassade du Vatican à Panama ?",
+    "e": "Van Halen et The Clash figuraient au programme. Noriega se rend au bout de dix jours, début janvier 1990."
+   },
+   "apres": {
+    "q": "Fin décembre 1989, comment l'armée américaine harcèle-t-elle Manuel Noriega, réfugié à l'ambassade du Vatican à Panama ?",
+    "e": "Van Halen et The Clash figuraient au programme. La musique cesse au bout de quelques jours, après les protestations du Vatican. Noriega se rend le 3 janvier 1990."
+   },
+   "note": "Date fondée (musique coupée le 29 décembre) ; explication réécrite, car le Vatican a protesté plutôt que « demandé », et la phrase était bancale.",
+   "source": "https://www.nbcnews.com/news/world/judgment-day-heavy-metal-s-role-manuel-noriega-s-surrender-n766411"
+  },
+  {
+   "id": 11681,
+   "sujet": "architecture_design",
+   "avant": {
+    "q": "Comment appelle-t-on l'ensemble d'immeubles de bureaux en hauteur regroupés dans un quartier d'affaires ?"
+   },
+   "apres": {
+    "q": "Comment appelle-t-on un secteur comme La Défense, près de Paris, où se concentrent les tours de bureaux ?"
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 11994,
+   "sujet": "athletisme_jo",
+   "avant": {
+    "q": "Quel athlète recevait une couronne de quelle plante lors des Jeux antiques d'Olympie ?",
+    "rep_d": "d'Olivier"
+   },
+   "apres": {
+    "q": "De quelle plante était faite la couronne remise aux vainqueurs des Jeux antiques d'Olympie ?",
+    "rep_d": "D'olivier"
+   },
+   "note": "Énoncé bancal et majuscule mal placée."
+  },
+  {
+   "id": 12411,
+   "sujet": "bd_comics_manga",
+   "avant": {
+    "q": "Quel manga et anime de Nakaba Suzuki suit Meliodas, chef des Seven Deadly Sins ?",
+    "e": "Meliodas est le chef des Seven Deadly Sins (Nanatsu no Taizai)."
+   },
+   "apres": {
+    "q": "Quel manga de Nakaba Suzuki a pour héros Meliodas, un chevalier aux airs d'enfant ?",
+    "e": "Meliodas est le chef des Seven Deadly Sins (Nanatsu no Taizai), un ordre de sept chevaliers."
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 22945,
+   "sujet": "bd_persos",
+   "avant": {
+    "rep_a": "Astérix"
+   },
+   "apres": {
+    "rep_a": "Lucky Luke"
+   },
+   "note": "Astérix figure en entier au premier plan : le retirer des choix est nécessaire, Obélix reste le personnage central."
+  },
+  {
+   "id": 22953,
+   "sujet": "bd_persos",
+   "avant": {
+    "q": "Quel est ce personnage ?",
+    "rep_a": "Iron Man",
+    "rep_d": "Deadpool"
+   },
+   "apres": {
+    "q": "À quel personnage appartient cet emblème ?",
+    "rep_a": "Spider-Man",
+    "rep_d": "Shazam"
+   },
+   "note": "Énoncé corrigé juste ; l'emblème est un « S » et un seul nom commençait par S, d'où deux autres héros en S."
+  },
+  {
+   "id": 23497,
+   "sujet": "big_bang_theory",
+   "avant": {
+    "e": "Les innombrables conversations dans l'escalier viennent de là. L'appareil n'est réparé que dans le tout dernier épisode."
+   },
+   "apres": {
+    "e": "Les innombrables conversations dans l'escalier viennent de là. L'appareil n'est réparé que dans l'avant-dernier épisode, à la grande panique de Sheldon."
+   },
+   "note": "Fondé : réparé dans « The Change Constant », avant-dernier épisode, et Sheldon panique.",
+   "source": "https://www.tvmaze.com/episodes/1628579/the-big-bang-theory-12x23-the-change-constant"
+  },
+  {
+   "id": 23590,
+   "sujet": "big_bang_theory",
+   "avant": {
+    "e": "Elle a ensuite mené La Mystérieuse Hôtesse de l'air, série dont elle est aussi productrice."
+   },
+   "apres": {
+    "e": "Elle a ensuite mené la série « The Flight Attendant », dont elle est aussi productrice et où elle joue une hôtesse de l'air."
+   },
+   "note": "Fondé : aucun titre français trouvé, la série garde son titre anglais en France ; phrase remise dans l'ordre.",
+   "source": "https://www.cineserie.com/news/series/the-flight-attendant-la-serie-avec-kaley-cuoco-arrive-en-france-3911424/"
+  },
+  {
+   "id": 23859,
+   "sujet": "big_bang_theory",
+   "avant": {
+    "e": "Laurie Metcalf, qui joue la mère de Sheldon, a remplacé à l'inverse Kathy Bates sur scène : elle a créé Misery à Broadway."
+   },
+   "apres": {
+    "e": "Laurie Metcalf, qui joue la mère de Sheldon, a repris ce même rôle de Misery au théâtre, à Broadway, en 2015."
+   },
+   "note": "Fondé : Metcalf a joué le rôle à Broadway en 2015, sans remplacer Bates, qui l'avait tenu au cinéma.",
+   "source": "https://www.ibdb.com/broadway-production/misery-501289"
+  },
+  {
+   "id": 22685,
+   "sujet": "celebrites_photos",
+   "avant": {
+    "rep_a": "Louis de Funès",
+    "rep_b": "Will Smith",
+    "rep_c": "Keanu Reeves"
+   },
+   "apres": {
+    "rep_a": "Marion Cotillard",
+    "rep_b": "Scarlett Johansson",
+    "rep_c": "Kristen Stewart"
+   },
+   "note": "Remarque fondée, mais il restait un homme (Keanu Reeves) dans les choix : quatre actrices."
+  },
+  {
+   "id": 22687,
+   "sujet": "celebrites_photos",
+   "avant": {
+    "rep_a": "Louis de Funès",
+    "rep_b": "Brad Pitt",
+    "rep_d": "Dwayne Johnson"
+   },
+   "apres": {
+    "rep_a": "Emma Watson",
+    "rep_b": "Marion Cotillard",
+    "rep_d": "Margot Robbie"
+   },
+   "note": "Remarque fondée, mais il restait un homme (Dwayne Johnson) dans les choix : quatre actrices."
+  },
+  {
+   "id": 22711,
+   "sujet": "celebrites_photos",
+   "avant": {
+    "rep_b": "Usain Bolt",
+    "rep_c": "Cristiano Ronaldo",
+    "rep_d": "Kylian Mbappé"
+   },
+   "apres": {
+    "rep_b": "Simone Biles",
+    "rep_c": "Naomi Osaka",
+    "rep_d": "Coco Gauff"
+   },
+   "note": "Remarque fondée, mais il restait un homme (Kylian Mbappé) dans les choix : quatre sportives."
+  },
+  {
+   "id": 22713,
+   "sujet": "celebrites_photos",
+   "avant": {
+    "rep_a": "Squeezie",
+    "rep_b": "Nagui",
+    "rep_c": "Inoxtag"
+   },
+   "apres": {
+    "rep_a": "Natoo",
+    "rep_b": "EnjoyPhoenix",
+    "rep_c": "Juju Fitcats"
+   },
+   "note": "Remarque fondée, mais il restait un homme (Inoxtag) dans les choix : quatre créatrices de contenu françaises."
+  },
+  {
+   "id": 22717,
+   "sujet": "celebrites_photos",
+   "avant": {
+    "rep_a": "Marion Cotillard",
+    "rep_b": "Stromae",
+    "rep_d": "Ed Sheeran"
+   },
+   "apres": {
+    "rep_a": "Jean-François Clervoy",
+    "rep_b": "Michel Tognini",
+    "rep_d": "Léopold Eyharts"
+   },
+   "note": "Remarque fondée ; Patrick Baudry (un seul vol, en 1985, pour le CNES) n'a pas porté l'écusson de l'ESA visible sur la photo, Léopold Eyharts oui.",
+   "source": "https://cnes.fr/node/532"
+  },
+  {
+   "id": 12492,
+   "sujet": "chimie",
+   "avant": {
+    "rep_c": "Condensation",
+    "e": "La condensation transforme un gaz en liquide."
+   },
+   "apres": {
+    "rep_c": "Liquéfaction",
+    "e": "La liquéfaction transforme un gaz en liquide. Dans la vie courante, on dit souvent « condensation »."
+   },
+   "note": "La même question en physique donne « La liquéfaction » : les deux réponses se contredisaient."
+  },
+  {
+   "id": 12706,
+   "sujet": "cinema",
+   "avant": {
+    "q": "Quel acteur incarne le personnage de Forrest Gump enfant devenu adulte prononçant « La vie, c'est comme une boîte de chocolats » ?"
+   },
+   "apres": {
+    "q": "Quel acteur prononce la réplique « La vie, c'est comme une boîte de chocolats » ?"
+   },
+   "note": "Énoncé bancal (« enfant devenu adulte »)."
+  },
+  {
+   "id": 20919,
+   "sujet": "cinema",
+   "avant": {
+    "q": "De quel film provient cette image ?",
+    "e": "The Punisher : One Last Kill (2026)."
+   },
+   "apres": {
+    "q": "De quel film ou programme télévisé provient cette image ?",
+    "e": "The Punisher : One Last Kill (2026), un programme spécial de Marvel diffusé sur Disney+."
+   },
+   "note": "Remarque juste (programme spécial Disney+ de mai 2026) ; « D'où provient cette image ? » était trop vague.",
+   "source": "https://www.marvel.com/articles/tv-shows/a-marvel-television-special-presentation-the-punisher-one-last-kill-may-12-teaser-poster"
+  },
+  {
+   "id": 20922,
+   "sujet": "cinema",
+   "avant": {
+    "rep_a": "Wedding Nightmare : Deuxième partie",
+    "rep_b": "Perfect Days",
+    "rep_c": "Crime 101"
+   },
+   "apres": {
+    "rep_a": "Shaun le mouton, le film",
+    "rep_b": "Babe, le cochon devenu berger",
+    "rep_c": "Béliers"
+   },
+   "note": "Titres français exacts, et tous ces films montrent des moutons.",
+   "source": "https://www.allocine.fr/film/fichefilm_gen_cfilm=1000004629.html"
+  },
+  {
+   "id": 20946,
+   "sujet": "cinema",
+   "avant": {
+    "rep_a": "Dracula",
+    "rep_b": "Dune : Deuxième partie",
+    "rep_c": "Perfect Days"
+   },
+   "apres": {
+    "rep_a": "WALL·E",
+    "rep_b": "Real Steel",
+    "rep_c": "Les Nouveaux Héros"
+   },
+   "note": "Trois vrais films de robots, dont deux d'animation : la réponse n'est plus donnée par l'image."
+  },
+  {
+   "id": 1860,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel dessert glacé sert-on souvent en cornet ?"
+   },
+   "apres": {
+    "q": "Quel dessert froid sert-on souvent en boules dans un cornet ?"
+   },
+   "note": "Fondé : « glacé » donnait « la glace » ; nouvel énoncé simple et juste."
+  },
+  {
+   "id": 1999,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel jeu Nintendo met en scène une princesse nommée Zelda ?"
+   },
+   "apres": {
+    "q": "Quelle série de jeux Nintendo a pour héros Link, un jeune épéiste en tunique verte ?"
+   },
+   "note": "La réponse était dans l'énoncé ; le nouvel énoncé est juste et ne la donne plus."
+  },
+  {
+   "id": 2004,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Dans quel pays a été inventé le sushi ?",
+    "e": null
+   },
+   "apres": {
+    "q": "Quel pays a inventé le sushi actuel, au poisson frais sur du riz vinaigré ?",
+    "e": "Son ancêtre, un poisson conservé dans du riz fermenté, viendrait d'Asie du Sud-Est."
+   },
+   "note": "Fondé : l'ancêtre vient d'Asie du Sud-Est, le sushi actuel au riz vinaigré est bien japonais (Edo, années 1820). À savoir : 14006 (« origine géographique du sushi ») a la même ambiguïté.",
+   "source": "https://en.wikipedia.org/wiki/History_of_sushi"
+  },
+  {
+   "id": 2022,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel est l'ourson jaune amateur de miel créé par Disney ?",
+    "e": null
+   },
+   "apres": {
+    "q": "Quel ourson jaune, amateur de miel, est le héros de dessins animés Disney ?",
+    "e": "Il est né dans un livre de l'écrivain britannique A. A. Milne, paru en 1926. Son premier dessin animé Disney date de 1966."
+   },
+   "note": "Fondé : Winnie vient de Milne (1926), premier court métrage Disney en février 1966.",
+   "source": "https://en.wikipedia.org/wiki/Winnie_the_Pooh_and_the_Honey_Tree"
+  },
+  {
+   "id": 2026,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel vidéaste surnommé « MrBeast » est connu pour ses défis à gros budget ?"
+   },
+   "apres": {
+    "q": "Quel vidéaste américain est connu pour ses défis à très gros budget et les fortunes qu'il fait gagner ?"
+   },
+   "note": "Fondé ; « énormes prix en argent » était maladroit en français."
+  },
+  {
+   "id": 2038,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel ustensile sert à manger dans la cuisine asiatique traditionnelle ?"
+   },
+   "apres": {
+    "q": "Quel ustensile utilise-t-on traditionnellement pour manger des nouilles au Japon ?"
+   },
+   "note": "Fondé (la cuillère est traditionnelle en Corée), mais « deux fines tiges » et le pluriel « Quels ustensiles » donnaient la réponse."
+  },
+  {
+   "id": 2044,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel jeu de football est édité chaque année par EA Sports ?",
+    "rep_a": "EA Sports FC (FIFA)",
+    "rep_b": "NBA 2K",
+    "rep_d": "PES"
+   },
+   "apres": {
+    "q": "Quel nom porte depuis 2023 la série de jeux de football autrefois appelée « FIFA » ?",
+    "rep_a": "EA Sports FC",
+    "rep_b": "eFootball",
+    "rep_d": "Football Manager"
+   },
+   "note": "Fondé : la série s'appelle EA Sports FC depuis septembre 2023 ; les quatre réponses restent distinctes."
+  },
+  {
+   "id": 2050,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel film du Studio Ghibli met en scène une fille nommée Chihiro ?"
+   },
+   "apres": {
+    "q": "Dans quel film du Studio Ghibli les parents d'une fillette sont-ils changés en cochons ?"
+   },
+   "note": "Fondé ; les parents changés en cochons désignent sans ambiguïté Chihiro parmi les quatre films."
+  },
+  {
+   "id": 2056,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel animal est l'emblème de l'Australie avec sa poche ventrale ?"
+   },
+   "apres": {
+    "q": "Quel animal à poche ventrale figure sur les armoiries de l'Australie ?"
+   },
+   "note": "Fondé : le koala a aussi une poche, mais seuls le kangourou et l'émeu figurent sur les armoiries.",
+   "source": "https://www.pmc.gov.au/resources/australian-symbols-booklet/national-symbols/commonwealth-coat-arms"
+  },
+  {
+   "id": 2059,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel sport olympique consiste à nager le plus vite possible ?"
+   },
+   "apres": {
+    "q": "Dans quel sport Léon Marchand a-t-il gagné quatre médailles d'or aux Jeux de Paris, en 2024 ?"
+   },
+   "note": "Fondé : « nager » donnait la réponse ; les quatre médailles d'or de Léon Marchand à Paris sont exactes.",
+   "source": "https://sportmag.fr/leon-marchand-je-partais-pour-une-medaille-je-reviens-avec-cinq"
+  },
+  {
+   "id": 2061,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel jeu de bataille royale met en scène des « légendes » (studio Respawn) ?"
+   },
+   "apres": {
+    "q": "Quel jeu de bataille royale par équipes de trois le studio Respawn a-t-il sorti en 2019 ?"
+   },
+   "note": "Fondé ; Apex Legends, de Respawn, est sorti en février 2019 avec des équipes de trois."
+  },
+  {
+   "id": 2063,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel film français raconte l'amitié entre un homme riche paralysé et son aide-soignant ?"
+   },
+   "apres": {
+    "q": "Quel film français raconte l'amitié entre un homme riche paralysé et son aide à domicile ?"
+   },
+   "note": "Driss est engagé sans formation pour aider Philippe à domicile : « aide à domicile » est juste et aussi court.",
+   "source": "https://www.unifrance.org/film/31884"
+  },
+  {
+   "id": 2065,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel insecte produit du miel ?"
+   },
+   "apres": {
+    "q": "Quel insecte élève-t-on dans des ruches pour récolter son miel ?"
+   },
+   "note": "Le bourdon fait bien un peu de miel ; la ruche et la récolte ne laissent que l'abeille.",
+   "source": "https://www.guichetdusavoir.org/question/voir/41748"
+  },
+  {
+   "id": 2069,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel jeu Nintendo permet de gérer une île avec des animaux (succès du confinement) ?"
+   },
+   "apres": {
+    "q": "Quel jeu Nintendo, succès du confinement de 2020, fait aménager une île et rembourser Tom Nook ?"
+   },
+   "note": "« Animal Crossing » est bien soufflé par « animaux » ; Tom Nook et l'île suffisent à désigner le jeu sans le nommer."
+  },
+  {
+   "id": 2072,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel personnage de jeu vidéo est une chasseuse de primes en armure nommée Samus ?"
+   },
+   "apres": {
+    "q": "Dans quelle série de jeux vidéo incarne-t-on Samus, une chasseuse de primes en armure ?"
+   },
+   "note": "Fondé ; « joue-t-on Samus » remplacé par « incarne-t-on ». À savoir : la 14948 (jeux_video) pose presque la même question."
+  },
+  {
+   "id": 2089,
+   "sujet": "cultureG",
+   "avant": {
+    "q": "Quel film d'animation met en scène un panda nommé Po qui apprend le kung-fu ?"
+   },
+   "apres": {
+    "q": "Dans quel film d'animation Po, fils d'un marchand de nouilles, devient-il le Guerrier Dragon ?"
+   },
+   "note": "Fondé ; Po, le marchand de nouilles et le Guerrier Dragon sont exacts."
+  },
+  {
+   "id": 25568,
+   "sujet": "depuis_2001",
+   "avant": {
+    "e": "L'archéologue Khaled al-Assad, qui veillait sur le site depuis quarante ans, a été assassiné pour avoir refusé de parler."
+   },
+   "apres": {
+    "e": "L'archéologue Khaled al-Assad, qui avait dirigé le site pendant quarante ans, a été assassiné pour avoir refusé de parler."
+   },
+   "note": "Il a dirigé le site de 1963 à 2003 et était retraité en 2015.",
+   "source": "https://pcma.uw.edu.pl/en/2015/08/19/khaled-el-assad-1934-2015"
+  },
+  {
+   "id": 25980,
+   "sujet": "dessins_animes_90",
+   "avant": {
+    "e": "En smoking, cape et haut-de-forme, il s'appelle Tuxedo Mask en version originale : « tuxedo » est le mot américain pour « smoking »."
+   },
+   "apres": {
+    "e": "En smoking, cape et haut-de-forme, il s'appelle Tuxedo Kamen en version originale : « tuxedo » est le mot américain pour « smoking », et « kamen » veut dire « masque » en japonais."
+   },
+   "note": "Remarque fondée ; texte allégé, la traduction « le masque en smoking » était maladroite.",
+   "source": "https://en.wikipedia.org/wiki/Tuxedo_Mask"
+  },
+  {
+   "id": 26486,
+   "sujet": "dessins_animes_90",
+   "avant": {
+    "rep_d": "Pour sauver sa femme",
+    "e": "Son épouse malade, Nora, est maintenue dans la glace. L'épisode a reçu un Emmy Award et a transformé un méchant jusque-là ridicule."
+   },
+   "apres": {
+    "rep_d": "Pour venger sa femme",
+    "e": "Son patron avait interrompu l'expérience qui gardait Nora, gravement malade, dans la glace. L'épisode a reçu un Emmy Award et a transformé un méchant jusque-là ridicule."
+   },
+   "note": "Fondé : dans « Heart of Ice », Freeze veut venger Nora et implore son pardon d'avoir échoué à le faire ; Emmy Award confirmé.",
+   "source": "https://en.wikipedia.org/wiki/Heart_of_Ice_(Batman:_The_Animated_Series)"
+  },
+  {
+   "id": 26942,
+   "sujet": "dessins_animes_90",
+   "avant": {
+    "e": "Il avait aussi créé « Colargol ». La première série, « Il était une fois… l'Homme », date de 1978."
+   },
+   "apres": {
+    "e": "Il avait aussi adapté à la télévision l'ours Colargol, imaginé par Olga Pouchine. La première série, « Il était une fois… l'Homme », date de 1978."
+   },
+   "note": "Colargol est une création d'Olga Pouchine, adaptée par Barillé.",
+   "source": "https://en.wikipedia.org/wiki/Les_Aventures_de_Colargol"
+  },
+  {
+   "id": 20293,
+   "sujet": "drapeaux_symboles",
+   "avant": {
+    "e": "Bonne réponse : Afghanistan."
+   },
+   "apres": {
+    "e": "Bonne réponse : Afghanistan. Les talibans ont imposé un drapeau blanc en 2021, mais ce tricolore reste utilisé à l'ONU."
+   },
+   "note": "Fait confirmé : l'ONU n'a pas accepté de changer la représentation du pays (situation vérifiée jusqu'à fin octobre 2026).",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Afghanistan"
+  },
+  {
+   "id": 20294,
+   "sujet": "drapeaux_symboles",
+   "avant": {
+    "e": "Bonne réponse : Afghanistan."
+   },
+   "apres": {
+    "e": "C'est le drapeau noir, rouge et vert. Les talibans ont imposé un drapeau blanc en 2021, mais celui-ci reste utilisé à l'ONU."
+   },
+   "note": "Les réponses sont quatre images différentes (Pakistan, Chine, Iran, Afghanistan) et les textes rep_a à rep_d sont vides par construction : ne pas y toucher, seule l'explication change.",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Afghanistan"
+  },
+  {
+   "id": 20437,
+   "sujet": "drapeaux_symboles",
+   "avant": {
+    "e": "Bonne réponse : Honduras."
+   },
+   "apres": {
+    "e": "Honduras : les cinq étoiles représentent les pays de l'ancienne fédération d'Amérique centrale. Le bleu, turquoise de 2022 à 2026, est redevenu foncé."
+   },
+   "note": "Retour au bleu foncé confirmé début 2026 ; remplacer le fichier q-53041bce par la version bleu foncé (il sert aussi aux #20434, 20438, 20548 et 20602). L'explication proposée est juste avec l'ancienne comme avec la nouvelle image.",
+   "source": "https://flagchronicle.com/2026/02/03/honduran-national-congress-reintroduces-navy-blue-flags/"
+  },
+  {
+   "id": 20438,
+   "sujet": "drapeaux_symboles",
+   "avant": {
+    "e": "Bonne réponse : Honduras."
+   },
+   "apres": {
+    "e": "Honduras : les cinq étoiles représentent les pays de l'ancienne fédération d'Amérique centrale. Le bleu, turquoise de 2022 à 2026, est redevenu foncé."
+   },
+   "note": "Même image à remplacer que #20437 (réponse 3) ; les réponses sont des images, ne pas remplir les textes vides.",
+   "source": "https://flagchronicle.com/2026/02/03/honduran-national-congress-reintroduces-navy-blue-flags/"
+  },
+  {
+   "id": 24246,
+   "sujet": "entre_deux_guerres",
+   "avant": {
+    "e": "Il est d'abord hébergé dans la maison bleue de Frida Kahlo, avec qui il a une liaison. Un agent de Staline l'y assassine en 1940."
+   },
+   "apres": {
+    "e": "Il est d'abord hébergé dans la maison bleue de Frida Kahlo, avec qui il a une liaison. Un agent de Staline l'assassine en 1940, dans une autre maison de Mexico, devenue un musée."
+   },
+   "note": "Fondé : Trotski quitte la maison bleue en avril 1939 et est tué rue Viena, dans la maison devenue musée.",
+   "source": "https://en.wikipedia.org/wiki/Leon_Trotsky_House_Museum"
+  },
+  {
+   "id": 13778,
+   "sujet": "fetes_traditions_symboles",
+   "avant": {
+    "q": "Quel symbole associant croissant et étoile est souvent lié à l'islam ?"
+   },
+   "apres": {
+    "q": "Quel symbole souvent lié à l'islam figure sur les drapeaux de la Turquie, de la Tunisie et du Pakistan ?"
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 27541,
+   "sujet": "film_action_aventure",
+   "avant": {
+    "e": "Son père le révèle en riant dans « La Dernière Croisade ». Dans la vraie vie, Indiana était aussi le nom du chien de George Lucas."
+   },
+   "apres": {
+    "e": "Son père le révèle dans « La Dernière Croisade », ce qui fait éclater de rire leur ami Sallah. Dans la vraie vie, Indiana était aussi le nom du chien de George Lucas."
+   },
+   "note": "C'est Sallah qui rit, pas le père ; correction fidèle à la scène.",
+   "source": "https://en.wikipedia.org/wiki/Sallah"
+  },
+  {
+   "id": 26713,
+   "sujet": "film_animation",
+   "avant": {
+    "e": "Le plus connu s'appelle Flash. Judy, pressée par son enquête, doit supporter qu'on lui raconte une blague au ralenti."
+   },
+   "apres": {
+    "e": "Le plus connu s'appelle Flash. Judy est pressée par son enquête, mais Nick prend le temps de raconter une blague au paresseux, qui la répète ensuite au ralenti à sa collègue."
+   },
+   "note": "Remarque fondée, mais « Nick lui raconte une blague » pouvait se lire « à Judy » : phrase clarifiée.",
+   "source": "https://en.wikiquote.org/wiki/Zootopia"
+  },
+  {
+   "id": 26378,
+   "sujet": "film_depuis_2000",
+   "avant": {
+    "q": "Quel métier exercent le père et le frère de Billy Elliot, en grève pendant tout le film ?"
+   },
+   "apres": {
+    "q": "Quel métier exercent le père et le frère de Billy Elliot, en grève pendant une bonne partie du film ?"
+   },
+   "note": "La grève prend fin au moment où Billy est admis, avant la fin du film.",
+   "source": "https://www.imdb.com/title/tt0249462/plotsummary"
+  },
+  {
+   "id": 26173,
+   "sujet": "film_francais",
+   "avant": {
+    "e": "Les Tuche quittent leur village de Bouzolles pour Monaco, sans renoncer ni aux frites ni au coup de boule familial."
+   },
+   "apres": {
+    "e": "Les Tuche quittent leur village de Bouzolles pour Monaco, sans renoncer ni aux frites ni à leur devise : « Tuche pour un, un pour Tuche »."
+   },
+   "note": "« Coup de boule familial » introuvable dans trois recherches ; remplacé par la devise, attestée, plutôt que par le vague « leurs habitudes ».",
+   "source": "https://www.pathe.fr/films/les-tuche-16285"
+  },
+  {
+   "id": 27610,
+   "sujet": "film_monde",
+   "avant": {
+    "rep_a": "Que l'épouse attend un enfant"
+   },
+   "apres": {
+    "rep_a": "Que le maître est en voyage"
+   },
+   "note": "Fondé : dans le film, les lanternes restent allumées jour et nuit quand Songlian se dit enceinte ; le nouveau leurre est faux sans ambiguïté.",
+   "source": "https://public.websites.umich.edu/~dporter/sampler/RedLantern_trans.html"
+  },
+  {
+   "id": 26019,
+   "sujet": "film_muet_age_or",
+   "avant": {
+    "rep_b": "Son pays",
+    "rep_c": "Son âge"
+   },
+   "apres": {
+    "rep_b": "Le métier de son père",
+    "rep_c": "Le nom de son mari"
+   },
+   "note": "Fondé : l'âge n'est pas donné non plus ; le père peintre et le mari, Maxim de Winter, sont bien nommés à l'écran.",
+   "source": "https://filmsite.org/rebec.html"
+  },
+  {
+   "id": 26745,
+   "sujet": "film_sf_fantastique",
+   "avant": {
+    "rep_d": "Trente jours"
+   },
+   "apres": {
+    "rep_d": "Un an"
+   },
+   "note": "« Un mois » et « Trente jours » font doublon ; « Un an » est distinct et faux."
+  },
+  {
+   "id": 2230,
+   "sujet": "francais",
+   "avant": {
+    "rep_d": "matin seul"
+   },
+   "apres": {
+    "rep_d": "Nous partons"
+   },
+   "note": "Remarque fondée, mais « partons demain » n'est pas non plus un groupe de la phrase ; « Nous partons » en est un et reste faux."
+  },
+  {
+   "id": 2238,
+   "sujet": "francais",
+   "avant": {
+    "q": "Quel est le type de la phrase « Comme cette histoire est passionnante ! » ?",
+    "rep_b": "déclarative"
+   },
+   "apres": {
+    "q": "Comment qualifie-t-on la phrase « Comme cette histoire est passionnante ! » ?",
+    "rep_b": "négative"
+   },
+   "note": "Remarque fondée, mais la reformulation seule laissait « déclarative » défendable (type déclaratif, forme exclamative) : distracteur remplacé.",
+   "source": "https://lettres.ac-normandie.fr/IMG/article_PDF/La-grammaire-du-francais-terminologie-officielle_a30.pdf"
+  },
+  {
+   "id": 24031,
+   "sujet": "friends",
+   "avant": {
+    "e": "Elle a débuté sans formation solide, mais finit par travailler dans un grand salon qu'elle juge pourtant trop commercial."
+   },
+   "apres": {
+    "e": "Elle critique les grandes chaînes de massage, mais Rachel la surprend un jour en train de travailler dans l'une d'elles."
+   },
+   "note": "Épisode 9x21 confirmé ; « jusqu'au jour où » laissait croire qu'elle changeait d'avis.",
+   "source": "https://tvtropes.org/pmwiki/pmwiki.php/Recap/FriendsS9E21TheOneWithTheFertilityTest"
+  },
+  {
+   "id": 24083,
+   "sujet": "friends",
+   "avant": {
+    "e": "Un seul coup de téléphone suffit : les scénaristes condamnent le personnage du jour au lendemain."
+   },
+   "apres": {
+    "e": "Joey découvre le sort de son personnage en lisant le scénario qu'on vient de lui livrer : les auteurs l'ont condamné du jour au lendemain."
+   },
+   "note": "Fondé : Joey l'apprend en lisant le scénario livré à sa porte, aucun coup de téléphone.",
+   "source": "https://fangj.github.io/friends/season/0218.html"
+  },
+  {
+   "id": 24494,
+   "sujet": "friends",
+   "avant": {
+    "e": "Elle s'en sert comme médecin improvisé, femme d'affaires ou invitée de mariage, et le prête même à ses amis."
+   },
+   "apres": {
+    "e": "Elle s'en sert pour jouer les médecins au téléphone, les femmes d'affaires à Las Vegas et même les Françaises de passage."
+   },
+   "note": "Médecin de Ross au téléphone, femme d'affaires à Las Vegas et Régine la Française sont attestés ; rien ne confirme le prêt du nom aux amis.",
+   "source": "https://imdb.com/list/ls064982974"
+  },
+  {
+   "id": 24496,
+   "sujet": "friends",
+   "avant": {
+    "e": "Le secret éclate au moment où il remplit les papiers de son mariage avec Monica."
+   },
+   "apres": {
+    "e": "Il le laisse échapper devant Ross, qui comprend enfin ce que cache le M de « Chandler M. Bing » et s'empresse de le raconter à Rachel."
+   },
+   "note": "Fondé : Chandler lâche « Muriel » devant Ross, qui le raconte ensuite à Rachel (« Chandler M. Bing ? »).",
+   "source": "https://fangj.github.io/friends/season/0805.html"
+  },
+  {
+   "id": 24507,
+   "sujet": "friends",
+   "avant": {
+    "e": "L'étiquette porte « Miss Chanandler Bong ». Lors du fameux quiz, Rachel et Monica répondent juste à moitié, ce qui ne compte pas."
+   },
+   "apres": {
+    "e": "L'étiquette porte « Miss Chanandler Bong ». Lors du fameux quiz, Rachel répond trop vite « Chandler Bing » et fait perdre le point à son équipe."
+   },
+   "note": "Fondé : Rachel répond « Chandler Bing », c'est Ross puis Chandler qui donnent le nom exact.",
+   "source": "https://fangj.github.io/friends/season/0412.html"
+  },
+  {
+   "id": 24510,
+   "sujet": "friends",
+   "avant": {
+    "e": "Ken Adams est aussi le vrai nom d'un célèbre décorateur de cinéma, créateur des repaires de méchants des premiers James Bond."
+   },
+   "apres": {
+    "e": "À une lettre près, c'est le nom de Ken Adam, célèbre décorateur de cinéma, créateur des repaires de méchants des premiers James Bond."
+   },
+   "note": "Fondé : le décorateur s'appelait Ken Adam, sans s.",
+   "source": "https://www.bfi.org.uk/sight-and-sound/news/designing-dreams-nightmares-ken-adam-his-finest-sets"
+  },
+  {
+   "id": 24526,
+   "sujet": "friends",
+   "avant": {
+    "e": "Le morceau ne durait au départ que quelques secondes : le succès a poussé le duo à en enregistrer une version complète."
+   },
+   "apres": {
+    "e": "Le morceau durait au départ moins d'une minute : le succès a poussé le duo à en enregistrer une version complète."
+   },
+   "note": "Version télévisée de moins d'une minute, allongée ensuite à trois minutes : « quelques secondes » était faux.",
+   "source": "https://www.songfacts.com/facts/the-rembrandts/ill-be-there-for-you"
+  },
+  {
+   "id": 24527,
+   "sujet": "friends",
+   "avant": {
+    "e": "La question est posée lors du grand quiz des appartements. Joey et Chandler la réussissent sans hésiter longtemps."
+   },
+   "apres": {
+    "e": "La question est posée lors du grand quiz des appartements. À deux secondes de la fin, Joey lance « 11 » au hasard, et c'est la bonne réponse."
+   },
+   "note": "Fondé : Ross annonce « deux secondes » et Joey lance « 11 ».",
+   "source": "https://fangj.github.io/friends/season/0412.html"
+  },
+  {
+   "id": 25689,
+   "sujet": "friends",
+   "avant": {
+    "q": "Quel membre de la famille royale britannique joue son propre rôle dans « Friends » ?",
+    "e": "Joey la rencontre à Londres et lui fait dire bonjour à Chandler devant sa caméra."
+   },
+   "apres": {
+    "q": "Quelle personnalité liée à la famille royale britannique joue son propre rôle dans « Friends » ?",
+    "e": "Joey rencontre à Londres cette ex-belle-fille d'Élisabeth II et lui fait dire bonjour à Chandler devant sa caméra."
+   },
+   "note": "Remarque fondée (divorce en 1996, épisode de 1998) ; « prince Andrew » évité, car il a perdu ce titre fin 2025.",
+   "source": "https://www.pbs.org/newshour/world/andrew-windsor-officially-no-longer-a-prince-after-king-formally-strips-title-for-epstein-ties"
+  },
+  {
+   "id": 14006,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "Quelle est l'origine géographique du sushi et du sashimi ?"
+   },
+   "apres": {
+    "q": "De quel pays viennent le sushi et le sashimi tels qu'on les connaît aujourd'hui ?"
+   },
+   "note": "L'origine lointaine du sushi est discutée ; la forme actuelle est japonaise."
+  },
+  {
+   "id": 21034,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_d": "Chine",
+    "e": "« Vietnamese caramel trout » — cuisine Vietnam."
+   },
+   "apres": {
+    "rep_d": "Canada",
+    "e": "Truite au caramel : poisson cuit dans une sauce au caramel salé, comme dans le « cá kho » vietnamien."
+   },
+   "note": "La Chine était défendable ; le poisson au caramel est bien une préparation vietnamienne classique.",
+   "source": "https://www.vietnamtourism.com/en/ca-kho-to-vietnam-s-caramelised-clay-pot-fish-and-where"
+  },
+  {
+   "id": 21037,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "e": "« Jam jam cookies » — cuisine Canada."
+   },
+   "apres": {
+    "q": "Ces biscuits fourrés à la confiture, les « jam jams », sont une spécialité de quel pays ?",
+    "e": "Les « jam jams », biscuits moelleux fourrés à la confiture, sont très populaires à Terre-Neuve, dans l'est du Canada."
+   },
+   "note": "Remarque fondée ; nommer le biscuit suffit à lever le doute et garde des choix crédibles, alors que Kenya et Thaïlande donnaient presque la réponse.",
+   "source": "https://en.wikipedia.org/wiki/Jam_Jams"
+  },
+  {
+   "id": 21039,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_c": "Inde",
+    "rep_d": "Turquie",
+    "e": "« Slow-roast lamb with cinnamon, fennel & citrus » — cuisine Turquie."
+   },
+   "apres": {
+    "q": "Dans quel pays l'agneau rôti se mange-t-il traditionnellement avec une sauce à la menthe ?",
+    "rep_c": "Japon",
+    "rep_d": "Royaume-Uni",
+    "e": "Au Royaume-Uni, une sauce de menthe hachée, de vinaigre et de sucre accompagne l'agneau rôti, surtout le dimanche et à Pâques."
+   },
+   "note": "Remarque fondée (recette britannique, pas un plat turc), mais la photo d'agneau rôti se sauve avec un autre énoncé.",
+   "source": "https://en.wikipedia.org/wiki/Mint_sauce"
+  },
+  {
+   "id": 21040,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_b": "Égypte",
+    "rep_c": "Ukraine",
+    "rep_d": "Canada",
+    "e": "« Smoky chicken skewers » — cuisine Turquie."
+   },
+   "apres": {
+    "q": "Dans quel pays les brochettes de poulet grillées s'appellent-elles « tavuk şiş » ?",
+    "rep_b": "Grèce",
+    "rep_c": "Japon",
+    "rep_d": "Indonésie",
+    "e": "En turc, « tavuk » veut dire poulet et « şiş » veut dire broche. On parle de yakitori au Japon, de satay en Indonésie et de souvlaki en Grèce."
+   },
+   "note": "Remarque fondée (trois pays défendables) ; donner le nom turc rend la réponse unique et garde la photo.",
+   "source": "https://en.wikipedia.org/wiki/Shish_taouk"
+  },
+  {
+   "id": 21041,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "e": "« Portuguese fish stew (Caldeirada de peixe) » — cuisine Portugal."
+   },
+   "apres": {
+    "q": "Ce ragoût de poissons et de fruits de mer, la « caldeirada », est un plat traditionnel de quel pays ?",
+    "e": "La « caldeirada de peixe » est un ragoût de poissons et de pommes de terre, traditionnel au Portugal."
+   },
+   "note": "Remarque fondée, mais le Mexique (ragoûts de fruits de mer à la tomate) restait défendable aussi ; nommer le plat règle les deux.",
+   "source": "https://en.wikipedia.org/wiki/Caldeirada"
+  },
+  {
+   "id": 21046,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Irlande",
+    "rep_b": "Thaïlande",
+    "rep_c": "Malaisie",
+    "rep_d": "Ukraine",
+    "e": "« Beetroot pancakes » — cuisine Ukraine."
+   },
+   "apres": {
+    "q": "Quel légume donne cette couleur rose vif à ces pancakes ?",
+    "rep_a": "Le radis",
+    "rep_b": "L'aubergine",
+    "rep_c": "Le poivron rouge",
+    "rep_d": "La betterave",
+    "e": "La betterave : ses pigments, les bétalaïnes, colorent la pâte en rose vif."
+   },
+   "note": "Remarque fondée (pas un plat ukrainien), mais l'image se prête à une question sur la betterave.",
+   "source": "https://www.bbcgoodfood.com/recipes/beetroot-pancakes"
+  },
+  {
+   "id": 21047,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Turquie",
+    "rep_b": "Ukraine",
+    "rep_c": "Pologne",
+    "rep_d": "Thaïlande",
+    "e": "« Polish chocolate & walnut cake » — cuisine Pologne."
+   },
+   "apres": {
+    "q": "Comment s'appelle la partie de la noix que l'on mange, comme sur ce gâteau ?",
+    "rep_a": "La coque",
+    "rep_b": "Le brou",
+    "rep_c": "Le cerneau",
+    "rep_d": "Le zeste",
+    "e": "Le cerneau est la chair de la noix. La coque l'entoure, et le brou est l'enveloppe verte du fruit."
+   },
+   "note": "Même avec le Japon et la Jamaïque, rien ne désigne la Pologne sur la photo ; une question sur les noix du décor est vérifiable.",
+   "source": "https://www.universalis.fr/dictionnaire/noix/"
+  },
+  {
+   "id": 21049,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_a": "Croatie",
+    "e": "« Traditional Croatian Goulash » — cuisine Croatie."
+   },
+   "apres": {
+    "rep_a": "Hongrie",
+    "e": "Le goulash, plat de bœuf au paprika, est né chez les gardiens de bétail de Hongrie. Il est aussi très apprécié en Croatie."
+   },
+   "note": "Le goulash vient bien de Hongrie (gulyás = gardien de bétail) ; la correction est juste.",
+   "source": "https://en.wikipedia.org/wiki/Goulash"
+  },
+  {
+   "id": 21051,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_b": "Ukraine",
+    "e": "« Bigos (Polish hunter's stew) » — cuisine Pologne."
+   },
+   "apres": {
+    "rep_b": "Kenya",
+    "e": "« Bigos » : ragoût de chou, de choucroute et de viandes, plat national de la Pologne."
+   },
+   "note": "Plat national polonais, aussi préparé chez ses voisins de l'Est : retirer l'Ukraine est prudent.",
+   "source": "https://en.wikipedia.org/wiki/Bigos"
+  },
+  {
+   "id": 21056,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Turquie",
+    "e": "« Thai curry noodle soup » — cuisine Thaïlande."
+   },
+   "apres": {
+    "q": "Cette soupe de nouilles au curry vert et au lait de coco s'inspire de la cuisine de quel pays ?",
+    "rep_a": "Japon",
+    "e": "Le curry vert, à base de piments verts frais, de citronnelle et de lait de coco, est typique de la cuisine thaïlandaise."
+   },
+   "note": "Remarque fondée ; préciser « curry vert » (confirmé par la recette d'origine) lève le doute et permet de garder le Vietnam comme piège honnête.",
+   "source": "https://www.bbcgoodfoodme.com/recipes/thai-curry-noodle-soup/"
+  },
+  {
+   "id": 21059,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_b": "Turquie",
+    "e": "« Rye bread » — cuisine Pologne."
+   },
+   "apres": {
+    "q": "Dans lequel de ces pays le pain de seigle est-il un aliment traditionnel ?",
+    "rep_b": "Vietnam",
+    "e": "Le pain de seigle au levain est un aliment de base traditionnel en Pologne, comme en Allemagne ou dans les pays nordiques."
+   },
+   "note": "Remarque fondée ; énoncé allégé, et Turquie retirée car on y vend couramment du pain de seigle (çavdar).",
+   "source": "https://culture.pl/en/article/polish-sourdough-an-obsession-with-bread"
+  },
+  {
+   "id": 21063,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "e": "« Beef Mechado » — cuisine Philippines."
+   },
+   "apres": {
+    "q": "Ce ragoût de bœuf à la tomate, appelé « mechado », est un plat traditionnel de quel pays ?",
+    "e": "« Mechado » : ragoût de bœuf à la tomate, plat courant aux Philippines."
+   },
+   "note": "Plat philippin confirmé ; nommer le plat lève le doute et ni l'Espagne ni le Mexique ne sont proposés.",
+   "source": "https://en.wikipedia.org/wiki/Mechado"
+  },
+  {
+   "id": 21066,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "e": "« Crispy Eggplant » — cuisine Philippines."
+   },
+   "apres": {
+    "q": "Ces aubergines panées et frites, appelées « crispy talong », se cuisinent dans quel pays ?",
+    "e": "Aux Philippines, « talong » veut dire aubergine. Ici, elle est coupée en éventail, panée et frite."
+   },
+   "note": "Remarque fondée ; nommer le plat suffit et garde l'Espagne et la Malaisie comme choix crédibles.",
+   "source": "https://philstar.com/lifestyle/2024/07/03/2361078/recipe-crispy-talong"
+  },
+  {
+   "id": 21067,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_d": "France",
+    "e": "« Budino Di Ricotta » — cuisine Italie."
+   },
+   "apres": {
+    "rep_d": "Kenya",
+    "e": "« Budino di ricotta » : gâteau cuit au four à base de ricotta, un fromage frais italien."
+   },
+   "note": "Dessert italien confirmé ; sans la France, plus d'autre réponse défendable.",
+   "source": "https://memoriediangelina.com/2013/05/05/budino-di-ricotta-ricotta-pudding/"
+  },
+  {
+   "id": 21068,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Thaïlande",
+    "rep_b": "Japon",
+    "rep_c": "Malaisie",
+    "rep_d": "Russie",
+    "e": "« Thai pumpkin soup » — cuisine Thaïlande."
+   },
+   "apres": {
+    "q": "Quel ingrédient rend onctueuse une soupe de potiron à la thaïlandaise, comme celle-ci ?",
+    "rep_a": "Le lait de coco",
+    "rep_b": "Le mascarpone",
+    "rep_c": "Le yaourt grec",
+    "rep_d": "Le fromage fondu",
+    "e": "Le lait de coco, très utilisé en Thaïlande, adoucit la soupe et le piment de la pâte de curry."
+   },
+   "note": "Remarque fondée (image sans signe thaïlandais), mais un énoncé qui nomme la soupe la sauve.",
+   "source": "https://www.sbs.com.au/food/recipes/thai-pumpkin-soup"
+  },
+  {
+   "id": 21069,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_b": "France",
+    "e": "« Vegetable Shepherds Pie » — cuisine Irlande."
+   },
+   "apres": {
+    "rep_b": "Japon",
+    "e": "« Shepherd's pie » aux légumes : garniture sous une couche de purée, plat partagé par l'Irlande et le Royaume-Uni."
+   },
+   "note": "La photo ressemble bien à un hachis parmentier ; sans la France ni le Royaume-Uni dans les choix, l'Irlande est la seule réponse défendable."
+  },
+  {
+   "id": 21072,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Irlande",
+    "rep_b": "Canada",
+    "rep_c": "Maroc",
+    "rep_d": "Égypte",
+    "e": "« Moroccan Carrot Soup » — cuisine Maroc."
+   },
+   "apres": {
+    "q": "Quel mélange d'épices du Maghreb, dont le nom signifie « tête de la boutique », peut parfumer cette soupe de carottes ?",
+    "rep_a": "Le garam masala",
+    "rep_b": "Le colombo",
+    "rep_c": "Le ras el-hanout",
+    "rep_d": "Le cinq-épices",
+    "e": "Le ras el-hanout change d'un marchand à l'autre et peut réunir plus de vingt épices."
+   },
+   "note": "Remarque fondée (image sans signe marocain), mais une question sur le ras el-hanout garde le thème et la photo.",
+   "source": "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8351906/ras-el-hanout"
+  },
+  {
+   "id": 21076,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_c": "Portugal",
+    "rep_d": "Mexique",
+    "e": "« Chorizo, potato & cheese omelette » — cuisine Espagne."
+   },
+   "apres": {
+    "rep_c": "Croatie",
+    "rep_d": "Japon",
+    "e": "Omelette au chorizo et aux pommes de terre, proche de la tortilla espagnole."
+   },
+   "note": "Le Portugal et le Mexique étaient défendables ; sans eux, l'Espagne est la seule réponse logique."
+  },
+  {
+   "id": 21077,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Malaisie",
+    "rep_b": "Philippines",
+    "rep_c": "Thaïlande",
+    "rep_d": "Royaume-Uni",
+    "e": "« Baked salmon with fennel & tomatoes » — cuisine Royaume-Uni."
+   },
+   "apres": {
+    "q": "À quoi le saumon sauvage doit-il la couleur rose orangé de sa chair ?",
+    "rep_a": "À l'eau froide où il nage",
+    "rep_b": "Au sang de ses muscles",
+    "rep_c": "À son âge avancé",
+    "rep_d": "Aux crustacés qu'il mange",
+    "e": "Le krill et les petites crevettes contiennent un pigment, l'astaxanthine, qui colore sa chair."
+   },
+   "note": "Remarque fondée (simple recette, sans pays d'origine) ; la photo de saumon sert à une question de culture générale.",
+   "source": "https://asc-aqua.org/blog/how-does-salmon-get-its-colour"
+  },
+  {
+   "id": 21079,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_b": "Kenya",
+    "rep_c": "Croatie",
+    "rep_d": "Grèce",
+    "e": "« Kenyan Beef Curry » — cuisine Kenya."
+   },
+   "apres": {
+    "q": "Au Kenya, ce type de curry est un héritage d'immigrés venus de quel pays ?",
+    "rep_b": "Inde",
+    "rep_c": "Japon",
+    "rep_d": "Jamaïque",
+    "e": "Le commerce dans l'océan Indien, puis les ouvriers indiens venus construire le chemin de fer vers 1900, ont apporté le curry et les chapatis au Kenya."
+   },
+   "note": "Remarque fondée (rien n'évoque le Kenya sur la photo) ; un énoncé qui nomme le Kenya et demande l'origine du curry sauve la question.",
+   "source": "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-kenya"
+  },
+  {
+   "id": 21080,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Turquie",
+    "rep_b": "Canada",
+    "rep_c": "France",
+    "rep_d": "Tunisie",
+    "e": "« Chicken wings with cumin, lemon & garlic » — cuisine Turquie."
+   },
+   "apres": {
+    "q": "Les Américains mangent plus d'un milliard d'ailes de poulet à l'occasion de la finale de quel sport ?",
+    "rep_a": "Football américain",
+    "rep_b": "Baseball",
+    "rep_c": "Basket-ball",
+    "rep_d": "Hockey sur glace",
+    "e": "C'est le Super Bowl, la finale du football américain : environ 1,48 milliard d'ailes de poulet étaient prévues pour l'édition 2026."
+   },
+   "note": "Remarque fondée (pas un plat turc) ; la photo d'ailes de poulet sert à une question sur le Super Bowl.",
+   "source": "https://www.nationalchickencouncil.org/americans-to-eat-1-48-billion-chicken-wings-for-super-bowl-lx/"
+  },
+  {
+   "id": 21082,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "rep_a": "Croatie",
+    "e": "« Grilled Portuguese sardines » — cuisine Portugal."
+   },
+   "apres": {
+    "rep_a": "Pologne",
+    "e": "Les sardines grillées sont un plat emblématique du Portugal, surtout pendant les fêtes de juin."
+   },
+   "note": "La Croatie était défendable ; les sardines grillées des fêtes de juin à Lisbonne sont bien confirmées.",
+   "source": "https://www.timeout.pt/lisboa/pt/restaurantes/onde-comer-sardinha-assada-em-lisboa"
+  },
+  {
+   "id": 21083,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Pologne",
+    "rep_b": "Irlande",
+    "rep_c": "Grèce",
+    "rep_d": "Turquie",
+    "e": "« Crispy Sausages and Greens » — cuisine Irlande."
+   },
+   "apres": {
+    "q": "Quel légume accompagne cette saucisse ?",
+    "rep_a": "Le fenouil",
+    "rep_b": "Le chou",
+    "rep_c": "Le poireau",
+    "rep_d": "L'endive",
+    "e": "C'est du chou poêlé, avec quelques feuilles de chou kale, plus foncées : deux variétés d'une même espèce."
+   },
+   "note": "Remarque fondée (recette américaine, pas un plat irlandais) ; une question sur ce que montre la photo la sauve.",
+   "source": "https://www.bonappetit.com/columns/cooking-without-recipes/article/kale-cabbage-sausage-weeknight-dinner"
+  },
+  {
+   "id": 21084,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_a": "Vietnam",
+    "rep_b": "Croatie",
+    "rep_c": "Mexique",
+    "rep_d": "Royaume-Uni",
+    "e": "« Croatian Bean Stew » — cuisine Croatie."
+   },
+   "apres": {
+    "q": "Dans ce ragoût, quel légume sec se reconnaît à ses grosses graines rondes et beiges ?",
+    "rep_a": "Le petit pois",
+    "rep_b": "Le pois chiche",
+    "rep_c": "La lentille",
+    "rep_d": "La fève",
+    "e": "Ce sont des pois chiches, mélangés ici à des haricots dans une sauce tomate."
+   },
+   "note": "La photo montre des pois chiches et de petits haricots verts à la tomate, loin du « grah » croate (haricots et viande fumée) : changer les pays ne suffisait pas.",
+   "source": "https://en.wikipedia.org/wiki/Croatian_bean_soup"
+  },
+  {
+   "id": 21088,
+   "sujet": "gastronomie_cuisine",
+   "avant": {
+    "q": "De quel pays est originaire ce plat ?",
+    "rep_b": "Pologne",
+    "rep_d": "Ukraine",
+    "e": "« Fish Soup (Ukha) » — cuisine Russie."
+   },
+   "apres": {
+    "q": "Cette soupe de poisson claire, l'« oukha », est un plat traditionnel de quel pays ?",
+    "rep_b": "Maroc",
+    "rep_d": "Japon",
+    "e": "L'oukha est une soupe de poisson au bouillon clair, souvent présentée comme la soupe de poisson russe par excellence."
+   },
+   "note": "Retirer l'Ukraine et la Pologne est justifié ; nommer le plat évite de deviner devant une soupe de poisson banale.",
+   "source": "https://en.wikipedia.org/wiki/Ukha"
+  },
+  {
+   "id": 2267,
+   "sujet": "geographie",
+   "avant": {
+    "q": "Dans une métropole, comment appelle-t-on le centre des affaires avec ses gratte-ciel ?"
+   },
+   "apres": {
+    "q": "Dans une métropole, comment appelle-t-on la zone de gratte-ciel où les grandes entreprises ont leur siège ?"
+   },
+   "note": "Fondé ; le nouvel énoncé ne contient plus « affaires » et l'explication reste cohérente. À savoir : 11681 a le même défaut."
+  },
+  {
+   "id": 2274,
+   "sujet": "geographie",
+   "avant": {
+    "q": "Comment les habitants d'une région agricole de faible densité gagnent-ils souvent leur vie ?"
+   },
+   "apres": {
+    "q": "Comment les habitants des campagnes très peu peuplées gagnent-ils souvent leur vie ?"
+   },
+   "note": "Fondé ; l'énoncé ne dit plus « agricole » et l'explication reste cohérente."
+  },
+  {
+   "id": 2283,
+   "sujet": "geographie",
+   "avant": {
+    "q": "Combien y a-t-il de continents sur Terre ?",
+    "rep_a": "Six (ou cinq selon les façons de compter)"
+   },
+   "apres": {
+    "q": "Combien de continents compte-t-on généralement sur Terre, Antarctique compris ?",
+    "rep_a": "Six"
+   },
+   "note": "La parenthèse désignait la bonne réponse ; « Six » avec « Antarctique compris » reste juste et cohérent avec l'explication."
+  },
+  {
+   "id": 22728,
+   "sujet": "geologie_photos",
+   "avant": {
+    "rep_a": "Silex",
+    "rep_b": "Calcaire"
+   },
+   "apres": {
+    "rep_a": "Basalte",
+    "rep_b": "Granite"
+   },
+   "note": "La craie est un calcaire et les falaises d'Étretat contiennent des lits de silex : retirer « Calcaire » et « Silex » est juste."
+  },
+  {
+   "id": 22742,
+   "sujet": "geologie_photos",
+   "avant": {
+    "rep_d": "Soufre",
+    "e": "Bonne réponse : Gypse."
+   },
+   "apres": {
+    "rep_d": "Quartz",
+    "e": "Du gypse, en cristaux transparents. Les amas jaunes posés dessus sont du soufre."
+   },
+   "note": "Le soufre est bien visible, il faut le retirer ; avec la malachite, les trois autres choix seraient verts ou bleus et la réponse se devinerait, le quartz est plus crédible."
+  },
+  {
+   "id": 24350,
+   "sujet": "grece_antique",
+   "avant": {
+    "e": "Il aurait compris, enfant, que l'animal avait peur de son ombre. Il donna son nom à une ville fondée près de l'Indus."
+   },
+   "apres": {
+    "e": "Le jeune Alexandre aurait compris que l'animal avait peur de son ombre. Bucéphale donna son nom à une ville fondée au bord de l'Hydaspe, dans l'actuel Pakistan."
+   },
+   "note": "Bucéphalie fut fondée sur l'Hydaspe (Jhelum), au Pakistan actuel.",
+   "source": "https://en.wikipedia.org/wiki/Boukephala_and_Nikaia"
+  },
+  {
+   "id": 24351,
+   "sujet": "grece_antique",
+   "avant": {
+    "e": "Un oracle promettait l'Asie à qui le déferait. L'expression désigne depuis un problème qu'on règle de façon brutale."
+   },
+   "apres": {
+    "e": "Un oracle promettait l'Asie à qui le déferait. Un « nœud gordien » désigne depuis un problème presque insoluble ; le « trancher », c'est le régler de façon brutale."
+   },
+   "note": "Remarque fondée ; « est depuis » remplacé par « désigne depuis », plus naturel.",
+   "source": "https://www.expressio.fr/expressions/trancher-le-noeud-gordien"
+  },
+  {
+   "id": 27399,
+   "sujet": "guerre_froide",
+   "avant": {
+    "q": "Que le dictateur Enver Hoxha fait-il construire par dizaines de milliers en Albanie ?"
+   },
+   "apres": {
+    "q": "Qu'est-ce que le dictateur Enver Hoxha fait construire par dizaines de milliers en Albanie ?"
+   },
+   "note": "« Que » interrogatif n'admet pas un sujet nominal repris par un pronom ; la tournure en « qu'est-ce que » est correcte."
+  },
+  {
+   "id": 27414,
+   "sujet": "guerre_froide",
+   "avant": {
+    "q": "Que des familles américaines font-elles construire dans leur jardin vers 1960, par peur de la bombe ?"
+   },
+   "apres": {
+    "q": "Vers 1960, que font construire des familles américaines dans leur jardin, par peur de la bombe ?"
+   },
+   "note": "Même faute de construction ; la phrase corrigée est correcte et claire."
+  },
+  {
+   "id": 2193,
+   "sujet": "hardcore",
+   "avant": {
+    "q": "Quel courant antique, fondé par Épicure, prône la modération des désirs ?",
+    "e": null
+   },
+   "apres": {
+    "q": "Quel courant antique, enseigné dans un jardin d'Athènes, cherche le bonheur par la modération des désirs ?",
+    "e": "Il doit son nom à son fondateur, Épicure, dont l'école s'appelait le Jardin."
+   },
+   "note": "Fondé ; « né dans un jardin d'Athènes » est inexact, Épicure ayant d'abord enseigné à Mytilène et à Lampsaque."
+  },
+  {
+   "id": 28085,
+   "sujet": "hist_batailles_explorations",
+   "avant": {
+    "e": "Étoiles, houle, vent : ce maître navigateur de Micronésie lisait la mer sur 4 000 km. Il prouva que ses ancêtres n'avaient pas dérivé au hasard."
+   },
+   "apres": {
+    "e": "Étoiles, houle, vent : ce maître navigateur de Micronésie lisait la mer sur 4 000 km. Il montra que les anciens Polynésiens avaient pu voyager ainsi, sans dériver au hasard."
+   },
+   "note": "Mau était micronésien : la traversée a parlé pour les ancêtres des Polynésiens.",
+   "source": "https://en.wikipedia.org/wiki/Mau_Piailug"
+  },
+  {
+   "id": 28016,
+   "sujet": "hist_grandes_figures",
+   "avant": {
+    "e": "Juive, elle venait de fuir l'Allemagne nazie. Le prix Nobel est allé à son seul collègue Otto Hahn, mais l'élément 109, le meitnérium, porte son nom."
+   },
+   "apres": {
+    "e": "Née dans une famille juive, elle venait de fuir l'Allemagne nazie. Le prix Nobel est allé à son seul collègue Otto Hahn, mais l'élément 109, le meitnérium, porte son nom."
+   },
+   "note": "Née dans une famille juive, baptisée protestante en 1908 : la formule corrigée est exacte.",
+   "source": "https://cdn.jwa.org/encyclopedia/article/meitner-lise"
+  },
+  {
+   "id": 1940,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Comment appelle-t-on le chef qui dirige l'Empire romain ?",
+    "rep_a": "l'empereur",
+    "rep_b": "le pharaon",
+    "rep_c": "le consul élu chaque année",
+    "rep_d": "le stratège"
+   },
+   "apres": {
+    "q": "Quel titre donne-t-on à Auguste et à ses successeurs, à la tête de Rome ?",
+    "rep_a": "empereur",
+    "rep_b": "pharaon",
+    "rep_c": "consul",
+    "rep_d": "stratège"
+   },
+   "note": "Remarque fondée ; Auguste ayant aussi « porté » le titre de consul, « donne-t-on » lève le doute, et les réponses sont mises au format d'un titre."
+  },
+  {
+   "id": 1944,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Quelle est la plus longue période historique, avant l'écriture ?"
+   },
+   "apres": {
+    "q": "Quelle est la plus longue période du passé humain ?"
+   },
+   "note": "« Période historique, avant l'écriture » se contredit ; la version courte est claire et n'a qu'une réponse juste."
+  },
+  {
+   "id": 2244,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Comment appelle-t-on les humains de la Préhistoire qui chassaient et cueillaient pour se nourrir ?"
+   },
+   "apres": {
+    "q": "Comment appelle-t-on les humains du Paléolithique, d'après leur façon de se nourrir ?"
+   },
+   "note": "Fondé ; l'énoncé à compléter est remplacé par une vraie question, proche de l'original."
+  },
+  {
+   "id": 2257,
+   "sujet": "histoire",
+   "avant": {
+    "e": "Le monothéisme est la croyance en un seul dieu ; le judaïsme en est le plus ancien exemple."
+   },
+   "apres": {
+    "e": "Le monothéisme est la croyance en un seul dieu ; le judaïsme en est l'un des plus anciens exemples."
+   },
+   "note": "L'antériorité du judaïsme est discutée à cause du culte d'Aton ; « l'un des plus anciens » est sûr.",
+   "source": "https://www.worldhistory.org/trans/fr/1-12688/akhenaton/"
+  },
+  {
+   "id": 2259,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Comment appelle-t-on la longue période de paix dans l'Empire romain aux Ier et IIe siècles ?"
+   },
+   "apres": {
+    "q": "Quel nom donne-t-on aux deux siècles de stabilité ouverts par l'empereur Auguste ?"
+   },
+   "note": "L'énoncé contenait « paix » et « romain » ; la nouvelle version ne donne plus la réponse."
+  },
+  {
+   "id": 2262,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Quel précieux tissu venu de Chine les Romains achetaient-ils par la route de la soie ?"
+   },
+   "apres": {
+    "q": "Quel tissu de luxe les riches Romains faisaient-ils venir de la Chine des Han ?"
+   },
+   "note": "Fondé ; énoncé juste, et l'explication reste cohérente."
+  },
+  {
+   "id": 2264,
+   "sujet": "histoire",
+   "avant": {
+    "q": "Comment appelle-t-on une cité grecque indépendante avec sa ville et ses campagnes ?"
+   },
+   "apres": {
+    "q": "Dans la Grèce antique, comment appelle-t-on une ville indépendante qui gouverne les campagnes autour d'elle ?"
+   },
+   "note": "« Cité » figurait dans l'énoncé et seulement dans la bonne réponse ; correction claire et exacte."
+  },
+  {
+   "id": 25310,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "q": "Dans « How I Met Your Mother », quel animal marin une collègue cesse-t-elle un jour d'être aux yeux d'un homme pour devenir sirène ?"
+   },
+   "apres": {
+    "q": "Dans « How I Met Your Mother », selon Barney, quel animal marin finit par ressembler à une sirène aux yeux d'un homme trop longtemps seul ?"
+   },
+   "note": "L'énoncé d'origine est illisible ; la correction suit bien la théorie de Barney et l'explication.",
+   "source": "https://en.wikipedia.org/wiki/The_Mermaid_Theory"
+  },
+  {
+   "id": 25314,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "rep_b": "Obstétricien",
+    "e": "Le docteur Stangel accouche Lily. Marshall et elle restent longtemps persuadés que c'est une farce de Barney."
+   },
+   "apres": {
+    "rep_b": "Gynécologue",
+    "e": "Spécialiste de la fertilité, le docteur Stangel reçoit Marshall et Lily, qui veulent un enfant. Tous deux sont d'abord persuadés que c'est Barney déguisé."
+   },
+   "note": "Fondé sur le métier (spécialiste de la fertilité) et sur l'accouchement, non attesté ; mais Marshall finit lui aussi par y croire, l'original avait raison sur ce point.",
+   "source": "https://en.wikipedia.org/wiki/Bad_News_(How_I_Met_Your_Mother)"
+  },
+  {
+   "id": 25323,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "e": "Il donne justement une leçon à son fils, qui n'a jamais osé avouer qu'il ne savait pas conduire correctement."
+   },
+   "apres": {
+    "e": "Barney l'avait décrit à ses amis comme un organisateur de tournées fêtard. Déçu par sa vie rangée, il apprend tout de même de lui à manier un tournevis."
+   },
+   "note": "Fondé : pas de leçon de conduite, mais une leçon de tournevis ; phrase refaite, « Sa vie rangée » pouvait désigner celle de Barney.",
+   "source": "https://en.wikipedia.org/wiki/Legendaddy_(How_I_Met_Your_Mother)"
+  },
+  {
+   "id": 25336,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "e": "Max est mort le jour de ses vingt et un ans, avant d'arriver à la fête. Elle mettra des années à s'autoriser un nouvel amour."
+   },
+   "apres": {
+    "e": "Max est mort le soir où elle fêtait ses vingt et un ans, avant d'arriver à la fête. Elle mettra des années à s'autoriser un nouvel amour."
+   },
+   "note": "Fondé : c'est la mère qui fêtait ses 21 ans.",
+   "source": "https://en.wikipedia.org/wiki/How_Your_Mother_Met_Me"
+  },
+  {
+   "id": 25474,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "e": "La cible cherche ce nom sur son téléphone et tombe sur un explorateur milliardaire. Des internautes ont recréé ces pages."
+   },
+   "apres": {
+    "e": "La cible cherche ce nom sur son téléphone et tombe sur un explorateur milliardaire. Ces pages ont vraiment existé en ligne."
+   },
+   "note": "Selon TVLine, ce sont les auteurs de la série qui créaient ces sites, pas des internautes ; la formule neutre est sûre.",
+   "source": "https://www.tvline.com/2204746/how-i-met-your-mother-used-internet-enhance-best-episode-slapsgiving/"
+  },
+  {
+   "id": 25485,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "q": "Dans « How I Met Your Mother », quel plat inoubliable Marshall recherche-t-il en vain dans tout New York ?",
+    "e": "Il l'avait mangé à son arrivée en ville, sans retenir l'adresse. L'animateur Regis Philbin court après le même."
+   },
+   "apres": {
+    "q": "Dans « How I Met Your Mother », quel plat inoubliable Marshall recherche-t-il pendant des années dans tout New York ?",
+    "e": "Il l'avait mangé à son arrivée en ville, sans retenir l'adresse. L'animateur Regis Philbin court après le même. Le restaurant avait simplement déménagé."
+   },
+   "note": "Fondé : le restaurant avait déménagé et Marshall retrouve son burger, cherché depuis huit ans.",
+   "source": "https://www.tvfanatic.com/how-i-met-your-mother-season-4-episode-2-recap-the-best-burger-in-new-york/"
+  },
+  {
+   "id": 25492,
+   "sujet": "how_i_met_your_mother",
+   "avant": {
+    "e": "Des semaines de mensonges, une fausse fiancée et une dernière page à lire : tout menait à une demande en mariage."
+   },
+   "apres": {
+    "e": "Des semaines de mensonges, une fausse petite amie et une dernière page à lire : tout menait à une demande en mariage."
+   },
+   "note": "Patrice joue la fausse petite amie ; aucune fiançaille n'a lieu.",
+   "source": "https://en.wikipedia.org/wiki/The_Final_Page"
+  },
+  {
+   "id": 24732,
+   "sujet": "hp_livre3",
+   "avant": {
+    "q": "Dans « Le Prisonnier d'Azkaban », qui attrape le Vif d'or le jour où Harry fait une chute de vingt mètres à cause des Détraqueurs ?"
+   },
+   "apres": {
+    "q": "Dans « Le Prisonnier d'Azkaban », qui attrape le Vif d'or le jour où Harry fait une chute de quinze mètres à cause des Détraqueurs ?"
+   },
+   "note": "Fondé : quinze mètres dans le livre.",
+   "source": "https://www.encyclopedie-hp.org/aide-a-propos/films/hppa/changements-par-rapport-au-livre/"
+  },
+  {
+   "id": 25595,
+   "sujet": "hp_livre6",
+   "avant": {
+    "q": "Dans « Le Prince de sang-mêlé », quelle nouvelle responsabilité Harry reçoit-il en même temps que ses résultats d'examens ?"
+   },
+   "apres": {
+    "q": "Dans « Le Prince de sang-mêlé », quelle nouvelle responsabilité Harry reçoit-il pendant l'été, en même temps que sa liste de livres ?"
+   },
+   "note": "Fondé : l'insigne arrive avec les lettres et listes de livres du chapitre 6, après les résultats du chapitre 5.",
+   "source": "https://en.wikibooks.org/wiki/Muggles%27_Guide_to_Harry_Potter/Books/Half-Blood_Prince/Chapter_6"
+  },
+  {
+   "id": 25602,
+   "sujet": "hp_livre6",
+   "avant": {
+    "e": "Cette petite boule de poils est une version miniature du Boufsouf. Ginny l'emmène à Poudlard, où il se promène volontiers sur son épaule."
+   },
+   "apres": {
+    "e": "Cette petite boule de poils est une version miniature du Boursouf. Ginny l'emmène à Poudlard, où il se promène volontiers sur son épaule."
+   },
+   "note": "Le nom français est bien « Boursouf ».",
+   "source": "https://gamewave.fr/hogwarts-legacy/hogwarts-legacy-boursouf-ou-et-comment-en-capturer/"
+  },
+  {
+   "id": 25647,
+   "sujet": "hp_livre7",
+   "avant": {
+    "e": "Harry creuse sa tombe à mains nues, sans magie, et fait graver : « Ci-gît Dobby, un elfe libre. »"
+   },
+   "apres": {
+    "e": "Harry creuse sa tombe à la pelle, en refusant d'utiliser la magie, puis grave lui-même sur la pierre : « Ci-gît Dobby, elfe libre. »"
+   },
+   "note": "Fondé : Harry creuse à la pelle, sans magie, et grave lui-même « Ci-gît Dobby, elfe libre ».",
+   "source": "https://www.encyclopedie-hp.org/monde-magique/creatures/dobby/"
+  },
+  {
+   "id": 25660,
+   "sujet": "hp_livre7",
+   "avant": {
+    "q": "Dans « Les Reliques de la Mort », qui meurt dans l'incendie magique qu'il a lui-même allumé dans la Salle sur Demande ?",
+    "e": "Il ne maîtrisait pas le Feudeymon, ce feu maudit aux formes de bêtes, qui détruit au passage un Horcruxe."
+   },
+   "apres": {
+    "q": "Dans le livre « Les Reliques de la Mort », qui meurt dans l'incendie magique qu'il a lui-même allumé dans la Salle sur Demande ?",
+    "e": "Il ne maîtrisait pas le Feudeymon, ce feu maudit aux formes de bêtes, qui détruit au passage un Horcruxe. Dans le film, c'est Goyle qui périt à sa place."
+   },
+   "note": "Fondé : dans le film, c'est Goyle, présent parmi les réponses, qui lance le feu et meurt.",
+   "source": "https://en.wikibooks.org/wiki/Muggles%27_Guide_to_Harry_Potter/Magic/Fiendfyre"
+  },
+  {
+   "id": 25671,
+   "sujet": "hp_livre7",
+   "avant": {
+    "q": "Dans « Les Reliques de la Mort », qui se cachait derrière les initiales R.A.B., le voleur du médaillon de Voldemort ?",
+    "e": "Mangemort repenti, le jeune frère de Sirius est mort en laissant à Kreattur l'ordre de détruire l'objet."
+   },
+   "apres": {
+    "q": "Dans « Les Reliques de la Mort », Harry apprend enfin qui avait volé le médaillon de Voldemort dans la caverne. Qui était-ce ?",
+    "e": "C'est lui qui avait signé « R.A.B. » le mot laissé à la place du bijou. Mangemort repenti, le jeune frère de Sirius est mort en laissant à Kreattur l'ordre de détruire le médaillon."
+   },
+   "note": "Remarque fondée ; « le détruire » pouvait renvoyer au mot, d'où « détruire le médaillon »."
+  },
+  {
+   "id": 25673,
+   "sujet": "hp_livre7",
+   "avant": {
+    "q": "Dans « Les Reliques de la Mort », qui révèle à Harry l'histoire du diadème perdu de Serdaigle ?",
+    "e": "C'est la propre fille de Rowena Serdaigle : elle avait volé le diadème à sa mère, puis en avait parlé au jeune Jedusor."
+   },
+   "apres": {
+    "q": "Dans « Les Reliques de la Mort », qui avoue à Harry avoir volé autrefois le diadème de Serdaigle ?",
+    "e": "C'est la propre fille de Rowena Serdaigle : elle s'était enfuie avec le diadème de sa mère, puis en avait parlé au jeune Jedusor."
+   },
+   "note": "La Dame Grise avoue le vol ; Luna ne fait que parler du diadème perdu, le doute disparaît.",
+   "source": "https://harrypotter.fandom.com/wiki/Theft_of_Ravenclaw%27s_Diadem"
+  },
+  {
+   "id": 14786,
+   "sujet": "jeux_de_societe",
+   "avant": {
+    "q": "Combien de cartes compte un jeu de 52 cartes sans les jokers ?"
+   },
+   "apres": {
+    "q": "Combien de cartes compte un jeu de poker ou de bridge, sans les jokers ?"
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 15204,
+   "sujet": "jeux_video",
+   "avant": {
+    "q": "Quel jeu de plateforme et d'exploration en 2D de Nintendo, sorti en 2021, ramène Samus dans Metroid Dread ?"
+   },
+   "apres": {
+    "q": "Quel jeu d'exploration en 2D, sorti en 2021 sur Switch, ramène la chasseuse de primes Samus ?"
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 24952,
+   "sujet": "kaamelott",
+   "avant": {
+    "e": "L'épisode s'appelle logiquement « Le Petit Poucet ». Le camp devient très facile à trouver, pour tout le monde."
+   },
+   "apres": {
+    "e": "L'épisode s'appelle logiquement « Le Petit Poucet ». Bohort est terrifié à l'idée de traverser la forêt seul, et surtout de s'y perdre."
+   },
+   "note": "Le « camp » n'est pas attesté, mais Wikipédia dit que les ennemis suivent la piste, à l'inverse du relecteur (Lancelot ramasserait les cailloux ; script non consultable) : explication neutre, vraie dans les deux cas.",
+   "source": "https://fr.wikipedia.org/wiki/Saison_3_de_Kaamelott"
+  },
+  {
+   "id": 24954,
+   "sujet": "kaamelott",
+   "avant": {
+    "e": "Le roi de Calédonie avait sali ses vêtements. Les motifs à carreaux plaisent tant qu'il les adopte pour tout son peuple."
+   },
+   "apres": {
+    "e": "Ses jambières avaient rouillé dans une flaque. Pour respecter le protocole, Arthur décrète que la jupe à carreaux est désormais le costume officiel de Calédonie."
+   },
+   "note": "Fondé (chute dans une flaque, jambières rouillées, décret d'Arthur) ; explication raccourcie et allégée.",
+   "source": "https://www.scifi-universe.com/series/19079/kaamelott/saison-1/18239/1x59-la-jupe-de-calogrenant"
+  },
+  {
+   "id": 24960,
+   "sujet": "kaamelott",
+   "avant": {
+    "e": "Personne n'ose lui dire la vérité. Au Livre IV, elle récidive avec des fraises."
+   },
+   "apres": {
+    "e": "Léodagan, son propre mari, compare ses tartes à des briques. Au Livre IV, elle récidive avec des fraises."
+   },
+   "note": "Fondé ; réduit à la réplique vérifiée de Léodagan, et « la compare » renvoyait à la pâte et non à la tarte.",
+   "source": "https://www.scifi-universe.com/series/19079/kaamelott/saison-4/19329/4x05-les-tartes-aux-fraises"
+  },
+  {
+   "id": 24971,
+   "sujet": "kaamelott",
+   "avant": {
+    "q": "Dans Kaamelott, sous quel nom Perceval se présente-t-il lorsqu'il se fait passer pour un chevalier mystérieux ?",
+    "e": "Toute la cour s'interroge sur cet inconnu, né d'un nom mal prononcé, alors qu'il s'agit bien de lui."
+   },
+   "apres": {
+    "q": "Dans Kaamelott, sous quel nom Perceval devient-il célèbre sans le vouloir, au point de passer pour un chevalier mystérieux ?",
+    "e": "Il s'était trompé en donnant son propre nom. Toute la cour s'interroge sur cet inconnu, jusqu'à ce qu'il comprenne qu'on parle de lui."
+   },
+   "note": "Fondé : Perceval s'est trompé en donnant son propre nom, il ne se déguise pas.",
+   "source": "https://www.scifi-universe.com/series/19079/kaamelott/saison-1/17282/1x04-le-chevalier-mystere"
+  },
+  {
+   "id": 24994,
+   "sujet": "kaamelott",
+   "avant": {
+    "e": "C'est l'ancienne tour du roi Ban. Arthur l'escalade pour délivrer celle qu'il avait si souvent négligée."
+   },
+   "apres": {
+    "e": "C'est la tour en ruine du roi Ban, père de Lancelot. Arthur délivre la reine par l'escalier ; il n'escalade la façade que plus tard, pour l'embrasser."
+   },
+   "note": "Fondé : délivrance par l'escalier, escalade et baiser lors du retour nocturne ; phrase refaite, « l'en délivre » pouvait désigner Lancelot.",
+   "source": "https://fr.wikipedia.org/wiki/Kaamelott_:_Premier_Volet"
+  },
+  {
+   "id": 25001,
+   "sujet": "kaamelott",
+   "avant": {
+    "e": "Il partage ses affaires avec un jeune Venec, déjà bien décidé à faire fortune par tous les moyens."
+   },
+   "apres": {
+    "e": "Un jeune Venec, déjà bien décidé à faire fortune par tous les moyens, s'installe dans la même rue et finit par l'en chasser."
+   },
+   "note": "Fondé : Venec est son rival et le chasse de la rue ; les détails non vérifiés (bagarre, citrons renversés) sont retirés.",
+   "source": "https://fr.wikipedia.org/wiki/Personnages_de_Kaamelott"
+  },
+  {
+   "id": 26113,
+   "sujet": "livre_classiques_francais",
+   "avant": {
+    "e": "Sorti d'une fosse commune, il revient à Paris dix ans plus tard : sa femme, remariée à un comte, nie le reconnaître."
+   },
+   "apres": {
+    "e": "Sorti d'une fosse commune, il met des années à regagner Paris : sa femme, remariée à un comte, nie le reconnaître."
+   },
+   "note": "Chabert entre dans Paris « en même temps que les Cosaques » (1814-1815), soit sept ou huit ans après Eylau ; la formule sans chiffre est sûre.",
+   "source": "https://fr.wikisource.org/wiki/Le_Colonel_Chabert"
+  },
+  {
+   "id": 26126,
+   "sujet": "livre_classiques_francais",
+   "avant": {
+    "e": "Djali sait donner l'heure en frappant le sol du sabot : au procès, ce tour passe pour de la sorcellerie."
+   },
+   "apres": {
+    "e": "Djali sait donner l'heure en frappant du sabot sur un tambourin : au procès, ce tour passe pour de la sorcellerie."
+   },
+   "note": "Chez Hugo, la chèvre frappe du pied sur le tambour de basque.",
+   "source": "https://fr.wikisource.org/wiki/Notre-Dame_de_Paris/Livre_deuxième"
+  },
+  {
+   "id": 26131,
+   "sujet": "livre_classiques_francais",
+   "avant": {
+    "q": "Sur quelle île Victor Hugo achève-t-il « Les Misérables », pendant son exil ?",
+    "e": "Chassé de Jersey en 1855, il y achète Hauteville House, qu'il décore lui-même. La maison se visite toujours."
+   },
+   "apres": {
+    "q": "Sur quelle île Victor Hugo reprend-il le manuscrit des « Misérables », pendant son exil ?",
+    "e": "Chassé de Jersey en 1855, il s'y installe et y achète Hauteville House, qu'il décore lui-même. Il écrira le mot « fin » en Belgique, près de Waterloo, en juin 1861."
+   },
+   "note": "Fondé : mot « fin » écrit à Mont-Saint-Jean le 30 juin 1861, manuscrit repris à Guernesey en 1860.",
+   "source": "https://focusonbelgium.be/en/facts/victor-hugo-finished-les-miserables-waterloo"
+  },
+  {
+   "id": 26465,
+   "sujet": "livre_sf_fantasy",
+   "avant": {
+    "rep_d": "Groker",
+    "e": "Au sens propre, il veut dire « boire ». Le mot est entré dans les dictionnaires anglais."
+   },
+   "apres": {
+    "rep_d": "Gnoquer",
+    "e": "C'est « to grok » dans la version originale : au sens propre, le verbe veut dire « boire ». Le mot est entré dans les dictionnaires anglais."
+   },
+   "note": "Fondé : la traduction française emploie « gnoquer » ; le sens propre « boire » est exact.",
+   "source": "https://fr.wikipedia.org/wiki/En_terre_%C3%A9trang%C3%A8re_(roman)"
+  },
+  {
+   "id": 27287,
+   "sujet": "livre_theatre_poesie",
+   "avant": {
+    "e": "Sa devise : « Tout homme bien portant est un malade qui s'ignore. » Louis Jouvet joua le rôle pendant près de trente ans."
+   },
+   "apres": {
+    "e": "Sa devise : « Les gens bien portants sont des malades qui s'ignorent. » Louis Jouvet joua le rôle pendant près de trente ans."
+   },
+   "note": "La pièce dit bien « Les gens bien portants sont des malades qui s'ignorent ».",
+   "source": "https://is.muni.cz/el/phil/podzim2006/FJIA022/um/2738095/Jules_ROMAINS_-_Knock.pdf?lang=en"
+  },
+  {
+   "id": 22639,
+   "sujet": "logos_images",
+   "avant": {
+    "e": "Bonne réponse : Google."
+   },
+   "apres": {
+    "e": "C'est Google, avec son « G » de 2015 : depuis 2025, ses couleurs se fondent en dégradé."
+   },
+   "note": "Changement de 2025 confirmé ; la réponse reste juste avec l'ancien logo.",
+   "source": "https://blog.google/inside-google/company-announcements/gradient-g-logo-design/"
+  },
+  {
+   "id": 22651,
+   "sujet": "logos_images",
+   "avant": {
+    "q": "Quelle est cette marque ?",
+    "rep_a": "Haribo",
+    "rep_b": "Danone",
+    "rep_c": "Nutella",
+    "e": "Bonne réponse : Fanta."
+   },
+   "apres": {
+    "q": "Ce ruban blanc est celui de Coca-Cola. Quel autre soda appartient à la même entreprise ?",
+    "rep_a": "Orangina",
+    "rep_b": "Pepsi",
+    "rep_c": "7 Up",
+    "e": "Fanta appartient à The Coca-Cola Company. Orangina est à Suntory et, hors des États-Unis, 7 Up est une marque de PepsiCo."
+   },
+   "note": "Image identique octet pour octet à celle de Coca-Cola (#22649) : cet énoncé sauve la question avec l'image actuelle ; sinon, mettre le vrai logo de Fanta et garder l'ancien texte.",
+   "source": "https://pepsi.com/7up-pepsi-product"
+  },
+  {
+   "id": 22663,
+   "sujet": "logos_images",
+   "avant": {
+    "q": "Quelle est cette marque ?",
+    "rep_b": "Michelin",
+    "rep_c": "Peugeot",
+    "rep_d": "Ferrari",
+    "e": "Bonne réponse : Renault."
+   },
+   "apres": {
+    "q": "À quel groupe automobile appartient ce monogramme ?",
+    "rep_b": "Stellantis",
+    "rep_c": "Volkswagen",
+    "rep_d": "Toyota",
+    "e": "RG, pour Renault Group : c'est le monogramme de l'entreprise. Les voitures Renault, elles, portent le losange."
+   },
+   "note": "Énoncé corrigé juste, mais Michelin, Peugeot et Ferrari ne sont pas des groupes automobiles ; l'image est très petite (48 pixels), le losange resterait préférable.",
+   "source": "https://1000logos.net/news/groupe-renault-rebrands-as-renault-group-rolling-out-new-visual-identity"
+  },
+  {
+   "id": 22678,
+   "sujet": "logos_images",
+   "avant": {
+    "q": "Quelle est cette marque ?",
+    "rep_b": "Netflix",
+    "e": "Bonne réponse : M6."
+   },
+   "apres": {
+    "q": "Ce « + » jaune est l'icône de la plateforme de streaming de quelle chaîne ?",
+    "rep_b": "France 2",
+    "e": "C'est l'icône de M6+, la plateforme de M6 lancée en mai 2024 à la place de 6play."
+   },
+   "note": "Énoncé et date justes (lancement le 14 mai 2024) ; Netflix n'est pas une chaîne, remplacé par France 2. Le dessin exact de l'icône n'a pas été retrouvé en ligne.",
+   "source": "https://en.wikipedia.org/wiki/M6%2B"
+  },
+  {
+   "id": 2205,
+   "sujet": "maths",
+   "avant": {
+    "q": "Que peut-on dire de deux droites qui ne se croisent jamais ?",
+    "e": "Deux droites qui ne se coupent jamais sont parallèles."
+   },
+   "apres": {
+    "q": "Dans un plan, que peut-on dire de deux droites qui ne se croisent jamais ?",
+    "e": "Dans un plan, deux droites qui ne se coupent jamais sont parallèles."
+   },
+   "note": "Règle fausse dans l'espace ; trois mots suffisent à la rendre exacte sans alourdir la question."
+  },
+  {
+   "id": 24296,
+   "sujet": "orient_antique",
+   "avant": {
+    "q": "Quel arbre les Phéniciens exportaient-ils pour bâtir navires et temples, et figure aujourd'hui sur le drapeau du Liban ?"
+   },
+   "apres": {
+    "q": "Quel arbre, exporté par les Phéniciens pour bâtir navires et temples, figure aujourd'hui sur le drapeau du Liban ?"
+   },
+   "note": "Le verbe « figure » n'avait pas de sujet ; la phrase corrigée est juste."
+  },
+  {
+   "id": 25062,
+   "sujet": "prehistoire",
+   "avant": {
+    "e": "Elle porte à sa base une cannelure qui aidait à la fixer. Clovis est une ville du Nouveau-Mexique, sans rapport avec le roi franc."
+   },
+   "apres": {
+    "e": "Elle porte à sa base une cannelure qui aidait à la fixer. Clovis est une ville du Nouveau-Mexique, qui devrait son nom au roi des Francs."
+   },
+   "note": "Fondé : le récit courant relie la ville au roi franc, sans preuve documentaire ; le conditionnel convient.",
+   "source": "https://www.abqjournal.com/news/whether-it-came-from-king-or-kin-clovis-loans-its-name-to-major-archaeological-discovery/363469"
+  },
+  {
+   "id": 25068,
+   "sujet": "prehistoire",
+   "avant": {
+    "q": "Quel petit visage sculpté dans l'ivoire, vieux d'environ 25 000 ans, a été découvert dans les Landes ?",
+    "e": "Haute de moins de 4 centimètres, elle montre un nez, des yeux et une coiffure quadrillée, mais pas de bouche."
+   },
+   "apres": {
+    "q": "Quel petit visage sculpté dans l'ivoire, vieux de plus de 25 000 ans, a été découvert dans les Landes ?",
+    "e": "Haute de moins de 4 centimètres, elle montre un front, un nez et une coiffure quadrillée, mais pas de bouche. Ses yeux sont à peine suggérés."
+   },
+   "note": "Fondé pour les yeux ; les sources se partagent entre 25 000 ans et 28 000 av. J.-C. (musée), « plus de 25 000 ans » convient aux deux.",
+   "source": "https://musee-archeologienationale.fr/en/collection/objet/la-dame-la-capuche"
+  },
+  {
+   "id": 24206,
+   "sujet": "premiere_guerre_mondiale",
+   "avant": {
+    "e": "Son nom vient des filles de Louis XV, qui empruntaient cette route. « La Chanson de Craonne » est née dans ce secteur."
+   },
+   "apres": {
+    "e": "Son nom vient des filles de Louis XV, qui empruntaient cette route. « La Chanson de Craonne », connue sous d'autres paroles dès 1915, doit son titre à un village de ce secteur."
+   },
+   "note": "La chanson circulait dès 1915 comme « Chanson de Lorette » ; Craonne arrive en 1917.",
+   "source": "https://eduscol.education.fr/chansonsquifontlhistoire/IMG/pdf/la_chanson_de_craonne.pdf"
+  },
+  {
+   "id": 24211,
+   "sujet": "premiere_guerre_mondiale",
+   "avant": {
+    "e": "Les zeppelins volaient hors de portée des premiers chasseurs. Gonflés à l'hydrogène, ils brûlaient dès qu'une balle incendiaire les touchait."
+   },
+   "apres": {
+    "e": "Les zeppelins volaient hors de portée des premiers chasseurs. Gonflés à l'hydrogène, ils devinrent très vulnérables en 1916, quand les avions tirèrent des balles explosives et incendiaires."
+   },
+   "note": "Le mélange de balles explosives et incendiaires n'est efficace qu'à partir de 1916.",
+   "source": "https://www.airandspaceforces.com/article/0212zeppelins/"
+  },
+  {
+   "id": 18063,
+   "sujet": "religions_mythologies",
+   "avant": {
+    "q": "Quel symbole, croissant et étoile, est souvent associé à l'islam ?"
+   },
+   "apres": {
+    "q": "Quel symbole est souvent associé à l'islam, comme la croix l'est au christianisme ?"
+   },
+   "note": "L'énoncé contenait la réponse."
+  },
+  {
+   "id": 26844,
+   "sujet": "renaissance_reformes",
+   "avant": {
+    "e": "Le succès de cette Bible fut immense, et elle a aidé à fixer une langue commune à tous les pays germaniques."
+   },
+   "apres": {
+    "e": "Le succès de cette Bible fut immense, et elle a aidé à fixer une langue écrite commune aux pays de langue allemande."
+   },
+   "note": "« Tous les pays germaniques » est faux (Pays-Bas, Scandinavie) ; la correction est juste.",
+   "source": "https://en.wikipedia.org/wiki/Luther_Bible"
+  },
+  {
+   "id": 27048,
+   "sujet": "rome_antique",
+   "avant": {
+    "q": "Quel grand félin à crinière les Romains capturaient-ils en Afrique du Nord pour l'arène ?"
+   },
+   "apres": {
+    "q": "Quel fauve, dit « de l'Atlas » en Afrique du Nord, les Romains capturaient-ils pour l'arène ?"
+   },
+   "note": "La crinière donnait la réponse ; le lion de l'Atlas était bien capturé pour les jeux de Rome.",
+   "source": "https://fr.vikidia.org/wiki/Lion_de_l%27Atlas"
+  },
+  {
+   "id": 24488,
+   "sujet": "seconde_guerre_mondiale",
+   "avant": {
+    "e": "Presque sans armes, ils tiennent près d'un mois. Les archives du ghetto, cachées par l'historien Ringelblum, ont été retrouvées dans des bidons de lait."
+   },
+   "apres": {
+    "e": "Presque sans armes, ils tiennent près d'un mois. Les archives du ghetto, cachées par l'historien Ringelblum et son équipe, ont été retrouvées dans des boîtes en métal et des bidons de lait."
+   },
+   "note": "Boîtes en métal en 1946, bidons de lait en 1950 : la correction est exacte.",
+   "source": "https://encyclopedia.ushmm.org/content/en/article/the-oneg-shabbat-archive"
+  },
+  {
+   "id": 24854,
+   "sujet": "seconde_guerre_mondiale",
+   "avant": {
+    "e": "Elle a franchi les Pyrénées à pied en plein hiver avec sa prothèse, qu'elle avait surnommée « Cuthbert »."
+   },
+   "apres": {
+    "e": "Elle a franchi les Pyrénées à pied, dans la neige de novembre 1942, avec sa prothèse, qu'elle avait surnommée « Cuthbert »."
+   },
+   "note": "Fuite et traversée en novembre 1942, par un col enneigé : ce n'était pas le plein hiver.",
+   "source": "https://en.wikipedia.org/wiki/Virginia_Hall"
+  },
+  {
+   "id": 18559,
+   "sujet": "sports_collectifs",
+   "avant": {
+    "q": "Combien de joueurs de champ compte une équipe de football sur le terrain (gardien inclus) ?"
+   },
+   "apres": {
+    "q": "Combien de joueurs une équipe de football aligne-t-elle sur le terrain, gardien compris ?"
+   },
+   "note": "« Joueurs de champ » exclut le gardien : 10 était aussi défendable."
+  },
+  {
+   "id": 1969,
+   "sujet": "svt",
+   "avant": {
+    "q": "Comment naissent la plupart des oiseaux ?",
+    "e": null
+   },
+   "apres": {
+    "q": "Comment naissent les oiseaux ?",
+    "e": "Tous les oiseaux sont ovipares : la femelle pond des œufs et le petit casse la coquille pour sortir."
+   },
+   "note": "Tous les oiseaux pondent des œufs ; « la plupart » induisait en erreur."
+  },
+  {
+   "id": 2287,
+   "sujet": "svt",
+   "avant": {
+    "e": "Les végétaux verts sont des producteurs car ils fabriquent leur propre matière à partir d'eau, de lumière et de sels minéraux."
+   },
+   "apres": {
+    "e": "Les végétaux verts sont des producteurs car ils fabriquent leur propre matière à partir d'eau, de sels minéraux et de dioxyde de carbone, grâce à la lumière."
+   },
+   "note": "L'explication oubliait le dioxyde de carbone et faisait de la lumière un ingrédient."
+  },
+  {
+   "id": 2293,
+   "sujet": "svt",
+   "avant": {
+    "q": "Quelle caractéristique permet de classer un animal parmi les poissons ?",
+    "e": "Les poissons vivent dans l'eau et respirent grâce à leurs branchies."
+   },
+   "apres": {
+    "q": "Quelle caractéristique retrouve-t-on chez un poisson ?",
+    "e": "Les poissons vivent dans l'eau et respirent grâce à leurs branchies. D'autres animaux en ont aussi, comme le crabe ou le têtard."
+   },
+   "note": "Remarque fondée ; énoncé proposé maladroit et désaccordé avec les réponses en « il… », reformulé au singulier."
+  },
+  {
+   "id": 2304,
+   "sujet": "svt",
+   "avant": {
+    "rep_b": "composée uniquement de sucreries",
+    "rep_c": "faite d'un seul type d'aliment"
+   },
+   "apres": {
+    "rep_b": "riche en viande, à chaque repas",
+    "rep_c": "limitée à un seul repas par jour"
+   },
+   "note": "Les nouveaux distracteurs sont plausibles, faux et de longueur comparable."
+  },
+  {
+   "id": 2307,
+   "sujet": "svt",
+   "avant": {
+    "rep_d": "végétal"
+   },
+   "apres": {
+    "rep_d": "omnivore"
+   },
+   "note": "« Végétal » ne peut pas désigner un animal ; « omnivore » est distinct et faux ici."
+  },
+  {
+   "id": 21099,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Grande Muraille de Chine",
+    "rep_b": "Pont du Gard"
+   },
+   "apres": {
+    "rep_a": "Pyramide de Djéser",
+    "rep_b": "Chichén Itzá"
+   },
+   "note": "Deux autres pyramides, à degrés, bien distinctes de celle de la photo."
+  },
+  {
+   "id": 21104,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_b": "Stonehenge",
+    "rep_c": "Statue de la Liberté"
+   },
+   "apres": {
+    "rep_b": "Château de Chambord",
+    "rep_c": "Château de Fontainebleau"
+   },
+   "note": "Trois châteaux français distincts ; la photo est bien Versailles côté jardins."
+  },
+  {
+   "id": 21108,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Tour de Pise",
+    "rep_b": "Pyramide de Khéops"
+   },
+   "apres": {
+    "rep_a": "Tower Bridge",
+    "rep_b": "Pont de Brooklyn"
+   },
+   "note": "Deux autres ponts suspendus célèbres, une seule réponse juste."
+  },
+  {
+   "id": 21110,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Palais de Buckingham",
+    "rep_b": "Taj Mahal"
+   },
+   "apres": {
+    "rep_a": "Mur d’Hadrien",
+    "rep_b": "Remparts d’Ávila"
+   },
+   "note": "Deux autres murailles réelles, une seule réponse juste."
+  },
+  {
+   "id": 21112,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Stonehenge",
+    "rep_c": "Château de Neuschwanstein"
+   },
+   "apres": {
+    "rep_a": "Basilique Saint-Marc",
+    "rep_c": "Cathédrale Santa Maria del Fiore"
+   },
+   "note": "Deux autres églises italiennes à dôme, une seule réponse juste."
+  },
+  {
+   "id": 21117,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_b": "Sphinx de Gizeh",
+    "rep_d": "Grande Muraille de Chine"
+   },
+   "apres": {
+    "rep_b": "Château de Chambord",
+    "rep_d": "Château de Chenonceau"
+   },
+   "note": "Deux autres châteaux, une seule réponse juste."
+  },
+  {
+   "id": 21118,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_b": "Burj Khalifa",
+    "rep_c": "Pyramide de Khéops"
+   },
+   "apres": {
+    "rep_b": "Arc de triomphe de l’Étoile",
+    "rep_c": "Parthénon"
+   },
+   "note": "Une autre porte monumentale et un autre édifice à colonnes, une seule réponse juste."
+  },
+  {
+   "id": 21122,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_b": "Mont Saint-Michel",
+    "rep_c": "Basilique Saint-Pierre"
+   },
+   "apres": {
+    "rep_b": "Golden Gate Bridge",
+    "rep_c": "Pont de Brooklyn"
+   },
+   "note": "Deux autres ponts célèbres, une seule réponse juste."
+  },
+  {
+   "id": 21129,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Aqueduc de Ségovie",
+    "rep_c": "Palais de Buckingham"
+   },
+   "apres": {
+    "rep_a": "Basilique Saint-Pierre",
+    "rep_c": "Cathédrale de Milan"
+   },
+   "note": "Deux autres grandes églises d'Italie, une seule réponse juste."
+  },
+  {
+   "id": 21130,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_b": "Basilique du Sacré-Cœur de Montmartre",
+    "rep_c": "Aqueduc de Ségovie",
+    "rep_d": "Cathédrale Saint-Basile"
+   },
+   "apres": {
+    "rep_b": "Tours KIO",
+    "rep_c": "World Trade Center",
+    "rep_d": "Burj Khalifa"
+   },
+   "note": "Remarque fondée, mais « Tours Petronas » restait le seul pluriel face à deux tours : ajout des tours jumelles KIO de Madrid et retrait de l'aqueduc.",
+   "source": "https://en.wikipedia.org/wiki/Gate_of_Europe"
+  },
+  {
+   "id": 21132,
+   "sujet": "villes_monuments",
+   "avant": {
+    "rep_a": "Statue de la Liberté",
+    "rep_b": "Stonehenge"
+   },
+   "apres": {
+    "rep_a": "Château de Chenonceau",
+    "rep_b": "Château de Versailles"
+   },
+   "note": "Deux autres châteaux français, une seule réponse juste."
+  }
+ ],
+ "images": [
+  {
+   "id": 20437,
+   "sujet": "drapeaux_symboles",
+   "img": "https://tppecozmygtjmbcdqgfc.supabase.co/storage/v1/object/public/quete-questions/q-53041bce-8448-4403-8230-ca3be16fd49c.png",
+   "note": "Retour au bleu foncé confirmé début 2026 ; remplacer le fichier q-53041bce par la version bleu foncé (il sert aussi aux #20434, 20438, 20548 et 20602). L'explication proposée est juste avec l'ancienne comme avec la nouvelle image."
+  },
+  {
+   "id": 20438,
+   "sujet": "drapeaux_symboles",
+   "img": null,
+   "note": "Même image à remplacer que #20437 (réponse 3) ; les réponses sont des images, ne pas remplir les textes vides."
+  },
+  {
+   "id": 20575,
+   "sujet": "drapeaux_symboles",
+   "img": "https://tppecozmygtjmbcdqgfc.supabase.co/storage/v1/object/public/quete-questions/q-3a5eaf7f-bd22-4c6f-b00a-0ad749dda862.png",
+   "note": "Proportions 1:1,65 confirmées (révision de mars 2026, rendue publique en novembre) ; peu urgent, dessin et couleurs inchangés. Le fichier q-3a5eaf7f sert aussi aux #20358, 20466, 20480 et 20576."
+  },
+  {
+   "id": 20576,
+   "sujet": "drapeaux_symboles",
+   "img": null,
+   "note": "Même image à remplacer que #20575 (réponse 4) ; peu urgent, le pays reste reconnaissable."
+  }
+ ],
+ "rejets": [
+  {
+   "id": 27673,
+   "verdict": "rejet",
+   "note": "Friedkin nomme lui-même Francisco Rabal ; la piste Piccoli ne repose que sur un wiki et un blog, la question reste sans ambiguïté.",
+   "source": "https://www.avcesar.com/interview/william-friedkin-44"
+  },
+  {
+   "id": 27325,
+   "verdict": "rejet",
+   "note": "Graphie non tranchée : l'Élysée écrit « Leenhardt », mais l'œuvre du Bleuet de France elle-même écrit « Lenhardt », comme la question ; rien ne prouve une faute.",
+   "source": "https://www.bleuetdefrance.fr/wp-content/uploads/2025/09/SMS-Flyer-de-presentation-du-Bleuet-de-France-format-A4-plier.pdf"
+  }
+ ],
+ "doublons": [
+  {
+   "id": 986,
+   "sujet": "francais",
+   "garde": 1429
+  },
+  {
+   "id": 1056,
+   "sujet": "maths",
+   "garde": 1506
+  },
+  {
+   "id": 1497,
+   "sujet": "maths",
+   "garde": 1067
+  },
+  {
+   "id": 1604,
+   "sujet": "histoire",
+   "garde": 1095
+  },
+  {
+   "id": 1117,
+   "sujet": "histoire",
+   "garde": 1570
+  },
+  {
+   "id": 1125,
+   "sujet": "histoire",
+   "garde": 1581
+  },
+  {
+   "id": 1132,
+   "sujet": "histoire",
+   "garde": 1586
+  },
+  {
+   "id": 1192,
+   "sujet": "geographie",
+   "garde": 1630
+  },
+  {
+   "id": 1194,
+   "sujet": "geographie",
+   "garde": 2271
+  },
+  {
+   "id": 1209,
+   "sujet": "geographie",
+   "garde": 1642
+  },
+  {
+   "id": 1695,
+   "sujet": "svt",
+   "garde": 1248
+  },
+  {
+   "id": 1263,
+   "sujet": "svt",
+   "garde": 1706
+  },
+  {
+   "id": 1650,
+   "sujet": "svt",
+   "garde": 1268
+  },
+  {
+   "id": 1277,
+   "sujet": "svt",
+   "garde": 1662
+  },
+  {
+   "id": 1664,
+   "sujet": "svt",
+   "garde": 1279
+  },
+  {
+   "id": 1661,
+   "sujet": "svt",
+   "garde": 1301
+  },
+  {
+   "id": 2303,
+   "sujet": "svt",
+   "garde": 1301
+  },
+  {
+   "id": 1912,
+   "sujet": "francais",
+   "garde": 1385
+  },
+  {
+   "id": 1454,
+   "sujet": "francais",
+   "garde": 2236
+  },
+  {
+   "id": 1140,
+   "sujet": "histoire",
+   "garde": 1579
+  },
+  {
+   "id": 1746,
+   "sujet": "svt",
+   "garde": 2301
+  },
+  {
+   "id": 12489,
+   "sujet": "chimie",
+   "garde": 12424
+  },
+  {
+   "id": 1131,
+   "sujet": "histoire",
+   "garde": 1582
+  },
+  {
+   "id": 1134,
+   "sujet": "histoire",
+   "garde": 1588
+  },
+  {
+   "id": 1450,
+   "sujet": "francais",
+   "garde": 2237
+  },
+  {
+   "id": 1046,
+   "sujet": "maths",
+   "garde": 1534
+  },
+  {
+   "id": 1116,
+   "sujet": "histoire",
+   "garde": 1569
+  },
+  {
+   "id": 1919,
+   "sujet": "francais",
+   "garde": 1448
+  },
+  {
+   "id": 1722,
+   "sujet": "svt",
+   "garde": 2289
+  },
+  {
+   "id": 1435,
+   "sujet": "francais",
+   "garde": 922
+  },
+  {
+   "id": 1006,
+   "sujet": "maths",
+   "garde": 1484
+  },
+  {
+   "id": 1542,
+   "sujet": "maths",
+   "garde": 1907
+  },
+  {
+   "id": 1016,
+   "sujet": "maths",
+   "garde": 1474
+  },
+  {
+   "id": 1363,
+   "sujet": "anglais",
+   "garde": 1335
+  },
+  {
+   "id": 1014,
+   "sujet": "maths",
+   "garde": 1472
+  },
+  {
+   "id": 1121,
+   "sujet": "histoire",
+   "garde": 1574
+  },
+  {
+   "id": 1243,
+   "sujet": "svt",
+   "garde": 1680
+  },
+  {
+   "id": 15991,
+   "sujet": "mers_deserts_reperes",
+   "garde": 15941
+  },
+  {
+   "id": 12333,
+   "sujet": "bd_comics_manga",
+   "garde": 12411
+  },
+  {
+   "id": 1269,
+   "sujet": "svt",
+   "garde": 1651
+  },
+  {
+   "id": 1190,
+   "sujet": "geographie",
+   "garde": 1628
+  },
+  {
+   "id": 12617,
+   "sujet": "cinema",
+   "garde": 12725
+  },
+  {
+   "id": 1017,
+   "sujet": "maths",
+   "garde": 1477
+  },
+  {
+   "id": 1137,
+   "sujet": "histoire",
+   "garde": 1578
+  },
+  {
+   "id": 965,
+   "sujet": "francais",
+   "garde": 1471
+  },
+  {
+   "id": 1416,
+   "sujet": "francais",
+   "garde": 2233
+  },
+  {
+   "id": 1413,
+   "sujet": "francais",
+   "garde": 2231
+  },
+  {
+   "id": 945,
+   "sujet": "francais",
+   "garde": 1446
+  },
+  {
+   "id": 925,
+   "sujet": "francais",
+   "garde": 1431
+  },
+  {
+   "id": 16033,
+   "sujet": "mers_deserts_reperes",
+   "garde": 15892
+  },
+  {
+   "id": 16023,
+   "sujet": "mers_deserts_reperes",
+   "garde": 15928
+  },
+  {
+   "id": 1109,
+   "sujet": "histoire",
+   "garde": 1602
+  },
+  {
+   "id": 1135,
+   "sujet": "histoire",
+   "garde": 1576
+  },
+  {
+   "id": 15741,
+   "sujet": "litterature_auteurs",
+   "garde": 15677
+  },
+  {
+   "id": 1058,
+   "sujet": "maths",
+   "garde": 1510
+  },
+  {
+   "id": 14925,
+   "sujet": "jeux_video",
+   "garde": 15060
+  },
+  {
+   "id": 17475,
+   "sujet": "physique",
+   "garde": 17308
+  },
+  {
+   "id": 18068,
+   "sujet": "religions_mythologies",
+   "garde": 18147
+  },
+  {
+   "id": 15461,
+   "sujet": "litterature_auteurs",
+   "garde": 15676
+  },
+  {
+   "id": 947,
+   "sujet": "francais",
+   "garde": 1455
+  },
+  {
+   "id": 12706,
+   "sujet": "cinema",
+   "garde": 12597
+  },
+  {
+   "id": 18711,
+   "sujet": "sports_collectifs",
+   "garde": 18592
+  },
+  {
+   "id": 19382,
+   "sujet": "villes_monuments",
+   "garde": 19321
+  },
+  {
+   "id": 23323,
+   "sujet": "kaamelott",
+   "garde": 23290
+  },
+  {
+   "id": 937,
+   "sujet": "francais",
+   "garde": 924
+  }
+ ]
+}

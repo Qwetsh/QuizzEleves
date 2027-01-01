@@ -37,7 +37,7 @@ import * as hackFightH from './hackFightHandlers.js';
 import * as wizardFightH from './wizardFightHandlers.js';
 import * as mapeventFightH from './mapeventFightHandlers.js';
 import * as weatherH from './weatherHandlers.js';
-import { ITEMS } from '../data/items.js';
+import { ITEMS, SLOT_KEYS, emptyEquipment } from '../data/items.js';
 import { LOOT, FORGE } from '../logic/balanceConfig.js';
 import { getEffectValue, getSubjectLootBonus, explainEffectValue, findBuff, hasBuff, buffValue, isDuelImmune, isTrapImmune, resolveAmount, isGoldStealImmune, isItemStealImmune, reducedRecul, itemKeyOf, itemEnchantsOf, hasStreakGuard, minRollFloor, interestPct, tithePct } from '../logic/itemEffects.js';
 import { RECIPES } from '../data/recipes.js';
@@ -250,6 +250,14 @@ function giveSpecTo(team, items, gold) {
   return t;
 }
 
+// Écrans d'avant la partie : les réglages peuvent encore changer.
+const AVANT_PARTIE = ['home', 'setup', 'compose', 'onlineLobby'];
+// Réglages mis de côté pendant un duel d'essai, puis rendus tels quels (cf. reset).
+const REGLAGES = [
+  'connectionMode', 'phoneController', 'sessionCode', 'lobbyTeams',
+  'nbTeams', 'setupTeams', 'soloConfig', 'extensions', 'enabledEvents', 'enabledItems', 'boardParams', 'starterChestConfig',
+];
+
 export const useGameStore = create((set, get) => ({
   // --- Phase ---
   phase: 'home',
@@ -261,10 +269,10 @@ export const useGameStore = create((set, get) => ({
   openConsole: (intent = 'play') => set({ homeIntent: intent, phase: 'setup' }),
 
   // --- Lobby « jeu en ligne » (phase 'onlineLobby', écran OnlineLobby) ---
-  // La composition des thèmes vit ici (et plus seulement dans le state local de
-  // la console cassettes) : l'hôte compose depuis le lobby (bouton THÈMES →
-  // console → ✓ VALIDER → retour lobby), et le LANCER du lobby lit `perimeter`.
-  onlineCompose: { slots: [], levels: ['6e', '5e', '4e', '3e'], perimeter: null },
+  // Ce que l'hôte a préparé sur l'écran des thèmes. La console l'écrit à chaque
+  // changement et le relit à l'ouverture : rien ne se perd en repassant par le
+  // salon, ni en reprenant le salon après un rechargement (writeLobbyResume).
+  onlineCompose: { slots: [], levels: ['6e', '5e', '4e', '3e'], mode: 'composer', excluded: [], count: 4 },
   setOnlineCompose: (patch) => set({ onlineCompose: { ...get().onlineCompose, ...patch } }),
 
   // Bac a sable dev : partie simulee qui ne touche pas a la sauvegarde
@@ -477,12 +485,12 @@ export const useGameStore = create((set, get) => ({
   }),
   // Réconcilie enabledEvents avec le catalogue après chargement des événements
   // custom : les NOUVELLES clés (jamais vues, suivies par knownEventKeys) sont
-  // activées par défaut ; un événement décoché n'est pas re-coché. Setup only.
+  // activées par défaut ; un événement décoché n'est pas re-coché. Avant la partie seulement.
   knownEventKeys: Object.keys(EVENTS),
   syncEnabledEvents: () => {
     const all = Object.keys(EVENTS);
     set((s) => {
-      if (s.phase !== 'setup') return { knownEventKeys: all };
+      if (!AVANT_PARTIE.includes(s.phase)) return {}; // rattrapé à la fin de la partie (cf. reset)
       const known = s.knownEventKeys || [];
       const fresh = all.filter((k) => !known.includes(k));
       const enabled = [...(s.enabledEvents || []).filter((k) => EVENTS[k]), ...fresh];
@@ -501,13 +509,13 @@ export const useGameStore = create((set, get) => ({
   // (re)chargement depuis Supabase). PRÉSERVE les choix manuels : retire les
   // clés disparues, ajoute seulement les objets RÉELLEMENT nouveaux (jamais vus,
   // suivis par knownItemKeys) — un objet décoché n'est donc pas re-coché. N'agit
-  // sur enabledItems qu'au setup, pour ne pas perturber une partie en cours.
+  // sur enabledItems qu'avant la partie (l'accueil compris), pour ne pas perturber une partie en cours.
   itemsVersion: 0,
   knownItemKeys: Object.keys(ITEMS),
   syncEnabledItems: () => {
     const all = Object.keys(ITEMS);
     set((s) => {
-      if (s.phase !== 'setup') return { knownItemKeys: all, itemsVersion: s.itemsVersion + 1 };
+      if (!AVANT_PARTIE.includes(s.phase)) return { itemsVersion: s.itemsVersion + 1 }; // rattrapé à la fin de la partie (cf. reset)
       const known = s.knownItemKeys || [];
       const fresh = all.filter((k) => !known.includes(k)); // jamais vus → activés par défaut
       const enabled = [...s.enabledItems.filter((k) => ITEMS[k]), ...fresh];
@@ -926,7 +934,7 @@ export const useGameStore = create((set, get) => ({
       // Langue LV2 de l'équipe (choisie à la création) ; repli espagnol si le mode
       // est actif mais qu'aucun choix n'a été fait.
       lv2: lv2On ? (t.lv2 || 'espagnol') : null,
-      equipment: { head: null, body: null, feet: null },
+      equipment: emptyEquipment(),
       bag: Array(itemH.BAG_SIZE).fill(null),
       // Ingrédients d'alchimie déjà utilisés (effet révélé). Initialisé ici pour que
       // le masquage « ❓ Effet inconnu » s'applique dès le 1er tour (sinon le champ
@@ -2705,7 +2713,7 @@ export const useGameStore = create((set, get) => ({
       { kind: 'trigger', on: 'roll', values: [6], do: [{ action: 'money', mode: 'gain', target: 'self', n: 10, unit: 'flat' }] },
       { kind: 'trigger', on: 'correct', do: [{ action: 'money', mode: 'gain', target: 'self', n: 4, unit: 'flat' }] },
     ];
-    const slots = ['head', 'body', 'feet'].filter((s) => {
+    const slots = SLOT_KEYS.filter((s) => {
       const v = team.equipment?.[s];
       const k = itemKeyOf(v);
       return k && ITEMS[k] && itemEnchantsOf(v).length < ENCHANT_CAP_PER_PIECE;
@@ -2728,7 +2736,7 @@ export const useGameStore = create((set, get) => ({
     const idx = teamIdx ?? get().currentTeam;
     const team = get().teams[idx];
     if (!team) return;
-    const slots = ['head', 'body', 'feet'].filter((s) => itemEnchantsOf(team.equipment?.[s]).length > 0);
+    const slots = SLOT_KEYS.filter((s) => itemEnchantsOf(team.equipment?.[s]).length > 0);
     if (!slots.length) return;
     const useSlot = slots[Math.floor(Math.random() * slots.length)];
     const cur = team.equipment[useSlot];
@@ -2768,7 +2776,7 @@ export const useGameStore = create((set, get) => ({
     // D'un duel d'essai au suivant, sur la même surface, le plateau reste en place : pas de nouvelle attente en 3D
     const suite = get().devSandbox && get().phase === 'game' && get().connectionMode === surface;
     if (get().devSandbox && !suite) get().reset();
-    const { setupTeams, boardParams, level, useBrevet, connectionMode, phoneController, sessionCode, _devRestore } = get();
+    const { setupTeams, boardParams, level, useBrevet, _devRestore } = get();
     const useSpace = get().mapStyle !== 'legacy';
     // Une seule section, sur le thème du duel : en 3D, deux îles s'ouvrent bien plus vite que six
     const { nodes, viewBox, space } = suite ? { nodes: get().board, viewBox: get().viewBox, space: get().boardSpace }
@@ -2782,14 +2790,14 @@ export const useGameStore = create((set, get) => ({
       powerDef: 'bouclier',
       powerOff: 'foudre',
       powers: { bouclier: { charges: 2, level: 1 }, foudre: { charges: 2, level: 1 } },
-      equipment: { head: null, body: null, feet: null },
+      equipment: emptyEquipment(),
       bag: Array(itemH.BAG_SIZE).fill(null),
       ...(forgeOn ? { dieFaces: defaultDieFaces(), faceStock: [] } : {}),
     }));
     const questions = getQuestions(level, { brevet: useBrevet });
     set({
       devSandbox: true,
-      _devRestore: suite ? _devRestore : { connectionMode, phoneController, sessionCode },
+      _devRestore: suite ? _devRestore : Object.fromEntries(REGLAGES.map((k) => [k, get()[k]])),
       // 'online' → OnlineHost s'active (crée la session et publie le snapshot) ;
       // 'phone' → MobileSessionPanel publie, le panneau QR sandbox crée la session.
       connectionMode: surface === 'online' ? 'online' : surface === 'phone' ? 'phone' : 'board',
@@ -4416,9 +4424,10 @@ export const useGameStore = create((set, get) => ({
     if (Array.isArray(resumedTeams) && resumedTeams.length) {
       set({
         teams: resumedTeams.map((t) => {
-          const eq = t.equipment || { head: null, body: null, feet: null };
+          const eq = t.equipment || {};
           const cleaned = {};
-          for (const slot of ['head', 'body', 'feet']) { const k = itemH.cellKey(eq[slot]); cleaned[slot] = (k && ITEMS[k]) ? eq[slot] : null; } // garde l'instance enchantée
+          // tous les emplacements : une vieille sauvegarde à 3 emplacements gagne boots: null, rien n'est perdu ; l'instance enchantée est gardée
+          for (const slot of SLOT_KEYS) { const k = itemH.cellKey(eq[slot]); cleaned[slot] = (k && ITEMS[k]) ? eq[slot] : null; }
           return { ...t, equipment: cleaned, bag: itemH.normalizeBag(t.bag) };
         }),
       });
@@ -4472,8 +4481,8 @@ export const useGameStore = create((set, get) => ({
   reset: () => {
     // En bac a sable dev, ne pas effacer la sauvegarde de la vraie partie
     if (!get().devSandbox) clearSave();
-    // Sortie du testeur de mini-jeux : restaure les réglages de connexion réels
-    // (surface forcée par devStartFight) — appliqué APRÈS les défauts du set.
+    // Sortie d'un duel d'essai : rend tous les réglages mis de côté par
+    // devStartFight — appliqué APRÈS les défauts du set.
     const devRestore = get().devSandbox ? get()._devRestore : null;
     set({
       devSandbox: false,
@@ -4500,12 +4509,11 @@ export const useGameStore = create((set, get) => ({
         casesParVoie: 4, nbVoies: 3, nbSections: 3,
         voieFinale: 'court-long', couloirsMix: 2, eventEveryX: 3,
       },
-      ...(devRestore ? {
-        connectionMode: devRestore.connectionMode,
-        phoneController: devRestore.phoneController,
-        sessionCode: devRestore.sessionCode,
-      } : {}),
+      ...devRestore,
     });
+    // Objets ou événements arrivés de la base pendant la partie
+    get().syncEnabledItems();
+    get().syncEnabledEvents();
   },
 }));
 

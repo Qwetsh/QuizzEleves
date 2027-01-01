@@ -99,7 +99,7 @@ function ItemCard({ item, itemKey, knownIngredients, bag, equipment, money, disc
   // Ingrédient d'alchimie : effet caché (???) tant que l'équipe ne l'a pas découvert.
   const fx = itemEffectLines(item, { key: itemKey, knownIngredients });
   const img = itemImg(item);
-  const slotName = isConsumable ? T('modal.item.consumable') : SLOTS[item.slot]?.name;
+  const slotName = isConsumable ? T('modal.item.consumable') : locName(SLOTS[item.slot]);
 
   return (
     <div className="shop-itemcard" style={{ '--rar': rarityColor }}>

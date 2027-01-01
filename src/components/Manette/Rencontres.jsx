@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ITEMS } from '../../data/items';
 import { POWERS } from '../../data/powers';
-import { EVENT_IMG } from '../../data/eventAssets';
+import EcranEvenement from '../../anims/evenements/EcranEvenement';
 import { merchantPrice } from '../../store/eventHandlers';
 import { locDesc, locName } from '../../i18n/content';
 import { image } from '../../monde3d/hud/images';
@@ -36,7 +36,7 @@ export function Evenement({ turn }) {
   const { T, en, session, team, teamIdx, act, busy } = useTour(), e = turn.event, d = e.data || {}, argent = team.money ?? 0;
   const [vole, setVole] = useState(null);
   const nom = (en && e.name_en) || e.name || '';
-  const vue = <span className="mn-tableau">{EVENT_IMG[e.key] ? <img src={EVENT_IMG[e.key]} alt="" /> : <i>{e.icon || '❔'}</i>}</span>;
+  const vue = <span className="mn-tableau"><EcranEvenement cle={e.key} icone={e.icon || '❔'} habit="nu" /></span>;
   const attend = <><Titre dit={T('mobile.ctrlWatchBoard')}>{nom}</Titre><div className="mn-scene">{vue}</div></>;
   const continuer = <Bouton disabled={busy} onClick={() => act('turnEventClose')}>{T('mobile.ctrlContinue')}</Bouton>;
   if (e.phase === 'roulette') return <><Titre dit={T('mobile.ctrlWatchBoard')}>{T('mobile.ctrlTileEvent')}</Titre><div className="mn-scene"><img className="mn-grand mn-flotte" src={image('navire')} alt="" /></div></>;
@@ -130,7 +130,7 @@ export function Boutique() {
 
 export function Combat({ turn }) {
   const { T, act, busy, teamIdx } = useTour(), f = turn.fight || {}, gagne = f.winnerIndex === teamIdx;
-  const face = <Face a={f.attackerIndex ?? teamIdx} b={f.boss ? null : f.defenderIndex} vue={<span className="mn-tableau"><img src={EVENT_IMG[f.boss ? 'bossProf' : 'duel'] || EVENT_IMG.duel} alt="" /></span>} />;
+  const face = <Face a={f.attackerIndex ?? teamIdx} b={f.boss ? null : f.defenderIndex} vue={<span className="mn-tableau"><EcranEvenement cle={f.boss ? 'bossProf' : 'duel'} icone="⚔️" habit="nu" /></span>} />;
   if (f.phase === 'versus') return <><Titre>{T('mobile.ctrlFight')}</Titre>{face}<Bouton disabled={busy} onClick={() => act('turnFightBegin')}>{T('mobile.ctrlFightBegin')}</Bouton></>;
   if (f.phase === 'reward' && gagne && !f.rewardChosen) {
     const prises = [['steal', 'piece', 'Steal'], ['knockback', 'boussole', 'Knockback'], ['loot', 'besace', 'Loot']].filter(([c]) => c !== 'loot' || f.itemsOn !== false);

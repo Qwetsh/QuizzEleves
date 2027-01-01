@@ -1,6 +1,7 @@
 // Le décor : une chambre des années 90 calculée en 3D (Blender), jouée comme un film.
 //   chambre → avance → devant (la télé, où s'affiche le menu)
 //   devant → aller → cassettes, et retour (« revient »)
+//   approche : la caméra s'avance vers la télé tant qu'un écran y est ouvert (EcranTele)
 //   plonge : au lancement, on entre dans l'écran jusqu'à ce qu'il remplisse tout
 // Entre deux films, c'est une image fixe. Tout ce qui est interactif est du HTML posé
 // au pixel près (places mesurées dans la scène 3D : reperes.json, repère 1920 × 1080)
@@ -72,14 +73,17 @@ const MENU = ['home', 'setup', 'compose']; // phases où l'on est encore dans la
  * @param {React.ReactNode} children   ce qui se pose dans le décor (via useChambre().lieux)
  */
 export default function Decor({ cible, fixe = false, children }) {
-  const [etat, setEtat] = useState(() => (cible === 'cassettes' ? 'cassettes' : dejaVue ? 'devant' : 'chambre'));
+  const [etat, setEtat] = useState(() => (cible === 'cassettes' ? 'cassettes' : dejaVue || fixe ? 'devant' : 'chambre'));
   const [taille, setTaille] = useState(() => [window.innerWidth, window.innerHeight]);
   const [plonge, setPlonge] = useState(false);
+  const [pres, setPres] = useState(null);    // null | 'plein' | 'barre' (la barre du haut reste visible)
+  const [bouge, setBouge] = useState(false); // la caméra s'approche ou recule
   const [charge, setCharge] = useState(0);
   const [lieux, setLieux] = useState(null); // éléments où les écrans se posent : { ecran, magneto, mur, dessus }
 
   const [l, h] = taille;
   const debout = l / h < 0.85, etroit = l < 900 || h < 540;
+  const approche = pres && !etroit && !plonge && (etat === 'devant' || etat === 'cassettes') ? pres : null;
 
   const racine = useRef(null), cadre = useRef(null), ecran = useRef(null), magneto = useRef(null), mur = useRef(null), dessus = useRef(null);
   const toileNeige = useRef(null), toileGresil = useRef(null), imgSombre = useRef(null), imgFin = useRef(null), imgDebut = useRef(null);
@@ -113,6 +117,13 @@ export default function Decor({ cible, fixe = false, children }) {
     if (plonge) { // l'écran remplit tout, coins arrondis compris
       const [x, y, el, eh] = loin ? REP.ecranComp : REP.ecran;
       s = Math.max(l / el, h / eh) * 1.03; dx = -(x + el / 2 - 960) * s; dy = -(y + eh / 2 - 540) * s;
+    } else if (approche) { // la télé en grand : son écran presque à la hauteur de la fenêtre, sa coque autour
+      const [x, y, el, eh] = loin ? REP.ecranComp : REP.ecran;
+      const haut = approche === 'barre' ? h * 0.013 + Math.max(13.5, Math.min(26, l * 0.0097)) * 3.4 : h * 0.07;
+      const zone = h - haut - h * 0.07;
+      s = Math.min((l * 0.92) / el, zone / eh);
+      dx = Math.max(l / 2 - 960 * s, Math.min(960 * s - l / 2, -(x + el / 2 - 960) * s)); // jamais de vide sur les côtés
+      dy = haut + zone / 2 - h / 2 - (y + eh / 2 - 540) * s;
     } else if (cas && !etroit) s = Math.min(l / 1870, h / 1060);
     else if (cas) { // petit écran : la télé et le Curioscope d'un côté, les cassettes de l'autre
       const [x, y, el, eh] = REP.tele, zl = debout ? l : l * 0.46, zh = debout ? h * 0.44 : h;
@@ -134,7 +145,7 @@ export default function Decor({ cible, fixe = false, children }) {
     else if (etat === 'aller') placer(0);
     else if (etat === 'revient') placer(DERNIERE);
     else [ecran, magneto, mur].forEach((e) => { e.current.style.transform = ''; });
-  }, [etat, l, h, etroit, debout, plonge, placer]);
+  }, [etat, l, h, etroit, debout, plonge, approche, placer]);
 
   // ---------- neige de la télé, lueur sur les murs, grésillements ----------
   useEffect(() => {
@@ -164,6 +175,22 @@ export default function Decor({ cible, fixe = false, children }) {
     // Pas de son avant le premier geste : le navigateur le refuserait.
     if (navigator.userActivation?.hasBeenActive !== false) soundGresil(ms / 1000);
   }, []);
+
+  // Un écran s'ouvre dans la télé : la caméra s'approche, et recule quand le dernier se ferme.
+  const ouverts = useRef([]), minuteur = useRef(0);
+  const approcher = useCallback((comment) => {
+    const moi = { comment };
+    const suivre = () => { // juste après l'affichage, pour que le mouvement se voie ; et une seule fois si un écran en remplace un autre
+      clearTimeout(minuteur.current);
+      minuteur.current = setTimeout(() => {
+        setPres(ouverts.current.at(-1)?.comment ?? null); setBouge(true);
+        minuteur.current = setTimeout(() => setBouge(false), 800);
+      }, 30);
+    };
+    ouverts.current.push(moi); suivre();
+    return () => { ouverts.current = ouverts.current.filter((x) => x !== moi); if (monte.current) suivre(); };
+  }, []);
+  useEffect(() => () => clearTimeout(minuteur.current), []);
 
   // ---------- films ----------
   const preparer = useCallback(async (nom, avance) => {
@@ -298,8 +325,8 @@ export default function Decor({ cible, fixe = false, children }) {
     setTimeout(suite, 1250);
   }, [gresiller]);
 
-  const valeur = useMemo(() => ({ etat, etroit, debout, plonge, lieux, gresiller, plonger }), [etat, etroit, debout, plonge, lieux, gresiller, plonger]);
-  const classes = ['ch-root', `ch-${etat}`, debout && 'ch-debout', etroit && 'ch-etroit', plonge && 'ch-plonge'].filter(Boolean).join(' ');
+  const valeur = useMemo(() => ({ etat, etroit, debout, plonge, lieux, gresiller, plonger, approcher }), [etat, etroit, debout, plonge, lieux, gresiller, plonger, approcher]);
+  const classes = ['ch-root', `ch-${etat}`, debout && 'ch-debout', etroit && 'ch-etroit', plonge && 'ch-plonge', approche && 'ch-approche', bouge && 'ch-bouge'].filter(Boolean).join(' ');
   return (
     <Ctx.Provider value={valeur}>
       <div className={classes} ref={racine}>
@@ -311,7 +338,7 @@ export default function Decor({ cible, fixe = false, children }) {
           <img className="ch-plein ch-img-sombre" ref={imgSombre} src={dejaVue ? undefined : sombre} alt="" />
           <canvas className="ch-neige" ref={toileNeige} width="96" height="72" aria-hidden="true" />
           <video className="ch-plein ch-film-zoom" ref={films.zoom} muted playsInline preload="none" aria-hidden="true" />
-          <img className="ch-plein ch-img-fin" ref={imgFin} src={fixe ? undefined : fin} alt="" />
+          <img className="ch-plein ch-img-fin" ref={imgFin} src={fin} alt="" />
           <video className="ch-haut ch-film-aller" ref={films.aller} muted playsInline preload="none" aria-hidden="true" />
           <video className="ch-haut ch-film-retour" ref={films.retour} muted playsInline preload="none" aria-hidden="true" />
           <img className="ch-haut ch-img-comp" src={comp} alt="" />
@@ -319,8 +346,8 @@ export default function Decor({ cible, fixe = false, children }) {
             <canvas className="ch-gresil" ref={toileGresil} width="200" height="150" aria-hidden="true" />
             <div className="ch-tube" aria-hidden="true" />
           </section>
-          <div className="ch-magneto" ref={magneto} inert={etat !== 'cassettes' || plonge ? '' : undefined} />
-          <div className="ch-mur" ref={mur} inert={etat !== 'cassettes' || plonge ? '' : undefined} />
+          <div className="ch-magneto" ref={magneto} inert={etat !== 'cassettes' || plonge || approche ? '' : undefined} />
+          <div className="ch-mur" ref={mur} inert={etat !== 'cassettes' || plonge || approche ? '' : undefined} />
         </div>
         <div className="ch-dessus-hote" ref={dessus} />
         {etat === 'chambre' && (

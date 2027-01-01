@@ -16,7 +16,7 @@ export default function Enchant3D() {
   return (
     <Cadre nom="enchant" titre={locName(parchemin)} sous={locDesc(parchemin)} fermer={annuler}>
       <Volume genre="rouleau" className="scene" />
-      <div className="bas"><p className="consigne">{T('modal.enchant.onWhich')}</p><div className="etal" style={{ '--col': Math.min(6, pieces.length), '--colv': Math.min(3, pieces.length) }}>{pieces.map(([slot, k], i) => <ObjetChoix key={slot} cle={k} rang={i} sous={SLOTS[slot]?.name} bref choisir={() => graver(slot)} />)}</div><button type="button" className="bouton sombre" onClick={annuler}>{T('common.cancel')}</button></div>
+      <div className="bas"><p className="consigne">{T('modal.enchant.onWhich')}</p><div className="etal" style={{ '--col': Math.min(6, pieces.length), '--colv': Math.min(3, pieces.length) }}>{pieces.map(([slot, k], i) => <ObjetChoix key={slot} cle={k} rang={i} sous={locName(SLOTS[slot])} bref choisir={() => graver(slot)} />)}</div><button type="button" className="bouton sombre" onClick={annuler}>{T('common.cancel')}</button></div>
     </Cadre>
   );
 }

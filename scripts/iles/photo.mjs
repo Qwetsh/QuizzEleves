@@ -6,18 +6,18 @@
 //   node scripts/iles/photo.mjs vikings sortie/ -1 --leger        l'île entière en mode allégé
 //   node scripts/iles/photo.mjs vikings . --vignette                src/monde3d/hud/images/ile-vikings.webp (211 × 154, fond transparent) ; dans un autre dossier si on en nomme un
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fermeChrome, profilJetable } from '../chrome-jetable.mjs';
 
 const [ile, sortie = '.', ...reste] = process.argv.slice(2);
 if (!ile) { console.error('Usage : node scripts/iles/photo.mjs <ile> <dossier> [vues…] [--cadre x,y,z,d,az,el]… [--leger] [--vignette]'); process.exit(2); }
 const cadres = []; const rangs = []; let vignette = false; let leger = false;
 for (let i = 0; i < reste.length; i++) { if (reste[i] === '--cadre') cadres.push(reste[++i].split(',').map(Number)); else if (reste[i] === '--vignette') vignette = true; else if (reste[i] === '--leger') leger = true; else rangs.push(Number(reste[i])); }
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const profil = mkdtempSync(join(tmpdir(), 'ile-')); mkdirSync(sortie, { recursive: true });
+const profil = profilJetable('ile-'); mkdirSync(sortie, { recursive: true });
 const nav = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--window-size=1280,800', '--hide-scrollbars', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-const fin = (code) => { try { nav.kill(); } catch { /* déjà fermé */ } setTimeout(() => { try { rmSync(profil, { recursive: true, force: true }); } catch { /* encore pris */ } process.exit(code); }, 400); };
+let fini = false; const fin = async (code) => { if (fini) return; fini = true; await fermeChrome(nav, profil); process.exit(code); };
 const garde = setTimeout(() => { console.error('Trop long (75 s) : abandon'); fin(1); }, 75000);
 try {
   const adresse = await new Promise((ok, non) => { let t = ''; nav.stderr.on('data', (d) => { t += d; const m = /ws:\/\/[^\s]+/.exec(t); if (m) ok(m[0]); }); nav.on('exit', () => non(new Error('Chrome ne démarre pas'))); });

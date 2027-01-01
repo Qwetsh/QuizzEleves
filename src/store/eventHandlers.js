@@ -3,7 +3,7 @@ import { moveForward, findPrevJunction, buildPredecessors } from '../logic/pathf
 import { pickQuestion } from '../logic/questionPicker.js';
 import { applyRecul } from '../logic/turnHelpers.js';
 import { hasEffect, reducedSteal, reducedTax, equippedSetCounts, isItemStealImmune } from '../logic/itemEffects.js';
-import { ITEMS, SLOTS, RARITIES } from '../data/items.js';
+import { ITEMS, SLOTS, SLOT_KEYS, RARITIES } from '../data/items.js';
 import { SETS } from '../data/sets.js';
 import { pickLootItem, grantItem, canReceiveItem, placeItem, pickWeightedItems, normalizeBag, bagCount, generateBlackMarketStock, cellKey, cellN, cellUnit, mkCell } from './itemHandlers.js';
 import { LOOT } from '../logic/balanceConfig.js';
@@ -446,7 +446,7 @@ export function eventTrade(set, get, pick) {
 
   let givenKey = null;
   if (pick.kind === 'equipment') {
-    givenKey = equipment[pick.slot];
+    givenKey = cellKey(equipment[pick.slot]);   // une pièce enchantée est une instance { key, enchants } : on lit sa clé
     if (!givenKey || !ITEMS[givenKey]) return;
     equipment[pick.slot] = null;
   } else {
@@ -976,7 +976,7 @@ export function applyEventEffect(set, get) {
       }
       // Perd UN objet au hasard (equipement OU sac). Filtre les cles perimees.
       const picks = [];
-      for (const slot of ['head', 'body', 'feet']) {
+      for (const slot of SLOT_KEYS) {
         const k = cellKey(team.equipment?.[slot]);
         if (k && ITEMS[k]) picks.push({ kind: 'equipment', slot, key: k });
       }

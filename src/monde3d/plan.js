@@ -39,7 +39,9 @@ export const PEINTES = [
 // Les îles de sous-thèmes, en 3D seulement : sur le plateau peint, ils jouent sur le continent de leur parent.
 export const SOUS_ILES = ['film_sf_fantastique', 'vikings', 'livre_aventure', 'film_western_guerre', 'livre_sf_fantasy', 'egypte_antique', 'film_animation', 'livre_jeunesse', 'rome_antique', 'film_muet_age_or', 'livre_epopees', 'histoire_ages',
   'film_polar', 'star_wars', 'film_action_aventure', 'film_francais', 'film_comedie_romance', 'seigneur_des_anneaux',
-  'super_heros', 'film_annees_80_90', 'film_monde', 'film_depuis_2000', 'film_coulisses', 'cinema_affiches'];
+  'super_heros', 'film_annees_80_90', 'film_monde', 'film_depuis_2000', 'film_coulisses', 'cinema_affiches',
+  'prehistoire', 'orient_antique', 'grece_antique', 'chevaliers_croisades', 'asie_medievale', 'empires_afrique_amerique',
+  'renaissance_reformes', 'grandes_decouvertes', 'absolutisme_lumieres', 'empires_asie_moderne', 'revolution_empire', 'guerre_froide'];
 export const MODELES = [...PEINTES, ...SOUS_ILES];
 
 // Donne une île à chaque continent. Un thème qui a SON île la garde toujours (les 48

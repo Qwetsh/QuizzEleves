@@ -31,7 +31,7 @@ const Prix = ({ avant, prix }) => <span className="prix"><s>{avant}</s> {prix} <
 /* Jusqu'à quatre objets : en relief. Au-delà (un sac entier) : des cases dans un parchemin qui défile. */
 function Objets({ liste, choisir }) { // [{ id, cle, prix, refus, note }]
   if (liste.length <= 4) return <div className="etal" style={{ '--col': liste.length, '--colv': Math.min(3, liste.length) }}>{liste.map((o, i) => <ObjetChoix key={o.id} cle={o.cle} rang={i} pied={o.prix} refus={o.refus} choisir={() => choisir(o.id)} />)}</div>;
-  return <div className="parchemin sac-ouvert"><div>{liste.map((o) => { const it = ITEMS[o.cle]; return <button key={o.id} type="button" onClick={() => choisir(o.id)}><ItemIcon item={it} size={54} /><span><b>{locName(it)}</b><small>{o.note || (it.slot === 'consumable' ? null : SLOTS[it.slot]?.name)}</small></span></button>; })}</div></div>;
+  return <div className="parchemin sac-ouvert"><div>{liste.map((o) => { const it = ITEMS[o.cle]; return <button key={o.id} type="button" onClick={() => choisir(o.id)}><ItemIcon item={it} size={54} /><span><b>{locName(it)}</b><small>{o.note || (it.slot === 'consumable' ? null : locName(SLOTS[it.slot]))}</small></span></button>; })}</div></div>;
 }
 
 function Question({ data, repondre }) {
@@ -83,7 +83,7 @@ function Evenement({ e, team, teams, currentTeam }) {
   return (
     <Cadre nom="evt" titre={titre}>
       <div className={`scene-evt${tourbillon ? ' tourbillon' : ''}${large ? ' large' : ''}`}>
-        <Volume genre="miroir" className="miroir" v={{ image: estImage(img) ? img : null, signe: event?.icon, ouvert: tourbillon ? 0 : 1, glisse: true }} />
+        <Volume genre="miroir" className="miroir" v={{ anim: { cle: key, icone: event?.icon }, image: estImage(img) ? img : null, signe: event?.icon, ouvert: tourbillon ? 0 : 1, glisse: true }} />
         <div className="cote" key={phase}>{corps}{gestes && <footer>{gestes}</footer>}</div>
       </div>
     </Cadre>

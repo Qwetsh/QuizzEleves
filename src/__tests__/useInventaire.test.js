@@ -114,7 +114,7 @@ describe('état rendu', () => {
     try {
       Object.assign(init, { teams: [equipe({ name: 'A' }), equipe({ name: 'B', bag: ['potionHate'] })], currentTeam: 0, showInventory: true });
       const tableau = rendre(null);
-      expect(tableau.team.name).toBe('A'); expect(tableau.sac).toHaveLength(12); expect(tableau.portes.map((c) => c.slot)).toEqual(['head', 'body', 'feet']);
+      expect(tableau.team.name).toBe('A'); expect(tableau.sac).toHaveLength(12); expect(tableau.portes.map((c) => c.slot)).toEqual(['head', 'body', 'boots', 'feet']);
       expect(tableau.utiliserFiche).toBeTypeOf('function');
       const ligne = rendre(faux());
       expect(ligne.team.name).toBe('B'); expect(ligne.lireCase('bag:0').itemKey).toBe('potionHate');
