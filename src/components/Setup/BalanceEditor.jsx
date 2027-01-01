@@ -29,6 +29,7 @@ import { useGameStore } from '../../store/gameStore';
 import { TriggerCard, AmountInput, DEFAULT_DICE, makeTrigger, ActionList, defaultAction, describeAction } from './EffectBuilder';
 import AlchemyRecipeForm, { recipeLine } from './AlchemyRecipeForm';
 import { describeItemEffects, itemEffectLines } from '../../logic/effectText';
+import { useAdmin, LoginBar, BoutonDeconnexion, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 import { imageTranche } from '../Chambre/images';
 import '../../styles/editeurs.css';
@@ -287,6 +288,7 @@ const MAGIC_FIELDS = [
 ];
 
 function SpellsTab({ ov, setOv, setStatus }) {
+  const admin = useAdmin();
   const D = DEFAULTS.magic;
   const m = { ...D, ...(ov.magic || {}) };
   const setMagic = (k, v) => { setStatus(null); setOv((p) => ({ ...p, magic: { ...(p.magic || {}), [k]: v } })); };
@@ -513,9 +515,10 @@ function SpellsTab({ ov, setOv, setStatus }) {
               </div>
 
               <div className="ed-ligne">
-                <button className="ed-touche ed-touche--go" onClick={save} disabled={busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
+                <button className="ed-touche ed-touche--go" onClick={save} disabled={!admin || busy || !valid}>{busy ? 'Enregistrement…' : (draft.isNew ? 'Créer' : 'Enregistrer')}</button>
                 <button className="ed-touche" onClick={duplicate} disabled={busy}><Pic n="copier" /> Dupliquer</button>
-                {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={del} disabled={busy}><Pic n="jeter" /> Supprimer</button>}
+                {!draft.isNew && <button className="ed-touche ed-touche--danger" onClick={del} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>}
+                <RappelConnexion />
                 {!valid && <span className="qed-err">{!draft.name.trim() ? 'Un nom est requis.' : 'Il faut 2 à 4 runes.'}</span>}
                 {msg && <span className={msg.startsWith('Erreur') ? 'qed-err' : 'ed-ok'}>{msg}</span>}
               </div>
@@ -783,6 +786,7 @@ function SetBonusEditor({ effects, onChange }) {
 }
 
 export default function BalanceEditor({ onClose }) {
+  const admin = useAdmin();
   const syncEnabled = useGameStore((s) => s.syncEnabledItems);
   const [tab, setTab] = useState('items');
   const [rows, setRows] = useState(null);
@@ -1081,8 +1085,9 @@ export default function BalanceEditor({ onClose }) {
   // Pied commun aux onglets de réglages : enregistrer, puis le retour aux valeurs d'origine.
   const pied = (retour) => (
     <div className="bal-detail-foot">
-      <button className="ed-touche ed-touche--go" onClick={handleSaveBalance} disabled={busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré')}</button>
+      <button className="ed-touche ed-touche--go" onClick={handleSaveBalance} disabled={!admin || busy || !ovDirty}>{busy ? 'Enregistrement…' : (ovDirty ? 'Enregistrer' : 'Enregistré')}</button>
       {retour}
+      <RappelConnexion />
       {ovDirty && <span className="ed-voyant">non enregistré</span>}
       {status && <span className={statusCls}>{status}</span>}
     </div>
@@ -1106,8 +1111,13 @@ export default function BalanceEditor({ onClose }) {
               : `${Object.keys(ov.loot || {}).length} réglage(s) modifié(s)`}
             {status && <span className={statusCls === 'qed-err' ? 'qed-err' : ''}> · {status}</span>}
           </span>
-          <button className="ed-touche ed-pousse" onClick={handleClose}><Pic n="non" /> Fermer</button>
+          <div className="ed-ligne ed-pousse">
+            <BoutonDeconnexion disabled={busy} />
+            <button className="ed-touche" onClick={handleClose}><Pic n="non" /> Fermer</button>
+          </div>
         </div>
+
+        <LoginBar quoi="les réglages et les objets" />
 
         <div className="qed-toolbar">
           <div className="qed-tabs">
@@ -1621,7 +1631,7 @@ export default function BalanceEditor({ onClose }) {
                               <img src={assetUrl(k)} alt={k} />
                             </button>
                           ))}
-                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} title="Envoyer une image">{busy ? '…' : <Pic n="envoyer" />}</button>
+                          <button className="bal-thumb bal-upload" onClick={() => fileRef.current?.click()} disabled={!admin || busy} title={admin ? 'Envoyer une image' : 'Connecte-toi pour envoyer une image'}>{busy ? '…' : <Pic n="envoyer" />}</button>
                           <input ref={fileRef} type="file" accept="image/*" hidden onChange={(ev) => handleUpload(ev.target.files?.[0])} />
                         </div>
                       )}
@@ -1907,12 +1917,13 @@ export default function BalanceEditor({ onClose }) {
 
                 {/* Pied d'action collé en bas */}
                 <div className="bal-detail-foot">
-                  <button className="ed-touche ed-touche--go" onClick={handleSave} disabled={busy || !validate(draft) || !dirty}>
+                  <button className="ed-touche ed-touche--go" onClick={handleSave} disabled={!admin || busy || !validate(draft) || !dirty}>
                     {busy ? 'Enregistrement…' : (draft._isNew ? 'Créer' : (dirty ? 'Enregistrer' : 'Enregistré'))}
                   </button>
                   {!draft._isNew && (
-                    <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={busy}><Pic n="jeter" /> Supprimer</button>
+                    <button className="ed-touche ed-touche--danger" onClick={handleDelete} disabled={!admin || busy}><Pic n="jeter" /> Supprimer</button>
                   )}
+                  <RappelConnexion />
                   {dirty && <span className="ed-voyant">modifications non enregistrées</span>}
                   {!validate(draft) && <span className="qed-err">Un nom est requis.</span>}
                   {status && <span className={statusCls}>{status}</span>}

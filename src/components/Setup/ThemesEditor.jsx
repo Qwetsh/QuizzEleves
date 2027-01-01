@@ -11,6 +11,7 @@ import {
 } from '../../logic/themesConfig';
 import { saveCategoryRow, deleteCategoryRow, refreshCategories } from '../../logic/categoriesConfig';
 import { useGameStore } from '../../store/gameStore';
+import { useAdmin, LoginBar, BoutonDeconnexion, RappelConnexion } from './ConnexionEditeur';
 import Pic from './pictosEdition';
 import { imageTranche } from '../Chambre/images';
 import '../../styles/editeurs.css';
@@ -26,6 +27,7 @@ const kindLabel = (node, kids) => {
 
 export default function ThemesEditor({ onClose }) {
   const bump = useGameStore((s) => s.bumpQuestionsVersion);
+  const admin = useAdmin();
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -183,8 +185,11 @@ export default function ThemesEditor({ onClose }) {
             {error && <span className="qed-err"> · {error}</span>}
           </span>
           <button className="ed-touche ed-pousse" onClick={load} disabled={busy}><Pic n="relire" /> Recharger</button>
+          <BoutonDeconnexion disabled={busy} />
           <button className="ed-touche" onClick={onClose}><Pic n="non" /> Fermer</button>
         </div>
+
+        <LoginBar quoi="les thèmes" />
 
         <div className="qed-body">
           <div className="qed-tree">
@@ -213,7 +218,7 @@ export default function ThemesEditor({ onClose }) {
                     <label className="qed-label">Icône</label>
                     <input className="qed-input" value={form.icon} onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))} />
                   </div>
-                  <button className="ed-touche ed-touche--go" disabled={busy || !form.name.trim()} onClick={handleRename}>Renommer</button>
+                  <button className="ed-touche ed-touche--go" disabled={!admin || busy || !form.name.trim()} onClick={handleRename}>Renommer</button>
                 </div>
 
                 {/* Déplacer */}
@@ -226,7 +231,7 @@ export default function ThemesEditor({ onClose }) {
                         {moveTargets.map((t) => <option key={t.key} value={t.key}>{t.path}</option>)}
                       </select>
                     </div>
-                    <button className="ed-touche" disabled={busy || !moveTo} onClick={handleMove}>Déplacer</button>
+                    <button className="ed-touche" disabled={!admin || busy || !moveTo} onClick={handleMove}>Déplacer</button>
                     <span className="the-hint">Les questions suivent leur thème, aucune n’est perdue.</span>
                   </div>
                 )}
@@ -234,7 +239,7 @@ export default function ThemesEditor({ onClose }) {
                 {/* Ajouter un enfant */}
                 <div className="the-add">
                   {!adding ? (
-                    <button className="ed-touche ed-touche--go" onClick={() => setAdding(true)}><Pic n="plus" /> Ajouter un sous-thème sous « {node.name} »</button>
+                    <button className="ed-touche ed-touche--go" disabled={!admin} onClick={() => setAdding(true)}><Pic n="plus" /> Ajouter un sous-thème sous « {node.name} »</button>
                   ) : (
                     <div className="the-add-form">
                       <div className="ed-ligne ed-ligne--bas">
@@ -267,7 +272,7 @@ export default function ThemesEditor({ onClose }) {
                         </div>
                       </div>
                       <div className="ed-ligne ed-apercu">
-                        <button className="ed-touche ed-touche--go" disabled={busy || !child.name.trim() || !childKeyValid} onClick={handleAddChild}>
+                        <button className="ed-touche ed-touche--go" disabled={!admin || busy || !child.name.trim() || !childKeyValid} onClick={handleAddChild}>
                           {busy ? 'Création…' : 'Créer le sous-thème'}
                         </button>
                         <button className="ed-touche" disabled={busy} onClick={() => setAdding(false)}>Annuler</button>
@@ -277,7 +282,8 @@ export default function ThemesEditor({ onClose }) {
                 </div>
 
                 <div className="qed-actions">
-                  <button className="ed-touche ed-touche--danger" disabled={busy} onClick={handleDelete}><Pic n="jeter" /> Supprimer ce thème</button>
+                  <button className="ed-touche ed-touche--danger" disabled={!admin || busy} onClick={handleDelete}><Pic n="jeter" /> Supprimer ce thème</button>
+                  <RappelConnexion />
                   {error && <span className="qed-err">{error}</span>}
                 </div>
               </>

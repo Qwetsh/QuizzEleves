@@ -7,10 +7,11 @@
 // ⚠️ DB = source de vérité ensuite : édite les sorts dans l'éditeur (onglet
 //    ✨ Sorts), pas dans spells.js (qui reste le repli hors-ligne).
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from './lib/cle-supabase.mjs';
 import { BASE_SPELLS } from '../src/data/spells.js';
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase();
 const supabase = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const rows = BASE_SPELLS.map((s, i) => ({

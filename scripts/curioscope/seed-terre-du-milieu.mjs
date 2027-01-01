@@ -20,13 +20,14 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { cleSupabase } from '../lib/cle-supabase.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const POIS = join(ROOT, '.tmp-arda', 'pois.json');
 
 const URL = process.env.VITE_SUPABASE_URL || 'https://tppecozmygtjmbcdqgfc.supabase.co';
-const KEY = process.env.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tVHWrjNRFN_RDTuD5PEdkA_uMaP7HXJ';
+const KEY = cleSupabase({ ecriture: !process.argv.includes('--dry-run') });
 const sb = createClient(URL, KEY, { auth: { persistSession: false } });
 
 const UNIVERSE = 'terre_du_milieu';
