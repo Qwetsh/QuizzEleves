@@ -1,0 +1,14 @@
+/* LE CIEL DE PARIS : au-dessus des toits passe le taxi volant jaune à damier, poursuivi par la voiture de police aux gyrophares ; la jeune femme aux cheveux orange,
+   tombée du ciel, a crevé son toit et s'y tient debout, bras en croix. Plus haut, la DS noire du génie du crime a déployé ses ailes et file en cerclant, tuyère en feu.
+   Repère : celui de l'île ; les deux boucles sont données par leur centre. */
+import { PI, sin, cos, bx, perle, lum, equipier, ds, taxiVolant, coque } from './communs.js';
+const leeloo = q => equipier(q, -.15, .45, 0, PI / 2, { haut: '#f4f0e6', bas: '#f4f0e6', p: 2, ch: 4, chev: '#ff6a1a', g: 'leve', d: 'leve', coupe: 'court', plus: (k, { T: h }) => { for (let i = 0; i < 4; i++) k.tore('lisse', '#d8d0c4', .152, .014, 0, .45 + i * .08, 0, { rx: PI / 2, n: 12 }); k.boule('lisse', '#ff6a1a', .14, 0, h + .02, -.04, { n: 10, sy: .9 }); for (const v of [-1, 1]) bx(k, 'lisse', '#ff6a1a', .05, .1, .12, v * .12, h - .08, .05); } });
+const police = q => { coque(q, 'laque', '#2a3a6a', [[-1.0, .38, .14, .46], [-.6, .44, .1, .58], [.2, .44, .1, .6], [.7, .4, .12, .46], [1.0, .3, .16, .36]], { q: 4, n: 14 }); for (const v of [-1, 1]) { bx(q, 'lisse', '#f4f4f4', 1.5, .08, .02, -.05, .32, v * .44); q.cyl('lisse', '#5a6070', .1, .12, .25, 10, -.98, .15, v * .22, { rz: PI / 2 }); lum(q, 2.4, r => r.cyl('lumineux', '#ffb06a', .08, .08, .03, 10, -1.12, .275, v * .22, { rz: PI / 2 })); } };
+export function ciel(T, A, B) {
+  const tx = T.piece(null, q => { taxiVolant(q); leeloo(q); }, { s: .8 }), po = T.piece(null, police, { s: .75 }), gy = [T.piece(po, q => perle(q, 'lumineux', '#ff2a3a', .07, -.05, .66, -.1), { eclat: 3 }), T.piece(po, q => perle(q, 'lumineux', '#2a6aff', .07, -.05, .66, .1), { eclat: 3 })];
+  const vol = (o, c, a, y, b) => { const x = c[0] + c[2] * cos(a), z = c[1] + c[3] * sin(a), dx = -c[2] * sin(a), dz = c[3] * cos(a); o.position.set(x, y, z); o.rotation.set(b, Math.atan2(-dz, dx), 0); };
+  T.anime(t => { const a = t * .26; vol(tx, A, a, A[4] + .35 * sin(t * .8), -.25 + .05 * sin(t * 2)); vol(po, A, a - .55, A[4] + .2 + .3 * sin(t * .8 - .6), -.22); gy.forEach((g, i) => g.scale.setScalar((Math.floor(t * 5) + i) % 2 ? 1 : .001)); });
+  /* la DS ailée */
+  const d = T.piece(null, q => { ds(q, '#14151c', '#24252e'); for (const v of [-1, 1]) q.plaque('laque', '#14151c', [[-.5, 0], [.35, 0], [-.1, .85], [-.45, .8]], .03, -.05, .38, v * .4, { rx: v * PI / 2 }); q.plaque('laque', '#14151c', [[0, 0], [.3, 0], [.05, .3]], .03, -.9, .5, 0); bx(q, 'lisse', '#7ab0a0', .14, .16, .14, -.05, .62, -.12); q.cyl('lisse', '#3a3a44', .1, .12, .2, 10, -1.12, .2, 0, { rz: PI / 2 }); lum(q, 3, r => r.cone('lumineux', '#ffb040', .1, .5, 10, -1.25, .05, 0, { rz: PI / 2 })); }, { s: .85 });
+  T.anime(t => { const a = -t * .2 + 1.3; vol(d, B, a, B[4] + .4 * sin(t * .5), .35); d.rotation.y += PI; });
+}

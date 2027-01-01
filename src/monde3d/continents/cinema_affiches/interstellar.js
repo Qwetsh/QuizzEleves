@@ -1,0 +1,25 @@
+/* LA PLANÈTE OCÉAN : sur le grand panneau, un ciel noir et un astronaute dans l'eau ; mais le trou noir a quitté l'affiche et tourne au-dessus, cerclé de son disque de feu,
+   et la vague géante sort du papier pour de bon. Deux astronautes en scaphandre blanc courent dans l'eau vers leur petit vaisseau. Repère : le pied du panneau, l'eau vers +z. */
+import { THREE, PI, sin, cos, bx, barre, perle, lum, nappe, marcheur, panneau, etoiles, NUITB } from './communs.js';
+/* Profil de la vague (z, y), en boucle : pied, creux, rouleau, crête, dos */
+const PROFIL = new THREE.CatmullRomCurve3([[2.7, -.15], [2.05, .3], [1.6, .9], [1.34, 1.6], [1.28, 2.2], [1.4, 2.65], [1.72, 2.95], [2.15, 3.0], [2.55, 2.72], [2.35, 3.22], [1.75, 3.45], [1.05, 3.3], [.55, 2.6], [.28, 1.4], [.22, -.15], [1.4, -.32]].map(([z, y]) => new THREE.Vector3(0, y, z)), true);
+const BANDES = [[0, .12, '#1f5a78'], [.12, .23, '#3482a8'], [.23, .33, '#62acd0'], [.33, .62, '#f2fbff'], [.62, .72, '#86c4dc'], [.72, 1, '#2a6680']];
+/* Astronaute : scaphandre blanc, casque rond à visière dorée, sac à dos */
+const scaphandre = (o = {}) => ({ haut: '#eeeeea', bas: '#dcdcd6', pieds: '#8a8a92', coupe: 'aucun', p: 2, ...o, plus: (q, a) => { q.boule('lisse', '#f4f4f0', .19, 0, a.T + .01, 0, { n: 14 }); q.boule('lisse', '#3a2a12', .15, 0, a.T + .02, .07, { n: 12, sz: .7 }); lum(q, 1.1, r => r.boule('lumineux', '#d8a040', .1, .02, a.T + .05, .14, { n: 8, sz: .3 })); bx(q, 'lisse', '#cfcfc8', .26, .3, .14, 0, .42 + a.h, -.17); bx(q, 'lisse', '#e0602a', .08, .05, .02, .06, .62 + a.h, .115); } });
+export function interstellar(k, T, A) {
+  const n = T.ici(k);
+  panneau(k, 4.2, 2.5, .75, a => { a.fond(NUITB); etoiles(a, 18, .35); a.rect('#7aa6bf', 0, 0, 1, .2).rect('#b9d6e4', 0, .17, 1, .2); a.rond('#ff9a3a', .68, .62, .3, 30, .16).rond('#ffd890', .68, .62, .13, 24).rond('#05050a', .68, .62, .11, 24).rect('#ffe7b0', .5, .61, .86, .635); a.poly('#ffffff', [[.29, .16], [.31, .16], [.315, .26], [.325, .3], [.3, .33], [.275, .3], [.285, .26]]).rond('#ffffff', .3, .35, .022, 10); });
+  /* le trou noir sorti de l'affiche : boule noire, disque d'accrétion qui tourne, anneau de lumière autour */
+  const g = T.piece(n, q => { q.boule('lisse', '#040406', .78, 0, 0, 0, { n: 22 }); lum(q, 1.9, r => r.tore('lumineux', '#ffd98a', .9, .055, 0, 0, 0, { n: 40 })); lum(q, 1.3, r => r.tore('lumineux', '#ff9a3a', 1.02, .025, 0, 0, 0, { n: 40 })); }, { x: .9, y: 4.75, z: .1, rx: .05 }), d = T.piece(g, q => { lum(q, 1.7, r => r.tour('lumineux', '#ff8a2a', [[.95, 0], [1.4, -.035], [2.1, 0], [1.4, .035], [.95, 0]], 40)); lum(q, 2.2, r => r.tour('lumineux', '#fff0c0', [[.92, 0], [1.15, -.03], [1.45, 0], [1.15, .03], [.92, 0]], 40)); for (let i = 0; i < 9; i++) lum(q, 2.4, r => perle(r, 'lumineux', '#ffe6a8', .05 + .03 * (i % 3), cos(i * 2.1) * (1.2 + .25 * (i % 4)), 0, sin(i * 2.1) * (1.2 + .25 * (i % 4)), { sy: .4 })); }, { rx: .22, rz: -.12 });
+  T.anime(t => { d.rotation.y = -t * .5; g.position.y = 4.75 + .1 * sin(t * .6); }); A.push([.9, 4.75, .1, 3.2, '#ff9a48', .75, 0]);
+  /* la vague : elle sort du papier, plus haute au milieu, et respire */
+  const env = u => { const e = Math.min(1, u / .28, (1 - u) / .2); return (e * e * (3 - 2 * e)) ** .6 * (1 - .15 * u); }, vx = u => -3.9 + 5.6 * u;
+  const v = T.piece(n, q => { for (const [t0, t1, c] of BANDES) q.add('lisse', nappe((u, w) => { const p = PROFIL.getPoint(t0 + (t1 - t0) * w), a = env(1 - u); return [vx(1 - u), -.15 + (p.y + .15) * a, p.z * (.7 + .3 * a) + .25 * sin(PI * (1 - u))]; }, 36, 8), c); for (let i = 0; i < 20; i++) { const u = .1 + i * .042, a = env(u); perle(q, 'lisse', '#ffffff', .1 + .06 * (i % 3), vx(u), -.15 + 3.05 * a, 2.25 * (.7 + .3 * a) + .25 * sin(PI * u) + .12 * (i % 2)); } });
+  T.anime(t => { v.scale.y = .9 + .1 * sin(t * .45); v.position.z = .12 * sin(t * .45); });
+  /* le petit vaisseau blanc, posé sur l'eau */
+  const s = T.piece(n, q => { q.boule('lisse', '#f2f2ee', .62, 0, .2, 0, { n: 16, sx: .62, sy: .3, sz: 1.2 }); q.boule('lisse', '#1c1c24', .3, 0, .33, .36, { n: 12, sx: .8, sy: .3, sz: .9 }); for (const w of [-1, 1]) { q.plaque('lisse', '#e4e4de', [[0, -.5], [.95, -.75], [.95, -.45], [0, .25]], .05, w * .3, .18, 0, { rx: -PI / 2, ry: w < 0 ? PI : 0 }); bx(q, 'lisse', '#2a2a32', .3, .04, .12, w * 1.05, .2, -.62); } q.plaque('lisse', '#e4e4de', [[0, 0], [.4, 0], [.1, .45]], .04, 0, .3, -.45, { ry: PI / 2 }); lum(q, 2, r => { for (const w of [-.15, .15]) r.cyl('lumineux', '#9ad8ff', .07, .07, .03, 10, w, .2, -.74, { rx: PI / 2 }); }); }, { x: 1.55, y: 0, z: 3.1, ry: -.5 });
+  T.anime(t => { s.position.y = .02 * sin(t * 1.4); s.rotation.z = .04 * sin(t * 1.1); });
+  /* deux astronautes qui pataugent vers lui ; l'un se retourne vers la vague */
+  const a1 = marcheur(T, n, {}, scaphandre({ ch: 1 })), a2 = marcheur(T, n, {}, scaphandre({ p: 0 }));
+  T.anime(t => { a1.corps.position.set(-.1 + .15 * sin(t * .8), -.1, 2.7); a1.corps.rotation.y = 1.1; a1.marche(t * 6, .75); a2.corps.position.set(.6, -.1, 3.35); a2.corps.rotation.y = 1.4 + 1.6 * Math.max(0, sin(t * .7)); a2.marche(t * 5.5, .6); a2.d.rotation.x = -1.2; });
+}

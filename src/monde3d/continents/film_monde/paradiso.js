@@ -1,0 +1,28 @@
+/* LE CINÉMA PARADISO, la salle d'un village de Sicile vue sans son toit : murs ocre à mi-hauteur, bancs de bois pleins de villageois, et l'écran où passent, l'un après l'autre, les baisers que le curé coupait.
+   Le faisceau sort de la gueule d'un lion sculpté, sur la cabine où le vieux projectionniste à casquette et le petit garçon regardent tourner les bobines. Repère : le milieu de la salle ; écran au fond à gauche, cabine devant à droite. */
+import { PI, sin, cos, bx, barre, perle, lum, equipier, acteur, phase, lisse, dalle, arche, bobinette } from './communs.js';
+const OCRE = '#e0a860', OCRE2 = '#c88a48', ROUGE = '#b0223a', BOIS = '#7a4a2a';
+export const RAYON = [[1.05, 1.0, .5], [-1.2, .95, -.55]];
+export function paradiso(k, T) {
+  dalle(k, 'lisse', '#c97a52', [[-1.7, -1.2], [1.7, -1.2], [1.7, 1.2], [-1.7, 1.2]], .05, .05); for (let i = 0; i < 6; i++) bx(k, 'lisse', '#b86a44', 3.4, .005, .03, 0, .05, -1 + i * .4);
+  /* les murs : hauts au fond et à gauche, arrachés devant */
+  for (const [x, z, l, h, ry] of [[0, -1.2, 3.5, .95, 0], [-1.72, 0, 2.5, .95, PI / 2], [1.72, -.35, 1.8, .55, PI / 2], [-.9, 1.22, 1.6, .3, 0]]) { k.pousse(x, 0, z, ry); bx(k, 'platre', OCRE, l, h, .14, 0, 0, 0); bx(k, 'platre', OCRE2, l + .04, .06, .18, 0, h, 0); if (h > .9) for (let i = 0; i < 3; i++) { const a = -l / 3 + i * l / 3; k.plaque('platre', '#fbe2b0', arche(.3, .55, 8), .03, a, .22, .075); bx(k, 'platre', '#7a3a2a', .24, .002, .03, a, .22, .08); lum(k, 1.6, q => perle(q, 'lumineux', '#ffd890', .045, a, .7, .1)); } k.tire(); }
+  /* l'écran, son cadre et ses rideaux rouges */
+  k.dans(-1.2, 0, -.6, .9, 1, () => { bx(k, 'bois', '#3a2a24', 1.55, .5, .14, 0, 0, -.05); lum(k, 1.35, q => bx(q, 'lumineux', '#eef2ff', 1.3, .78, .02, 0, .52, .02)); bx(k, 'dore', '#e6b04a', 1.45, .07, .06, 0, 1.3, 0); for (const v of [-1, 1]) { k.tour('tissu', ROUGE, [[.11, 0], [.09, .5], [.07, 1.0], [.09, 1.35]], 10, v * .72, 0, .05, { sz: .5 }); bx(k, 'dore', '#e6b04a', .08, 1.4, .08, v * .82, 0, 0); } });
+  /* les bancs et la salle */
+  const R = T.ici(k), C = ['#5a7aa8', '#a8584a', '#e8d6a0', '#4a7a5a', '#8a5a8a', '#d08a3a', '#6a6a7a', '#b84a5a'];
+  for (let r = 0; r < 3; r++) { k.pousse(.35 + r * .48, 0, .15 + r * .35, .9 - PI); bx(k, 'bois', BOIS, 1.4, .24, .24, 0, 0, 0); bx(k, 'bois', BOIS, 1.4, .26, .05, 0, .24, -.12); for (let i = 0; i < 4; i++) if ((r + i) % 4 !== 3) equipier(k, -.5 + i * .33, .1, -.02, 0, { assis: true, haut: C[(r * 4 + i) % 8], bas: '#3a3440', p: r + i, ch: r * 2 + i, coiffe: i === 1 && r === 2 ? 'casquette' : null, cc: '#4a4a52', s: .78, d: (r + i) % 3 ? 'bas' : 'bouche', g: i === 2 && r === 0 ? 'leve' : 'bas' }); k.tire(); }
+  const gamin = acteur(T, R, { x: .8, y: .13, z: -.1, ry: .9 - PI, s: .62 }, { haut: '#f4f1ea', bas: '#3a4a7a', p: 2, ch: 3 }, 'gd');
+  /* la cabine : lion sculpté côté salle, ouverte côté rue, projecteur, bobines, le vieux et le petit */
+  k.dans(1.2, 0, .7, -2.0, 1, () => { bx(k, 'platre', OCRE2, .9, .65, .7, 0, 0, 0); bx(k, 'platre', OCRE, .9, .5, .06, 0, .65, .32); for (const v of [-1, 1]) bx(k, 'platre', OCRE, .06, .5, .7, v * .42, .65, 0); bx(k, 'tuile', '#a8452e', 1.0, .06, .8, 0, 1.15, 0);
+    const L = '#d6b070'; k.boule('pierre', L, .17, 0, .95, .38, { n: 10, sz: .6 }); for (let i = 0; i < 10; i++) { const a = i / 10 * PI * 2; k.cone('pierre', '#b98a4a', .06, .14, 5, cos(a) * .19, .95 + sin(a) * .19, .36, { rx: PI / 2 }); } k.cyl('lisse', '#2a1a14', .045, .045, .08, 10, 0, .9, .42, { rx: PI / 2 }); for (const v of [-1, 1]) perle(k, 'lisse', '#3a2a1a', .025, v * .06, 1.0, .48);
+    bx(k, 'metal', '#3a3c46', .2, .18, .4, 0, .66, .05); k.cyl('metal', '#2a2c34', .04, .05, .14, 10, 0, .78, .3, { rx: PI / 2 }); lum(k, 2.2, q => perle(q, 'lumineux', '#fff2c0', .04, 0, .78, .38));
+    equipier(k, .25, .02, -.15, PI, { haut: '#7a7a6a', bas: '#3a3a3a', p: 0, ch: 5, coiffe: 'casquette', cc: '#3a3a44', s: .95, d: 'devant', plus: (q, { T: h }) => { q.boule('lisse', '#c9c2bd', .05, 0, h - .05, .12, { n: 8, sx: 1.6, sy: .5 }); for (const v of [-1, 1]) q.tore('metal', '#2a2a2a', .035, .006, v * .045, h + .01, .12, { n: 10 }); } });
+    equipier(k, -.22, .02, -.15, PI, { haut: '#e8dcc0', bas: '#5a4a3a', p: 2, ch: 3, s: .62, g: 'leve', d: 'devant' }); });
+  const bob = [-1, 1].map(v => T.piece(R, q => bobinette(q, 0, 0, 0, .15, '#c9ccd6', '#3a1f26'), { x: 1.2 + v * .07, y: 1.02 + (v > 0 ? .1 : 0), z: .7 + v * .1, ry: -2.0 + PI / 2 }));
+  /* sur l'écran : deux profils qui s'approchent et s'embrassent, un cœur */
+  k.pousse(-1.18, .52, -.58, .9); const ecran = T.ici(k); k.tire(); const pro = [-1, 1].map(v => T.piece(ecran, q => { q.boule('lisse', '#2a2836', .13, 0, .3, 0, { n: 10, sy: 1.15 }); perle(q, 'lisse', '#2a2836', .05, -v * .12, .3, 0); q.boule('lisse', '#2a2836', .15, 0, .04, 0, { n: 10, sx: 1.4, sy: .6 }); if (v > 0) q.boule('lisse', '#2a2836', .12, .03, .38, 0, { n: 9, sx: 1.2 }); }, { x: v * .35, z: .05, s: .9 })),
+    coeur = T.piece(ecran, q => { for (const v of [-1, 1]) perle(q, 'lisse', '#ff3a5a', .06, v * .045, .05, 0); q.cone('lisse', '#ff3a5a', .085, .12, 4, 0, .02, 0, { rx: PI, sz: .5 }); }, { y: .6, z: .06 });
+  T.anime(t => { bob.forEach((b, i) => b.rotation.z = t * (2 + i * .3)); const u = phase(t, 6), a = lisse(0, .5, u) * (1 - lisse(.85, 1, u)); pro.forEach((p, i) => { p.position.x = (i ? 1 : -1) * (.36 - .2 * a); p.rotation.z = (i ? 1 : -1) * .15 * a; }); coeur.scale.setScalar(.001 + lisse(.5, .6, u) * (1 - lisse(.85, .95, u)) * (1 + .15 * sin(t * 9)));
+    gamin.g.rotation.x = gamin.d.rotation.x = -1.2 - 1.4 * lisse(.5, .6, u) * (1 - lisse(.85, .9, u)); gamin.corps.position.y = .13 + .05 * Math.abs(sin(t * 8)) * lisse(.5, .6, u) * (1 - lisse(.85, .9, u)); });
+}

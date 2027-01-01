@@ -1,0 +1,25 @@
+/* LES MARCHES DU FESTIVAL : le tapis rouge dévale les marches blanches du palais, entre les cordons dorés ; une star en robe à traîne monte au bras de son cavalier en smoking, une autre pose en bas, son petit chien à nœud papillon à ses pieds,
+   et de chaque côté les photographes mitraillent, flash sur flash. À côté, une palme dorée géante sur son socle. Repère : le pied des marches ; le palais vers -z. */
+import { PI, TAU, sin, cos, bx, barre, perle, lum, equipier, acteur, cordon, NOIRM, GRISM, ROUGEV, ORV, TAPIS } from './communs.js';
+const N = 8, HM = .15, PM = .26, Z0 = 1.0, marche = i => [HM * (i + 1), Z0 - PM * i - PM / 2];
+export const FLASHS = [-1, 1].flatMap(v => [0, 1, 2].map(i => [v * 1.42, 1.32, 1.35 + i * .5]));
+/* la palme : une tige courbe et ses folioles dorées, qui rétrécissent vers la pointe */
+export function palme(k, s = 1) { k.pousse(0, 0, 0, 0, s); const P = Array.from({ length: 10 }, (_, i) => { const u = i / 9; return [.18 * sin(u * 2.2) - .1 * u, u * 1.6, 0]; }); k.tube('dore', ORV, P, .035, 20, 6); for (let i = 1; i < 10; i++) { const u = i / 10, [x, y] = [.18 * sin(u * 2.2) - .1 * u, u * 1.6], l = .42 * (1 - u * .75); for (const v of [-1, 1]) k.plaque('dore', ORV, [[0, 0], [l * .5, .05], [l, .16], [l * .5, .02]], .03, x, y, 0, { rz: v < 0 ? PI - .75 + u * .4 : .75 - u * .4 }); } k.tire(); }
+export function cannes(k, T) {
+  const n = T.ici(k);
+  /* les marches, le tapis, le palier, la façade blanche et sa porte vitrée */
+  for (let i = 0; i < N; i++) { const [y, z] = marche(i); k.boite('platre', '#f4f1ea', 4.2, y, PM + .02, 0, 0, z); bx(k, 'tissu', TAPIS, 1.5, .012, PM + .03, 0, y, z); bx(k, 'tissu', TAPIS, 1.5, HM + .01, .012, 0, y - HM, z + PM / 2 + .01); bx(k, 'dore', ORV, 1.5, .02, .02, 0, y - .01, z + PM / 2); }
+  k.boite('platre', '#f4f1ea', 4.4, HM * N, .9, 0, 0, Z0 - PM * N - .42); bx(k, 'tissu', TAPIS, 1.5, .012, .8, 0, HM * N, Z0 - PM * N - .4); bx(k, 'tissu', TAPIS, 1.5, .012, 1.6, 0, 0, Z0 + .8);
+  k.dans(0, HM * N, Z0 - PM * N - .95, 0, 1, () => { k.boite('platre', '#fbf8f2', 4.6, 1.5, .25); for (let i = 0; i < 6; i++) bx(k, 'platre', '#e6e0d4', .16, 1.5, .1, -2.0 + i * .8, 0, .14); lum(k, 1.4, q => bx(q, 'lumineux', '#ffcf7a', 1.5, 1.05, .03, 0, 0, .14)); for (let i = 0; i < 6; i++) bx(k, 'dore', ORV, .04, 1.1, .05, -.75 + i * .3, 0, .17); bx(k, 'dore', ORV, 1.6, .06, .06, 0, 1.06, .17); bx(k, 'platre', '#fbf8f2', 4.8, .16, .4, 0, 1.5, .05); for (const v of [-1, 1]) k.plaque('tissu', TAPIS, [[-.3, 1.45], [.3, 1.45], [.26, .1], [.1, 0], [-.1, 0], [-.26, .1]], .03, v * 1.45, 0, .14); k.dans(0, 1.66, .05, 0, .5, () => palme(k)); });
+  /* les cordons dorés le long du tapis */
+  for (const v of [-1, 1]) cordon(k, [0, 1, 2, 3].map(i => [v * .95, 0, Z0 + .1 + i * .55]));
+  /* la palme géante sur son socle */
+  k.dans(-2.55, 0, .2, .4, 1, () => { k.boite('platre', '#2a2a34', .7, .5, .7); bx(k, 'dore', ORV, .74, .05, .74, 0, .5, 0); k.boite('platre', '#3a3a48', .44, .2, .44, 0, .55, 0); k.dans(0, .75, 0, 0, 1.25, () => palme(k)); });
+  /* les stars : le couple qui monte, celle qui pose en bas avec son chien */
+  const [y3, z3] = marche(4); equipier(k, -.2, y3, z3, PI + .3, { haut: '#e8326a', robe: true, p: 1, ch: 2, coupe: 'chignon', d: 'leve', g: 'bas', pieds: '#e8326a', plus: q => { q.tour('tissu', '#e8326a', [[0, .0], [.32, .0], [.26, .1], [.17, .35], [.1, .5]], 16, 0, 0, .1); for (let i = 0; i < 5; i++) perle(q, 'dore', ORV, .016, -.06 + i * .03, .86, .1); } });
+  equipier(k, .2, y3, z3 + .04, PI - .2, { haut: '#ffffff', veste: NOIRM, bas: NOIRM, p: 4, ch: 0, noeud: NOIRM, g: 'bas', d: 'leve' });
+  const st = acteur(T, n, { x: .05, y: .012, z: Z0 + .95 }, { haut: ORV, robe: true, p: 3, ch: 1, coupe: 'long', g: 'hanche', pieds: ORV, plus: q => { q.tour('tissu', ORV, [[0, .0], [.3, .0], [.24, .14], [.15, .4], [.1, .5]], 16); for (let i = 0; i < 6; i++) perle(q, 'lisse', '#ffffff', .014, -.08 + i * .032, .88, .1); } }, 'd'); T.anime(t => { st.d.rotation.set(-2.0 + .6 * sin(t * 1.3), 0, .3 * sin(t * .7)); st.corps.rotation.y = .4 * sin(t * .5); });
+  k.dans(.45, .012, Z0 + 1.15, -.5, 1, () => { k.boule('lisse', '#f2ead8', .1, 0, .16, 0, { n: 10, sz: 1.5 }); k.boule('lisse', '#f2ead8', .07, 0, .26, .13, { n: 10 }); for (const v of [-1, 1]) { k.boule('lisse', '#c9a07a', .035, v * .045, .3, .1, { n: 6, sy: 1.6 }); for (const w of [-1, 1]) barre(k, 'lisse', '#f2ead8', [v * .05, .12, w * .09], [v * .05, 0, w * .09], .035, 5); } perle(k, 'lisse', NOIRM, .02, 0, .26, .2); barre(k, 'lisse', '#f2ead8', [0, .2, -.14], [0, .3, -.22], .02, 4); k.plaque('tissu', ROUGEV, [[-.05, .03], [0, 0], [.05, .03], [.05, -.03], [0, 0], [-.05, -.03]], .02, 0, .2, .15); });
+  /* les photographes, derrière les cordons */
+  FLASHS.forEach(([x, , z], i) => equipier(k, x + Math.sign(x) * .1, 0, z, -Math.sign(x) * PI / 2 + (i % 3 - 1) * .25, { haut: ['#3a3a48', '#5a4a3a', '#2a2a34'][i % 3], bas: '#3a3a48', p: i % 6, ch: (i * 2) % 7, coiffe: i % 2 ? 'casquette' : null, cc: NOIRM, tient: 'photo', d: 'devant', g: 'devant' }));
+}

@@ -1,0 +1,33 @@
+/* LES MONTAGNES QUI FLOTTENT : sur le panneau, un grand visage bleu aux yeux d'or ; au-dessus, les montagnes ont quitté l'affiche et flottent dans le ciel, couvertes de jungle, lianes pendantes et cascades.
+   Une grande bête volante orange et bleue tourne autour avec son cavalier à la peau bleue ; en bas, une chasseresse bleue tend son arc près de la mare, parmi les plantes qui luisent et les graines lumineuses qui dansent. Repère : le pied du panneau, la mare vers +z. */
+import { PI, TAU, sin, cos, bx, barre, perle, lum, acteur, equipier, panneau, feuillage } from './communs.js';
+export const CHUTES = [[-1.05, 4.55, 1.55, 4.4, .5], [1.38, 3.2, 1.8, 3.1, .38]];
+const NAVI = '#3f86e0', NAVI2 = '#2a5fb0';
+/* Montagne volante : dessus herbu à y = 0, rochers qui s'effilent vers le bas, lianes */
+function montagne(k, x, y, z, s, g) {
+  k.dans(x, y, z, g, s, () => { for (const [a, b, r, sy, c] of [[0, -.32, 1.05, .5, '#9a8c7c'], [.14, -.86, .82, .62, '#857a6c'], [-.08, -1.4, .56, .6, '#7a6e62'], [.04, -1.88, .3, .7, '#6a6058']]) k.roc('roche', c, r, a, b, 0, g + r * 7, { sy }); k.cyl('lisse', '#5a9a3a', .98, 1.0, .1, 18, 0, -.08, 0);
+    for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + g; feuillage(k, i % 2 ? '#3f9a4a' : '#2f8a5a', .4, cos(a) * .6, .12, sin(a) * .6, i + g, { leger: true }); } feuillage(k, '#4aa858', .45, 0, .3, 0, g, { leger: true }); k.cyl('bois', '#6a4a32', .05, .07, .6, 6, .3, 0, -.2); feuillage(k, '#2f8a4a', .38, .3, .75, -.2, g + 3, { leger: true });
+    for (let i = 0; i < 9; i++) { const a = i * 2.3 + g, r = .92, l = .7 + .9 * ((i * 7) % 5) / 4; k.tube('feuille', i % 3 ? '#3f8a3a' : '#5aa84a', [[cos(a) * r, -.05, sin(a) * r], [cos(a) * (r + .08), -l * .4, sin(a) * (r + .08)], [cos(a) * (r + .02), -l * .75, sin(a) * (r + .02)], [cos(a) * (r + .1), -l, sin(a) * (r + .1)]], .022, 8, 4); } });
+}
+/* Bête volante, tournée vers +z : corps orange rayé, tête à crête ; ailes à part */
+function bete(q) { q.boule('lisse', '#ff7a2a', .22, 0, 0, 0, { n: 12, sx: 1, sy: .9, sz: 3.2 }); for (let i = 0; i < 5; i++) q.tore('lisse', '#24348a', .2 - .015 * Math.abs(i - 2), .03, 0, 0, -.42 + i * .2, { n: 12 }); q.boule('lisse', '#ff9a3a', .13, 0, .06, .78, { n: 10, sz: 2 }); q.cone('lisse', '#ffd23a', .07, .5, 6, 0, .04, 1.0, { rx: PI / 2 }); q.cone('lisse', '#24348a', .06, .45, 5, 0, .14, .62, { rx: -2.2 }); for (const v of [-1, 1]) perle(q, 'lisse', '#ffe84a', .03, v * .08, .1, .9);
+  q.tube('lisse', '#ff7a2a', [[0, 0, -.6], [0, .02, -1.0], [0, -.04, -1.4], [0, .02, -1.75]], .07, 10, 6); q.plaque('lisse', '#24348a', [[0, 0], [.22, .1], [.08, -.08]], .02, 0, .02, -1.78, { rx: -PI / 2, ry: PI / 2 });
+  equipier(q, 0, .2, -.1, 0, { s: .85, assis: true, peau: NAVI, haut: '#8a5a3a', bas: NAVI, chev: '#14101a', coupe: 'long', pieds: NAVI, g: 'devant', d: 'devant' });
+}
+const aile = v => q => { q.plaque('lisse', '#ff8a3a', [[0, .2], [.6, .26], [1.3, .1], [1.5, -.1], [1.1, -.2], [.8, -.12], [.5, -.3], [0, -.25]].map(([a, b]) => [v * a, b]), .025, 0, 0, 0, { rx: -PI / 2 }); for (let i = 0; i < 3; i++) q.plaque('lisse', '#24348a', [[.3 + i * .35, .22], [.42 + i * .35, .22], [.5 + i * .3, -.18], [.4 + i * .3, -.2]].map(([a, b]) => [v * a, b]), .03, 0, .005, 0, { rx: -PI / 2 }); };
+export function pandora(k, T, A) {
+  const n = T.ici(k);
+  panneau(k, 3.6, 2.0, .25, a => { a.fond('#0b2c3a'); for (let i = 0; i < 14; i++) a.rond(i % 2 ? '#5affea' : '#ff6ae0', .05 + (i * .137) % .9, .05 + (i * .29) % .3, .012, 6); a.poly('#14101a', [[.28, .2], [.72, .2], [.7, .95], [.3, .95]]).rond(NAVI, .5, .55, .19, 26, 1.45).rond(NAVI2, .5, .82, .14, 20, .5);
+    for (const v of [-1, 1]) { a.poly(NAVI, [[.5 + v * .17, .6], [.5 + v * .27, .72], [.5 + v * .2, .55]]).rond('#e8f04a', .5 + v * .075, .6, .045, 14, .8).rond('#101018', .5 + v * .075, .6, .018, 10); for (let i = 0; i < 3; i++) a.poly(NAVI2, [[.5 + v * (.06 + i * .04), .38 + i * .05], [.5 + v * (.08 + i * .04), .38 + i * .05], [.5 + v * (.1 + i * .04), .5 + i * .05], [.5 + v * (.085 + i * .04), .5 + i * .05]]); } a.poly(NAVI2, [[.48, .52], [.52, .52], [.54, .43], [.46, .43]]).rect('#1a2a5a', .45, .34, .55, .36); for (let i = 0; i < 5; i++) a.rond('#e8f6ff', .44 + i * .03, .72 + .01 * (i % 2), .008, 5); });
+  montagne(k, -1.2, 4.55, .45, 1.2, 1); montagne(k, 1.5, 3.2, .95, .82, 2); montagne(k, 2.6, 5.5, -1.4, .55, 3); montagne(k, -3.0, 2.9, .9, .42, 4); montagne(k, -.2, 6.4, -1.6, .38, 5);
+  for (const [x, y, z, h, l] of CHUTES) A.push([x, .3, z, 1.2, '#bff4ff', .25, 0]);
+  /* la bête volante et son cavalier : un grand cercle autour des montagnes */
+  const b = T.piece(n, bete), W = [-1, 1].map(v => T.piece(b, aile(v), { x: v * .15, y: .05, z: .1 }));
+  T.anime(t => { const a = t * .45; b.position.set(3.6 * cos(a), 4.1 + .7 * sin(a * 2), .2 + 2.4 * sin(a)); b.rotation.set(-.15 * cos(a * 2), -a + PI, .45); const f = sin(t * 4.5); W[0].rotation.z = .6 * f; W[1].rotation.z = -.6 * f; });
+  /* la chasseresse bleue et son arc */
+  acteur(T, n, { x: 2.75, z: 1.9, ry: -.9, s: 1.42 }, { peau: NAVI, haut: '#8a5a3a', bas: NAVI, chev: '#14101a', coupe: 'long', pieds: NAVI, p: 1, g: [[.2, .62, .16], [.1, .7, .36]], d: [[.17, .62, .1], [.05, .66, .2]], plus: (q, a) => { for (const v of [-1, 1]) { q.cone('lisse', NAVI, .04, .14, 5, v * .13, a.T + .02, -.01, { rz: -v * .9 }); perle(q, 'lisse', '#e8f04a', .02, v * .046, a.T + .012, .118); } q.tube('lisse', '#14101a', [[0, a.T, -.12], [0, a.T - .25, -.16], [.02, a.T - .5, -.14]], .03, 8, 5); bx(q, 'lisse', '#8a5a3a', .2, .14, .2, 0, .36, 0); q.tore('bois', '#8a5a2a', .42, .015, .1, .72, .36, { arc: PI * .7, rz: PI * .65, n: 14 }); } });
+  /* plantes qui luisent et graines lumineuses */
+  for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 2.4 + .5 * (i % 3), x = cos(a) * r * 1.1, z = 1.6 + sin(a) * r * .55; if (z < -1.8) continue; if (i % 2) { k.cyl('lisse', '#d8f0f0', .03, .04, .35, 6, x, 0, z); lum(k, 1.5, q => q.dome('lumineux', i % 4 === 1 ? '#5affea' : '#ff6ae0', .16, x, .34, z, { n: 10, sy: .6 })); } else for (let j = 0; j < 4; j++) lum(k, 1.2, q => q.cone('lumineux', j % 2 ? '#3affc8' : '#a06aff', .05, .5, 5, x + cos(j * 1.6) * .1, 0, z + sin(j * 1.6) * .1, { rz: .3 * cos(j * 1.6), rx: .3 * sin(j * 1.6) })); }
+  const S = Array.from({ length: 8 }, (_, i) => T.piece(n, q => { lum(q, 1.8, r => { r.boule('lumineux', '#eaffff', .06, 0, 0, 0, { n: 8 }); for (let j = 0; j < 6; j++) barre(r, 'lumineux', '#9af8ff', [0, 0, 0], [cos(j * 1.05) * .14, .12, sin(j * 1.05) * .14], .012); }); }));
+  T.anime(t => S.forEach((o, i) => { const u = t * .25 + i * .8; o.position.set(-1.6 + i * .5 + .3 * sin(u * 2), .5 + .45 * (1 + sin(u + i)), 2.2 + .5 * cos(u * 1.3 + i)); o.rotation.y = u; })); A.push([0, .5, 2.2, 2.2, '#5affea', .3, 2]);
+}

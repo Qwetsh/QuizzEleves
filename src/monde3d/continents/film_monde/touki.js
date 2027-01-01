@@ -1,0 +1,18 @@
+/* TOUKI BOUKI, la route de Dakar : deux gros baobabs, un zébu qui rumine, une pirogue peinte tirée sur le sable. Autour du grand baobab tourne la petite moto
+   au guidon orné d'une paire de cornes de zébu, le garçon au guidon, la fille derrière, foulard au vent. Repère : le pied du grand baobab. */
+import { PI, sin, cos, bx, barre, perle, coque, equipier, acteur, trajet } from './communs.js';
+const ECORCE = '#a89078', ECORCE2 = '#8a7460';
+const baobab = (k, x, z, s, n) => { k.pousse(x, 0, z, n, s); k.tour('ecorce', ECORCE, [[.55, 0], [.5, .3], [.42, 1.0], [.38, 1.5], [.3, 1.75]], 14); for (let i = 0; i < 6; i++) { const a = i / 6 * PI * 2 + n, r = .25, L = .55 + (i % 3) * .15; barre(k, 'ecorce', ECORCE2, [cos(a) * r, 1.6, sin(a) * r], [cos(a) * (r + L), 1.95 + (i % 2) * .2, sin(a) * (r + L)], .16, 6, .07); k.boule('feuille', i % 2 ? '#7aa83a' : '#8ab84a', .22, cos(a) * (r + L), 2.0 + (i % 2) * .2, sin(a) * (r + L), { n: 8, sy: .55 }); } k.tire(); };
+export function touki(k, T) {
+  baobab(k, 0, 0, 1, .3); baobab(k, 2.1, -1.0, .72, 1.4);
+  /* la pirogue : coque peinte à bandes, proue relevée, pagaie */
+  k.dans(2.4, 0, 1.0, .5, 1, () => { coque(k, 'bois', '#ffd23a', [[-.9, .1, .05, .25], [-.6, .22, 0, .3], [.4, .22, 0, .3], [.9, .1, .05, .45]], { q: 2.2, n: 12 }); for (const [y, c] of [[.12, '#2a8ad0'], [.19, '#d72a2a'], [.26, '#16a34a']]) bx(k, 'lisse', c, 1.5, .04, .46, -.05, y, 0); barre(k, 'bois', '#7a4a2a', [-.2, .3, -.1], [.6, .12, .5], .03); });
+  /* le zébu */
+  k.dans(-1.6, 0, .9, 2.4, .85, () => { k.boule('lisse', '#ece4d4', .3, 0, .62, 0, { n: 12, sx: .9, sz: 1.6 }); k.boule('lisse', '#ece4d4', .2, 0, .82, -.2, { n: 10 }); k.boule('lisse', '#e2dac8', .14, 0, .66, .5, { n: 10, sz: 1.3 }); perle(k, 'lisse', '#3a3030', .07, 0, .62, .66); for (const v of [-1, 1]) { k.tube('lisse', '#f4ecd8', [[v * .08, .74, .5], [v * .22, .82, .48], [v * .26, 1.0, .42]], .025, 6, 5); barre(k, 'lisse', '#e2dac8', [v * .12, .5, .35], [v * .12, 0, .38], .07); barre(k, 'lisse', '#e2dac8', [v * .12, .5, -.35], [v * .12, 0, -.38], .07); } });
+  /* la moto aux cornes et le couple */
+  const R = T.ici(k), moto = T.piece(R, q => { for (const z of [-.32, .32]) q.tore('lisse', '#1b1a22', .14, .04, 0, .14, z, { ry: PI / 2, n: 14 }); barre(q, 'metal', '#c9ccd6', [0, .14, -.32], [0, .4, -.05], .04); barre(q, 'metal', '#c9ccd6', [0, .14, .32], [0, .55, .22], .04); bx(q, 'lisse', '#3a7ad0', .18, .14, .45, 0, .32, -.02); bx(q, 'lisse', '#2a2430', .16, .05, .35, 0, .45, -.12); barre(q, 'metal', '#c9ccd6', [-.22, .62, .25], [.22, .62, .25], .025); perle(q, 'lisse', '#ffe8a0', .05, 0, .5, .32);
+    for (const v of [-1, 1]) q.tube('lisse', '#f4ecd8', [[v * .06, .6, .27], [v * .3, .66, .3], [v * .38, .82, .26], [v * .32, .95, .2]], .03, 8, 6); }, { s: 1.1 }),
+    lui = acteur(T, moto, { y: .2, z: .02, s: .8 }, { assis: true, haut: '#2a2430', bas: '#5a4a3a', p: 4, ch: 3, pieds: '#2a2028' }, 'gd'), elle = acteur(T, moto, { y: .2, z: -.26, s: .78 }, { assis: true, haut: '#f4f1ea', bas: '#d72a2a', p: 1, ch: 3, pieds: '#2a2028', plus: (q, { T: h }) => q.boule('tissu', '#ffd23a', .14, 0, h + .02, -.03, { n: 10, sy: .9 }) }, 'gd'),
+    foulard = T.piece(elle.corps, q => { q.plaque('tissu', '#ffd23a', [[-.06, 0], [.06, 0], [.02, -.3], [-.04, -.28]], .01, 0, 0, 0, { rx: -1.3 }); }, { y: .95, z: -.12 }), L = trajet([[1.3, 0, 0], [0, 0, 1.35], [-1.3, 0, 0], [0, 0, -1.3]]);
+  T.anime(t => { L(t / 9, moto); moto.position.y = .015 * sin(t * 13); moto.rotation.z = -.15; lui.g.rotation.x = lui.d.rotation.x = -1.25; elle.g.rotation.set(-1.0, 0, .3); elle.d.rotation.set(-2.6 + .3 * sin(t * 2), 0, -.2); foulard.rotation.y = .3 * sin(t * 8); });
+}

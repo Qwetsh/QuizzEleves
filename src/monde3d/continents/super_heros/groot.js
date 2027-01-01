@@ -1,0 +1,21 @@
+/* L'ARBRE QUI DANSE : dans un grand pot de terre, le petit arbre aux grands yeux se dandine dès qu'on a le dos tourné ; à ses pieds, la cassette de la compilation
+   et le baladeur aux écouteurs orange. Le raton laveur armé jusqu'aux dents surveille, et le pilote au masque à yeux rouges danse avec lui. */
+import { PI, sin, cos, bx, barre, perle, acteur, equipier } from './communs.js';
+const BOIS = '#8a5a34', BOIS2 = '#6a4224';
+const arbre = q => { q.tour('lisse', BOIS, [[.1, 0], [.12, .25], [.16, .55], [.12, .7], [.06, .78]], 10); for (let i = 0; i < 5; i++) barre(q, 'lisse', BOIS2, [cos(i * 1.3) * .1, .05, sin(i * 1.3) * .1], [cos(i * 1.3) * .14, .6, sin(i * 1.3) * .09], .03, 4);
+  q.boule('lisse', BOIS, .26, 0, 1.0, 0, { sy: .95, sz: .9, n: 14 }); for (const v of [-1, 1]) { perle(q, 'lisse', '#1a1210', .065, v * .1, 1.02, .2, { sz: .6 }); perle(q, 'lisse', '#ffffff', .02, v * .1 + .02, 1.05, .235); }
+  bx(q, 'lisse', BOIS2, .06, .015, .02, 0, .9, .23); for (let i = 0; i < 5; i++) { const a = i * 1.25; barre(q, 'lisse', BOIS2, [cos(a) * .12, 1.18, sin(a) * .1], [cos(a) * .22, 1.36, sin(a) * .16], .025, 4); q.boule('feuille', '#5ab83a', .07, cos(a) * .24, 1.4, sin(a) * .17, { sy: .5, n: 6 }); } };
+const bras = v => q => { barre(q, 'lisse', BOIS, [0, 0, 0], [v * .2, -.18, .05], .05, 5); barre(q, 'lisse', BOIS, [v * .2, -.18, .05], [v * .3, .05, .1], .04, 5); for (let i = -1; i <= 1; i++) barre(q, 'lisse', BOIS2, [v * .3, .05, .1], [v * (.33 + .03 * i), .14, .1 + .03 * i], .015, 3); };
+export function groot(k, T) {
+  /* le pot, la cassette, le baladeur */
+  k.tour('platre', '#c8683a', [[.42, 0], [.5, .1], [.62, .62], [.68, .66], [.68, .74], [.58, .74], [.55, .7]], 18); k.cyl('lisse', '#4a3020', .55, .55, .04, 16, 0, .66, 0);
+  k.dans(.95, 0, .55, -.5, 1, () => { k.pousse(0, .26, 0, 0, 1, -.35); bx(k, 'lisse', '#2a2a34', .8, .52, .08, 0, -.26, 0); bx(k, 'lisse', '#f0e6c8', .62, .2, .02, 0, -.05, .04); for (const v of [-1, 1]) { k.cyl('lisse', '#f4f4f0', .07, .07, .02, 10, v * .18, -.14, .04, { rx: PI / 2 }); k.cyl('lisse', '#1a1a20', .03, .03, .025, 8, v * .18, -.14, .045, { rx: PI / 2 }); } bx(k, 'lisse', '#e8682a', .62, .04, .02, 0, .1, .04); k.tire(); });
+  k.dans(-.9, 0, .7, .4, 1, () => { k.boite('metal', '#3a6ab8', .34, .24, .1, 0, .0, 0); bx(k, 'lisse', '#c8c8d0', .2, .1, .02, 0, .1, .055); k.tore('lisse', '#3a3a44', .18, .015, 0, .3, -.05, { arc: PI, n: 12 }); for (const v of [-1, 1]) k.cyl('lisse', '#ff8a1a', .07, .07, .05, 10, v * .18, .26, -.05, { rz: PI / 2 }); });
+  /* le petit arbre qui danse */
+  const n = T.ici(k), A = T.piece(n, arbre, { y: .66, s: 1.5 }), B = [-1, 1].map(v => T.piece(A, bras(v), { x: v * .13, y: .62 }));
+  /* le raton laveur, le pilote masqué */
+  equipier(k, 1.55, 0, -.4, -.7, { s: .62, haut: '#e86a2a', bas: '#3a3a44', peau: '#8a7058', coupe: 'aucun', pieds: '#2a2a30', d: 'devant', g: 'devant', plus: (q, a) => { for (const v of [-1, 1]) q.cone('lisse', '#6a5040', .05, .12, 5, v * .08, a.T + .08, 0, { rz: -v * .3 }); q.boule('lisse', '#e8e0d0', .07, 0, a.T - .04, .1, { sz: .9 }); perle(q, 'lisse', '#1a1a1a', .025, 0, a.T - .03, .17); bx(q, 'lisse', '#2a2a2a', .2, .035, .02, 0, a.T + .02, .115); bx(q, 'metal', '#5a6070', .1, .12, .55, a.md[0] - .08, a.md[1] - .05, a.md[2] + .1); barre(q, 'lisse', '#6a5040', [0, .3, -.1], [.05, .1, -.4], .07, 5); } });
+  const S = acteur(T, n, { x: -1.6, z: -.2, ry: .6, s: 1.3 }, { haut: '#8a3a2a', veste: '#7a2e22', bas: '#3a3a4a', pieds: '#3a2a20', coupe: 'aucun', pas: .12, plus: (q, a) => { q.boule('metal', '#7a7e8a', .14, 0, a.T + .02, 0, { n: 12 }); for (const v of [-1, 1]) { perle(q, 'lumineux', '#ff3a2a', 1, v * .055, a.T + .02, .125, { sx: .05, sy: .03, sz: .02 }); q.cyl('lisse', '#ff8a1a', .05, .05, .04, 10, v * .135, a.T - .02, 0, { rz: PI / 2 }); } } }, 'gd');
+  T.anime(t => { const b = sin(t * 4.2); A.rotation.set(.05 * b, .4 * sin(t * 2.1), .14 * b); A.position.y = .66 + .04 * Math.abs(b); B[0].rotation.set(.4 * sin(t * 4.2), 0, -.5 + .4 * b); B[1].rotation.set(-.4 * sin(t * 4.2), 0, .5 + .4 * b);
+    S.corps.rotation.set(0, .6 + .5 * sin(t * 2.1), .1 * b); S.g.rotation.set(-1.2 + .8 * sin(t * 4.2), 0, -.3); S.d.rotation.set(-1.2 - .8 * sin(t * 4.2), 0, .3); S.corps.position.y = .04 * Math.abs(b); });
+}

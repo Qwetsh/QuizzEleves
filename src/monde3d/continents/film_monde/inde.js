@@ -1,0 +1,36 @@
+/* L'INDE, sur une voie ferrée en boucle : la locomotive à vapeur noire et rouge tire trois voitures, et sur leurs toits une troupe danse en costumes de fête, comme dans la grande chanson du train.
+   Au milieu de la boucle, le match de cricket du village contre les officiers anglais en casque colonial, sous l'œil de leurs chefs assis sous la tente rayée. Devant, dans les hautes herbes blanches,
+   le frère et la sœur courent voir passer le train. Repère : le centre de la boucle (rayons RX, RZ). */
+import { PI, TAU, sin, cos, bx, barre, perle, lum, equipier, acteur, marcheur, trajet, phase, lisse, coque } from './communs.js';
+const RX = 3.7, RZ = 2.25, ROUGE = '#c8262e', NOIR = '#22202a', BLANC = '#f4f1ea', CASQUE = '#efe6cc';
+const casque = (q, h) => { q.dome('tissu', CASQUE, .16, 0, h + .02, 0, { n: 12, sy: .95 }); q.cyl('tissu', CASQUE, .21, .21, .015, 14, 0, h + .02, 0); };
+const turban = c => (q, { T: h }) => { q.boule('tissu', c, .15, 0, h + .07, 0, { n: 10, sy: .62 }); q.tore('tissu', c, .12, .04, 0, h + .04, 0, { rx: PI / 2, n: 12 }); };
+export function inde(k, T) {
+  /* la voie : deux rails, des traverses, le ballast */
+  const ELL = (a, d = 0) => { const nx = RZ * cos(a), nz = RX * sin(a), l = Math.hypot(nx, nz); return [RX * cos(a) + d * nx / l, RZ * sin(a) + d * nz / l]; };
+  for (let i = 0; i < 64; i++) { const a0 = i / 64 * TAU, a1 = (i + 1) / 64 * TAU; for (const d of [-.11, .11]) { const [x0, z0] = ELL(a0, d), [x1, z1] = ELL(a1, d); barre(k, 'metal', '#8a8a96', [x0, .1, z0], [x1, .1, z1], .035); } const [x0, z0] = ELL(a0), [x1, z1] = ELL(a1); bx(k, 'roche', '#9a8a7a', Math.hypot(x1 - x0, z1 - z0) + .03, .05, .46, (x0 + x1) / 2, 0, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0)); }
+  for (let i = 0; i < 56; i++) { const a = i / 56 * TAU, x = RX * cos(a), z = RZ * sin(a); bx(k, 'bois', '#6a4a30', .34, .04, .07, x, .05, z, Math.atan2(-RX * sin(a), RZ * cos(a))); }
+  /* le terrain de cricket : la bande, les guichets, la tente rayée des Anglais */
+  bx(k, 'lisse', '#d8c48a', .3, .012, 1.9, 0, .02, 0); for (const z of [-.85, .85]) for (let i = -1; i <= 1; i++) { barre(k, 'bois', BLANC, [i * .04, 0, z], [i * .04, .25, z], .018); } for (const z of [-.85, .85]) bx(k, 'bois', BLANC, .1, .015, .02, 0, .25, z);
+  k.dans(-1.6, 0, -1.0, .5, 1, () => { for (const [x, z] of [[-.55, -.35], [.55, -.35], [-.55, .35], [.55, .35]]) barre(k, 'bois', '#8a6a44', [x, 0, z], [x, .8, z], .03); for (let i = 0; i < 6; i++) k.prisme('tissu', i % 2 ? '#f4e4b0' : ROUGE, .2, .2, .82, -.5 + i * .2, .8, 0, PI / 2);
+    for (const [x, c] of [[-.25, ROUGE], [.25, BLANC]]) equipier(k, x, .05, -.1, 0, { assis: true, haut: c, bas: BLANC, p: 2, ch: 1, s: .7, plus: (q, { T: h }) => casque(q, h) }); });
+  /* le match : lanceur anglais, batteur du village, joueurs dans le champ */
+  const R = T.ici(k), bat = acteur(T, R, { x: .1, z: .7, ry: PI }, { haut: BLANC, bas: BLANC, p: 1, ch: 3, s: .72, plus: turban('#ff9a2a') }, 'd'), batte = T.piece(bat.d, q => bx(q, 'bois', '#d8b070', .06, .45, .03, 0, -.75, .06), {});
+  const lan = marcheur(T, R, { s: .72 }, { haut: BLANC, bas: BLANC, p: 2, ch: 1, plus: (q, { T: h }) => casque(q, h) }), balle = T.piece(R, q => perle(q, 'lisse', '#c8262e', .04, 0, 0, 0));
+  for (const [x, z, ry, c, ang] of [[-.9, .3, .8, '#2a8ad0', 0], [.9, -.2, -1.2, '#ffd23a', 0], [.7, .95, -2.6, null, 1], [-.6, -.7, .4, null, 1], [1.2, .6, -1.8, '#16a34a', 0]]) equipier(k, x, 0, z, ry, { haut: ang ? BLANC : c, bas: ang ? BLANC : '#f4ecd8', p: ang ? 2 : 1 + (x > 0 ? 2 : 0), ch: 3, s: .66, d: x > 0 ? 'devant' : 'hanche', g: 'devant', plus: ang ? (q, { T: h }) => casque(q, h) : turban(c) });
+  /* le train et sa troupe de danseurs */
+  const P = Array.from({ length: 24 }, (_, i) => [RX * cos(i / 24 * TAU), .1, RZ * sin(i / 24 * TAU)]), L = trajet(P), W = [], D = [];
+  W.push(T.piece(R, q => { q.cyl('metal', NOIR, .17, .17, .8, 14, 0, .38, .1, { rx: PI / 2 }); bx(q, 'metal', ROUGE, .32, .08, 1.1, 0, .12, 0); bx(q, 'metal', NOIR, .36, .42, .34, 0, .2, -.35); bx(q, 'metal', ROUGE, .42, .05, .4, 0, .62, -.35); q.cyl('metal', NOIR, .06, .09, .22, 10, 0, .5, .38); q.tore('dore', '#e6b04a', .1, .02, 0, .72, .38, { n: 12 }); lum(q, 2, r => perle(r, 'lumineux', '#fff2b0', .06, 0, .38, .52)); for (const z of [-.3, 0, .3]) for (const v of [-1, 1]) q.cyl('metal', ROUGE, .1, .1, .03, 12, v * .17, .1, z, { rz: PI / 2 }); }));
+  for (let i = 0; i < 3; i++) W.push(T.piece(R, q => { bx(q, 'lisse', ['#2a7a5a', '#c8762a', '#3a5aa8'][i], .4, .4, .95, 0, .12, 0); bx(q, 'lisse', '#e8dcc0', .44, .04, 1.0, 0, .52, 0); for (const v of [-1, 1]) for (let j = 0; j < 4; j++) bx(q, 'lisse', '#2a2836', .02, .12, .14, v * .2, .32, -.33 + j * .22); for (const z of [-.33, .33]) for (const v of [-1, 1]) q.cyl('metal', NOIR, .08, .08, .03, 10, v * .17, .08, z, { rz: PI / 2 }); }));
+  for (const [i, c, robe] of [[1, '#ff3a6a', true], [1, '#ffd23a', false], [2, '#ff7a1a', true], [2, '#9a3ad0', false], [3, '#2ad0b0', true]]) D.push(acteur(T, W[i], { y: .56, z: (D.length % 2 ? .25 : -.2), s: .6, ry: PI / 2 }, { robe, haut: c, bas: robe ? c : BLANC, p: D.length + 1, ch: 3, coupe: robe ? 'long' : 'court' }, 'gd'));
+  const fumee = T.piece(W[0], q => { for (let i = 0; i < 4; i++) q.boule('lisse', '#e8e4ee', .1 + i * .04, 0, .85 + i * .18, .38 - i * .25, { n: 8 }); });
+  /* les hautes herbes blanches et les deux enfants qui courent */
+  for (let i = 0; i < 46; i++) { const a = i * 2.39, x = -3.3 + (i / 46) * 6.6 + .2 * sin(a), z = 2.7 + .4 * cos(a * 1.7), h = .45 + .15 * ((i * 7) % 3); k.pousse(x, 0, z, .3 * sin(a), 1, 0, -.25); for (let j = 0; j < 3; j++) { const dx = .07 * (j - 1), dz = .03 * ((j * 2) % 3 - 1), hh = h * (1 - .12 * j); barre(k, 'feuille', '#a8a878', [dx * .3, 0, dz * .3], [dx, hh, dz], .012); k.boule('feuille', j % 2 ? '#f6f2ea' : '#ece6d6', .045, dx * 1.1, hh + .1, dz, { n: 6, sy: 3.2 }); } k.tire(); }
+  const E = [marcheur(T, R, { s: .55 }, { haut: '#e8dcc0', bas: '#e8dcc0', p: 1, ch: 3, pieds: '#8a5a40' }), marcheur(T, R, { s: .6 }, { haut: '#d84a6a', bas: '#d84a6a', p: 1, ch: 3, pieds: '#8a5a40' })];
+  T.anime(t => { const u = t / 30; W.forEach((w, i) => { L(u - i * .052, w); w.position.y = .1; }); fumee.scale.setScalar(.85 + .2 * sin(t * 5)); fumee.rotation.x = .05 * sin(t * 3);
+    D.forEach((d, i) => { const b = sin(t * 6 + i); d.corps.position.y = .56 + .04 * Math.abs(b); d.corps.rotation.y = PI / 2 + .4 * sin(t * 1.5 + i); d.g.rotation.set(-2.3 + .5 * b, 0, -.4); d.d.rotation.set(-2.3 - .5 * b, 0, .4); });
+    const c = phase(t, 4), run = lisse(0, .45, c); lan.corps.position.set(.05, 0, -1.6 + .55 * run); lan.corps.rotation.y = 0; lan.marche(t * 11, .8 * (1 - lisse(.45, .5, c))); lan.d.rotation.x = c > .4 && c < .55 ? -3.0 * lisse(.4, .5, c) : .3;
+    const g = lisse(.45, .72, c), h = Math.max(0, (c - .75) / .25); balle.position.set(.05 + 2.4 * h, c < .75 ? .7 - .45 * g + .3 * sin(g * PI) : .45 + 4.4 * h * (1 - h), c < .75 ? -1.0 + 1.6 * g : .6 - 2.4 * h); balle.scale.setScalar(c < .45 ? .001 : 1);
+    bat.d.rotation.set(-.6 - 1.8 * lisse(.72, .8, c) * (1 - lisse(.9, 1, c)), 0, .9 * lisse(.72, .8, c));
+    E.forEach((e, i) => { const x = -2.8 + ((t * .7 + i * .5) % 5.6); e.corps.position.set(x, .02 * Math.abs(sin(t * 10 + i)), 2.55 + i * .35); e.corps.rotation.y = PI / 2; e.marche(t * 10 + i * 2, .9); }); });
+}

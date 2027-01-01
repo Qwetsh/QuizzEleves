@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les îles du monde 3D</title>
+</head>
+<body>
+<main class="cat habit" id="catalogue">
+  <header class="cat-tete">
+    <h1 class="plaque">Les îles du monde 3D</h1>
+    <p class="cat-sous"><span id="compte"></span> îles, une par thème. Clique sur une île pour la visiter.</p>
+    <div class="cat-outils">
+      <input id="cherche" type="search" placeholder="Chercher une île…" aria-label="Chercher une île" autocomplete="off">
+      <label class="cat-leger"><input type="checkbox" id="leger-cat"> Version allégée</label>
+    </div>
+  </header>
+  <div id="familles"></div>
+  <p class="cat-vide" id="vide" hidden>Aucune île ne correspond.</p>
+</main>
+
+<div class="ex habit" id="ex" tabindex="-1" hidden>
+  <div class="ex-monde" id="monde"></div>
+
+  <div class="attente" id="attente" role="status">
+    <img class="attente-ile" id="attente-ile" alt="">
+    <strong id="cap">Cap sur l'île</strong>
+    <div class="barre" id="barre"><i id="jauge"></i></div>
+    <p id="mot" hidden></p>
+    <button type="button" class="bouton sombre" id="retour-attente">Catalogue</button>
+  </div>
+
+  <header class="ex-haut" id="haut" hidden>
+    <div class="ex-gauche">
+      <button type="button" class="bouton sombre retour" id="retour" title="Revenir au catalogue (Échap)">‹ Catalogue</button>
+      <button type="button" class="bouton sombre ex-signe" id="ile-avant" aria-label="Île précédente" title="Île précédente (Page préc.)">«</button>
+      <button type="button" class="bouton sombre ex-signe" id="ile-apres" aria-label="Île suivante" title="Île suivante (Page suiv.)">»</button>
+    </div>
+    <div class="ex-nom"><h1 class="plaque nue" id="nom">Île</h1></div>
+    <button type="button" class="bouton sombre mode" id="mode"></button>
+  </header>
+
+  <footer class="ex-bas" id="bas" hidden>
+    <p class="ex-aide" id="aide"></p>
+    <div class="ex-vues">
+      <button type="button" class="bouton sombre ex-signe" id="avant" aria-label="Point de vue précédent" title="Point de vue précédent (←)">‹</button>
+      <span class="ex-vue" id="vue" aria-live="polite">Tout le continent</span>
+      <button type="button" class="bouton sombre ex-signe" id="apres" aria-label="Point de vue suivant" title="Point de vue suivant (→)">›</button>
+    </div>
+    <div class="ex-loupe">
+      <button type="button" class="bouton sombre ex-signe" id="plus" aria-label="Se rapprocher" title="Se rapprocher (+)">+</button>
+      <button type="button" class="bouton sombre ex-signe" id="moins" aria-label="S'éloigner" title="S'éloigner (−)">−</button>
+    </div>
+  </footer>
+
+  <div class="avis" id="avis" role="status" hidden>
+    La page semble lente sur cette machine.
+    <button type="button" id="alleger">Passer en allégé</button>
+    <button type="button" id="garder">Garder</button>
+  </div>
+</div>
+<script type="module" src="./catalogue.js"></script>
+</body>
+</html>
