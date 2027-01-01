@@ -5,18 +5,18 @@
 //   node scripts/objets/photo.mjs peEclairR peBesaceC      seulement ceux-là
 //   node scripts/objets/photo.mjs --sortie dossier/        ailleurs (et une copie 1024 px, pour regarder de près)
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fermeChrome, profilJetable } from '../chrome-jetable.mjs';
 import sharp from 'sharp';
 
 const args = process.argv.slice(2); let sortie = 'src/assets/items'; const demandes = [];
 for (let i = 0; i < args.length; i++) { if (args[i] === '--sortie') sortie = args[++i]; else demandes.push(args[i]); }
 const grand = sortie !== 'src/assets/items', ICONE = 256, MARGE = 3, TAILLE = 1024, TRAIT = 11, ENCRE = { r: 38, g: 22, b: 12 };
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const profil = mkdtempSync(join(tmpdir(), 'objets-')); mkdirSync(sortie, { recursive: true });
+const profil = profilJetable('objets-'); mkdirSync(sortie, { recursive: true });
 const nav = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profil}`, '--window-size=1100,1100', '--hide-scrollbars', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
-const fin = (code) => { try { nav.kill(); } catch { /* déjà fermé */ } setTimeout(() => { try { rmSync(profil, { recursive: true, force: true }); } catch { /* encore pris */ } process.exit(code); }, 400); };
+let fini = false; const fin = async (code) => { if (fini) return; fini = true; await fermeChrome(nav, profil); process.exit(code); };
 const delai = 60000 + 30000 * (demandes.length || 120), garde = setTimeout(() => { console.error(`Trop long (${delai / 1000} s) : abandon`); fin(1); }, delai);
 try {
   const adresse = await new Promise((ok, non) => { let t = ''; nav.stderr.on('data', (d) => { t += d; const m = /ws:\/\/[^\s]+/.exec(t); if (m) ok(m[0]); }); nav.on('exit', () => non(new Error('Chrome ne démarre pas'))); });
