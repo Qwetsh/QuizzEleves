@@ -5,12 +5,13 @@
    couleur : la teinte qui domine ; ventre : rayon du ventre / hauteur ; courbe : recourbement de la pointe.
    Repère : larme posée sur y = 0, pointe vers +y. */
 import { THREE, Kit } from '../../socle/index.js';
-import { rgb, mele, pas01 } from '../../menus/inventaire/sculpture.js';
+import { rgb, mele, pas01, finesse } from '../../menus/inventaire/sculpture.js';
 import { monter } from '../matieres.js';
 import { matVerreGoutte, maille, etincelle, camera } from './ingFloreOutils.js';
 
 /* profil de larme : t de π (bas) à 0 (pointe) ; rayon R sin t sin(t/2)^m */
 function larme(H, R, courbe, s = 1, n = 360, m = 160) {
+  if (finesse(4, 1) < 4) { n = finesse(n >> 1); m = finesse(m >> 1); } // vue de loin : le croissant peint n'a plus besoin de tant de points
   const pts = [];
   for (let i = 0; i <= m; i++) { const t = Math.PI * (1 - i / m); pts.push(new THREE.Vector2(Math.max(.0001, R * s * Math.sin(t) * Math.sin(t / 2) ** 1.35), H * s * (1 + Math.cos(t)) / 2 + H * (1 - s) * .32)); }
   const g = new THREE.LatheGeometry(pts, n), p = g.attributes.position;

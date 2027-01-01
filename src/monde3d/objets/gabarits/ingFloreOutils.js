@@ -12,7 +12,7 @@
    reflet(m, k) : atténue le reflet blanc de la pièce virtuelle de la vitrine (couleurs franches sur les surfaces lisses). */
 import { THREE, enrichir } from '../../socle/index.js';
 import { etoile } from '../../plateau/pieces/formes.js';
-import { mele, rgb, pas01, sculpte, oeuf, bruit3 } from '../../menus/inventaire/sculpture.js';
+import { mele, rgb, pas01, sculpte, oeuf, bruit3, finesse } from '../../menus/inventaire/sculpture.js';
 
 export const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad;
 const cache = {}, une = (cle, f) => cache[cle] ||= f();
@@ -59,6 +59,7 @@ export const maille = (m, geo, ombre = true) => { const o = new THREE.Mesh(geo, 
 // ---------- géométries ----------
 // grille (n+1) × (m+1) : f(i/n, j/m) → [position, couleur, aPl?] ; indexée, normales calculées
 export function grille(n, m, f) {
+  n = finesse(n); m = finesse(m); // plus lâche dans grossier() : au laboratoire, l'ingrédient est vu de plus loin que son icône
   const P = [], C = [], A = [], I = [];
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { const [p, c, a] = f(i / n, j / m); P.push(p[0], p[1], p[2]); C.push(c[0], c[1], c[2]); A.push(...(a || [0, 0, 0, 0])); }
   for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j, b = a + m + 1; I.push(a, b, a + 1, a + 1, b, b + 1); }
@@ -115,8 +116,9 @@ export function croissant(r, e = .45, n = 40) {
 /* Goutte posée : calotte de sphère (rayon R, bas = part sous l'équateur qui reste, 0…1), couleur peinte comme un verre d'eau :
    sombre au bord et du côté de la lampe, caustique claire à l'opposé de la lampe, à l'intérieur. M : matrice de pose (la goutte est faite sur y = 0). */
 export function goutte(R, { bas = .55, couleur = '#5a78ff', clair = '#cfe0ff', fonce = '#1a2a8a', vue, M = null, n = 72, etire = 1 } = {}) {
+  n = finesse(n); const m = finesse(32);
   const { lampe, vers } = camera(vue), C = rgb(couleur), K = rgb(clair), D = rgb(fonce), a0 = -Math.asin(bas), pts = [new THREE.Vector2(.0001, 0)];
-  for (let i = 0; i <= 32; i++) { const f = a0 + (Math.PI / 2 - a0) * i / 32; pts.push(new THREE.Vector2(Math.max(.0001, R * Math.cos(f)), (R * Math.sin(f) + R * bas) * etire)); }
+  for (let i = 0; i <= m; i++) { const f = a0 + (Math.PI / 2 - a0) * i / m; pts.push(new THREE.Vector2(Math.max(.0001, R * Math.cos(f)), (R * Math.sin(f) + R * bas) * etire)); }
   const g = new THREE.LatheGeometry(pts, n);   // normales lisses du tour (ne pas les recalculer : facettes)
   const P = g.attributes.position, Nn = g.attributes.normal, col = [], nv = new THREE.Vector3(), L = lampe.clone(), V = vers.clone();
   if (M) { const inv = new THREE.Matrix3().getNormalMatrix(M).invert(); L.applyMatrix3(inv).normalize(); V.applyMatrix3(inv).normalize(); }  // directions dans le repère de la goutte

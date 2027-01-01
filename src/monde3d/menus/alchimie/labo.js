@@ -44,5 +44,7 @@ export function etabli(rangs) {
     fiole(k, 'goutte', '#35b6ff', .66, 4.75, y, z - .3, { plein: .3 }); }
   const g = clore(k); if (F.length) g.add(flammes(F, {})); return g;
 }
+/* Le creux de la coupelle : hauteur de son laiton à la distance r de l'axe (rebord compris) ; au-delà, rien ne porte */
+export const creux = r => r < .24 ? .14 + .03 * r / .24 : r < .33 ? .17 + .07 * (r - .24) / .09 : r < .38 ? .262 : -1;
 /* Coupelle de laiton pour un ingrédient ; la rareté teinte le liseré */
 export function coupelle(rarete) { const k = new Kit(5), c = { commun: '#8f7a5a', rare: '#4f97ff', legendaire: '#ffb02e' }[rarete] || OR; k.varie = 0; k.tour('metal', '#a8743a', [[.17, 0], [.19, .03], [.1, .07], [.12, .1], [.28, .15], [.36, .24], [.33, .24], [.24, .17], [.001, .14]], 26); k.tore('metal', OR, .35, .02, 0, .24, 0, { rx: Math.PI / 2, n: 30 }); if (rarete !== 'commun') { k.eclat = 1.2; k.tore('lumineux', c, .315, .014, 0, .2, 0, { rx: Math.PI / 2, n: 30 }); } return clore(k); }

@@ -1,11 +1,11 @@
 /* LE LABORATOIRE D'ALCHIMIE : on glisse trois ingrédients dans la marmite, on tire le levier, la potion coule du serpentin ; le grimoire garde les recettes.
-   Le jeu décide, la scène montre. E.jeu (préparé par Alchimie3D.jsx) tient le mélange, le sac et les recettes ; ici, `mel` ne contient que les images
-   qui flottent, et `cases` les coupelles posées sur l'établi. */
+   Le jeu décide, la scène montre. E.jeu (préparé par Alchimie3D.jsx) tient le mélange, le sac et les recettes ; ici, `mel` ne contient que les ingrédients
+   qui flottent, et `cases` les coupelles posées sur l'établi. Ingrédients et potions sont de vrais volumes (alchimie/modeles.js) ; un objet sans modèle montre son image. */
 import { THREE, borne, fumee } from '../socle/index.js';
 import { alcColor } from '../../logic/alchemyVisual';
 import { V3, gerbe, soleil, lueur, glisser, zoneJuste, allege } from './commun/objets.js';
 import { decor, etabli, coupelle } from './alchimie/labo.js'; import { marmite, serpentin, levier, HAUT, RAY } from './alchimie/chaudron.js'; import { grimoire, PL, PH } from './alchimie/grimoire.js';
-import { bulle, repere, vueDe } from './alchimie/cadre.js';
+import { bulle, repere, vueDe } from './alchimie/cadre.js'; import { modele, enCoupelle, preparer as modeler } from './alchimie/modeles.js';
 import { file } from './theatre.js';
 import './alchimie.css';
 
@@ -15,7 +15,7 @@ const ECLAT = { commun: '#b9b2a0', rare: '#4f97ff', legendaire: '#ffa52e' }, T20
 const balise = (nom, classe, texte = '') => { const e = document.createElement(nom); e.className = classe; if (nom === 'button') e.type = 'button'; e.textContent = texte; return e; };
 /* majuscule au début, et ni « ni : ne se séparent de leur mot en bout de ligne */
 const phrase = (l) => (l[0].toUpperCase() + l.slice(1)).replace(/« /g, '«\u00a0').replace(/ ([»:;!?])/g, '\u00a0$1');
-const jeter = (o) => { o.traverse(q => { q.geometry?.dispose(); if (q.material?.isMeshBasicMaterial) q.material.dispose(); }); };
+const jeter = (o) => { o.traverse(q => { if (!q.geometry || q.geometry.userData.commune) return; q.geometry.dispose(); if (q.material?.isMeshBasicMaterial) q.material.dispose(); }); }; // commune : forme partagée d'un modèle
 
 export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95, 0], dist: 8.6, az: 0, el: 23, fov: 40 }, lumiere: { cle: ['#ffcf94', 2.1], contre: ['#9a7dff', 2.4], hemi: ['#8f7ad8', '#4a2a3a', .85], brume: ['#2a1650', 40, 160], lampes: [['#2be070', 9, 6, 0, .7, 1.8], ['#1d7f6d', 14, 7, 0, 3.1, -.3], ['#ffa24a', 24, 9, -4.0, 3.2, 2.5], ['#ffa24a', 22, 9, 4.6, 3.1, 2.3]] },
   *construire(E) { // chaque yield laisse le plateau respirer quand le lieu se prépare à l'avance
@@ -25,10 +25,10 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
     const anime = (d, f, courbe) => { const mien = jeton; return suivre1(E.anime(d, v => { if (mien === jeton) f(v); }, courbe), mien); }, attends = (s) => anime(s, () => {}), quand = (f, max) => suivre1(E.quand(f, max), jeton);
 
     const D = yield* decor(E); yield; const M = marmite(E); yield; const X = serpentin(), L = levier(); yield; const B = grimoire({ T, anime }); yield; const eclab = gerbe(120), feux = gerbe(140, true), rais = soleil(5, '#ffdf9a'), halo = lueur(2.4, '#ffe2a0', 0);
-    for (const o of [M, X, L, B]) allege(o.groupe, /verre|lisse|tissu/, /lumineux/); S.add(M.groupe, X.groupe, L.groupe, B.groupe, eclab, feux, rais, halo);
+    for (const o of [M, X, L, B]) allege(o.groupe, /verre|lisse|tissu/, /lumineux/); S.add(M.groupe, X.groupe, L.groupe, B.groupe, eclab, feux, rais, halo); S.add(yield* modeler(E.equipes));
     const suie = fumee(M.groupe, 0, HAUT + .1, 0, { couleur: '#a79fb0', taille: 2.6, monte: 3.4, n: 16, opacite: .5, vent: .2 }), voileSuie = suie.material.uniforms.o; voileSuie.value = 0; let fume = 0;
     const enseigne = E.texte(T('m3d.alchimie.distiller'), { haut: .29 }); enseigne.scale.setScalar(Math.min(1, 1.34 / enseigne.geometry.parameters.width)); enseigne.position.set(0, .2, .05); L.groupe.userData.pancarte.add(enseigne);
-    let sombre = 0, etab = null, forme = '', taille = '', cases = [], mel = [], mode = 'marmite', occupe = false, cote = 0, R = null, vue = vueDe(E, 1), zonesG = [], potion = null, poserPotion = null, demande = null, marque = '', marqueLivre = '', essai = null;
+    let sombre = 0, etab = null, forme = '', taille = '', cases = [], mel = [], mode = 'marmite', occupe = false, cote = 0, R = null, vue = vueDe(E, 1), zonesG = [], potion = null, balance = 0, poserPotion = null, demande = null, marque = '', marqueLivre = '', essai = null;
     M.eclabousse = (x, z, r) => eclab.lance(V3(x, HAUT + .05, z - .3), M.melange, { n: 4, force: 1.5, vie: .5, taille: .05, rayon: r * .6 });
 
     /* ---------- textes ---------- */
@@ -61,11 +61,14 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
     }
 
     /* ---------- coupelles d'ingrédients ---------- */
+    /* Un ingrédient : son volume posé dans la coupelle, ou son image dressée. userData : y = hauteur de son centre au-dessus de l'établi, plat = image (à incliner vers la caméra) */
+    const ingredient = cle => { const o = enCoupelle(cle) || E.image(cle, 1.08); if (!o.userData.corps) { o.userData.plat = true; o.userData.y = .6; } return o; };
+    const pose = c => c.g.position.clone().add(V3(0, c.im.userData.y * c.g.scale.x, 0));
     const socles = {}, socle = (rarete) => (socles[rarete] ||= coupelle(rarete)).clone(); // une forme par rareté, partagée
     function oter(c) { c.zone.retirer(); c.etiq.retirer(); c.nb.retirer(); S.remove(c.g); jeter(c.im); c.hit?.geometry.dispose(); if (c.tenu) { S.remove(c.tenu); jeter(c.tenu); c.tenu = null; } }
     function garnir() {
       const ici = cases.find(c => c.zone === document.activeElement)?.pos; info.cacher(); M.vise = false; for (const c of cases) oter(c);
-      cases = E.jeu.ingredients.map(({ pos, cle, n }) => { const g = new THREE.Group(), im = E.image(cle, 1.08); im.position.set(0, .6, 0); im.rotation.x = -.16; g.add(socle(E.jeu.rarete(cle)), im); S.add(g); return { pos, cle, n, g, im, haut: 0, vise: 0, nom: E.jeu.nomDe(cle) }; });
+      cases = E.jeu.ingredients.map(({ pos, cle, n }) => { const g = new THREE.Group(), im = ingredient(cle); im.position.y = im.userData.y; if (im.userData.plat) im.rotation.x = -.16; g.add(socle(E.jeu.rarete(cle)), im); S.add(g); return { pos, cle, n, g, im, haut: 0, vise: 0, nom: E.jeu.nomDe(cle) }; });
       for (const c of cases) {
         c.etiq = E.ancre(V3(), balise('span', 'etiq', c.nom)); c.nb = E.ancre(V3(), balise('span', 'nb')); // avant agencer(), qui les resserre
       } agencer();
@@ -87,13 +90,13 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
     const flotte = c => mel.some(m => m.c === c && !m.sort);
     function compter() { for (const c of cases) { const n = c.n - (flotte(c) || c.tenu ? 1 : 0); c.im.visible = n > 0; c.nb.el.textContent = `×${n}`; c.nb.el.classList.toggle('vide', !n); c.zone.setAttribute('aria-pressed', flotte(c)); } L.pret(pret() && !occupe); dit(); }
     const pret = () => mel.length === 3 && mel.every(m => m.flotte), refuser = r => { if (r === 'deja' || r === 'plein') E.dire(T(`m3d.alchimie.${r}`), 'non'); return r; };
-    const image = c => { const m = E.image(c.cle, 1.08); m.position.copy(c.g.position).add(V3(0, .6 * c.g.scale.x, 0)); m.scale.setScalar(c.g.scale.x); m.rotation.x = -.3; S.add(m); return m; };
+    const image = c => { const m = ingredient(c.cle); m.position.copy(pose(c)); m.scale.setScalar(c.g.scale.x); if (m.userData.plat) m.rotation.x = -.3; S.add(m); return m; };
     /* glisser jusqu'à la marmite (les positions du doigt sont ramenées au cadre de l'écran) */
     const cadre = (x, y) => { const r = dom.getBoundingClientRect(); return [(x - r.left) / E.z, (y - r.top) / E.z]; }, ecran = p => { const v = p.clone().project(E.camera); return [(v.x * .5 + .5) * E.l, (.5 - v.y * .5) * E.h]; };
     const dessus = (x, y) => { const a = ecran(V3(0, HAUT, -.3)), b = ecran(V3(RAY + .3, HAUT, -.3)), r = b[0] - a[0]; return Math.abs(x - a[0]) < r && y > a[1] - r * .9 && y < a[1] + r * .75; };
     function prendre(c) { if (occupe || mode !== 'marmite') return; info.cacher(); if (refuser(E.jeu.refus(c.pos))) return; c.tenu = image(c); compter(); }
     function suivre(c, x, y) { if (!c.tenu) return; c.tenu.position.lerp(R.point(...cadre(x, y), 6), .8); c.tenu.scale.setScalar(1.05); M.vise = dessus(...cadre(x, y)); }
-    function lacher(c, x, y) { const o = c.tenu; M.vise = false; if (!o) return; c.tenu = null; if (dessus(...cadre(x, y)) && !refuser(E.jeu.ajouter(c.pos))) plonger(c, o); else { const a = o.position.clone(), b = c.g.position.clone().add(V3(0, .6, 0)); anime(.3, k => o.position.lerpVectors(a, b, k)).then(() => { S.remove(o); jeter(o); compter(); }); } }
+    function lacher(c, x, y) { const o = c.tenu; M.vise = false; if (!o) return; c.tenu = null; if (dessus(...cadre(x, y)) && !refuser(E.jeu.ajouter(c.pos))) plonger(c, o); else { const a = o.position.clone(), b = pose(c); anime(.3, k => o.position.lerpVectors(a, b, k)).then(() => { S.remove(o); jeter(o); compter(); }); } }
     function ajouter(c) { if (occupe || mode !== 'marmite') return; info.cacher(); if (!refuser(E.jeu.ajouter(c.pos))) plonger(c, image(c)); }
 
     /* ---------- dans la marmite ---------- */
@@ -107,7 +110,7 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
       });
     }
     const finMel = m => { S.remove(m.o); jeter(m.o); mel = mel.filter(q => q !== m); };
-    function ressortir(m) { if (m.sort) return Promise.resolve(); m.zone?.retirer(); m.flotte = false; m.sort = true; teinter(); M.tourbillon(0); const o = m.o, a = o.position.clone(), s = o.scale.x, b = m.c.g.position.clone().add(V3(0, .6, 0)); M.onde(a.x, a.z + .3, .8); eclab.lance(a, M.melange, { n: 12, force: 2.4, vie: .5, taille: .08, rayon: .2 }); compter(); return anime(.5, v => { o.position.lerpVectors(a, b, v); o.position.y += Math.sin(v * Math.PI) * .9; o.scale.setScalar(s + (.95 - s) * v); }).then(() => { finMel(m); compter(); }); }
+    function ressortir(m) { if (m.sort) return Promise.resolve(); m.zone?.retirer(); m.flotte = false; m.sort = true; teinter(); M.tourbillon(0); const o = m.o, a = o.position.clone(), s = o.scale.x, b = pose(m.c); M.onde(a.x, a.z + .3, .8); eclab.lance(a, M.melange, { n: 12, force: 2.4, vie: .5, taille: .08, rayon: .2 }); compter(); return anime(.5, v => { o.position.lerpVectors(a, b, v); o.position.y += Math.sin(v * Math.PI) * .9; o.scale.setScalar(s + (.95 - s) * v); }).then(() => { finMel(m); compter(); }); }
 
     /* ---------- distillation ---------- */
     zoneJuste(E, L.groupe, [1.56, 1.6, .3], [0, .74, .3], { nom: T('m3d.alchimie.distiller'), clic: () => distiller(), survol: q => { L.survol = q ? 1 : 0; }, marge: 10, classe: 'z-levier' });
@@ -126,15 +129,17 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
       for (const m of [...mel]) finMel(m); eclab.lance(V3(0, HAUT, -.3), M.melange, { n: 40, force: 4.4, etale: .3, vie: .9, taille: .13, rayon: .3 }); M.onde(0, 0, 1.6);
       return issue.ok ? reussir(issue) : rater(new Set(cles).size < 3);
     }
+    /* La potion gagnée : son flacon en volume, ou son image au premier plan */
+    const flacon = cle => { const o = modele(cle); if (o) return o; const i = E.image(cle, 1); i.castShadow = false; i.renderOrder = 8; i.material.depthTest = false; return i; };
     async function reussir(P) {
       const u = M.u, t = E.haute; E.vue(t ? { ...vue, cible: [.5, 3.3, -.6], dist: vue.dist * .77 } : { ...vue, cible: [1.75, 2.25, -.3], dist: 6.7, el: 20 }, 2.6); X.couleur(M.melange); X.u.queue.value = 0; anime(1.2, v => { u.eclat.value = .7 * (1 - v); });
       await anime(2.0, v => { X.u.k.value = v; M.eau.position.y = HAUT - .1 * v; }, v => v * v * (2.2 - 1.2 * v)); M.tourbillon(.3); const h0 = V3(-.28, .6, .84), h1 = V3(-.28, .16, .84); X.goutte.visible = true;
       for (let i = 0; i < 4; i++) { await anime(.2, v => { X.goutte.position.lerpVectors(h0, h1, v * v); }, v => v); X.niveau((i + 1) / 4); feux.lance(X.groupe.localToWorld(V3(-.28, .35, .95)), M.melange, { n: 7, force: 1, poids: 1, haut: 0, etale: 1, vie: .4, taille: .12 }); } X.goutte.visible = false; anime(.7, v => { X.u.queue.value = v; });
       /* la potion se révèle */
-      const rarete = E.jeu.rarete(P.potion), c = ECLAT[rarete] || ECLAT.commun, o = potion = E.image(P.potion, 1), a = X.groupe.localToWorld(V3(-.28, .4, 1)), b = V3(); let d = 4.6, s = 1; o.castShadow = false; o.renderOrder = 8; o.material.depthTest = false; S.add(o);
-      poserPotion = () => { const haut = E.haute, [x, y, g] = haut ? [E.l / 2, E.h * .3, Math.min(E.h * .3, E.l * .7)] : [E.l * .335, E.h * .47, E.h * .46]; d = haut ? R.d * .55 : 4.6; b.copy(R.point(x, y, d)); s = g * R.px(d); o.quaternion.copy(R.camera.quaternion); rais.userData.u.z.value = s * 3.4; halo.userData.u.z.value = s * 1.8; rais.position.copy(b); halo.position.copy(b); }; poserPotion();
+      const rarete = E.jeu.rarete(P.potion), c = ECLAT[rarete] || ECLAT.commun, o = potion = flacon(P.potion), corps = o.userData.corps, a = X.groupe.localToWorld(V3(-.28, .4, 1)), b = o.userData.but = V3(), fond = V3(); let d = 4.6, s = 1; balance = 0; S.add(o);
+      poserPotion = () => { const haut = E.haute, [x, y, g] = haut ? [E.l / 2, E.h * .3, Math.min(E.h * .3, E.l * .7)] : [E.l * .335, E.h * .47, E.h * .46]; d = haut ? R.d * .55 : 4.6; b.copy(R.point(x, y, d)); s = g * R.px(d); o.quaternion.copy(R.camera.quaternion); rais.userData.u.z.value = s * 3.4; halo.userData.u.z.value = s * 1.8; fond.copy(b).sub(R.camera.position).setLength(s * .7).add(b); rais.position.copy(fond); halo.position.copy(fond); }; poserPotion(); // les rayons restent derrière le flacon
       X.niveau(0); feux.lance(a, c, { n: 40, force: 3, poids: 0, haut: 0, etale: 1, vie: .8, taille: .2 }); E.vue({ ...vue }, 3); rais.userData.u.c.value.set(c).lerp(new THREE.Color('#fff2cf'), .45); halo.userData.u.c.value.set(c);
-      const montee = anime(.8, v => { o.position.lerpVectors(a, b, v); o.position.y += Math.sin(v * Math.PI) * .5; o.scale.setScalar(.35 + (s - .35) * v); o.rotation.z = (1 - v) * 1.2; }, file); await attends(.62); feux.lance(b, c, { n: 70, force: t ? 5 : 3.6, poids: 0, haut: 0, etale: 1, vie: 1.1, taille: t ? .5 : .26 }); anime(.5, v => { rais.userData.u.f.value = v * .7; halo.userData.u.f.value = Math.sin(v * Math.PI) * 1.6 + .5 * v; });
+      const montee = anime(.8, v => { o.position.lerpVectors(a, b, v); o.position.y += Math.sin(v * Math.PI) * .5; o.scale.setScalar(.35 + (s - .35) * v); if (corps) corps.rotation.set(.2, (v - 1) * 7, (1 - v) * .9); else o.rotation.z = (1 - v) * 1.2; }, file); await attends(.62); feux.lance(b, c, { n: 70, force: t ? 5 : 3.6, poids: 0, haut: 0, etale: 1, vie: 1.1, taille: t ? .5 : .26 }); anime(.5, v => { rais.userData.u.f.value = v * .7; halo.userData.u.f.value = Math.sin(v * Math.PI) * 1.6 + .5 * v; });
       teinter(); M.tourbillon(0); E.jeu.reveler(); await feuille('', [P.neuve && ['p', 'neuve', T('m3d.alchimie.neuve')], ['p', 'rang', T(`m3d.alchimie.potion.${ECLAT[rarete] ? rarete : 'commun'}`), rarete], ['h2', '', E.jeu.nomDe(P.potion)], ...E.jeu.effetPotion(P.potion).map(l => ['p', 'effet', phrase(l)])], T('m3d.alchimie.ranger')); await montee;
       const p0 = o.position.clone(), p1 = R.point(E.l * .5, E.h * 1.12, d), s1 = o.scale.x; poserPotion = null; anime(.25, v => { rais.userData.u.f.value = .7 * (1 - v); halo.userData.u.f.value = .5 * (1 - v); }); await anime(.5, v => { o.position.lerpVectors(p0, p1, v * v); o.position.addScaledVector(V3(0, 1, 0), Math.sin(v * Math.PI) * .25); o.scale.setScalar(s1 * (1 - .6 * v)); o.rotation.z = -v * .8; }, v => v); S.remove(o); jeter(o); potion = null; anime(.6, v => { M.eau.position.y = HAUT - .1 * (1 - v); }); X.u.k.value = 0;
       E.jeu.ranger(); if (P.neuve) await inscrire(P.recette); finir();
@@ -211,16 +216,16 @@ export default { id: 'alchimie', nom: 'm3d.alchimie.nom', vue: { cible: [0, 1.95
     }
 
     /* ---------- à chaque image ---------- */
-    const p = V3(), retailler = () => { agencer(); regleB(); E.vue(mode === 'grimoire' || mode === 'ecriture' ? vueLivre() : { ...vue }, 9); zonesPage(); poserPotion?.(); if (potion && mode === 'resultat' && poserPotion) potion.position.copy(rais.position); };
+    const p = V3(), retailler = () => { agencer(); regleB(); E.vue(mode === 'grimoire' || mode === 'ecriture' ? vueLivre() : { ...vue }, 9); zonesPage(); poserPotion?.(); if (potion && mode === 'resultat' && poserPotion) potion.position.copy(potion.userData.but); };
     return {
       maj(t, dt) {
         if (taille && taille !== `${E.l}x${E.h}`) retailler(); sombre += ((mode === 'resultat' ? (fume ? .45 : 1) : mode === 'distille' ? .35 : 0) - sombre) * (1 - Math.exp(-dt * 3)); const j = 1 - .62 * sombre; E.cle.intensity = 2.1 * j; E.contre.intensity = 2.4 * j; E.hemi.intensity = .85 * j; D.maj(t, dt); M.maj(t, dt); L.maj(t, dt); eclab.maj(dt); feux.maj(dt); voileSuie.value += (fume * .95 - voileSuie.value) * (1 - Math.exp(-dt * 2.5)); suie.visible = voileSuie.value > .01;
         const f = .9 + .1 * Math.sin(t * 9) * Math.sin(t * 5.3); E.lampes[0].intensity = 8 * f * j; E.lampes[1].color.copy(M.melange).lerp(BLANC, .15); E.lampes[1].intensity = 13 + 12 * M.u.eclat.value; E.lampes[2].intensity = (mode === 'grimoire' || mode === 'ecriture' ? 14 : 15) * j * (.96 + .04 * Math.sin(t * 7)); E.lampes[3].intensity = 20 * j * (.96 + .04 * Math.sin(t * 6.1 + 2));
-        for (const m of mel) if (m.flotte) { const vit = mode === 'distille'; if (!vit) m.a += dt * .16; m.plonge = Math.max(0, (m.plonge || 0) - dt * 1.4); m.y0 = -.5 * m.plonge * Math.sin(m.plonge * 7); if (!vit) m.y = .05 * Math.sin(t * 1.7 + m.k * 2) + m.y0 + (m.leve ? .22 : 0); m.o.position.lerp(place(m), vit ? 1 : .5); m.o.rotation.z = .16 * Math.sin(t * 1.1 + m.k * 2.4); m.o.rotation.x = -.34; }
-        for (const c of cases) { const s = c.g.scale.x; c.haut += (c.vise - c.haut) * (1 - Math.exp(-dt * 12)); c.im.position.y = .6 + .15 * c.haut; c.im.scale.setScalar(1 + .12 * c.haut); c.etiq.o.copy(c.g.position); c.etiq.o.y += .01; c.etiq.o.z += .52 * s; c.nb.o.copy(c.g.position).add(p.set(.42 * s, .3 * s, .2)); }
-        B.livre.position.z += ((mode === 'marmite' ? (B.survol || 0) * .1 : 0) - B.livre.position.z) * (1 - Math.exp(-dt * 9)); if (potion && mode === 'resultat') potion.position.y += Math.sin(t * 1.9) * .0009; info.maj();
+        for (const m of mel) if (m.flotte) { const vit = mode === 'distille'; if (!vit) m.a += dt * .16; m.plonge = Math.max(0, (m.plonge || 0) - dt * 1.4); m.y0 = -.5 * m.plonge * Math.sin(m.plonge * 7); if (!vit) m.y = .05 * Math.sin(t * 1.7 + m.k * 2) + m.y0 + (m.leve ? .22 : 0); m.o.position.lerp(place(m), vit ? 1 : .5); m.o.rotation.z = .16 * Math.sin(t * 1.1 + m.k * 2.4); if (m.o.userData.plat) m.o.rotation.x = -.34; else { m.o.rotation.x = .2 * Math.sin(t * .9 + m.k * 1.7); m.o.rotation.y += dt * (vit ? 3.4 : .32); } }
+        for (const c of cases) { const s = c.g.scale.x; c.haut += (c.vise - c.haut) * (1 - Math.exp(-dt * 12)); c.im.position.y = c.im.userData.y + .15 * c.haut; c.im.scale.setScalar(1 + .12 * c.haut); if (!c.im.userData.plat) c.im.rotation.y = c.haut * .6 * Math.sin(t * 1.7); c.etiq.o.copy(c.g.position); c.etiq.o.y += .01; c.etiq.o.z += .52 * s; c.nb.o.copy(c.g.position).add(p.set(.42 * s, .3 * s, .2)); }
+        B.livre.position.z += ((mode === 'marmite' ? (B.survol || 0) * .1 : 0) - B.livre.position.z) * (1 - Math.exp(-dt * 9)); if (potion && mode === 'resultat') { potion.position.y += Math.sin(t * 1.9) * .0009; balance += dt; if (potion.userData.corps && balance > 1) potion.userData.corps.rotation.y = .6 * Math.sin((balance - 1) * .8); } info.maj();
       },
-      ouvrir() { remettre(); demande = E.jeu.teamIdx; E.jeu.vider(); accorder(true); E.vue({ ...vue }, 60); },
+      async ouvrir() { remettre(); demande = E.jeu.teamIdx; E.jeu.vider(); accorder(true); E.vue({ ...vue }, 60); const neufs = cases.map(c => c.g); for (const g of neufs) g.visible = false; try { await E.compiler(); } finally { for (const g of neufs) g.visible = true; } }, // ingrédients ramassés depuis la préparation du lieu
       rafraichir(J) { if (J.teamIdx !== demande) { demande = J.teamIdx; remettre(); accorder(true); E.vue({ ...vue }, 4); return; } if (!occupe) accorder(); },
       fermer() { remettre(); },
       labo: { ajouter: cle => ajouter(cases.find(c => c.cle === cle)), distiller, lire, refermer, feuilleter, preparer, get mode() { return mode; } }, // pour les essais
