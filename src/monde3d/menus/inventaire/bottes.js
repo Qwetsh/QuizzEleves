@@ -5,7 +5,8 @@
    ajuster(f | null) : f(attribut de position au repos) → la même jambe, rentrée dans les bottes.
    paire(clé) → { G, D } : chaque botte { g : son groupe, M : sa pose au repos du grand corps } ; gaine(clé) → f (comme ajuster), pour le pion du plateau (pion-vetu.js). */
 import { THREE } from '../../socle/index.js';
-import { OBJETS, GABARITS } from '../../objets/familles/bottes.js';
+import { OBJETS as PAIRES, GABARITS as GABARITS_BOTTES } from '../../objets/familles/bottes.js';
+import { deLaPlace } from '../../objets/sets.js';
 import { pas01 } from './sculpture.js';
 
 const L = .96, HAUT = .68;   // grossissement en travers ; hauteur de tige au plus (sous le genou, qui plie quand le héros saute)
@@ -13,6 +14,7 @@ const L = .96, HAUT = .68;   // grossissement en travers ; hauteur de tige au pl
 const POSE = { G: { x: .32, z: -.02, a: -.1, b: .13, ry: .38, cote: 1 }, D: { x: -.2, z: -.04, a: .015, b: .11, ry: -.2, cote: -1 } };
 const GRAIN = 1.7; // maillage plus lâche que pour l'icône : la botte portée se voit de loin
 
+const DES_SETS = deLaPlace('boots'), OBJETS = { ...PAIRES, ...DES_SETS.OBJETS }, GABARITS = { ...GABARITS_BOTTES, ...DES_SETS.GABARITS };
 export const enVolume = k => !!OBJETS[k];
 
 const modeles = new Map();

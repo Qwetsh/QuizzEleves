@@ -1,0 +1,781 @@
+[
+ {
+  "key": "setVikingHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Heaume du jarl",
+  "name_en": "Jarl's Helm",
+  "icon": "🪖",
+  "set_key": "viking",
+  "effects": [
+   {
+    "type": "fightStealBonus",
+    "value": 15
+   }
+  ],
+  "description": "Tu voles bien plus d’or en duel.",
+  "description_en": "You steal much more gold in duels.",
+  "img": "obj3d-setVikingHead",
+  "ord": 1400,
+  "loot_only": false
+ },
+ {
+  "key": "setVikingBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Broigne du jarl",
+  "name_en": "Jarl's Byrnie",
+  "icon": "🧥",
+  "set_key": "viking",
+  "effects": [
+   {
+    "type": "reculReduction",
+    "value": 2
+   }
+  ],
+  "description": "Tu recules nettement moins en cas d’échec.",
+  "description_en": "You fall back much less when you fail.",
+  "img": "obj3d-setVikingBody",
+  "ord": 1401,
+  "loot_only": false
+ },
+ {
+  "key": "setVikingBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Bottes des fjords",
+  "name_en": "Fjord Boots",
+  "icon": "🥾",
+  "set_key": "viking",
+  "effects": [
+   {
+    "type": "tempeteImmune",
+    "value": 1
+   },
+   {
+    "type": "reculReduction",
+    "value": 1
+   }
+  ],
+  "description": "La Tempête ne t’atteint plus et tu recules un peu moins.",
+  "description_en": "The Storm no longer affects you and you fall back a little less.",
+  "img": "obj3d-setVikingBoots",
+  "ord": 1402,
+  "loot_only": false
+ },
+ {
+  "key": "setVikingFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Pendentif Mjöllnir",
+  "name_en": "Mjölnir Pendant",
+  "icon": "🔨",
+  "set_key": "viking",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "fightWin",
+    "do": [
+     {
+      "action": "gainCharge"
+     }
+    ]
+   }
+  ],
+  "description": "Gagner un duel recharge un de tes pouvoirs.",
+  "description_en": "Winning a duel recharges one of your powers.",
+  "img": "obj3d-setVikingFeet",
+  "ord": 1403,
+  "loot_only": false
+ },
+ {
+  "key": "setPharaonHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Némès royal",
+  "name_en": "Royal Nemes",
+  "icon": "👑",
+  "set_key": "pharaon",
+  "effects": [
+   {
+    "type": "moneyPerCorrect",
+    "value": 3
+   }
+  ],
+  "description": "Chaque bonne réponse rapporte trois pièces de plus.",
+  "description_en": "Each correct answer earns three extra coins.",
+  "img": "obj3d-setPharaonHead",
+  "ord": 1404,
+  "loot_only": false
+ },
+ {
+  "key": "setPharaonBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Corselet du pharaon",
+  "name_en": "Pharaoh's Corselet",
+  "icon": "🥋",
+  "set_key": "pharaon",
+  "effects": [
+   {
+    "type": "taxReduction",
+    "value": 40
+   }
+  ],
+  "description": "Tu paies nettement moins d’impôts et de taxes.",
+  "description_en": "You pay much less tax.",
+  "img": "obj3d-setPharaonBody",
+  "ord": 1405,
+  "loot_only": false
+ },
+ {
+  "key": "setPharaonBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Sandales de la Vallée des Rois",
+  "name_en": "Valley of the Kings Sandals",
+  "icon": "👡",
+  "set_key": "pharaon",
+  "effects": [
+   {
+    "type": "interest",
+    "value": 2
+   }
+  ],
+  "description": "Ton or rapporte un peu à chaque tour.",
+  "description_en": "Your gold earns a little interest each turn.",
+  "img": "obj3d-setPharaonBoots",
+  "ord": 1406,
+  "loot_only": false
+ },
+ {
+  "key": "setPharaonFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Scarabée sacré",
+  "name_en": "Sacred Scarab",
+  "icon": "🪲",
+  "set_key": "pharaon",
+  "effects": [
+   {
+    "type": "insurance",
+    "value": 30
+   }
+  ],
+  "description": "Tu récupères presque le tiers de l’or qu’on te prend.",
+  "description_en": "You recover almost a third of the gold taken from you.",
+  "img": "obj3d-setPharaonFeet",
+  "ord": 1407,
+  "loot_only": false
+ },
+ {
+  "key": "setSamouraiHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Kabuto du daimyo",
+  "name_en": "Daimyo's Kabuto",
+  "icon": "👹",
+  "set_key": "samourai",
+  "effects": [
+   {
+    "type": "timerBonus",
+    "value": {
+     "per": "streak",
+     "base": 2,
+     "factor": 1
+    }
+   }
+  ],
+  "description": "Plus ta série est longue, plus tu as de temps pour répondre.",
+  "description_en": "The longer your streak, the more time you have to answer.",
+  "img": "obj3d-setSamouraiHead",
+  "ord": 1408,
+  "loot_only": false
+ },
+ {
+  "key": "setSamouraiBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Armure laquée",
+  "name_en": "Lacquered Armor",
+  "icon": "🥋",
+  "set_key": "samourai",
+  "effects": [
+   {
+    "type": "reculReductionPct",
+    "value": 30
+   }
+  ],
+  "description": "Ton recul est réduit de presque un tiers.",
+  "description_en": "Your setbacks are reduced by almost a third.",
+  "img": "obj3d-setSamouraiBody",
+  "ord": 1409,
+  "loot_only": false
+ },
+ {
+  "key": "setSamouraiBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Jambières du ronin",
+  "name_en": "Ronin's Greaves",
+  "icon": "🥾",
+  "set_key": "samourai",
+  "effects": [
+   {
+    "type": "minRoll",
+    "value": 2
+   }
+  ],
+  "description": "Ton dé fait toujours au moins 2.",
+  "description_en": "Your die always rolls at least 2.",
+  "img": "obj3d-setSamouraiBoots",
+  "ord": 1410,
+  "loot_only": false
+ },
+ {
+  "key": "setSamouraiFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Éventail de guerre",
+  "name_en": "War Fan",
+  "icon": "🪭",
+  "set_key": "samourai",
+  "effects": [
+   {
+    "type": "reflectChance",
+    "value": 15
+   }
+  ],
+  "description": "15 % de chance de renvoyer un effet négatif sur l’attaquant.",
+  "description_en": "15% chance to reflect a negative effect onto the attacker.",
+  "img": "obj3d-setSamouraiFeet",
+  "ord": 1411,
+  "loot_only": false
+ },
+ {
+  "key": "setPirateHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Tricorne du capitaine",
+  "name_en": "Captain's Tricorne",
+  "icon": "🏴‍☠️",
+  "set_key": "pirate",
+  "effects": [
+   {
+    "type": "fightStealBonus",
+    "value": 10
+   },
+   {
+    "type": "lootBonusEquipment",
+    "value": 5
+   }
+  ],
+  "description": "Tu voles plus d’or en duel et trouves plus souvent des équipements.",
+  "description_en": "You steal more gold in duels and find equipment more often.",
+  "img": "obj3d-setPirateHead",
+  "ord": 1412,
+  "loot_only": false
+ },
+ {
+  "key": "setPirateBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Redingote des sept mers",
+  "name_en": "Seven Seas Coat",
+  "icon": "🧥",
+  "set_key": "pirate",
+  "effects": [
+   {
+    "type": "itemStealImmune",
+    "value": 1
+   }
+  ],
+  "description": "On ne peut plus te voler d’objet.",
+  "description_en": "Your items can no longer be stolen.",
+  "img": "obj3d-setPirateBody",
+  "ord": 1413,
+  "loot_only": false
+ },
+ {
+  "key": "setPirateBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Bottes d'abordage",
+  "name_en": "Boarding Boots",
+  "icon": "👢",
+  "set_key": "pirate",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "fightWin",
+    "do": [
+     {
+      "action": "move",
+      "target": "self",
+      "dir": "forward",
+      "n": 2
+     }
+    ]
+   }
+  ],
+  "description": "Gagner un duel te fait avancer de deux cases.",
+  "description_en": "Winning a duel moves you forward two spaces.",
+  "img": "obj3d-setPirateBoots",
+  "ord": 1414,
+  "loot_only": false
+ },
+ {
+  "key": "setPirateFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Longue-vue du corsaire",
+  "name_en": "Corsair's Spyglass",
+  "icon": "🔭",
+  "set_key": "pirate",
+  "effects": [
+   {
+    "type": "trapImmune",
+    "value": 1
+   }
+  ],
+  "description": "Tu repères tous les pièges : ils ne te font plus rien.",
+  "description_en": "You spot every trap: they no longer affect you.",
+  "img": "obj3d-setPirateFeet",
+  "ord": 1415,
+  "loot_only": false
+ },
+ {
+  "key": "setCosmoHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Casque lunaire",
+  "name_en": "Lunar Helmet",
+  "icon": "👨‍🚀",
+  "set_key": "cosmonaute",
+  "effects": [
+   {
+    "type": "timerBonus",
+    "value": 5
+   }
+  ],
+  "description": "Cinq secondes de plus pour répondre.",
+  "description_en": "Five extra seconds to answer.",
+  "img": "obj3d-setCosmoHead",
+  "ord": 1416,
+  "loot_only": false
+ },
+ {
+  "key": "setCosmoBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Combinaison de sortie",
+  "name_en": "Spacewalk Suit",
+  "icon": "🦺",
+  "set_key": "cosmonaute",
+  "effects": [
+   {
+    "type": "reculReductionPct",
+    "value": 30
+   }
+  ],
+  "description": "Ton recul est réduit de presque un tiers.",
+  "description_en": "Your setbacks are reduced by almost a third.",
+  "img": "obj3d-setCosmoBody",
+  "ord": 1417,
+  "loot_only": false
+ },
+ {
+  "key": "setCosmoBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Bottes lunaires",
+  "name_en": "Moon Boots",
+  "icon": "🥾",
+  "set_key": "cosmonaute",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "roll",
+    "do": [
+     {
+      "action": "move",
+      "target": "self",
+      "dir": "forward",
+      "n": 2
+     }
+    ],
+    "values": [
+     1
+    ]
+   }
+  ],
+  "description": "Un 1 au dé devient un bond : tu avances de deux cases de plus.",
+  "description_en": "Rolling a 1 becomes a leap: you move forward two extra spaces.",
+  "img": "obj3d-setCosmoBoots",
+  "ord": 1418,
+  "loot_only": false
+ },
+ {
+  "key": "setCosmoFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Roche de Lune",
+  "name_en": "Moon Rock",
+  "icon": "🌑",
+  "set_key": "cosmonaute",
+  "effects": [
+   {
+    "type": "lootBonusConsumable",
+    "value": 10
+   }
+  ],
+  "description": "Tu trouves un peu plus souvent des consommables.",
+  "description_en": "You find consumables a little more often.",
+  "img": "obj3d-setCosmoFeet",
+  "ord": 1419,
+  "loot_only": false
+ },
+ {
+  "key": "setLegionHead",
+  "slot": "head",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Casque du centurion",
+  "name_en": "Centurion's Helmet",
+  "icon": "🪖",
+  "set_key": "legion",
+  "effects": [
+   {
+    "type": "stealProtection",
+    "value": 60
+   }
+  ],
+  "description": "On te vole beaucoup moins d’or.",
+  "description_en": "Much less gold can be stolen from you.",
+  "img": "obj3d-setLegionHead",
+  "ord": 1420,
+  "loot_only": false
+ },
+ {
+  "key": "setLegionBody",
+  "slot": "body",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Lorica segmentata",
+  "name_en": "Lorica Segmentata",
+  "icon": "🛡️",
+  "set_key": "legion",
+  "effects": [
+   {
+    "type": "reculReductionPct",
+    "value": 50
+   }
+  ],
+  "description": "Ton recul est réduit de moitié.",
+  "description_en": "Your setbacks are halved.",
+  "img": "obj3d-setLegionBody",
+  "ord": 1421,
+  "loot_only": false
+ },
+ {
+  "key": "setLegionBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Caligae de légion",
+  "name_en": "Legion Caligae",
+  "icon": "👡",
+  "set_key": "legion",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "correct",
+    "do": [
+     {
+      "action": "move",
+      "target": "self",
+      "dir": "forward",
+      "n": 1
+     }
+    ],
+    "chance": 0.25
+   }
+  ],
+  "description": "Une bonne réponse sur quatre te fait avancer d’une case de plus.",
+  "description_en": "One correct answer in four moves you forward an extra space.",
+  "img": "obj3d-setLegionBoots",
+  "ord": 1422,
+  "loot_only": false
+ },
+ {
+  "key": "setLegionFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Aigle de la légion",
+  "name_en": "Legion Eagle",
+  "icon": "🦅",
+  "set_key": "legion",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "correct",
+    "do": [
+     {
+      "action": "gainCharge"
+     }
+    ],
+    "chance": 0.15
+   }
+  ],
+  "description": "Une bonne réponse recharge parfois un de tes pouvoirs.",
+  "description_en": "A correct answer sometimes recharges one of your powers.",
+  "img": "obj3d-setLegionFeet",
+  "ord": 1423,
+  "loot_only": false
+ },
+ {
+  "key": "setSherifHead",
+  "slot": "head",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Stetson du shérif",
+  "name_en": "Sheriff's Stetson",
+  "icon": "🤠",
+  "set_key": "sherif",
+  "effects": [
+   {
+    "type": "stealProtection",
+    "value": 50
+   }
+  ],
+  "description": "On te vole deux fois moins d’or.",
+  "description_en": "Only half as much gold can be stolen from you.",
+  "img": "obj3d-setSherifHead",
+  "ord": 1424,
+  "loot_only": false
+ },
+ {
+  "key": "setSherifBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Cache-poussière",
+  "name_en": "Duster Coat",
+  "icon": "🧥",
+  "set_key": "sherif",
+  "effects": [
+   {
+    "type": "insurance",
+    "value": 25
+   }
+  ],
+  "description": "Tu récupères le quart de l’or qu’on te prend.",
+  "description_en": "You recover a quarter of the gold taken from you.",
+  "img": "obj3d-setSherifBody",
+  "ord": 1425,
+  "loot_only": false
+ },
+ {
+  "key": "setSherifBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Santiags à éperons",
+  "name_en": "Spurred Boots",
+  "icon": "👢",
+  "set_key": "sherif",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "roll",
+    "do": [
+     {
+      "action": "move",
+      "target": "self",
+      "dir": "forward",
+      "n": 1
+     }
+    ],
+    "values": [
+     6
+    ]
+   }
+  ],
+  "description": "Un 6 au dé te fait avancer d’une case de plus.",
+  "description_en": "Rolling a 6 moves you forward one extra space.",
+  "img": "obj3d-setSherifBoots",
+  "ord": 1426,
+  "loot_only": false
+ },
+ {
+  "key": "setSherifFeet",
+  "slot": "feet",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Étoile de shérif",
+  "name_en": "Sheriff's Star",
+  "icon": "⭐",
+  "set_key": "sherif",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "fightWin",
+    "do": [
+     {
+      "action": "blockPowers",
+      "target": "target",
+      "turns": 1
+     },
+     {
+      "action": "money",
+      "mode": "gain",
+      "target": "self",
+      "n": 10,
+      "unit": "flat"
+     }
+    ]
+   }
+  ],
+  "description": "Gagner un duel rapporte 10 pièces et bloque les pouvoirs du vaincu pendant un tour.",
+  "description_en": "Winning a duel earns 10 coins and blocks the loser’s powers for one turn.",
+  "img": "obj3d-setSherifFeet",
+  "ord": 1427,
+  "loot_only": false
+ },
+ {
+  "key": "setInventeurHead",
+  "slot": "head",
+  "rarity": "legendaire",
+  "price": 35,
+  "name": "Haut-de-forme à lunettes",
+  "name_en": "Goggled Top Hat",
+  "icon": "🎩",
+  "set_key": "inventeur",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "question",
+    "do": [
+     {
+      "action": "rerollQuestion",
+      "subject": "same"
+     }
+    ],
+    "n": 1
+   }
+  ],
+  "description": "Tu peux changer ta question une fois, en gardant le même thème.",
+  "description_en": "You can change your question once, keeping the same subject.",
+  "img": "obj3d-setInventeurHead",
+  "ord": 1428,
+  "loot_only": false
+ },
+ {
+  "key": "setInventeurBody",
+  "slot": "body",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Gilet à engrenages",
+  "name_en": "Clockwork Waistcoat",
+  "icon": "🦺",
+  "set_key": "inventeur",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "roll",
+    "do": [
+     {
+      "action": "money",
+      "mode": "gain",
+      "target": "self",
+      "n": 5,
+      "unit": "flat"
+     }
+    ],
+    "values": [
+     1,
+     2
+    ]
+   }
+  ],
+  "description": "Un petit jet de dé (1 ou 2) rapporte 5 pièces.",
+  "description_en": "A low roll (1 or 2) earns 5 coins.",
+  "img": "obj3d-setInventeurBody",
+  "ord": 1429,
+  "loot_only": false
+ },
+ {
+  "key": "setInventeurBoots",
+  "slot": "boots",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Bottes à pistons",
+  "name_en": "Piston Boots",
+  "icon": "🥾",
+  "set_key": "inventeur",
+  "effects": [
+   {
+    "kind": "trigger",
+    "on": "roll",
+    "do": [
+     {
+      "action": "move",
+      "target": "self",
+      "dir": "forward",
+      "n": 1
+     }
+    ],
+    "values": [
+     3
+    ]
+   }
+  ],
+  "description": "Un 3 au dé te fait avancer d’une case de plus.",
+  "description_en": "Rolling a 3 moves you forward one extra space.",
+  "img": "obj3d-setInventeurBoots",
+  "ord": 1430,
+  "loot_only": false
+ },
+ {
+  "key": "setInventeurFeet",
+  "slot": "feet",
+  "rarity": "rare",
+  "price": 14,
+  "name": "Montre à gousset détraquée",
+  "name_en": "Erratic Pocket Watch",
+  "icon": "⏱️",
+  "set_key": "inventeur",
+  "effects": [
+   {
+    "type": "timerBonus",
+    "value": "d6"
+   }
+  ],
+  "description": "Ajoute de 1 à 6 secondes à chaque question, au hasard.",
+  "description_en": "Adds 1 to 6 random seconds to each question.",
+  "img": "obj3d-setInventeurFeet",
+  "ord": 1431,
+  "loot_only": false
+ }
+]
